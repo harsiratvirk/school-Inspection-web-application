@@ -3,7 +3,7 @@ const config = {
     type: 'app',
 
     entryPoints: {
-        app: './src/App.jsx',
+        app: './src/AppWrapper.jsx',
     },
 
     viteConfigExtensions: './viteConfigExtensions.mts',

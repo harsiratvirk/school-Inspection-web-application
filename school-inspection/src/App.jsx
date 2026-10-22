@@ -18,9 +18,8 @@ const MyApp = () => {
         return <span>{i18n.t('Loading...')}</span>
     }
     return (
-        <div className={classes.container}>
+        <div>
             <h2>{i18n.t('Hello {{name}}', { name: data?.me?.name })}</h2>
-            <h3>{i18n.t('Welcome to DHIS2 with JavaScript!')}</h3>
             <div className={classes.noticeContainer}>
                 <NoticeBox title="DHIS2 Web application">
                     This application was scaffolded using DHIS2 app platform
