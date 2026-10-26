@@ -1,12 +1,10 @@
 import React from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
-import App from '@/App'
 import classes from '@/App.module.css'
-import AboutPage from '@/components/About'
 import AppMenu from '@/components/AppMenu'
 // Our start page (issue #2)
 import SchoolsPage from '@/pages/SchoolsPage'
-// Inspection flow, steps 1-5 (issue #2
+// Inspection flow, steps 1-5 (issue #2)
 import StartInspectionPage from '@/pages/StartInspectionPage'
 import FollowUpPage from '@/pages/FollowUpPage'
 import InspectionFormPage from '@/pages/InspectionFormPage'
@@ -60,8 +58,6 @@ const AppWrapper = () => {
                         />
                         <Route path="/analytics" element={<AnalyticsPage />} />
                         <Route path="/report" element={<ReportPage />} />
-
-                        <Route path="/about" element={<AboutPage />} />
                     </Routes>
                 </div>
                 <div className={classes.footer}>
