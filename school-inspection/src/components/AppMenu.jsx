@@ -1,28 +1,44 @@
+import i18n from '@dhis2/d2-i18n'
 import { Menu, MenuItem } from '@dhis2/ui'
-import * as React from 'react'
-import { useNavigate, useLocation } from 'react-router'
+import React from 'react'
+import { useLocation, useNavigate } from 'react-router'
+
+// Side menu: only the starting points. Inspection steps are reached through the flow (issue #2)
 const AppMenu = () => {
     const navigate = useNavigate()
-    const location = useLocation()
+    const { pathname } = useLocation()
+
+    const menuItems = [
+        {
+            path: '/',
+            label: i18n.t('My schools'),
+            // Stay highlighted during the inspection flow
+            active: pathname === '/' || pathname.startsWith('/inspection'),
+        },
+        {
+            path: '/resources',
+            label: i18n.t('Resource count'),
+            active: pathname === '/resources',
+        },
+        {
+            path: '/analytics',
+            label: i18n.t('Analytics'),
+            active: pathname === '/analytics' || pathname === '/report',
+        },
+    ]
+
     return (
-        <div>
-            <Menu>
+        <Menu>
+            {menuItems.map(({ path, label, active }) => (
                 <MenuItem
-                    active={location.pathname === '/'}
-                    onClick={() => {
-                        navigate(`/`)
-                    }}
-                    label="Home"
+                    key={path}
+                    label={label}
+                    active={active}
+                    onClick={() => navigate(path)}
                 />
-                <MenuItem
-                    active={location.pathname == '/about'}
-                    onClick={() => {
-                        navigate(`/about`)
-                    }}
-                    label="About"
-                />
-            </Menu>
-        </div>
+            ))}
+        </Menu>
     )
 }
+
 export default AppMenu
