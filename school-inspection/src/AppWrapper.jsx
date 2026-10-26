@@ -4,6 +4,7 @@ import App from '@/App'
 import classes from '@/App.module.css'
 import AboutPage from '@/components/About'
 import AppMenu from '@/components/AppMenu'
+import SchoolsPage from '@/pages/SchoolsPage' //Our start page (issue #2)
 const AppWrapper = () => {
     return (
         <div className={classes.appWrapper}>
@@ -17,7 +18,8 @@ const AppWrapper = () => {
                 </div>
                 <div className={classes.main}>
                     <Routes>
-                        <Route path="/" element={<App />} />
+                        {/* Start page: SchoolsPage (replaces the template's App) */}
+                        <Route path="/" element={<SchoolsPage />} />
                         <Route path="/about" element={<AboutPage />} />
                     </Routes>
                 </div>
