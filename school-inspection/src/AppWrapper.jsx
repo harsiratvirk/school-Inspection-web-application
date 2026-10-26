@@ -4,7 +4,13 @@ import App from '@/App'
 import classes from '@/App.module.css'
 import AboutPage from '@/components/About'
 import AppMenu from '@/components/AppMenu'
-import SchoolsPage from '@/pages/SchoolsPage' //Our start page (issue #2)
+import SchoolsPage from '@/pages/SchoolsPage' // Our start page (issue #2)
+import StartInspectionPage from '@/pages/StartInspectionPage' // Step 1 of the inspection flow (issue #2)
+import FollowUpPage from '@/pages/FollowUpPage'
+import InspectionFormPage from '@/pages/InspectionFormPage'
+import ReviewPage from '@/pages/ReviewPage'
+import SubmittedPage from '@/pages/SubmittedPage'
+
 const AppWrapper = () => {
     return (
         <div className={classes.appWrapper}>
@@ -20,6 +26,27 @@ const AppWrapper = () => {
                     <Routes>
                         {/* Start page: SchoolsPage (replaces the template's App) */}
                         <Route path="/" element={<SchoolsPage />} />
+                        {/* Inspection flow lives under /inspection/... (steps 1-5) */}
+                        <Route
+                            path="/inspection/start"
+                            element={<StartInspectionPage />}
+                        />
+                        <Route
+                            path="/inspection/follow-up"
+                            element={<FollowUpPage />}
+                        />
+                        <Route
+                            path="/inspection/form"
+                            element={<InspectionFormPage />}
+                        />
+                        <Route
+                            path="/inspection/review"
+                            element={<ReviewPage />}
+                        />
+                        <Route
+                            path="/inspection/submitted"
+                            element={<SubmittedPage />}
+                        />
                         <Route path="/about" element={<AboutPage />} />
                     </Routes>
                 </div>
