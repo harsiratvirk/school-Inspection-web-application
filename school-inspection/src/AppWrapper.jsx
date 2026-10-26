@@ -4,12 +4,18 @@ import App from '@/App'
 import classes from '@/App.module.css'
 import AboutPage from '@/components/About'
 import AppMenu from '@/components/AppMenu'
-import SchoolsPage from '@/pages/SchoolsPage' // Our start page (issue #2)
-import StartInspectionPage from '@/pages/StartInspectionPage' // Step 1 of the inspection flow (issue #2)
+// Our start page (issue #2)
+import SchoolsPage from '@/pages/SchoolsPage'
+// Inspection flow, steps 1-5 (issue #2
+import StartInspectionPage from '@/pages/StartInspectionPage'
 import FollowUpPage from '@/pages/FollowUpPage'
 import InspectionFormPage from '@/pages/InspectionFormPage'
 import ReviewPage from '@/pages/ReviewPage'
 import SubmittedPage from '@/pages/SubmittedPage'
+// Additional requirement 2 and 5 pages
+import AnalyticsPage from '@/pages/AnalyticsPage'
+import ReportPage from '@/pages/ReportPage'
+import ResourceCountPage from '@/pages/ResourceCountPage'
 
 const AppWrapper = () => {
     return (
@@ -47,6 +53,14 @@ const AppWrapper = () => {
                             path="/inspection/submitted"
                             element={<SubmittedPage />}
                         />
+                        {/* Additional requirements 2 and 5 */}
+                        <Route
+                            path="/resources"
+                            element={<ResourceCountPage />}
+                        />
+                        <Route path="/analytics" element={<AnalyticsPage />} />
+                        <Route path="/report" element={<ReportPage />} />
+
                         <Route path="/about" element={<AboutPage />} />
                     </Routes>
                 </div>
