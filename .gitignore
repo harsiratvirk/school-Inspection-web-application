@@ -1,0 +1,10 @@
+# AI agent files – installed locally by each developer, not shared
+.agents/
+.claude/
+skills-lock.json
+CLAUDE.md
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
