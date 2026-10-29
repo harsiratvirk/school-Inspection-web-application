@@ -9,11 +9,29 @@ const AppMenu = () => {
     const { pathname } = useLocation()
 
     const menuItems = [
+        // Dashboard is the new start page (issue #4)
         {
             path: '/',
-            label: i18n.t('My schools'),
+            label: i18n.t('Dashboard'),
+            active: pathname === '/',
+        },
+
+        // Previous start page, replaced by the dashboard (issue #4)
+        // {
+        //     path: '/',
+        //     label: i18n.t('My schools'),
+        //     // Stay highlighted during the inspection flow
+        //     active: pathname === '/' || pathname.startsWith('/inspection'),
+        // },
+
+        // School list moved to /schools and renamed to match the dashboard card.
+        // "My" is avoided, following the DHIS2 Design System (issue #4)
+        {
+            path: '/schools',
+            label: i18n.t('New inspection'),
             // Stay highlighted during the inspection flow
-            active: pathname === '/' || pathname.startsWith('/inspection'),
+            active:
+                pathname === '/schools' || pathname.startsWith('/inspection'),
         },
         {
             path: '/resources',

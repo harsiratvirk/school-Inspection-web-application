@@ -5,41 +5,62 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-10-26T17:31:46.726Z\n"
-"PO-Revision-Date: 2026-10-26T17:31:46.727Z\n"
+"POT-Creation-Date: 2026-10-28T13:14:26.676Z\n"
+"PO-Revision-Date: 2026-10-28T13:14:26.677Z\n"
 
-msgid "ERROR"
-msgstr "ERROR"
+msgid "My schools"
+msgstr "My schools"
 
-msgid "Loading..."
-msgstr "Loading..."
+msgid "Resource count"
+msgstr "Resource count"
 
-msgid "Hello {{name}}"
-msgstr "Hello {{name}}"
+msgid "Analytics"
+msgstr "Analytics"
 
-msgid "Error"
-msgstr "Error"
+msgid "Inspection results over time, compared with the cluster."
+msgstr "Inspection results over time, compared with the cluster."
 
-msgid "Error loading the data elements"
-msgstr "Error loading the data elements"
+msgid "Follow-up on last visit"
+msgstr "Follow-up on last visit"
 
-msgid "ID"
-msgstr "ID"
+msgid "Check the recommendations from the last inspection with the head teacher."
+msgstr "Check the recommendations from the last inspection with the head teacher."
 
-msgid "Name"
-msgstr "Name"
+msgid "Inspection form"
+msgstr "Inspection form"
 
-msgid "Domain"
-msgstr "Domain"
+msgid "Register what you observe at the school."
+msgstr "Register what you observe at the school."
 
-msgid "Value Type"
-msgstr "Value Type"
+msgid "Head teacher report"
+msgstr "Head teacher report"
 
-msgid "Created by"
-msgstr "Created by"
+msgid "Findings and action points for the head teacher to approve."
+msgstr "Findings and action points for the head teacher to approve."
+
+msgid "Compare counted resources with the last count and the census."
+msgstr "Compare counted resources with the last count and the census."
+
+msgid "Review inspection"
+msgstr "Review inspection"
+
+msgid "Check all answers and large changes before you submit."
+msgstr "Check all answers and large changes before you submit."
 
 msgid "Schools"
 msgstr "Schools"
 
 msgid "Select a school to start an inspection."
 msgstr "Select a school to start an inspection."
+
+msgid "Start inspection"
+msgstr "Start inspection"
+
+msgid "Choose the school, the date and the type of visit."
+msgstr "Choose the school, the date and the type of visit."
+
+msgid "Inspection submitted"
+msgstr "Inspection submitted"
+
+msgid "The inspection is saved in DHIS2."
+msgstr "The inspection is saved in DHIS2."

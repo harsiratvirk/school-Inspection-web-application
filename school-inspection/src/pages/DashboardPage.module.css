@@ -1,0 +1,19 @@
+.page {
+    padding: var(--spacers-dp32);
+    background: var(--colors-grey200);
+    min-height: 100%;
+}
+
+.heading {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--colors-grey900);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacers-dp24);
+    margin-top: var(--spacers-dp32);
+}
