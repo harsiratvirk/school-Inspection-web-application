@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import i18n from '@dhis2/d2-i18n'
+import { useDataQuery } from '@dhis2/app-runtime'
 import {
     Button,
     Card,
@@ -12,11 +13,25 @@ import {
 import InspectionProgress from '../components/InspectionProgress.jsx'
 import './SchoolsPage.css'
 
-const SchoolsPage = ({
-    districts = [],
-    schools = [],
-    onStartInspection,
-}) => {
+// Fetches the organisation units assigned to the logged-in user.
+const districtQuery = {
+    me: {
+        resource: 'me',
+        params: {
+            fields: 'organisationUnits[id,name,level]',
+        },
+    },
+}
+
+const SchoolsPage = ({ schools = [], onStartInspection }) => {
+    // Fetches the logged-in user's assigned organisation units.
+    const { data, loading, error } = useDataQuery(districtQuery)
+
+    // Uses the assigned organisation units at district level.
+    const districts =
+        data?.me?.organisationUnits?.filter((orgUnit) => orgUnit.level === 3) ??
+        []
+
     // Stores the selected district.
     // Empty string means no district filter is applied.
     const [selectedDistrict, setSelectedDistrict] = useState('')
@@ -34,8 +49,7 @@ const SchoolsPage = ({
     // Filters schools by name and optionally by district.
     const visibleSchools = schools.filter(
         (school) =>
-            (!selectedDistrict ||
-                school.districtId === selectedDistrict) &&
+            (!selectedDistrict || school.districtId === selectedDistrict) &&
             school.name.toLowerCase().includes(normalizedSearch)
     )
 
@@ -43,6 +57,14 @@ const SchoolsPage = ({
     // has searched or selected a district.
     const hasActiveFilter =
         normalizedSearch.length > 0 || selectedDistrict !== ''
+        
+        if (loading) {
+            return <p>{i18n.t('Loading districts...')}</p>
+        }
+        
+        if (error) {
+            return <p>{i18n.t('Could not load districts. Please try again.')}</p>
+        }
 
     return (
         <main className="schools-page">
@@ -60,9 +82,7 @@ const SchoolsPage = ({
                 className="schools-page-content"
                 aria-labelledby="choose-school-heading"
             >
-                <h2 id="choose-school-heading">
-                    {i18n.t('Choose a school')}
-                </h2>
+                <h2 id="choose-school-heading">{i18n.t('Choose a school')}</h2>
 
                 {/* Search is available without selecting a district. */}
                 <div className="schools-page-search">
@@ -105,7 +125,9 @@ const SchoolsPage = ({
                     {/* Show the number of matching schools. */}
                     {hasActiveFilter && (
                         <p className="schools-page-school-count">
-                            {selectedDistrictName ? `${selectedDistrictName} · ` : ''}
+                            {selectedDistrictName
+                                ? `${selectedDistrictName} · `
+                                : ''}
                             {visibleSchools.length} {i18n.t('schools')}
                         </p>
                     )}
