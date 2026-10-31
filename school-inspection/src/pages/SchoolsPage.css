@@ -1,0 +1,131 @@
+/* -------------------------
+   Page layout
+------------------------- */
+
+.schools-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    box-sizing: border-box;
+    color: var(--colors-grey900, #212934);
+}
+
+/* -------------------------
+   Header
+------------------------- */
+
+.schools-page-header {
+    margin-bottom: 32px;
+}
+
+.schools-page-header h1 {
+    margin: 0 0 24px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+
+/* -------------------------
+   School selection
+------------------------- */
+
+.schools-page-content h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.schools-page-district {
+    width: 280px;
+    max-width: 100%;
+    margin-bottom: 24px;
+}
+
+.schools-page-school-count {
+    margin: 0 0 12px;
+    color: var(--colors-grey700, #596579);
+}
+
+.schools-page-search {
+    margin-bottom: 16px;
+}
+
+/* Make the field labels slightly bolder */
+.schools-page-search label,
+.schools-page-district label {
+    font-weight: 500;
+}
+
+/* -------------------------
+   School list
+------------------------- */
+
+.schools-page-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.schools-page-card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 20px;
+}
+
+.schools-page-school-info {
+    min-width: 0;
+}
+
+.schools-page-school-info h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.schools-page-school-info p {
+    margin: 0;
+    color: var(--colors-grey700, #596579);
+    font-size: 14px;
+}
+
+.schools-page-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* -------------------------
+   Empty state
+------------------------- */
+
+.schools-page-empty {
+    padding: 32px 16px;
+    border: 1px dashed var(--colors-grey400, #a0adba);
+    border-radius: 4px;
+    text-align: center;
+    color: var(--colors-grey700, #596579);
+}
+
+/* -------------------------
+   Smaller screens
+------------------------- */
+
+@media (max-width: 600px) {
+    .schools-page {
+        padding: 16px;
+    }
+
+    .schools-page-card-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .schools-page-card-actions {
+        justify-content: space-between;
+    }
+}
