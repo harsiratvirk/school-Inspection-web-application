@@ -24,7 +24,6 @@
     font-weight: 600;
 }
 
-
 /* -------------------------
    School selection
 ------------------------- */
@@ -66,6 +65,10 @@
     margin: 0;
     padding: 0;
     list-style: none;
+}
+
+.schools-page-pagination {
+    margin-top: 16px;
 }
 
 .schools-page-card-content {

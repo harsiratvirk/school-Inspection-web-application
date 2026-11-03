@@ -1,70 +1,97 @@
-import React, { useState } from 'react'
-import i18n from '@dhis2/d2-i18n'
 import { useDataQuery } from '@dhis2/app-runtime'
+import i18n from '@dhis2/d2-i18n'
 import {
     Button,
     Card,
     InputField,
+    Pagination,
     SingleSelectField,
     SingleSelectOption,
     Tag,
 } from '@dhis2/ui'
-
+import React, { useState } from 'react'
 import InspectionProgress from '../components/InspectionProgress.jsx'
 import './SchoolsPage.css'
 
-// Fetches the organisation units assigned to the logged-in user.
+const PAGE_SIZE = 10
+
+// Include schools from all assigned districts so search needs no district selection.
 const districtQuery = {
     me: {
         resource: 'me',
         params: {
-            fields: 'organisationUnits[id,name,level]',
+            fields: 'organisationUnits[id,displayName,level,children[id,name,displayName,level]]',
         },
     },
 }
 
-const SchoolsPage = ({ schools = [], onStartInspection }) => {
-    // Fetches the logged-in user's assigned organisation units.
-    const { data, loading, error } = useDataQuery(districtQuery)
+const SchoolsPage = ({ onStartInspection }) => {
+    // Fetches the logged-in user's assigned districts (organisation units at level 3).
+    const {
+        data: districtData,
+        loading: districtLoading,
+        error: districtError,
+    } = useDataQuery(districtQuery)
 
     // Uses the assigned organisation units at district level.
     const districts =
-        data?.me?.organisationUnits?.filter((orgUnit) => orgUnit.level === 3) ??
-        []
+        districtData?.me?.organisationUnits?.filter(
+            (orgUnit) => orgUnit.level === 3
+        ) ?? []
 
     // Stores the selected district.
-    // Empty string means no district filter is applied.
     const [selectedDistrict, setSelectedDistrict] = useState('')
 
     // Stores the text entered in the search field.
     const [searchTerm, setSearchTerm] = useState('')
+    const [page, setPage] = useState(1)
 
     // Finds the name of the selected district.
     const selectedDistrictName = districts.find(
         (district) => district.id === selectedDistrict
-    )?.name
+    )?.displayName
 
-    const normalizedSearch = searchTerm.trim().toLowerCase()
+    const searchText = searchTerm.trim().toLowerCase()
 
-    // Filters schools by name and optionally by district.
-    const visibleSchools = schools.filter(
-        (school) =>
-            (!selectedDistrict || school.districtId === selectedDistrict) &&
-            school.name.toLowerCase().includes(normalizedSearch)
+    // Filter and sort before paging so the full result set stays alphabetical.
+    const availableSchools = districts.flatMap((district) =>
+        (district.children ?? []).map((school) => ({
+            ...school,
+            districtId: district.id,
+            districtName: district.displayName,
+        }))
     )
 
-    // Avoids showing the entire school list before the user
-    // has searched or selected a district.
-    const hasActiveFilter =
-        normalizedSearch.length > 0 || selectedDistrict !== ''
-        
-        if (loading) {
-            return <p>{i18n.t('Loading districts...')}</p>
-        }
-        
-        if (error) {
-            return <p>{i18n.t('Could not load districts. Please try again.')}</p>
-        }
+    // Filters the schools based on the selected district and search term, sorts them alphabetically, and paginates the results.
+    const visibleSchools = availableSchools
+        .filter(
+            (school) =>
+                (!selectedDistrict || school.districtId === selectedDistrict) &&
+                school.displayName.toLowerCase().includes(searchText)
+        )
+        .sort((a, b) =>
+            a.displayName.localeCompare(b.displayName, undefined, {
+                sensitivity: 'base',
+            })
+        )
+    // Calculates the number of pages and the current page, and slices the visible schools to get the paginated results.
+    const pageCount = Math.max(1, Math.ceil(visibleSchools.length / PAGE_SIZE))
+    const currentPage = Math.min(page, pageCount)
+    const paginatedSchools = visibleSchools.slice(
+        (currentPage - 1) * PAGE_SIZE,
+        currentPage * PAGE_SIZE
+    )
+
+    // Start with guidance, show results for either a search or district browsing.
+    const hasActiveFilter = Boolean(selectedDistrict || searchText)
+
+    if (districtLoading) {
+        return <p>{i18n.t('Loading schools...')}</p>
+    }
+
+    if (districtError) {
+        return <p>{i18n.t('Could not load schools. Please try again.')}</p>
+    }
 
     return (
         <main className="schools-page">
@@ -84,36 +111,47 @@ const SchoolsPage = ({ schools = [], onStartInspection }) => {
             >
                 <h2 id="choose-school-heading">{i18n.t('Choose a school')}</h2>
 
-                {/* Search is available without selecting a district. */}
                 <div className="schools-page-search">
                     <InputField
                         label={i18n.t('Search schools')}
                         placeholder={i18n.t('Search for school name')}
+                        helpText={
+                            selectedDistrict
+                                ? i18n.t('Search within the selected district')
+                                : i18n.t('Search across all available districts')
+                        }
                         type="search"
                         inputWidth="100%"
                         value={searchTerm}
                         clearable
-                        onChange={({ value }) => setSearchTerm(value)}
+                        onChange={({ value }) => {
+                            setSearchTerm(value)
+                            setPage(1)
+                        }}
                     />
                 </div>
 
-                {/* Optional district filter.
-                    The selection can be cleared at any time. */}
+                {/* Alternatively, browse the schools in a district. */}
                 <div className="schools-page-district">
                     <SingleSelectField
-                        label={i18n.t('District (optional)')}
-                        placeholder={i18n.t('Filter by district')}
+                        label={i18n.t('Choose a district')}
+                        placeholder={i18n.t('Choose a district')}
+                        helpText={i18n.t(
+                            'Select a district to show available schools within that district'
+                        )}
                         selected={selectedDistrict}
                         inputWidth="100%"
                         clearable
                         onChange={({ selected }) => {
                             setSelectedDistrict(selected || '')
+                            setSearchTerm('')
+                            setPage(1)
                         }}
                     >
                         {districts.map((district) => (
                             <SingleSelectOption
                                 key={district.id}
-                                label={district.name}
+                                label={district.displayName}
                                 value={district.id}
                             />
                         ))}
@@ -125,68 +163,92 @@ const SchoolsPage = ({ schools = [], onStartInspection }) => {
                     {/* Show the number of matching schools. */}
                     {hasActiveFilter && (
                         <p className="schools-page-school-count">
-                            {selectedDistrictName
-                                ? `${selectedDistrictName} · `
-                                : ''}
+                            {selectedDistrictName ? `${selectedDistrictName} · ` : ''}
                             {visibleSchools.length} {i18n.t('schools')}
                         </p>
                     )}
 
                     {!hasActiveFilter ? (
-                        // No search or district filter has been entered yet.
+                        // No search or district has been entered yet.
                         <div className="schools-page-empty">
                             {i18n.t(
-                                'Search for a school name or choose a district to browse schools.'
+                                'Search for a school by name, or select a district to browse available schools.'
                             )}
                         </div>
                     ) : visibleSchools.length > 0 ? (
                         // Display the schools matching the search.
-                        <ul className="schools-page-list">
-                            {visibleSchools.map((school) => (
-                                <li key={school.id}>
-                                    <Card className="schools-page-card">
-                                        <div className="schools-page-card-content">
-                                            <div className="schools-page-school-info">
-                                                <h3>{school.name}</h3>
-
-                                                {/* Previous inspection
-                                                    information, if available */}
-                                                {school.inspectionText && (
+                        <>
+                            <ul className="schools-page-list">
+                                {paginatedSchools.map((school) => (
+                                    <li key={school.id}>
+                                        <Card className="schools-page-card">
+                                            <div className="schools-page-card-content">
+                                                <div className="schools-page-school-info">
+                                                    <h3>
+                                                        {school.displayName}
+                                                    </h3>
                                                     <p>
-                                                        {school.inspectionText}
+                                                        {i18n.t(
+                                                            'District: {{districtName}}',
+                                                            {
+                                                                districtName:
+                                                                    school.districtName,
+                                                            }
+                                                        )}
                                                     </p>
-                                                )}
-                                            </div>
 
-                                            <div className="schools-page-card-actions">
-                                                {/* Status label */}
-                                                {school.statusLabel && (
-                                                    <Tag neutral>
-                                                        {school.statusLabel}
-                                                    </Tag>
-                                                )}
+                                                    {/* Previous inspection
+                                                    information, if available */}
+                                                    {school.inspectionText && (
+                                                        <p>
+                                                            {
+                                                                school.inspectionText
+                                                            }
+                                                        </p>
+                                                    )}
+                                                </div>
 
-                                                {/* Starts an inspection once
+                                                <div className="schools-page-card-actions">
+                                                    {/* Status label */}
+                                                    {school.statusLabel && (
+                                                        <Tag neutral>
+                                                            {school.statusLabel}
+                                                        </Tag>
+                                                    )}
+
+                                                    {/* Starts an inspection once
                                                     navigation is connected */}
-                                                <Button
-                                                    primary
-                                                    disabled={
-                                                        !onStartInspection
-                                                    }
-                                                    onClick={() =>
-                                                        onStartInspection?.(
-                                                            school
-                                                        )
-                                                    }
-                                                >
-                                                    {i18n.t('Start')}
-                                                </Button>
+                                                    <Button
+                                                        primary
+                                                        disabled={
+                                                            !onStartInspection
+                                                        }
+                                                        onClick={() =>
+                                                            onStartInspection?.(
+                                                                school
+                                                            )
+                                                        }
+                                                    >
+                                                        {i18n.t('Start')}
+                                                    </Button>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </Card>
-                                </li>
-                            ))}
-                        </ul>
+                                        </Card>
+                                    </li>
+                                ))}
+                            </ul>
+                            {pageCount > 1 && (
+                                <Pagination
+                                    className="schools-page-pagination"
+                                    page={currentPage}
+                                    pageSize={PAGE_SIZE}
+                                    pageCount={pageCount}
+                                    total={visibleSchools.length}
+                                    onPageChange={setPage}
+                                    hidePageSizeSelect
+                                />
+                            )}
+                        </>
                     ) : (
                         // The search returned no matching schools.
                         <div className="schools-page-empty">
