@@ -5,41 +5,117 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-10-26T17:31:46.726Z\n"
-"PO-Revision-Date: 2026-10-26T17:31:46.727Z\n"
+"POT-Creation-Date: 2026-11-04T14:02:05.921Z\n"
+"PO-Revision-Date: 2026-11-04T14:02:05.922Z\n"
 
-msgid "ERROR"
-msgstr "ERROR"
+msgid "My schools"
+msgstr "My schools"
 
-msgid "Loading..."
-msgstr "Loading..."
+msgid "Resource count"
+msgstr "Resource count"
 
-msgid "Hello {{name}}"
-msgstr "Hello {{name}}"
+msgid "Analytics"
+msgstr "Analytics"
 
-msgid "Error"
-msgstr "Error"
+msgid "School & type"
+msgstr "School & type"
 
-msgid "Error loading the data elements"
-msgstr "Error loading the data elements"
+msgid "Inspection form"
+msgstr "Inspection form"
 
-msgid "ID"
-msgstr "ID"
+msgid "Review"
+msgstr "Review"
 
-msgid "Name"
-msgstr "Name"
+msgid "Report"
+msgstr "Report"
 
-msgid "Domain"
-msgstr "Domain"
+msgid "Inspection progress"
+msgstr "Inspection progress"
 
-msgid "Value Type"
-msgstr "Value Type"
+msgid "Inspection results over time, compared with the cluster."
+msgstr "Inspection results over time, compared with the cluster."
 
-msgid "Created by"
-msgstr "Created by"
+msgid "Follow-up on last visit"
+msgstr "Follow-up on last visit"
 
-msgid "Schools"
-msgstr "Schools"
+msgid "Check the recommendations from the last inspection with the head teacher."
+msgstr "Check the recommendations from the last inspection with the head teacher."
 
-msgid "Select a school to start an inspection."
-msgstr "Select a school to start an inspection."
+msgid "Register what you observe at the school."
+msgstr "Register what you observe at the school."
+
+msgid "Head teacher report"
+msgstr "Head teacher report"
+
+msgid "Findings and action points for the head teacher to approve."
+msgstr "Findings and action points for the head teacher to approve."
+
+msgid "Compare counted resources with the last count and the census."
+msgstr "Compare counted resources with the last count and the census."
+
+msgid "Review inspection"
+msgstr "Review inspection"
+
+msgid "Check all answers and large changes before you submit."
+msgstr "Check all answers and large changes before you submit."
+
+msgid "New inspection"
+msgstr "New inspection"
+
+msgid "Choose a school"
+msgstr "Choose a school"
+
+msgid "Loading schools..."
+msgstr "Loading schools..."
+
+msgid "Could not load schools"
+msgstr "Could not load schools"
+
+msgid "Refresh the page to try again."
+msgstr "Refresh the page to try again."
+
+msgid "Search schools"
+msgstr "Search schools"
+
+msgid "Search for school name"
+msgstr "Search for school name"
+
+msgid "Search within the selected district"
+msgstr "Search within the selected district"
+
+msgid "Search across all available districts"
+msgstr "Search across all available districts"
+
+msgid "Choose a district"
+msgstr "Choose a district"
+
+msgid "Select a district to show available schools within that district"
+msgstr "Select a district to show available schools within that district"
+
+msgid "schools"
+msgstr "schools"
+
+msgid ""
+"Search for a school by name, or select a district to browse available "
+"schools."
+msgstr ""
+"Search for a school by name, or select a district to browse available "
+"schools."
+
+msgid "Start"
+msgstr "Start"
+
+msgid "No matching schools found."
+msgstr "No matching schools found."
+
+msgid "Start inspection"
+msgstr "Start inspection"
+
+msgid "Choose the school, the date and the type of visit."
+msgstr "Choose the school, the date and the type of visit."
+
+msgid "Inspection submitted"
+msgstr "Inspection submitted"
+
+msgid "The inspection is saved in DHIS2."
+msgstr "The inspection is saved in DHIS2."
