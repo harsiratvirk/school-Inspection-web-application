@@ -5,11 +5,17 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-10-28T13:14:26.676Z\n"
-"PO-Revision-Date: 2026-10-28T13:14:26.677Z\n"
+"POT-Creation-Date: 2026-11-03T07:57:37.496Z\n"
+"PO-Revision-Date: 2026-11-03T07:57:37.497Z\n"
+
+msgid "Dashboard"
+msgstr "Dashboard"
 
 msgid "My schools"
 msgstr "My schools"
+
+msgid "New inspection"
+msgstr "New inspection"
 
 msgid "Resource count"
 msgstr "Resource count"
@@ -19,6 +25,9 @@ msgstr "Analytics"
 
 msgid "Inspection results over time, compared with the cluster."
 msgstr "Inspection results over time, compared with the cluster."
+
+msgid "Choose a school and start"
+msgstr "Choose a school and start"
 
 msgid "Follow-up on last visit"
 msgstr "Follow-up on last visit"

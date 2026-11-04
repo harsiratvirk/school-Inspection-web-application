@@ -11,39 +11,51 @@ const DashboardCard = ({
     color,
     background,
     badge,
+    disabled,
     onClick,
-}) => (
-    <button
-        type="button"
-        className={
-            background ? `${classes.card} ${classes.customBg}` : classes.card
-        }
-        style={background ? { '--card-bg': background } : undefined}
-        onClick={onClick}
-    >
-        <span
-            className={classes.icon}
-            style={{ backgroundColor: color }}
-            aria-hidden="true"
+}) => {
+    const cardClasses = [
+        classes.card,
+        background ? classes.customBg : '',
+        // Dashed card for features planned for a later iteration
+        disabled ? classes.disabled : '',
+    ]
+        .filter(Boolean)
+        .join(' ')
+
+    return (
+        <button
+            type="button"
+            className={cardClasses}
+            style={background ? { '--card-bg': background } : undefined}
+            disabled={disabled}
+            onClick={onClick}
         >
-            {icon}
-        </span>
-        <span className={classes.text}>
-            <span className={classes.title}>{title}</span>
-            <span className={classes.description}>{description}</span>
-            {badge && <span className={classes.badge}>{badge}</span>}
-        </span>
-    </button>
-)
+            <span
+                className={classes.icon}
+                style={{ backgroundColor: color }}
+                aria-hidden="true"
+            >
+                {icon}
+            </span>
+            <span className={classes.text}>
+                <span className={classes.title}>{title}</span>
+                <span className={classes.description}>{description}</span>
+                {badge && <span className={classes.badge}>{badge}</span>}
+            </span>
+        </button>
+    )
+}
 
 DashboardCard.propTypes = {
     color: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     icon: PropTypes.node.isRequired,
     title: PropTypes.string.isRequired,
-    onClick: PropTypes.func.isRequired,
     background: PropTypes.string,
     badge: PropTypes.string,
+    disabled: PropTypes.bool,
+    onClick: PropTypes.func,
 }
 
 export default DashboardCard

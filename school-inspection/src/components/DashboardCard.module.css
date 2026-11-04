@@ -1,27 +1,19 @@
 .card {
     display: flex;
     align-items: center;
-    gap: var(--spacers-dp24);
+    gap: var(--spacers-dp16);
     width: 100%;
-    min-height: 152px;
-    padding: var(--spacers-dp24) var(--spacers-dp32);
-    background: var(--card-bg, var(--colors-white));
-    border: 1px solid var(--colors-grey400);
-    border-radius: 4px;
-    text-align: left;
+    padding: var(--spacers-dp16);
     font: inherit;
+    text-align: left;
+    background: var(--colors-white);
+    border: 1px solid var(--colors-grey300);
+    border-radius: 6px;
     cursor: pointer;
 }
 
-.card:hover {
-    border-color: var(--colors-grey500);
-    background: var(--colors-grey050);
-}
-
-/* Cards with their own background keep it on hover and just darken slightly */
-.customBg:hover {
-    background: var(--card-bg);
-    filter: brightness(0.96);
+.card:hover:not(:disabled) {
+    border-color: var(--colors-blue600);
 }
 
 .card:focus-visible {
@@ -29,47 +21,54 @@
     outline-offset: 2px;
 }
 
-.icon {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 72px;
-    height: 72px;
-    border-radius: 8px;
-    color: var(--colors-white);
+.customBg {
+    background: var(--card-bg);
 }
 
-.icon svg {
-    width: 32px;
-    height: 32px;
+.disabled {
+    background: transparent;
+    border: 1px dashed var(--colors-grey500);
+    cursor: default;
+}
+
+.icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--colors-white);
+    border-radius: 8px;
+}
+
+.disabled .icon {
+    color: var(--colors-grey700);
 }
 
 .text {
     display: flex;
     flex-direction: column;
     gap: var(--spacers-dp4);
+    min-width: 0;
 }
 
 .title {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 500;
     color: var(--colors-grey900);
 }
 
 .description {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: 14px;
     color: var(--colors-grey700);
 }
 
 .badge {
     align-self: flex-start;
-    margin-top: var(--spacers-dp8);
-    padding: 2px var(--spacers-dp12);
-    border-radius: 12px;
-    background: var(--colors-yellow100);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--colors-yellow900);
+    padding: 2px var(--spacers-dp8);
+    font-size: 12px;
+    color: var(--colors-blue800);
+    background: var(--colors-blue050);
+    border-radius: 10px;
 }
