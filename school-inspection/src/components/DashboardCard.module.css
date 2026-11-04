@@ -1,9 +1,10 @@
 .card {
     display: flex;
     align-items: center;
-    gap: var(--spacers-dp16);
+    gap: var(--spacers-dp24);
     width: 100%;
-    padding: var(--spacers-dp16);
+    min-height: 152px;
+    padding: var(--spacers-dp24);
     font: inherit;
     text-align: left;
     background: var(--colors-white);
@@ -36,10 +37,15 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 72px;
+    height: 72px;
     color: var(--colors-white);
     border-radius: 8px;
+}
+
+.icon svg {
+    width: 32px;
+    height: 32px;
 }
 
 .disabled .icon {
@@ -54,13 +60,14 @@
 }
 
 .title {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 500;
     color: var(--colors-grey900);
 }
 
 .description {
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 20px;
     color: var(--colors-grey700);
 }
 
