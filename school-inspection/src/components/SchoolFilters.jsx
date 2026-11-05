@@ -1,0 +1,61 @@
+import i18n from '@dhis2/d2-i18n'
+import {
+    IconSearch16,
+    InputField,
+    SingleSelectField,
+    SingleSelectOption,
+} from '@dhis2/ui'
+import React from 'react'
+
+const SchoolFilters = ({
+    districts,
+    selectedDistrict,
+    searchTerm,
+    onSearchChange,
+    onDistrictChange,
+}) => (
+    <>
+        {/* Search schools */}
+        <div className="schools-page-search">
+            <InputField
+                name="school-search"
+                label={i18n.t('Search schools')}
+                placeholder={i18n.t('Search for school name')}
+                helpText={
+                    selectedDistrict ? i18n.t('Search within the selected district') : i18n.t('Search across all available districts')
+                }
+                prefixIcon={<IconSearch16 />}
+                type="text"
+                inputWidth="100%"
+                value={searchTerm}
+                clearable
+                onChange={({ value }) => onSearchChange(value)}
+            />
+        </div>
+
+        {/* Optional district filter */}
+        <div className="schools-page-district">
+            <SingleSelectField
+                label={i18n.t('Choose a district')}
+                placeholder={i18n.t('Choose a district')}
+                helpText={i18n.t(
+                    'Select a district to show available schools within that district'
+                )}
+                selected={selectedDistrict}
+                inputWidth="100%"
+                clearable
+                onChange={({ selected }) => onDistrictChange(selected || '')}
+            >
+                {districts.map((district) => (
+                    <SingleSelectOption
+                        key={district.id}
+                        label={district.displayName}
+                        value={district.id}
+                    />
+                ))}
+            </SingleSelectField>
+        </div>
+    </>
+)
+
+export default SchoolFilters
