@@ -1,47 +1,48 @@
-import React from 'react'
 import i18n from '@dhis2/d2-i18n'
+import React from 'react'
 import './InspectionProgress.css'
 
 const InspectionProgress = ({ currentStep = 1 }) => {
-    // The steps in the inspection process.
     const steps = [
         i18n.t('School & type'),
         i18n.t('Inspection form'),
         i18n.t('Review'),
+        i18n.t('Resource Count'),
         i18n.t('Report'),
     ]
 
+    // Ensure currentStep is within the valid range
+    const validCurrentStep = Math.max(1, Math.min(currentStep, steps.length))
     return (
-        <nav aria-label={i18n.t('Inspection progress')}>
+        <div role="group" aria-label={i18n.t('Inspection progress')}>
             <ol className="inspection-progress">
                 {steps.map((step, index) => {
-                    // Array indexes start at 0, but our steps start at 1.
-                    // This is done purely to make it more intuitive for others to write e.g. "currentStep={2}" to indicate that the user is on step 2, as opposed to "currentStep={1}" which would be confusing.
                     const stepNumber = index + 1
-
-                    // Checks if this is the current step.
-                    const isActive = stepNumber === currentStep
+                    const isActive = stepNumber === validCurrentStep
 
                     return (
                         <li
                             key={stepNumber}
-                            className={
-                                isActive ? 'inspection-progress__step inspection-progress__step--active' : 'inspection-progress__step'
-                            }
-                            aria-current={
-                                isActive ? 'step' : undefined
-                            }
+                            className="inspection-progress__step"
+                            aria-current={isActive ? 'step' : undefined}
                         >
-                            <span className="inspection-progress__number">
+                            <span
+                                className="inspection-progress__number"
+                                aria-hidden="true"
+                            >
                                 {stepNumber}
                             </span>
-
                             <span>{step}</span>
+                            {isActive && (
+                                <span className="inspection-progress__status">
+                                    {i18n.t('Current step')}
+                                </span>
+                            )}
                         </li>
                     )
                 })}
             </ol>
-        </nav>
+        </div>
     )
 }
 
