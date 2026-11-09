@@ -1,9 +1,12 @@
-You should use React, the DHIS2 app development platform, the DHIS2 UI library and style guide, and you must use the UiO git for development and coordination. 
+## UI Development Resources
+
+Useful resources for developing a consistent UI that follows DHIS2 design guidelines:
+
+- [DHIS2 UI Components](https://developers.dhis2.org/docs/ui/webcomponents) – Documentation and examples of available UI components.
+- [DHIS2 Design System](https://developers.dhis2.org/design-system/) – Design principles, patterns, colors, typography, and guidelines.
+- [Roboto Typeface](https://fonts.google.com/specimen/Roboto) – All DHIS2 applications should use the open-source Roboto typeface, according to the DHIS2 Design System.
 
 Your group must set up its own git repository. The final app should be deployable to run as an internal app in DHIS2, but you do not need to actually deploy it (and do not submit it to the DHIS2 App Hub).
-
-
-
 ----------------------------------------------------------------
 
 In your git repository, you should include a short readme file outlining:
