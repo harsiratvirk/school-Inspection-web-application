@@ -1,10 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import {
-    CssVariables,
-    IconEdit24,
-    IconList24,
-    IconVisualizationColumn24,
-} from '@dhis2/ui'
+import { CssVariables, IconEdit24, IconList24 } from '@dhis2/ui'
 import React from 'react'
 import { useNavigate } from 'react-router'
 import DashboardCard from '@/components/DashboardCard'
@@ -28,20 +23,12 @@ const DashboardPage = () => {
                     color="var(--colors-blue700)"
                     onClick={() => navigate('/inspection/start')}
                 />
-                {/* Shown as "next iteration" in the MVP, so not clickable yet */}
                 <DashboardCard
                     icon={<IconList24 />}
                     title={i18n.t('Resource count')}
-                    description={i18n.t('Next iteration')}
-                    color="var(--colors-grey200)"
-                    disabled
-                />
-                <DashboardCard
-                    icon={<IconVisualizationColumn24 />}
-                    title={i18n.t('Inspection analytics')}
-                    description={i18n.t('Next iteration')}
-                    color="var(--colors-grey200)"
-                    disabled
+                    description={i18n.t('Count and compare school resources')}
+                    color="var(--colors-blue700)"
+                    onClick={() => navigate('/resources')}
                 />
             </div>
 
