@@ -1,0 +1,25 @@
+import i18n from '@dhis2/d2-i18n'
+
+// Keep inspection messages and visit-date formatting consistent across pages.
+export const getInspectionText = (inspection = { state: 'loading' }) => {
+    switch (inspection.state) {
+        case 'loading':
+            return i18n.t('Loading inspection history...')
+        case 'error':
+            return i18n.t('Could not load inspection history.')
+        case 'none':
+            return i18n.t('No recorded inspection')
+        default:
+            if (!inspection.date) {
+                return i18n.t('Inspection recorded; date unavailable')
+            }
+            return i18n.t('Last inspection: {{date}}', {
+                date: new Intl.DateTimeFormat(i18n.language || 'en', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                }).format(new Date(`${inspection.date}T00:00:00Z`)),
+            })
+    }
+}

@@ -9,10 +9,7 @@ import InspectionProgress from '../components/InspectionProgress.jsx'
 import SchoolFilters from '../components/SchoolFilters.jsx'
 import SchoolResults from '../components/SchoolResults.jsx'
 import { useSchoolInspections } from '../hooks/useSchoolInspections.js'
-import {
-    compareSchoolNames,
-    prepareSchoolsWithHistory,
-} from '../utils/sortSchools.js'
+import {compareSchoolNames, prepareSchoolsWithHistory,} from '../utils/sortSchools.js'
 import './SchoolsPage.css'
 
 const PAGE_SIZE = 10
@@ -29,6 +26,15 @@ const districtQuery = {
 
 const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
     const navigate = useNavigate()
+    const handleStartInspection = (school) => {
+        if (onStartInspection) {
+            onStartInspection(school)
+            return
+        }
+        navigate(`/inspection/start?schoolId=${encodeURIComponent(school.id)}`, {
+            state: { school },
+        })
+    }
     const {
         data: districtData,
         loading: districtLoading,
@@ -157,7 +163,7 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                             pageCount={pageCount}
                             pageSize={PAGE_SIZE}
                             onPageChange={setPage}
-                            onStartInspection={onStartInspection}
+                            onStartInspection={handleStartInspection}
                         />
                     </>
                 )}
