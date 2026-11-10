@@ -119,3 +119,12 @@ msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Choose a school and start"
+msgstr "Choose a school and start"
+
+msgid "Select a school to start an inspection."
+msgstr "Select a school to start an inspection."
