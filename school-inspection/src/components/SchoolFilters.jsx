@@ -1,3 +1,5 @@
+// Filter component for the schools page, allowing users to search for schools by name and filter by district.
+
 import i18n from '@dhis2/d2-i18n'
 import {
     IconSearch16,

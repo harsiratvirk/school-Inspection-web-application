@@ -1,10 +1,17 @@
+// Main page for selecting a school to inspect. Shows a list of schools assigned to the logged-in user, with search and filter options.
+
 import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
-import { CircularLoader, NoticeBox } from '@dhis2/ui'
+import { Button, CircularLoader, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import InspectionProgress from '../components/InspectionProgress.jsx'
 import SchoolFilters from '../components/SchoolFilters.jsx'
 import SchoolResults from '../components/SchoolResults.jsx'
+import { useSchoolInspections } from '../hooks/useSchoolInspections.js'
+import {
+    compareSchoolNames,
+    prepareSchoolsWithHistory,
+} from '../utils/sortSchools.js'
 import './SchoolsPage.css'
 
 const PAGE_SIZE = 10
@@ -19,7 +26,7 @@ const districtQuery = {
     },
 }
 
-const SchoolsPage = ({ onStartInspection }) => {
+const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
     const {
         data: districtData,
         loading: districtLoading,
@@ -35,12 +42,11 @@ const SchoolsPage = ({ onStartInspection }) => {
     const [selectedDistrict, setSelectedDistrict] = useState('')
     const [searchTerm, setSearchTerm] = useState('')
     const [page, setPage] = useState(1)
+    const searchText = searchTerm.trim().toLowerCase()
 
     const selectedDistrictName = districts.find(
         (district) => district.id === selectedDistrict
     )?.displayName
-
-    const searchText = searchTerm.trim().toLowerCase()
 
     // Combine schools from all available districts.
     const availableSchools = districts.flatMap((district) =>
@@ -51,24 +57,27 @@ const SchoolsPage = ({ onStartInspection }) => {
         }))
     )
 
-    // Filter by district and school name, then sort alphabetically.
-    const visibleSchools = availableSchools
-        .filter(
-            (school) =>
-                (!selectedDistrict || school.districtId === selectedDistrict) &&
-                school.displayName.toLowerCase().includes(searchText)
-        )
-        .sort((a, b) =>
-            a.displayName.localeCompare(b.displayName, undefined, {
-                sensitivity: 'base',
-            })
-        )
+    const inspectionHistory = useSchoolInspections(districts)
+    // Sort schools by inspection history, or show the loading/error state if the history is not ready.
+    const schoolsWithHistory =
+        inspectionHistory.state === 'ready' ? prepareSchoolsWithHistory(availableSchools, inspectionHistory.events)
+        : availableSchools.map((school) => ({
+            ...school,inspection: { state: inspectionHistory.state },}))
+            .sort(compareSchoolNames)
+
+    // Filter schools by the selected district and search term.
+    const visibleSchools = schoolsWithHistory.filter(
+        (school) =>
+            (!selectedDistrict || school.districtId === selectedDistrict) &&
+            school.displayName.toLowerCase().includes(searchText)
+    )
 
     // Show 10 schools per page.
     const pageCount = Math.max(1, Math.ceil(visibleSchools.length / PAGE_SIZE))
 
     const currentPage = Math.min(page, pageCount)
 
+    // Get the schools to show on the current page.
     const paginatedSchools = visibleSchools.slice(
         (currentPage - 1) * PAGE_SIZE,
         currentPage * PAGE_SIZE
@@ -77,9 +86,21 @@ const SchoolsPage = ({ onStartInspection }) => {
     // Show results when the user searches or selects a district.
     const hasActiveFilter = Boolean(selectedDistrict || searchText)
 
+    // Render the page.
     return (
         <main className="schools-page">
             <header className="schools-page-header">
+                <div className="schools-page-back-navigation">
+                    <Button
+                        small
+                        secondary
+                        icon={<IconArrowLeft16 />}
+                        disabled={!onBackToDashboard}
+                        onClick={() => onBackToDashboard?.()}
+                    >
+                        {i18n.t('Go to dashboard')}
+                    </Button>
+                </div>
                 <h1>{i18n.t('New inspection')}</h1>
                 <InspectionProgress currentStep={1} />
             </header>
@@ -121,6 +142,7 @@ const SchoolsPage = ({ onStartInspection }) => {
                             }}
                         />
                         <SchoolResults
+                            inspectionState={inspectionHistory.state}
                             hasActiveFilter={hasActiveFilter}
                             selectedDistrictName={selectedDistrictName}
                             total={visibleSchools.length}

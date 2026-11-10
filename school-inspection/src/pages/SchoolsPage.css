@@ -2,11 +2,9 @@
 
 .schools-page {
     max-width: 1200px;
-    min-height: 100vh;
     margin: 0 auto;
     padding: var(--spacers-dp24, 24px) var(--spacers-dp32, 32px);
     box-sizing: border-box;
-    background-color: var(--colors-grey050, #f8f9fa);
     color: var(--colors-grey900, #212934);
     font-family: 'Roboto', Arial, sans-serif;
     font-size: 0.875rem;
@@ -21,9 +19,13 @@
 
 .schools-page-header h1 {
     margin: 0 0 var(--spacers-dp24, 24px);
-    font-size: 1.875rem;
-    line-height: 1.2;
+    font-size: 28px;
     font-weight: 500;
+    color: var(--colors-grey900, #212934);
+}
+
+.schools-page-back-navigation {
+    margin-bottom: var(--spacers-dp12, 12px);
 }
 
 /* School selection */
@@ -40,7 +42,8 @@
     margin-bottom: var(--spacers-dp24, 24px);
 }
 
-.schools-page-school-count {
+.schools-page-school-count,
+.schools-page-sort-description {
     margin: 0 0 var(--spacers-dp12, 12px);
     color: var(--colors-grey700, #4a5768);
 }
@@ -57,6 +60,10 @@
 }
 
 /* School list */
+
+.schools-page-history-notice {
+    margin-bottom: var(--spacers-dp12, 12px);
+}
 
 .schools-page-list {
     display: grid;
@@ -111,10 +118,6 @@
     flex-shrink: 0;
 }
 
-.schools-page-guidance {
-    border: 1px dashed var(--colors-grey500, #a0adba);
-}
-
 /* Empty state */
 
 .schools-page-empty {
@@ -126,7 +129,18 @@
 }
 
 .schools-page-guidance {
-    border: 1px dashed var(--colors-grey500, #a0adba);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacers-dp8, 8px);
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.schools-page-guidance > span:first-child {
+    display: flex;
+    flex-shrink: 0;
 }
 
 /* Loading state */
