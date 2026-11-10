@@ -4,6 +4,7 @@ import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { Button, CircularLoader, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router'
 import InspectionProgress from '../components/InspectionProgress.jsx'
 import SchoolFilters from '../components/SchoolFilters.jsx'
 import SchoolResults from '../components/SchoolResults.jsx'
@@ -27,6 +28,7 @@ const districtQuery = {
 }
 
 const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
+    const navigate = useNavigate()
     const {
         data: districtData,
         loading: districtLoading,
@@ -93,15 +95,19 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                 <div className="schools-page-back-navigation">
                     <Button
                         small
-                        secondary
                         icon={<IconArrowLeft16 />}
-                        disabled={!onBackToDashboard}
-                        onClick={() => onBackToDashboard?.()}
+                        onClick={() => {
+                            if (onBackToDashboard) {
+                                onBackToDashboard()
+                            } else {
+                                navigate('/')
+                            }
+                        }}
                     >
                         {i18n.t('Go to dashboard')}
                     </Button>
                 </div>
-                <h1>{i18n.t('New inspection')}</h1>
+                <h1>{i18n.t('Start inspection')}</h1>
                 <InspectionProgress currentStep={1} />
             </header>
 
