@@ -5,20 +5,104 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-03T07:57:37.496Z\n"
-"PO-Revision-Date: 2026-11-03T07:57:37.497Z\n"
+"POT-Creation-Date: 2026-11-10T11:17:08.028Z\n"
+"PO-Revision-Date: 2026-11-10T11:17:08.029Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
 
-msgid "My schools"
-msgstr "My schools"
-
 msgid "New inspection"
 msgstr "New inspection"
 
+msgid "Schools"
+msgstr "Schools"
+
 msgid "Resource count"
 msgstr "Resource count"
+
+msgid "Drafts"
+msgstr "Drafts"
+
+msgid "School & type"
+msgstr "School & type"
+
+msgid "Inspection form"
+msgstr "Inspection form"
+
+msgid "Review"
+msgstr "Review"
+
+msgid "Resource Count"
+msgstr "Resource Count"
+
+msgid "Report"
+msgstr "Report"
+
+msgid "Inspection progress"
+msgstr "Inspection progress"
+
+msgid "Current step"
+msgstr "Current step"
+
+msgid "Loading inspection history..."
+msgstr "Loading inspection history..."
+
+msgid "Could not load inspection history."
+msgstr "Could not load inspection history."
+
+msgid "No recorded inspection"
+msgstr "No recorded inspection"
+
+msgid "Last inspection {{date}}"
+msgstr "Last inspection {{date}}"
+
+msgid "Inspection recorded; date unavailable"
+msgstr "Inspection recorded; date unavailable"
+
+msgid "Follow-up possible"
+msgstr "Follow-up possible"
+
+msgid "Start Inspection"
+msgstr "Start Inspection"
+
+msgid "Search schools"
+msgstr "Search schools"
+
+msgid "Search for school name"
+msgstr "Search for school name"
+
+msgid "Search within the selected district"
+msgstr "Search within the selected district"
+
+msgid "Search across all available districts"
+msgstr "Search across all available districts"
+
+msgid "Choose a district"
+msgstr "Choose a district"
+
+msgid "Select a district to show available schools within that district"
+msgstr "Select a district to show available schools within that district"
+
+msgid "schools"
+msgstr "schools"
+
+msgid "Search by school name or select a district to view available schools."
+msgstr "Search by school name or select a district to view available schools."
+
+msgid "Inspection history unavailable"
+msgstr "Inspection history unavailable"
+
+msgid "Schools are sorted alphabetically. Refresh the page to try again."
+msgstr "Schools are sorted alphabetically. Refresh the page to try again."
+
+msgid "Sorted by inspection history"
+msgstr "Sorted by inspection history"
+
+msgid "Loading inspection history. Schools are temporarily sorted alphabetically."
+msgstr "Loading inspection history. Schools are temporarily sorted alphabetically."
+
+msgid "No matching schools found."
+msgstr "No matching schools found."
 
 msgid "Analytics"
 msgstr "Analytics"
@@ -26,17 +110,20 @@ msgstr "Analytics"
 msgid "Inspection results over time, compared with the cluster."
 msgstr "Inspection results over time, compared with the cluster."
 
-msgid "Choose a school and start"
-msgstr "Choose a school and start"
+msgid "Routine or follow-up visit"
+msgstr "Routine or follow-up visit"
+
+msgid "Count and compare school resources"
+msgstr "Count and compare school resources"
+
+msgid "No drafts yet"
+msgstr "No drafts yet"
 
 msgid "Follow-up on last visit"
 msgstr "Follow-up on last visit"
 
 msgid "Check the recommendations from the last inspection with the head teacher."
 msgstr "Check the recommendations from the last inspection with the head teacher."
-
-msgid "Inspection form"
-msgstr "Inspection form"
 
 msgid "Register what you observe at the school."
 msgstr "Register what you observe at the school."
@@ -56,11 +143,20 @@ msgstr "Review inspection"
 msgid "Check all answers and large changes before you submit."
 msgstr "Check all answers and large changes before you submit."
 
-msgid "Schools"
-msgstr "Schools"
+msgid "Go to dashboard"
+msgstr "Go to dashboard"
 
-msgid "Select a school to start an inspection."
-msgstr "Select a school to start an inspection."
+msgid "Choose a school"
+msgstr "Choose a school"
+
+msgid "Loading schools..."
+msgstr "Loading schools..."
+
+msgid "Could not load schools"
+msgstr "Could not load schools"
+
+msgid "Refresh the page to try again."
+msgstr "Refresh the page to try again."
 
 msgid "Start inspection"
 msgstr "Start inspection"
@@ -73,3 +169,11 @@ msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "school-inspection"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""
