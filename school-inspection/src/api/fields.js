@@ -1,4 +1,6 @@
-// Form fields in the same order as the paper form. IDs are DHIS2 data elements.
+// Inspection form fields in the same order as the paper form. IDs are DHIS2 data elements.
+// IDs are DHIS2 data elements from the School Inspection program stage.
+
 export const SECTIONS = [
     {
         id: 'classrooms',
@@ -14,7 +16,17 @@ export const SECTIONS = [
         fields: [
             { id: 'I13NTyLrHBm', label: 'Number of toilets', type: 'number', required: true, conditionId: 'IVFiIObhvFO' },
             { id: 'I5QJq5pVF4N', label: 'Clean water', type: 'yesno', required: true, conditionId: 'SGbTS4E9ou3' },
-            // ... handwashing, electricity, computer lab, library, playground
+            { id: 'n9KwS4rY2HC', label: 'Handwashing facilities', type: 'yesno', required: true, conditionId: 'ie3bFiVatHT' },
+        ],
+    },
+    {
+        id: 'facilities',
+        title: 'Facilities',
+        fields: [
+            { id: 'StSl5ec9ROz', label: 'Electricity', type: 'yesno', required: true, conditionId: 'MH2eDd7qWxR' },
+            { id: 'Nvp4hIbXrzF', label: 'Computer lab', type: 'yesno', required: true, conditionId: 'gzhjCMe7OyS' },
+            { id: 'Y6DQqwTdhiZ', label: 'Library', type: 'yesno', required: true, conditionId: 'IAomDvMcUDr' },
+            { id: 'XThfmg6f2oC', label: 'Playground', type: 'yesno', required: true, conditionId: 'JzZfwXtdL6G' },
         ],
     },
 ]
