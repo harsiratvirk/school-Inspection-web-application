@@ -3,33 +3,11 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, Card, Tag } from '@dhis2/ui'
 import React from 'react'
+import { getInspectionText } from '../utils/getInspectionText.js'
 
 const SchoolCard = ({ school, onStartInspection }) => {
     const inspection = school.inspection ?? { state: 'loading' }
-    let inspectionText
-    // Determine the inspection text based on the inspection state and date.
-    switch (inspection.state) {
-        case 'loading':
-            inspectionText = i18n.t('Loading inspection history...')
-            break
-        case 'error':
-            inspectionText = i18n.t('Could not load inspection history.')
-            break
-        case 'none':
-            inspectionText = i18n.t('No recorded inspection')
-            break
-        default:
-            inspectionText = inspection.date
-                ? i18n.t('Last inspection {{date}}', {
-                      date: new Intl.DateTimeFormat(i18n.language || 'en', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                          timeZone: 'UTC',
-                      }).format(new Date(`${inspection.date}T00:00:00Z`)),
-                  })
-                : i18n.t('Inspection recorded; date unavailable')
-    }
+    const inspectionText = getInspectionText(inspection)
 
     return (
         <Card className="schools-page-card">
