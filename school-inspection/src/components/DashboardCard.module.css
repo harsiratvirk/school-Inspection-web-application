@@ -1,0 +1,81 @@
+.card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp24);
+    width: 100%;
+    min-height: 152px;
+    padding: var(--spacers-dp24);
+    font: inherit;
+    text-align: left;
+    background: var(--colors-white);
+    border: 1px solid var(--colors-grey300);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.card:hover:not(:disabled) {
+    border-color: var(--colors-blue600);
+}
+
+.card:focus-visible {
+    outline: 3px solid var(--colors-blue600);
+    outline-offset: 2px;
+}
+
+.customBg {
+    background: var(--card-bg);
+}
+
+.disabled {
+    background: transparent;
+    border: 1px dashed var(--colors-grey500);
+    cursor: default;
+}
+
+.icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    color: var(--colors-white);
+    border-radius: 8px;
+}
+
+.icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.disabled .icon {
+    color: var(--colors-grey700);
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacers-dp4);
+    min-width: 0;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--colors-grey900);
+}
+
+.description {
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--colors-grey700);
+}
+
+.badge {
+    align-self: flex-start;
+    padding: 2px var(--spacers-dp8);
+    font-size: 12px;
+    color: var(--colors-blue800);
+    background: var(--colors-blue050);
+    border-radius: 10px;
+}
