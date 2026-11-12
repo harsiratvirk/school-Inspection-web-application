@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-04T13:37:47.494Z\n"
-"PO-Revision-Date: 2026-11-04T13:37:47.495Z\n"
+"POT-Creation-Date: 2026-11-11T22:36:39.611Z\n"
+"PO-Revision-Date: 2026-11-11T22:36:39.612Z\n"
 
 msgid "My schools"
 msgstr "My schools"
@@ -20,6 +20,14 @@ msgstr "Analytics"
 msgid "Condition"
 msgstr "Condition"
 
+msgid "Fix {{count}} answers before you send"
+msgid_plural "Fix {{count}} answers before you send"
+msgstr[0] "Fix {{count}} answers before you send"
+msgstr[1] "Fix {{count}} answers before you send"
+
+msgid "Last visit"
+msgstr "Last visit"
+
 msgid "Inspection results over time, compared with the cluster."
 msgstr "Inspection results over time, compared with the cluster."
 
@@ -29,8 +37,20 @@ msgstr "Follow-up on last visit"
 msgid "Check the recommendations from the last inspection with the head teacher."
 msgstr "Check the recommendations from the last inspection with the head teacher."
 
+msgid "DHIS2 did not save the inspection"
+msgstr "DHIS2 did not save the inspection"
+
 msgid "Inspection form"
 msgstr "Inspection form"
+
+msgid "Register what you observe at the school."
+msgstr "Register what you observe at the school."
+
+msgid "Could not send the inspection"
+msgstr "Could not send the inspection"
+
+msgid "Send inspection"
+msgstr "Send inspection"
 
 msgid "Head teacher report"
 msgstr "Head teacher report"
@@ -64,3 +84,24 @@ msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
+
+msgid "Not recorded"
+msgstr "Not recorded"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Required"
+msgstr "Required"
+
+msgid "Enter a whole number, 0 or more"
+msgstr "Enter a whole number, 0 or more"
+
+msgid "Choose a condition"
+msgstr "Choose a condition"
+
+msgid "Cannot be more than the number of classrooms ({{total}})"
+msgstr "Cannot be more than the number of classrooms ({{total}})"
