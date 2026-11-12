@@ -1,3 +1,4 @@
+// Tests for shared inspection messages and date formatting using Jest.
 import { getInspectionText } from './getInspectionText.js'
 
 jest.mock('@dhis2/d2-i18n', () => ({
@@ -6,6 +7,7 @@ jest.mock('@dhis2/d2-i18n', () => ({
         text.replace(/{{(\w+)}}/g, (_, key) => values[key]),
 }))
 
+// Only a confirmed empty history should say that no inspection was recorded.
 test.each([
     [undefined, 'Loading inspection history...'],
     [{ state: 'loading' }, 'Loading inspection history...'],
