@@ -1,7 +1,8 @@
 import { useDataQuery } from '@dhis2/app-runtime'
 import { useEffect, useMemo } from 'react'
 import { BANJUL_DISTRICT, CENSUS_DATA_SET } from '@/api/config'
-
+// Example schools for the presentation (issue #13)
+import { getDemoDataValues, getDemoSchools } from '@/hooks/resourceCountDemo'
 // All schools in the district, for the school select (issue #13)
 const schoolsQuery = {
     schools: {
@@ -62,24 +63,36 @@ const useResourceCensus = (schoolId) => {
     const census = useDataQuery(censusQuery, { lazy: true })
     const { refetch } = census
 
+    // Example schools use made-up numbers instead of the API (issue #13)
+    const isDemo = getDemoSchools().some(({ id }) => id === schoolId)
+
     useEffect(() => {
-        if (schoolId) {
+        if (schoolId && !isDemo) {
             refetch({ orgUnit: schoolId })
         }
-    }, [schoolId, refetch])
+    }, [schoolId, isDemo, refetch])
 
     const censusByUid = useMemo(
-        () => prepareCensus(census.data?.census?.dataValues),
-        [census.data]
+        () =>
+            prepareCensus(
+                isDemo
+                    ? getDemoDataValues(schoolId)
+                    : census.data?.census?.dataValues
+            ),
+        [isDemo, schoolId, census.data]
     )
 
     return {
-        schools: schools.data?.schools?.organisationUnits ?? [],
+        schools: [
+            ...getDemoSchools(),
+            ...(schools.data?.schools?.organisationUnits ?? []),
+        ],
         schoolsLoading: schools.loading,
         schoolsError: schools.error,
         censusByUid,
-        censusLoading: census.loading,
-        censusError: census.error,
+        censusLoading: isDemo ? false : census.loading,
+        censusError: isDemo ? undefined : census.error,
+        isDemo,
     }
 }
 

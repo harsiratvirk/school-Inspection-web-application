@@ -130,6 +130,8 @@ const ResourceCountPage = () => {
         censusByUid,
         censusLoading,
         censusError,
+        // True when an example school is selected (issue #13)
+        isDemo,
     } = useResourceCensus(schoolId)
 
     // Combines the resource list with the numbers for the school (issue #13)
@@ -224,16 +226,31 @@ const ResourceCountPage = () => {
 
             {schoolId && !censusLoading && !censusError && (
                 <>
+                    {/* Example schools are clearly marked, so made-up numbers are not taken as real (issue #13) */}
+                    {isDemo && (
+                        <NoticeBox title={i18n.t('Example data')}>
+                            {i18n.t(
+                                'These numbers are made up to show how the page works. They are not stored in DHIS2.'
+                            )}
+                        </NoticeBox>
+                    )}
+
                     {/* Summary of the comparison (issue #13) */}
                     <NoticeBox
                         warning={flaggedCount > 0}
                         valid={comparedCount > 0 && flaggedCount === 0}
                         title={summaryTitle()}
                     >
-                        {i18n.t(
-                            'Numbers from the yearly school census. A change of {{percent}}% or more is marked as large.',
-                            { percent: LARGE_CHANGE_PERCENT }
-                        )}
+                        {/* Example schools do not say the numbers come from the census (issue #13) */}
+                        {isDemo
+                            ? i18n.t(
+                                  'A change of {{percent}}% or more is marked as large.',
+                                  { percent: LARGE_CHANGE_PERCENT }
+                              )
+                            : i18n.t(
+                                  'Numbers from the yearly school census. A change of {{percent}}% or more is marked as large.',
+                                  { percent: LARGE_CHANGE_PERCENT }
+                              )}
                     </NoticeBox>
 
                     {/* Comparison table in a white card, like the dashboard cards (issue #13) */}
