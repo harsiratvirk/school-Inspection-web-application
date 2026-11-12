@@ -1,6 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, ButtonStrip, Field } from '@dhis2/ui'
+import { Field, Radio } from '@dhis2/ui'
 import React from 'react'
+import classes from './Form.module.css'
 
 // DHIS2 stores Yes/No (BOOLEAN) as the strings 'true' and 'false'
 const OPTIONS = [
@@ -8,21 +9,28 @@ const OPTIONS = [
     { value: 'false', label: 'No' },
 ]
 
-// Two big buttons instead of a checkbox: easier on a tablet
-const YesNoField = ({ field, value, onChange }) => (
-    <Field label={i18n.t(field.label)} required={field.required}>
-        <ButtonStrip>
+// Radio buttons: the standard control for one of two, as in DHIS2 Capture (Norman: consistency)
+const YesNoField = ({ field, value, error, onChange }) => (
+    // The question is the label, so screen readers read it out.
+    // error comes from validate(); shown as red text under the choices.
+    <Field
+        label={i18n.t(field.question ?? field.label)}
+        error={Boolean(error)}
+        validationText={error}
+    >
+        <div className={classes.radios}>
             {OPTIONS.map((option) => (
-                <Button
+                <Radio
                     key={option.value}
-                    large
-                    primary={value === option.value}
-                    onClick={() => onChange(field.id, option.value)}
-                >
-                    {i18n.t(option.label)}
-                </Button>
+                    name={field.id}
+                    label={i18n.t(option.label)}
+                    value={option.value}
+                    checked={value === option.value}
+                    error={Boolean(error)}
+                    onChange={() => onChange(field.id, option.value)}
+                />
             ))}
-        </ButtonStrip>
+        </div>
     </Field>
 )
 
