@@ -3,8 +3,11 @@ import i18n from '@dhis2/d2-i18n'
 import { CENSUS_RESOURCES } from '@/api/config'
 
 // A change of this size or more is flagged for checking (issue #13)
+// A decrease is flagged earlier, as it affects learners directly (issue #13)
 // This is our own assumption, not a rule from the Ministry.
-export const LARGE_CHANGE_PERCENT = 20
+export const LARGE_DECREASE_PERCENT = 20
+// An increase is flagged later, mostly to catch counting errors (issue #13)
+export const LARGE_INCREASE_PERCENT = 50
 
 // Add a resource here to show it on the page. No changes to the UI are needed (issue #13)
 export const getResourceGroups = () => [

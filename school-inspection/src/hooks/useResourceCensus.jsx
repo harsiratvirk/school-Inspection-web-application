@@ -1,21 +1,19 @@
 import { useDataQuery } from '@dhis2/app-runtime'
 import { useEffect, useMemo } from 'react'
-import { BANJUL_DISTRICT, CENSUS_DATA_SET } from '@/api/config'
+import { CENSUS_DATA_SET } from '@/api/config'
 // Example schools for the presentation (issue #13)
-import { getDemoDataValues, getDemoSchools } from '@/hooks/resourceCountDemo'
-// All schools in the district, for the school select (issue #13)
+import { getDemoDataValues, getDemoSchools } from '@/utils/resourceCountDemo'
+
+// Districts assigned to the logged-in user, with their schools as children.
+// Same approach as the schools page (issue #13)
 const schoolsQuery = {
-    schools: {
-        resource: 'organisationUnits',
+    me: {
+        resource: 'me',
         params: {
-            fields: ['id', 'displayName'],
-            filter: `parent.id:eq:${BANJUL_DISTRICT}`,
-            order: 'displayName:asc',
-            pageSize: 200,
+            fields: 'organisationUnits[id,displayName,children[id,displayName]]',
         },
     },
 }
-
 // All census years for one school, as resources can have different latest years (issue #13)
 const censusQuery = {
     census: {
@@ -81,11 +79,27 @@ const useResourceCensus = (schoolId) => {
             ),
         [isDemo, schoolId, census.data]
     )
+    // Flattens the districts into one school list, and keeps the district on each school (issue #13)
+    const apiSchools = useMemo(() => {
+        const districts = schools.data?.me?.organisationUnits ?? []
+        return districts
+            .flatMap((district) =>
+                (district.children ?? []).map((school) => ({
+                    id: school.id,
+                    displayName: school.displayName,
+                    parent: {
+                        id: district.id,
+                        displayName: district.displayName,
+                    },
+                }))
+            )
+            .sort((a, b) => a.displayName.localeCompare(b.displayName))
+    }, [schools.data])   
 
     return {
         schools: [
             ...getDemoSchools(),
-            ...(schools.data?.schools?.organisationUnits ?? []),
+            ...apiSchools
         ],
         schoolsLoading: schools.loading,
         schoolsError: schools.error,

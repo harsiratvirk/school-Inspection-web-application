@@ -16,12 +16,16 @@ import {
     Tag,
 } from '@dhis2/ui'
 import PropTypes from 'prop-types'
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 // Fetches schools and earlier numbers from DHIS2 (issue #13)
 import useResourceCensus from '@/hooks/useResourceCensus'
-// Resource list and threshold for large changes (issue #13)
-import { getResourceGroups, LARGE_CHANGE_PERCENT } from './resourceCountConfig'
+// Resource list and thresholds for large changes (issue #13)
+import {
+    getResourceGroups,
+    LARGE_DECREASE_PERCENT,
+    LARGE_INCREASE_PERCENT,
+} from '../utils/resourceCountConfig'
 import classes from './ResourceCountPage.module.css'
 
 // Additional requirement 2: read-only overview of earlier numbers (issue #13)
@@ -31,10 +35,14 @@ import classes from './ResourceCountPage.module.css'
 // The possible results of a comparison (issue #13)
 const STATUS = {
     OK: 'ok',
-    CHECK: 'check',
+    DECREASE: 'decrease',
+    INCREASE: 'increase',
     ONE_RECORD: 'oneRecord',
     NO_DATA: 'noData',
 }
+
+// Statuses that should be looked at by the inspector (issue #13)
+const FLAGGED = [STATUS.DECREASE, STATUS.INCREASE]
 
 // Adds + or a minus sign to a number (issue #13)
 const signed = (number) => {
@@ -61,18 +69,23 @@ const compare = (record) => {
         return { status: STATUS.OK, changeText: i18n.t('No change') }
     }
 
-    // It is not possible to calculate a percentage from 0
+    // It is not possible to calculate a percentage from 0, so going from 0 is always checked
     if (earlier === 0) {
-        return { status: STATUS.CHECK, changeText: signed(difference) }
+        return { status: STATUS.INCREASE, changeText: signed(difference) }
     }
 
     const percent = Math.round((difference / earlier) * 100)
 
+    // A decrease and an increase use different thresholds (issue #13)
+    let status = STATUS.OK
+    if (percent <= -LARGE_DECREASE_PERCENT) {
+        status = STATUS.DECREASE
+    } else if (percent >= LARGE_INCREASE_PERCENT) {
+        status = STATUS.INCREASE
+    }
+
     return {
-        status:
-            Math.abs(percent) >= LARGE_CHANGE_PERCENT
-                ? STATUS.CHECK
-                : STATUS.OK,
+        status,
         changeText: `${signed(percent)}% (${signed(difference)})`,
     }
 }
@@ -80,11 +93,17 @@ const compare = (record) => {
 // Status uses both text and an icon, so it does not depend on color alone (issue #13)
 const StatusLabel = ({ status }) => {
     switch (status) {
-        case STATUS.CHECK:
+        // A decrease affects learners, so it is shown as negative (issue #13)
+        case STATUS.DECREASE:
             return (
                 <Tag negative icon={<IconWarningFilled16 />}>
-                    {i18n.t('Large change')}
+                    {i18n.t('Large decrease')}
                 </Tag>
+            )
+        // An increase may be a counting error, so it is shown as something to check (issue #13)
+        case STATUS.INCREASE:
+            return (
+                <Tag neutral>{i18n.t('Large increase, check the count')}</Tag>
             )
         case STATUS.ONE_RECORD:
             return <Tag neutral>{i18n.t('Nothing to compare')}</Tag>
@@ -134,6 +153,44 @@ const ResourceCountPage = () => {
         isDemo,
     } = useResourceCensus(schoolId)
 
+    // District filter for the school list (issue #13)
+    const [districtId, setDistrictId] = useState('')
+
+    // Districts are taken from the schools' parents, so no extra request is needed (issue #13)
+    const districts = useMemo(() => {
+        const byId = new Map()
+        schools.forEach(({ parent }) => {
+            if (parent && !byId.has(parent.id)) {
+                byId.set(parent.id, parent)
+            }
+        })
+        return [...byId.values()].sort((a, b) =>
+            a.displayName.localeCompare(b.displayName)
+        )
+    }, [schools])
+
+    // Only schools in the selected district are shown, or all if none is selected (issue #13)
+    const visibleSchools = useMemo(
+        () =>
+            districtId
+                ? schools.filter(({ parent }) => parent?.id === districtId)
+                : schools,
+        [schools, districtId]
+    )
+
+    // Clears the selected school if it is not in the new district (issue #13)
+    const handleDistrictChange = (selected) => {
+        const newDistrict = selected || ''
+        setDistrictId(newDistrict)
+        const stillVisible = schools.some(
+            ({ id, parent }) =>
+                id === schoolId && (!newDistrict || parent?.id === newDistrict)
+        )
+        if (!stillVisible) {
+            setSchoolId(undefined)
+        }
+    }
+
     // Combines the resource list with the numbers for the school (issue #13)
     const groups = getResourceGroups().map((group) => ({
         ...group,
@@ -145,8 +202,8 @@ const ResourceCountPage = () => {
 
     // Numbers for the summary at the top of the page (issue #13)
     const allRows = groups.flatMap((group) => group.rows)
-    const flaggedCount = allRows.filter(
-        (row) => row.status === STATUS.CHECK
+    const flaggedCount = allRows.filter((row) =>
+        FLAGGED.includes(row.status)
     ).length
     const comparedCount = allRows.filter((row) => row.record?.previous).length
     const hasData = allRows.some((row) => row.record)
@@ -186,19 +243,51 @@ const ResourceCountPage = () => {
                 </NoticeBox>
             )}
 
+            {/* District filter, optional (issue #13) */}
+            <div className={classes.school}>
+                <SingleSelectField
+                    label={i18n.t('District')}
+                    placeholder={i18n.t('All districts')}
+                    helpText={i18n.t(
+                        'Choose a district to only show schools within it'
+                    )}
+                    clearable
+                    loading={schoolsLoading}
+                    selected={districts.length > 0 ? districtId : undefined}
+                    onChange={({ selected }) => handleDistrictChange(selected)}
+                >
+                    {districts.map(({ id, displayName }) => (
+                        <SingleSelectOption
+                            key={id}
+                            value={id}
+                            label={displayName}
+                        />
+                    ))}
+                </SingleSelectField>
+            </div>
+
             {/* School select, with search as the list is long (issue #13) */}
             <div className={classes.school}>
                 <SingleSelectField
                     label={i18n.t('School')}
                     filterable
                     noMatchText={i18n.t('No schools found')}
-                    placeholder={i18n.t('Choose a school')}
+                    placeholder={i18n.t('Search for or choose a school')}
+                    helpText={
+                        districtId
+                            ? i18n.t('Showing schools in the selected district')
+                            : i18n.t('Showing schools in all districts')
+                    }
                     loading={schoolsLoading}
                     // The select cannot show a school that is not in the list yet
-                    selected={schools.length > 0 ? schoolId : undefined}
+                    selected={
+                        visibleSchools.some(({ id }) => id === schoolId)
+                            ? schoolId
+                            : undefined
+                    }
                     onChange={({ selected }) => setSchoolId(selected)}
                 >
-                    {schools.map(({ id, displayName }) => (
+                    {visibleSchools.map(({ id, displayName }) => (
                         <SingleSelectOption
                             key={id}
                             value={id}
@@ -244,12 +333,18 @@ const ResourceCountPage = () => {
                         {/* Example schools do not say the numbers come from the census (issue #13) */}
                         {isDemo
                             ? i18n.t(
-                                  'A change of {{percent}}% or more is marked as large.',
-                                  { percent: LARGE_CHANGE_PERCENT }
+                                  'A decrease of {{decrease}}% or an increase of {{increase}}% or more is marked as large.',
+                                  {
+                                      decrease: LARGE_DECREASE_PERCENT,
+                                      increase: LARGE_INCREASE_PERCENT,
+                                  }
                               )
                             : i18n.t(
-                                  'Numbers from the yearly school census. A change of {{percent}}% or more is marked as large.',
-                                  { percent: LARGE_CHANGE_PERCENT }
+                                  'Numbers from the yearly school census. A decrease of {{decrease}}% or an increase of {{increase}}% or more is marked as large.',
+                                  {
+                                      decrease: LARGE_DECREASE_PERCENT,
+                                      increase: LARGE_INCREASE_PERCENT,
+                                  }
                               )}
                     </NoticeBox>
 
@@ -323,10 +418,11 @@ const ResourceCountPage = () => {
                                                     />
                                                 </DataTableCell>
                                                 <DataTableCell align="right">
+                                                    {/* Only a decrease is highlighted, as it affects learners (issue #13) */}
                                                     <span
                                                         className={
                                                             row.status ===
-                                                            STATUS.CHECK
+                                                            STATUS.DECREASE
                                                                 ? classes.largeChange
                                                                 : undefined
                                                         }
