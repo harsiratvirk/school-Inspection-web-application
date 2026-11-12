@@ -19,14 +19,16 @@ const SchoolCard = ({ school, onStartInspection }) => {
             inspectionText = i18n.t('No recorded inspection')
             break
         default:
-            inspectionText = inspection.date ? i18n.t('Last inspection {{date}}', {date: new Intl.DateTimeFormat(i18n.language || 'en', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-                timeZone: 'UTC',
-            }).format(new Date(`${inspection.date}T00:00:00Z`)),
-        })
-        : i18n.t('Inspection recorded; date unavailable')
+            inspectionText = inspection.date
+                ? i18n.t('Last inspection {{date}}', {
+                      date: new Intl.DateTimeFormat(i18n.language || 'en', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                          timeZone: 'UTC',
+                      }).format(new Date(`${inspection.date}T00:00:00Z`)),
+                  })
+                : i18n.t('Inspection recorded; date unavailable')
     }
 
     return (
@@ -39,20 +41,36 @@ const SchoolCard = ({ school, onStartInspection }) => {
                             districtName: school.districtName,
                         })}
                     </p>
+                    <div className="schools-page-availability">
+                        {school.inspectionReady ? (
+                            <Tag positive>{i18n.t('Inspection ready')}</Tag>
+                        ) : (
+                            <Tag>{i18n.t('Not available')}</Tag>
+                        )}
+                    </div>
                     <p aria-live="polite">{inspectionText}</p>
+                    {!school.inspectionReady && (
+                        <p>
+                            {i18n.t(
+                                'This school is not assigned to the inspection program.'
+                            )}
+                        </p>
+                    )}
                 </div>
 
                 <div className="schools-page-card-actions">
-                    {inspection.followUpPossible && (
+                    {school.inspectionReady && inspection.followUpPossible && (
                         <Tag neutral>{i18n.t('Follow-up possible')}</Tag>
                     )}
-                    <Button
-                        primary
-                        disabled={!onStartInspection}
-                        onClick={() => onStartInspection?.(school)}
-                    >
-                        {i18n.t('Start Inspection')}
-                    </Button>
+                    {school.inspectionReady && (
+                        <Button
+                            primary
+                            disabled={!onStartInspection}
+                            onClick={() => onStartInspection?.(school)}
+                        >
+                            {i18n.t('Start Inspection')}
+                        </Button>
+                    )}
                 </div>
             </div>
         </Card>

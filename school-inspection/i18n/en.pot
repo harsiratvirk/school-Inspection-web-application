@@ -86,17 +86,11 @@ msgstr "Select a district to show available schools within that district"
 msgid "schools"
 msgstr "schools"
 
-msgid "Search by school name or select a district to view available schools."
-msgstr "Search by school name or select a district to view available schools."
-
 msgid "Inspection history unavailable"
 msgstr "Inspection history unavailable"
 
 msgid "Schools are sorted alphabetically. Refresh the page to try again."
 msgstr "Schools are sorted alphabetically. Refresh the page to try again."
-
-msgid "Sorted by inspection history"
-msgstr "Sorted by inspection history"
 
 msgid "Loading inspection history. Schools are temporarily sorted alphabetically."
 msgstr "Loading inspection history. Schools are temporarily sorted alphabetically."
@@ -177,3 +171,51 @@ msgstr "school-inspection"
 msgctxt "Application description"
 msgid "__MANIFEST_APP_DESCRIPTION"
 msgstr ""
+
+msgid "Searching within {{districtName}}"
+msgstr "Searching within {{districtName}}"
+
+msgid "Searching all available districts"
+msgstr "Searching all available districts"
+
+msgid "District (optional)"
+msgstr "District (optional)"
+
+msgid "No schools available for inspection"
+msgstr "No schools available for inspection"
+
+msgid "No schools in your assigned area are currently configured for school inspections."
+msgstr "No schools in your assigned area are currently configured for school inspections."
+
+msgid "Only schools available for inspection are listed."
+msgstr "Only schools available for inspection are listed."
+
+msgid "No matching schools available for inspection."
+msgstr "No matching schools available for inspection."
+
+msgid "All schools"
+msgstr "All schools"
+
+msgid "Inspection ready"
+msgstr "Inspection ready"
+
+msgid "Not available"
+msgstr "Not available"
+
+msgid "This school is not assigned to the inspection program."
+msgstr "This school is not assigned to the inspection program."
+
+msgid "No schools available"
+msgstr "No schools available"
+
+msgid "No schools were found in your assigned area."
+msgstr "No schools were found in your assigned area."
+
+msgid "No inspection-ready schools match your search or district selection."
+msgstr "No inspection-ready schools match your search or district selection."
+
+msgid "Available for inspection"
+msgstr "Available for inspection"
+
+msgid "Other schools"
+msgstr "Other schools"
