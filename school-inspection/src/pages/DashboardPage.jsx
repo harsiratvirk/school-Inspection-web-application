@@ -2,8 +2,8 @@ import i18n from '@dhis2/d2-i18n'
 import { CssVariables, IconEdit24, IconList24 } from '@dhis2/ui'
 import React from 'react'
 import { useNavigate } from 'react-router'
-import DashboardCard from '@/components/DashboardCard'
 import classes from './DashboardPage.module.css'
+import DashboardCard from '@/components/DashboardCard'
 
 const DashboardPage = () => {
     const navigate = useNavigate()
@@ -21,7 +21,7 @@ const DashboardPage = () => {
                     title={i18n.t('New inspection')}
                     description={i18n.t('Routine or follow-up visit')}
                     color="var(--colors-blue700)"
-                    onClick={() => navigate('/inspection/start')}
+                    onClick={() => navigate('/schools')}
                 />
                 <DashboardCard
                     icon={<IconList24 />}

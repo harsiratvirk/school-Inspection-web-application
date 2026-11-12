@@ -61,6 +61,14 @@
 
 /* School list */
 
+.schools-page-view-tabs {
+    margin-bottom: var(--spacers-dp16, 16px);
+}
+
+.schools-page-availability {
+    margin-block: var(--spacers-dp8, 8px);
+}
+
 .schools-page-history-notice {
     margin-bottom: var(--spacers-dp12, 12px);
 }
@@ -126,21 +134,6 @@
     border-radius: 4px;
     background-color: #ffffff;
     color: var(--colors-grey700, #4a5768);
-}
-
-.schools-page-guidance {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacers-dp8, 8px);
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--colors-grey700, #4a5768);
-}
-
-.schools-page-guidance > span:first-child {
-    display: flex;
-    flex-shrink: 0;
 }
 
 /* Loading state */

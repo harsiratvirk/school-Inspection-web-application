@@ -15,49 +15,58 @@ const SchoolFilters = ({
     searchTerm,
     onSearchChange,
     onDistrictChange,
-}) => (
-    <>
-        {/* Search schools */}
-        <div className="schools-page-search">
-            <InputField
-                name="school-search"
-                label={i18n.t('Search schools')}
-                placeholder={i18n.t('Search for school name')}
-                helpText={
-                    selectedDistrict ? i18n.t('Search within the selected district') : i18n.t('Search across all available districts')
-                }
-                prefixIcon={<IconSearch16 />}
-                type="text"
-                inputWidth="100%"
-                value={searchTerm}
-                clearable
-                onChange={({ value }) => onSearchChange(value)}
-            />
-        </div>
+}) => {
+    const selectedDistrictName = districts.find(
+        (district) => district.id === selectedDistrict
+    )?.displayName
 
-        {/* Optional district filter */}
-        <div className="schools-page-district">
-            <SingleSelectField
-                label={i18n.t('Choose a district')}
-                placeholder={i18n.t('Choose a district')}
-                helpText={i18n.t(
-                    'Select a district to show available schools within that district'
-                )}
-                selected={selectedDistrict}
-                inputWidth="100%"
-                clearable
-                onChange={({ selected }) => onDistrictChange(selected || '')}
-            >
-                {districts.map((district) => (
-                    <SingleSelectOption
-                        key={district.id}
-                        label={district.displayName}
-                        value={district.id}
-                    />
-                ))}
-            </SingleSelectField>
-        </div>
-    </>
-)
+    return (
+        <>
+            {/* Search schools */}
+            <div className="schools-page-search">
+                <InputField
+                    name="school-search"
+                    label={i18n.t('Search schools')}
+                    placeholder={i18n.t('Search for school name')}
+                    helpText={
+                        selectedDistrictName
+                            ? i18n.t('Searching within {{districtName}}', {
+                                  districtName: selectedDistrictName,
+                              })
+                            : i18n.t('Searching all available districts')
+                    }
+                    prefixIcon={<IconSearch16 />}
+                    type="text"
+                    inputWidth="100%"
+                    value={searchTerm}
+                    clearable
+                    onChange={({ value }) => onSearchChange(value)}
+                />
+            </div>
+
+            {/* Optional district filter */}
+            <div className="schools-page-district">
+                <SingleSelectField
+                    label={i18n.t('District (optional)')}
+                    placeholder={i18n.t('Choose a district')}
+                    selected={selectedDistrict}
+                    inputWidth="100%"
+                    clearable
+                    onChange={({ selected }) =>
+                        onDistrictChange(selected || '')
+                    }
+                >
+                    {districts.map((district) => (
+                        <SingleSelectOption
+                            key={district.id}
+                            label={district.displayName}
+                            value={district.id}
+                        />
+                    ))}
+                </SingleSelectField>
+            </div>
+        </>
+    )
+}
 
 export default SchoolFilters
