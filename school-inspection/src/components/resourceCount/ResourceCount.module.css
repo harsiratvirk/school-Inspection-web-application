@@ -50,6 +50,13 @@
     font-weight: 500;
 }
 
+.formHint {
+    margin: 0;
+    color: var(--colors-grey700);
+    font-size: 14px;
+    line-height: 20px;
+}
+
 /* Editable form: white cards with a blue edge */
 .groupCard {
     display: flex;

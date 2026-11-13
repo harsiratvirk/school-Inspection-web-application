@@ -8,6 +8,7 @@ import ResourceCountComparison from '@/components/resourceCount/ResourceCountCom
 import ResourceCountForm from '@/components/resourceCount/ResourceCountForm'
 import {
     PREVIEW_COUNTS,
+    PREVIEW_LAST_INSPECTION,
     PREVIEW_SCHOOL_NAME,
 } from '@/utils/resourceCountPreview'
 
@@ -94,7 +95,10 @@ const ResourceCountStepPage = () => {
             {alreadyFilled ? (
                 <ResourceCountComparison counts={PREVIEW_COUNTS} year={year} />
             ) : (
-                <ResourceCountForm year={year} />
+                <ResourceCountForm
+                    year={year}
+                    lastInspection={PREVIEW_LAST_INSPECTION}
+                />
             )}
         </div>
     )

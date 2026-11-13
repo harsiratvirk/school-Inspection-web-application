@@ -3,6 +3,24 @@
 
 export const PREVIEW_SCHOOL_NAME = 'Atta Awun Islamic LBS'
 
+// Numbers from the last inspection, shown under each field in the form (scenario A).
+// null means no number was recorded.
+export const PREVIEW_LAST_INSPECTION = {
+    date: '2026-03-12',
+    counts: {
+        learnerDesks: 60,
+        staffDesks: 8,
+        bookShelves: 5,
+        whiteBoards: 4,
+        classrooms: 6,
+        toilets: 8,
+        computerLab: 1,
+        books: 210,
+        teachingMaterials: null,
+        qualifiedTeachers: 10,
+    },
+}
+
 // Resource id (same ids as resourceCountConfig) -> [previous year, current year].
 // null means no number was recorded that year.
 export const PREVIEW_COUNTS = {
