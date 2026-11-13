@@ -1,6 +1,6 @@
 // Utility functions to load inspection history for districts and schools.
 
-import { SCHOOL_INSPECTION_PROGRAM } from '../api/config.js'
+import { SCHOOL_INSPECTION_PROGRAM } from './config.js'
 
 // Ask DHIS2 for maximum of 100 inspections per page.
 const PAGE_SIZE = 100
@@ -24,7 +24,6 @@ export const districtInspectionQuery = {
 
 // Load inspection history for the given districts, returning a list of events.
 export const loadInspectionHistory = async (engine, districtIds, signal) => {
-
     // Fetch inspection events for each district in parallel.
     const districtEvents = await Promise.all(
         districtIds.map(async (districtId) => {
@@ -33,7 +32,6 @@ export const loadInspectionHistory = async (engine, districtIds, signal) => {
 
             // Read every page before treating a missing school as having no history.
             while (true) {
-
                 // If the request was aborted, throw an error to stop further processing.
                 if (signal?.aborted) {
                     throw new Error('Inspection request cancelled')
@@ -48,8 +46,6 @@ export const loadInspectionHistory = async (engine, districtIds, signal) => {
                 // Extract the events from the response.
                 const response = result.inspections
                 const items = response?.events ?? response?.instances
-
-                // Check that the response contains an array of events; if not, throw an error.
                 if (!Array.isArray(items)) {
                     throw new Error('Unexpected inspection response')
                 }

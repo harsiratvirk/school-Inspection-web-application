@@ -3,8 +3,8 @@ import { Button, Card, InputField, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/InspectionProgress.jsx'
-import InspectionTypeSelector from '../components/InspectionTypeSelector.jsx'
-import { getInspectionText } from '../utils/getInspectionText.js'
+import InspectionTypeSelector from '../components/inspectionSetup/InspectionTypeSelector.jsx'
+import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
 import classes from './StartInspectionPage.module.css'
 
 // Initial inspection setup using the school supplied by the school selector.
@@ -17,7 +17,10 @@ const StartInspectionPage = () => {
     const school =
         state?.school?.id === searchParams.get('schoolId') ? state.school : null
     const selectedInspectionType =
-        school?.inspection?.state === 'recorded' ? inspectionType : 'routine'
+        school?.inspection?.state === 'recorded' &&
+        school.inspection.followUpPossible === true
+            ? inspectionType
+            : 'routine'
 
     return (
         <main className={classes.page}>
@@ -39,6 +42,13 @@ const StartInspectionPage = () => {
                             )}
                             {getInspectionText(school.inspection)}
                         </p>
+                        {school.isDemo && (
+                            <NoticeBox title={i18n.t('Demo')}>
+                                {i18n.t(
+                                    'This is a fictional school. Inspection submission is disabled.'
+                                )}
+                            </NoticeBox>
+                        )}
                         <div className={classes.fields}>
                             <InspectionTypeSelector
                                 value={selectedInspectionType}
@@ -77,7 +87,11 @@ const StartInspectionPage = () => {
                     </Button>
                     <Button
                         primary
+                        disabled={school.isDemo === true}
                         onClick={() => {
+                            if (school.isDemo) {
+                                return
+                            }
                             const path =
                                 selectedInspectionType === 'follow-up'
                                     ? '/inspection/follow-up'

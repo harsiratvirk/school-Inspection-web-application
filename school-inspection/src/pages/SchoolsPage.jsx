@@ -1,46 +1,38 @@
-// Browse schools in the user's area and start inspections where configured.
+// Displays schools eligible for inspection within the user's assigned districts,
+// with separate demo scenarios for testing the inspection workflow.
 
 import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import {
     Button,
+    Card,
     CircularLoader,
     IconArrowLeft16,
+    IconInfo16,
     NoticeBox,
     Tab,
     TabBar,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { SCHOOL_INSPECTION_PROGRAM } from '../api/config.js'
+import { schoolSelectionQuery } from '../api/schoolQueries.js'
 import InspectionProgress from '../components/InspectionProgress.jsx'
-import SchoolFilters from '../components/SchoolFilters.jsx'
-import SchoolResults from '../components/SchoolResults.jsx'
+import DemoSchoolSection from '../components/inspectionSetup/DemoSchoolSection.jsx'
+import SchoolFilters from '../components/inspectionSetup/SchoolFilters.jsx'
+import SchoolResults from '../components/inspectionSetup/SchoolResults.jsx'
 import { useSchoolInspections } from '../hooks/useSchoolInspections.js'
-import { getSchoolsWithInspectionAvailability } from '../utils/getSchoolsWithInspectionAvailability.js'
+import {
+    createDemoSchool,
+    createDemoSchoolWithoutHistory,
+} from '../utils/inspectionSetup/createDemoSchool.js'
+import { getSchoolsWithInspectionAvailability } from '../utils/inspectionSetup/getSchoolsWithInspectionAvailability.js'
 import {
     compareSchoolNames,
     prepareSchoolsWithHistory,
-} from '../utils/sortSchools.js'
+} from '../utils/inspectionSetup/sortSchools.js'
 import './SchoolsPage.css'
 
 const PAGE_SIZE = 10
-
-// Program assignment is metadata, independent of whether a school has past events.
-const districtQuery = {
-    me: {
-        resource: 'me',
-        params: {
-            fields: 'organisationUnits[id,displayName,level,children[id,name,displayName,level]]',
-        },
-    },
-    inspectionProgram: {
-        resource: `programs/${SCHOOL_INSPECTION_PROGRAM}`,
-        params: {
-            fields: 'id,organisationUnits[id]',
-        },
-    },
-}
 
 const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
     const navigate = useNavigate()
@@ -48,35 +40,35 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
         data: districtData,
         loading: districtLoading,
         error: districtError,
-    } = useDataQuery(districtQuery)
+    } = useDataQuery(schoolSelectionQuery)
 
-    // Get the districts assigned to the user.
+    // Limit school selection to districts assigned to the current user.
     const districts =
         districtData?.me?.organisationUnits?.filter(
             (orgUnit) => orgUnit.level === 3
         ) ?? []
 
-    const [selectedDistrict, setSelectedDistrict] = useState('')
     const [searchTerm, setSearchTerm] = useState('')
     const [page, setPage] = useState(1)
-    const [schoolView, setSchoolView] = useState('ready')
+    // Keep each list separate while preserving the real-school search and page.
+    const [activeTab, setActiveTab] = useState('inspection')
+    const showDemoSchools = activeTab === 'demo'
     const searchText = searchTerm.trim().toLowerCase()
 
-    const selectedDistrictName = districts.find(
-        (district) => district.id === selectedDistrict
-    )?.displayName
-
+    // Include only schools assigned to the School Inspection program
+    // within the user's accessible districts.
     const assignedUnits = districtData?.inspectionProgram?.organisationUnits
-    // Do not fall back to all schools if the assignment response is missing.
     const assignmentUnavailable =
         !districtLoading && !Array.isArray(assignedUnits)
     const availableSchools = getSchoolsWithInspectionAvailability(
         districts,
         Array.isArray(assignedUnits) ? assignedUnits : []
-    )
+    ).filter((school) => school.inspectionReady)
 
     const inspectionHistory = useSchoolInspections(districts)
-    // Sort schools by inspection history, or show the loading/error state if the history is not ready.
+
+    // Attach inspection history when available.
+    // Otherwise, preserve the school list with the current loading or error state.
     const schoolsWithHistory =
         inspectionHistory.state === 'ready'
             ? prepareSchoolsWithHistory(
@@ -90,29 +82,29 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                   }))
                   .sort(compareSchoolNames)
 
-    // Filter schools by the selected district and search term.
-    const visibleSchools = schoolsWithHistory.filter(
-        (school) =>
-            (!selectedDistrict || school.districtId === selectedDistrict) &&
-            (schoolView === 'ready'
-                ? school.inspectionReady
-                : !school.inspectionReady) &&
-            school.displayName.toLowerCase().includes(searchText)
+    // Keep demo schools separate from real-school search results and counts.
+    const visibleSchools = schoolsWithHistory.filter((school) =>
+        school.displayName.toLowerCase().includes(searchText)
     )
+    const demoSchools = [createDemoSchool(), createDemoSchoolWithoutHistory()]
 
-    // Show 10 schools per page.
+    // Paginate filtered results and keep the current page within valid bounds (10 items per page).
     const pageCount = Math.max(1, Math.ceil(visibleSchools.length / PAGE_SIZE))
-
     const currentPage = Math.min(page, pageCount)
-
-    // Get the schools to show on the current page.
     const paginatedSchools = visibleSchools.slice(
         (currentPage - 1) * PAGE_SIZE,
         currentPage * PAGE_SIZE
     )
 
     const handleStartInspection = (school) => {
-        // Check current metadata as well as hiding unavailable card actions.
+        // If the selected school is a demo school, navigate to the inspection setup page with the demo school state.
+        if (school.isDemo && demoSchools.some(({ id }) => id === school.id)) {
+            navigate(`/inspection/start?schoolId=${school.id}`, {
+                state: { school },
+            })
+            return
+        }
+        // Verify that real schools belong to the current eligible school list.
         if (
             !availableSchools.some(
                 ({ id, inspectionReady }) => id === school.id && inspectionReady
@@ -124,6 +116,7 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
             onStartInspection(school)
             return
         }
+        // Pass the selected school to the inspection setup page.
         navigate(
             `/inspection/start?schoolId=${encodeURIComponent(school.id)}`,
             {
@@ -139,6 +132,7 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                 <div className="schools-page-back-navigation">
                     <Button
                         small
+                        className="schools-page-back-link"
                         icon={<IconArrowLeft16 />}
                         onClick={() => {
                             if (onBackToDashboard) {
@@ -155,83 +149,125 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                 <InspectionProgress currentStep={1} />
             </header>
 
-            <section
-                className="schools-page-content"
-                aria-labelledby="choose-school-heading"
-            >
-                <h2 id="choose-school-heading">{i18n.t('Choose a school')}</h2>
-
-                {districtLoading ? (
-                    <div className="schools-page-loading" role="status">
-                        <CircularLoader small />
-                        <p>{i18n.t('Loading schools...')}</p>
-                    </div>
-                ) : districtError || assignmentUnavailable ? (
-                    <div role="alert">
-                        <NoticeBox
-                            error
-                            title={i18n.t('Could not load schools')}
+            <Card className="schools-page-selection-panel">
+                <div className="schools-page-selection-content">
+                    <h2
+                        id="choose-school-heading"
+                        className="schools-page-selection-heading"
+                    >
+                        {i18n.t('Choose a school')}
+                    </h2>
+                    <TabBar className="schools-page-tabs">
+                        <Tab
+                            selected={activeTab === 'inspection'}
+                            onClick={() => setActiveTab('inspection')}
                         >
-                            {i18n.t('Refresh the page to try again.')}
-                        </NoticeBox>
-                    </div>
-                ) : availableSchools.length === 0 ? (
-                    <NoticeBox title={i18n.t('No schools available')}>
-                        {i18n.t('No schools were found in your assigned area.')}
-                    </NoticeBox>
-                ) : (
-                    <>
-                        <SchoolFilters
-                            districts={districts}
-                            selectedDistrict={selectedDistrict}
-                            searchTerm={searchTerm}
-                            onSearchChange={(value) => {
-                                setSearchTerm(value)
-                                setPage(1)
-                            }}
-                            onDistrictChange={(selected) => {
-                                setSelectedDistrict(selected)
-                                setSearchTerm('')
-                                setPage(1)
-                            }}
-                        />
-                        <div className="schools-page-view-tabs">
-                            <TabBar>
-                                <Tab
-                                    selected={schoolView === 'ready'}
-                                    onClick={() => {
-                                        setSchoolView('ready')
-                                        setPage(1)
-                                    }}
+                            {i18n.t('Inspection schools')}
+                        </Tab>
+                        <Tab
+                            selected={activeTab === 'demo'}
+                            onClick={() => setActiveTab('demo')}
+                        >
+                            {i18n.t('Demo scenarios')}
+                        </Tab>
+                    </TabBar>
+                    {!showDemoSchools && (
+                        <section
+                            className="schools-page-content"
+                            aria-labelledby="choose-school-heading"
+                        >
+                            <p className="schools-page-introduction">
+                                <span
+                                    className="schools-page-info-icon"
+                                    aria-hidden="true"
                                 >
-                                    {i18n.t('Available for inspection')}
-                                </Tab>
-                                <Tab
-                                    selected={schoolView === 'other'}
-                                    onClick={() => {
-                                        setSchoolView('other')
-                                        setPage(1)
-                                    }}
+                                    <IconInfo16 />
+                                </span>
+                                <span>
+                                    {i18n.t(
+                                        'Only schools available for inspection are shown.'
+                                    )}
+                                </span>
+                            </p>
+
+                            {districtLoading ? (
+                                <div
+                                    className="schools-page-loading"
+                                    role="status"
                                 >
-                                    {i18n.t('Other schools')}
-                                </Tab>
-                            </TabBar>
-                        </div>
-                        <SchoolResults
-                            inspectionState={inspectionHistory.state}
-                            readyOnly={schoolView === 'ready'}
-                            selectedDistrictName={selectedDistrictName}
-                            total={visibleSchools.length}
-                            paginatedSchools={paginatedSchools}
-                            currentPage={currentPage}
-                            pageCount={pageCount}
-                            pageSize={PAGE_SIZE}
-                            onPageChange={setPage}
-                            onStartInspection={handleStartInspection}
+                                    <CircularLoader small />
+                                    <p>{i18n.t('Loading schools...')}</p>
+                                </div>
+                            ) : districtError || assignmentUnavailable ? (
+                                <div role="alert">
+                                    <NoticeBox
+                                        error
+                                        title={i18n.t('Could not load schools')}
+                                    >
+                                        {i18n.t(
+                                            'Refresh the page to try again.'
+                                        )}
+                                    </NoticeBox>
+                                </div>
+                            ) : (
+                                <>
+                                    <SchoolFilters
+                                        searchTerm={searchTerm}
+                                        onSearchChange={(value) => {
+                                            setSearchTerm(value)
+                                            setPage(1)
+                                        }}
+                                    />
+                                    <p
+                                        className="schools-page-school-count"
+                                        role="status"
+                                    >
+                                        <span>
+                                            {visibleSchools.length === 1
+                                                ? i18n.t('1 school')
+                                                : i18n.t('{{count}} schools', {
+                                                      count: visibleSchools.length,
+                                                  })}
+                                        </span>
+                                    </p>
+                                    {availableSchools.length === 0 ? (
+                                        <NoticeBox
+                                            title={i18n.t(
+                                                'No schools available for inspection'
+                                            )}
+                                        >
+                                            {i18n.t(
+                                                'No schools in your assigned area are currently configured for school inspections.'
+                                            )}
+                                        </NoticeBox>
+                                    ) : (
+                                        <SchoolResults
+                                            inspectionState={
+                                                inspectionHistory.state
+                                            }
+                                            total={visibleSchools.length}
+                                            paginatedSchools={paginatedSchools}
+                                            currentPage={currentPage}
+                                            pageCount={pageCount}
+                                            pageSize={PAGE_SIZE}
+                                            onPageChange={setPage}
+                                            onStartInspection={
+                                                handleStartInspection
+                                            }
+                                        />
+                                    )}
+                                </>
+                            )}
+                        </section>
+                    )}
+                    {showDemoSchools && (
+                        <DemoSchoolSection
+                            schools={demoSchools}
+                            onSelectSchool={handleStartInspection}
                         />
-                    </>
-                )}
-            </section>
+                    )}
+                </div>
+            </Card>
         </main>
     )
 }

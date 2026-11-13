@@ -2,13 +2,12 @@
 
 import { useDataEngine } from '@dhis2/app-runtime'
 import { useEffect, useState } from 'react'
-import { loadInspectionHistory } from '../utils/loadInspectionHistory.js'
+import { loadInspectionHistory } from '../api/loadInspectionHistory.js'
 
 export const useSchoolInspections = (districts) => {
     // Get the DHIS2 data engine for fetching inspection history.
     const engine = useDataEngine()
-    // Create a stable key from the district IDs, regardless of their order.
-    // This ensures history is fetched again if the available districts change.
+    // Key to identify the current set of districts for which inspection history is being fetched.
     const districtKey = [...new Set(districts.map(({ id }) => id))]
         .sort()
         .join(',')
@@ -45,7 +44,7 @@ export const useSchoolInspections = (districts) => {
     if (!districtKey) {
         return { state: 'ready', events: [] }
     }
-    // Return the current result if the district key matches; otherwise, return a loading state.
+    // Return the current result if the district key matches. Otherwise, return a loading state.
     if (result.key !== districtKey) {
         return { state: 'loading', events: [] }
     }

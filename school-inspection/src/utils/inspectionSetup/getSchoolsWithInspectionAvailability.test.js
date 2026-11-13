@@ -1,5 +1,10 @@
+// Tests for the getSchoolsWithInspectionAvailability function,
+// which determines which schools are available for inspection based on program assignments.
+// Uses Jest, in line with d2-app-scripts test.
+
 import { getSchoolsWithInspectionAvailability } from './getSchoolsWithInspectionAvailability.js'
 
+// Sample districts with schools for testing purposes.
 const districts = [
     {
         id: 'a',
@@ -16,6 +21,8 @@ const districts = [
     },
 ]
 
+// Verify that all schools within the user's districts are retained,
+// while only schools assigned to the inspection program are marked as ready.
 test('keeps every school in user scope and marks only program assignments as ready', () => {
     const schools = getSchoolsWithInspectionAvailability(districts, [
         { id: 'school2' },
@@ -31,6 +38,8 @@ test('keeps every school in user scope and marks only program assignments as rea
     expect(schools[1].districtName).toBe('District A')
 })
 
+// Verify that a school can be eligible for inspection even if
+// no previous inspection events have been recorded.
 test('readiness does not require previous inspection events', () => {
     const schools = getSchoolsWithInspectionAvailability(districts, [
         { id: 'school3' },
@@ -42,6 +51,8 @@ test('readiness does not require previous inspection events', () => {
     ).toEqual(['school3'])
 })
 
+// Verify that newly assigned schools become eligible when
+// the program assignments are loaded again.
 test('marks new assignments as ready on the next load', () => {
     const before = getSchoolsWithInspectionAvailability(districts, [])
     const after = getSchoolsWithInspectionAvailability(districts, [
@@ -51,6 +62,8 @@ test('marks new assignments as ready on the next load', () => {
     expect(after[0].inspectionReady).toBe(true)
 })
 
+// Verify that schools remain in the result when no program assignments exist,
+// and that empty or missing school lists are handled safely.
 test('retains all schools when the program has no assignments', () => {
     const schools = getSchoolsWithInspectionAvailability(districts, [])
     expect(schools).toHaveLength(3)
@@ -61,6 +74,8 @@ test('retains all schools when the program has no assignments', () => {
     )
 })
 
+// Verify that program assignments are matched by unique school IDs,
+// preventing schools with identical names from being incorrectly marked as ready.
 test('matches school IDs rather than similar names', () => {
     const schools = getSchoolsWithInspectionAvailability(
         [
@@ -80,6 +95,8 @@ test('matches school IDs rather than similar names', () => {
     ])
 })
 
+// Verify that duplicate schools are removed and that the original
+// district metadata remains unchanged.
 test('deduplicates schools and leaves source metadata untouched', () => {
     const before = JSON.parse(JSON.stringify(districts))
     const schools = getSchoolsWithInspectionAvailability(

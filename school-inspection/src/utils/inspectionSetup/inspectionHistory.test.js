@@ -35,7 +35,7 @@ test('older inspections retain their date without a follow-up label', () => {
 })
 
 test('later data-entry completion does not extend the follow-up period', () => {
-    // We use the visit date (occurredAt), 
+    // We use the visit date (occurredAt),
     // not the date the registration was completed (completedAt).
     expect(
         summary('2026-02-12', { completedAt: '2026-11-01' }).followUpPossible

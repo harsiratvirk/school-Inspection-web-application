@@ -28,21 +28,79 @@
     margin-bottom: var(--spacers-dp12, 12px);
 }
 
+/* Give dashboard navigation a link appearance while keeping the DHIS2 focus ring. */
+.schools-page-back-navigation .schools-page-back-link {
+    padding-inline: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--colors-blue800, #1565c0);
+    font-weight: 500;
+    letter-spacing: normal;
+    box-shadow: none;
+}
+
+.schools-page-back-navigation .schools-page-back-link:hover,
+.schools-page-back-navigation .schools-page-back-link:focus,
+.schools-page-back-navigation .schools-page-back-link:active:focus {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.schools-page-back-navigation .schools-page-back-link:hover {
+    color: var(--colors-blue900, #0d47a1);
+    text-decoration: underline;
+}
+
 /* School selection */
-.schools-page-content h2 {
-    margin: 0 0 var(--spacers-dp24, 24px);
+
+.schools-page-selection-panel.schools-page-selection-panel {
+    display: block;
+    height: auto;
+    border: 1px solid var(--colors-grey400, #d5dde5);
+    border-radius: 8px;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.schools-page-selection-content {
+    padding: var(--spacers-dp24, 24px) var(--spacers-dp32, 32px);
+}
+
+.schools-page-selection-heading {
+    margin: 0 0 var(--spacers-dp12, 12px);
     font-size: 1.5rem;
     line-height: 1.3;
     font-weight: 500;
 }
 
-.schools-page-district {
-    width: 400px;
-    max-width: 100%;
-    margin-bottom: var(--spacers-dp24, 24px);
+.schools-page-introduction {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacers-dp8, 8px);
+    margin: 0 0 var(--spacers-dp24, 24px);
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
 }
 
-.schools-page-school-count,
+.schools-page-info-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--colors-blue700, #147cd7);
+}
+
+.schools-page-school-count {
+    margin: 0 0 var(--spacers-dp16, 16px);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.schools-page-detail-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
 .schools-page-sort-description {
     margin: 0 0 var(--spacers-dp12, 12px);
     color: var(--colors-grey700, #4a5768);
@@ -53,21 +111,27 @@
     margin-bottom: var(--spacers-dp16, 16px);
 }
 
+.schools-page-tabs {
+    margin-bottom: var(--spacers-dp16, 16px);
+}
+
+.schools-page-demo-section h2 {
+    margin: 0 0 var(--spacers-dp8, 8px);
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.schools-page-demo-description {
+    margin: 0 0 var(--spacers-dp16, 16px);
+    color: var(--colors-grey700, #4a5768);
+}
+
 /* Field labels */
-.schools-page-search label,
-.schools-page-district label {
+.schools-page-search label {
     font-weight: 500;
 }
 
 /* School list */
-
-.schools-page-view-tabs {
-    margin-bottom: var(--spacers-dp16, 16px);
-}
-
-.schools-page-availability {
-    margin-block: var(--spacers-dp8, 8px);
-}
 
 .schools-page-history-notice {
     margin-bottom: var(--spacers-dp12, 12px);
@@ -85,18 +149,39 @@
     margin-top: var(--spacers-dp16, 16px);
 }
 
-.schools-page-card {
-    border: 1px solid var(--colors-grey400, #d5dde5);
-    border-radius: 4px;
+.schools-page-card.schools-page-card {
+    border: 1px solid var(--colors-grey500, #a0adba);
+    border-radius: 8px;
+    box-shadow: none;
     overflow: hidden;
 }
 
 .schools-page-card-content {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--spacers-dp24, 24px);
     padding: var(--spacers-dp16, 16px) var(--spacers-dp24, 24px);
+}
+
+.schools-page-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacers-dp8, 8px);
+}
+
+.schools-page-detail-icon {
+    margin-top: 2px;
+}
+
+.schools-page-select-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacers-dp12, 12px);
+}
+
+.schools-page-select-label > span {
+    display: flex;
 }
 
 .schools-page-school-info {
@@ -106,7 +191,8 @@
 
 .schools-page-school-info h3 {
     margin: 0 0 var(--spacers-dp4, 4px);
-    font-size: 1rem;
+    font-size: 20px;
+    line-height: 1.3;
     font-weight: 500;
 }
 
@@ -150,7 +236,17 @@
     margin: 0;
 }
 
-/* Smaller screens */
+/* Let longer school names and actions wrap without overlapping. */
+@media (max-width: 900px) {
+    .schools-page-card-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .schools-page-card-actions {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+}
 
 @media (max-width: 600px) {
     .schools-page {
@@ -158,11 +254,11 @@
     }
 
     .schools-page-card-content {
-        flex-direction: column;
-        align-items: stretch;
+        gap: var(--spacers-dp16, 16px);
+        padding: var(--spacers-dp16, 16px);
     }
 
-    .schools-page-card-actions {
-        justify-content: space-between;
+    .schools-page-selection-content {
+        padding: var(--spacers-dp16, 16px);
     }
 }

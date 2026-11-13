@@ -9,7 +9,7 @@ export const compareSchoolNames = (a, b) =>
     }) || a.id.localeCompare(b.id)
 
 // Connect the latest completed inspection to each school and sort by priority.
-    export const prepareSchoolsWithHistory = (
+export const prepareSchoolsWithHistory = (
     schools,
     events,
     now = new Date()
@@ -42,7 +42,6 @@ export const compareSchoolNames = (a, b) =>
 
     // Lower numbers appear first in the school list.
     const priority = (inspection) => {
-
         // Schools eligible for follow-up come after older inspections.
         if (inspection.followUpPossible) {
             return 1

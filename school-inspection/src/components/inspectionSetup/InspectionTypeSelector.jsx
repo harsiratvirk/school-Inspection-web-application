@@ -1,36 +1,19 @@
 import i18n from '@dhis2/d2-i18n'
 import { Help, IconInfo24, Radio } from '@dhis2/ui'
 import React, { useId } from 'react'
+import { getInspectionTypeDescription } from '../../utils/inspectionSetup/getInspectionTypeDescription.js'
 import classes from './InspectionTypeSelector.module.css'
 
+// The inspection type selector allows the user to choose between a routine inspection and a follow-up inspection,
+// based on the inspection history of the school.
 const InspectionTypeSelector = ({ value, onChange, inspection }) => {
     const helpId = useId()
-    const followUpAvailable = inspection?.state === 'recorded'
+    const followUpAvailable =
+        inspection?.state === 'recorded' && inspection.followUpPossible === true
+    // If the follow-up inspection is not available, the selected value is forced to 'routine'.
     const selectedValue = followUpAvailable ? value : 'routine'
-    let description
-
-    if (inspection?.state === 'none') {
-        description = i18n.t(
-            'Follow-up inspection is unavailable because this school has no recorded completed inspection. Start a routine inspection instead.'
-        )
-    } else if (inspection?.state === 'error') {
-        description = i18n.t(
-            'Follow-up inspection is unavailable because the inspection history could not be loaded. You can still start a routine inspection.'
-        )
-    } else if (!followUpAvailable) {
-        description = i18n.t(
-            'Follow-up inspection is unavailable until a previous completed inspection is confirmed. You can still start a routine inspection.'
-        )
-    } else {
-        description =
-            selectedValue === 'routine'
-                ? i18n.t(
-                      'A routine inspection records a general assessment of the school.'
-                  )
-                : i18n.t(
-                      'A follow-up inspection reviews findings from a previous inspection.'
-                  )
-    }
+    // The description of the selected inspection type is displayed below the radio buttons.
+    const description = getInspectionTypeDescription(inspection, selectedValue)
 
     return (
         <fieldset className={classes.fieldset} aria-describedby={helpId}>
