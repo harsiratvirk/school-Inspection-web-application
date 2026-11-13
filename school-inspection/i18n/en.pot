@@ -5,17 +5,14 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-10T11:17:08.028Z\n"
-"PO-Revision-Date: 2026-11-10T11:17:08.029Z\n"
+"POT-Creation-Date: 2026-11-13T00:31:49.060Z\n"
+"PO-Revision-Date: 2026-11-13T00:31:49.061Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
 
 msgid "New inspection"
 msgstr "New inspection"
-
-msgid "Schools"
-msgstr "Schools"
 
 msgid "Resource count"
 msgstr "Resource count"
@@ -29,11 +26,11 @@ msgstr "School & type"
 msgid "Inspection form"
 msgstr "Inspection form"
 
-msgid "Review"
-msgstr "Review"
-
 msgid "Resource Count"
 msgstr "Resource Count"
+
+msgid "Review"
+msgstr "Review"
 
 msgid "Report"
 msgstr "Report"
@@ -44,20 +41,50 @@ msgstr "Inspection progress"
 msgid "Current step"
 msgstr "Current step"
 
-msgid "Loading inspection history..."
-msgstr "Loading inspection history..."
+msgid ""
+"Follow-up inspection is unavailable because this school has no recorded "
+"completed inspection. Start a routine inspection instead."
+msgstr ""
+"Follow-up inspection is unavailable because this school has no recorded "
+"completed inspection. Start a routine inspection instead."
 
-msgid "Could not load inspection history."
-msgstr "Could not load inspection history."
+msgid ""
+"Follow-up inspection is unavailable because the inspection history could "
+"not be loaded. You can still start a routine inspection."
+msgstr ""
+"Follow-up inspection is unavailable because the inspection history could "
+"not be loaded. You can still start a routine inspection."
 
-msgid "No recorded inspection"
-msgstr "No recorded inspection"
+msgid ""
+"Follow-up inspection is unavailable until a previous completed inspection "
+"is confirmed. You can still start a routine inspection."
+msgstr ""
+"Follow-up inspection is unavailable until a previous completed inspection "
+"is confirmed. You can still start a routine inspection."
 
-msgid "Last inspection {{date}}"
-msgstr "Last inspection {{date}}"
+msgid "A routine inspection records a general assessment of the school."
+msgstr "A routine inspection records a general assessment of the school."
 
-msgid "Inspection recorded; date unavailable"
-msgstr "Inspection recorded; date unavailable"
+msgid "A follow-up inspection reviews findings from a previous inspection."
+msgstr "A follow-up inspection reviews findings from a previous inspection."
+
+msgid "Type of inspection"
+msgstr "Type of inspection"
+
+msgid "Routine inspection"
+msgstr "Routine inspection"
+
+msgid "Follow-up inspection"
+msgstr "Follow-up inspection"
+
+msgid "Inspection ready"
+msgstr "Inspection ready"
+
+msgid "Not available"
+msgstr "Not available"
+
+msgid "This school is not assigned to the inspection program."
+msgstr "This school is not assigned to the inspection program."
 
 msgid "Follow-up possible"
 msgstr "Follow-up possible"
@@ -71,17 +98,17 @@ msgstr "Search schools"
 msgid "Search for school name"
 msgstr "Search for school name"
 
-msgid "Search within the selected district"
-msgstr "Search within the selected district"
+msgid "Searching within {{districtName}}"
+msgstr "Searching within {{districtName}}"
 
-msgid "Search across all available districts"
-msgstr "Search across all available districts"
+msgid "Searching all available districts"
+msgstr "Searching all available districts"
+
+msgid "District (optional)"
+msgstr "District (optional)"
 
 msgid "Choose a district"
 msgstr "Choose a district"
-
-msgid "Select a district to show available schools within that district"
-msgstr "Select a district to show available schools within that district"
 
 msgid "schools"
 msgstr "schools"
@@ -95,8 +122,74 @@ msgstr "Schools are sorted alphabetically. Refresh the page to try again."
 msgid "Loading inspection history. Schools are temporarily sorted alphabetically."
 msgstr "Loading inspection history. Schools are temporarily sorted alphabetically."
 
+msgid "No inspection-ready schools match your search or district selection."
+msgstr "No inspection-ready schools match your search or district selection."
+
 msgid "No matching schools found."
 msgstr "No matching schools found."
+
+msgid "What is the condition?"
+msgstr "What is the condition?"
+
+msgid "Fix {{count}} answers before you send"
+msgid_plural "Fix {{count}} answers before you send"
+msgstr[0] "Fix {{count}} answers before you send"
+msgstr[1] "Fix {{count}} answers before you send"
+
+msgid "Last visit"
+msgstr "Last visit"
+
+msgid "Large decrease"
+msgstr "Large decrease"
+
+msgid "Large increase, check the count"
+msgstr "Large increase, check the count"
+
+msgid "Nothing to compare"
+msgstr "Nothing to compare"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "{{flagged}} of {{compared}} resources changed a lot"
+msgstr "{{flagged}} of {{compared}} resources changed a lot"
+
+msgid "No large changes"
+msgstr "No large changes"
+
+msgid ""
+"A decrease of {{decrease}}% or an increase of {{increase}}% or more is "
+"marked as large."
+msgstr ""
+"A decrease of {{decrease}}% or an increase of {{increase}}% or more is "
+"marked as large."
+
+msgid "Resource"
+msgstr "Resource"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Latest"
+msgstr "Latest"
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Resource count for {{year}}"
+msgstr "Resource count for {{year}}"
+
+msgid "Enter a whole number, 0 or more"
+msgstr "Enter a whole number, 0 or more"
+
+msgid "Save resource count"
+msgstr "Save resource count"
+
+msgid "Saving is not connected yet (preview only)."
+msgstr "Saving is not connected yet (preview only)."
 
 msgid "Analytics"
 msgstr "Analytics"
@@ -119,8 +212,17 @@ msgstr "Follow-up on last visit"
 msgid "Check the recommendations from the last inspection with the head teacher."
 msgstr "Check the recommendations from the last inspection with the head teacher."
 
-msgid "Register what you observe at the school."
-msgstr "Register what you observe at the school."
+msgid "DHIS2 did not save the inspection"
+msgstr "DHIS2 did not save the inspection"
+
+msgid "Answer all questions. If something is missing, it is shown in red."
+msgstr "Answer all questions. If something is missing, it is shown in red."
+
+msgid "Could not send the inspection"
+msgstr "Could not send the inspection"
+
+msgid "Send inspection"
+msgstr "Send inspection"
 
 msgid "Head teacher report"
 msgstr "Head teacher report"
@@ -128,8 +230,109 @@ msgstr "Head teacher report"
 msgid "Findings and action points for the head teacher to approve."
 msgstr "Findings and action points for the head teacher to approve."
 
-msgid "Compare counted resources with the last count and the census."
-msgstr "Compare counted resources with the last count and the census."
+msgid "No change"
+msgstr "No change"
+
+msgid "No data"
+msgstr "No data"
+
+msgid "No earlier numbers for this school"
+msgstr "No earlier numbers for this school"
+
+msgid "Nothing to compare yet"
+msgstr "Nothing to compare yet"
+
+msgid ""
+"See how the resources at a school have changed since the last time they "
+"were recorded."
+msgstr ""
+"See how the resources at a school have changed since the last time they "
+"were recorded."
+
+msgid "Could not load the schools"
+msgstr "Could not load the schools"
+
+msgid "Check your connection and reload the page."
+msgstr "Check your connection and reload the page."
+
+msgid "District"
+msgstr "District"
+
+msgid "All districts"
+msgstr "All districts"
+
+msgid "Choose a district to only show schools within it"
+msgstr "Choose a district to only show schools within it"
+
+msgid "School"
+msgstr "School"
+
+msgid "No schools found"
+msgstr "No schools found"
+
+msgid "Search for or choose a school"
+msgstr "Search for or choose a school"
+
+msgid "Showing schools in the selected district"
+msgstr "Showing schools in the selected district"
+
+msgid "Showing schools in all districts"
+msgstr "Showing schools in all districts"
+
+msgid "Loading resource numbers"
+msgstr "Loading resource numbers"
+
+msgid "Could not load the resource numbers"
+msgstr "Could not load the resource numbers"
+
+msgid "Check your connection and try again."
+msgstr "Check your connection and try again."
+
+msgid "Example data"
+msgstr "Example data"
+
+msgid ""
+"These numbers are made up to show how the page works. They are not stored "
+"in DHIS2."
+msgstr ""
+"These numbers are made up to show how the page works. They are not stored "
+"in DHIS2."
+
+msgid ""
+"Numbers from the yearly school census. A decrease of {{decrease}}% or an "
+"increase of {{increase}}% or more is marked as large."
+msgstr ""
+"Numbers from the yearly school census. A decrease of {{decrease}}% or an "
+"increase of {{increase}}% or more is marked as large."
+
+msgid "Year {{year}}"
+msgstr "Year {{year}}"
+
+msgid "Read-only"
+msgstr "Read-only"
+
+msgid "Editable form"
+msgstr "Editable form"
+
+msgid "Resource count already filled in"
+msgstr "Resource count already filled in"
+
+msgid ""
+"Resource count already filled in for {{school}} for the current year. View "
+"and compare previously recorded data below."
+msgstr ""
+"Resource count already filled in for {{school}} for the current year. View "
+"and compare previously recorded data below."
+
+msgid "Resource count is missing"
+msgstr "Resource count is missing"
+
+msgid ""
+"Resource count for {{school}} doesn't exist for the current year. Please "
+"fill it out."
+msgstr ""
+"Resource count for {{school}} doesn't exist for the current year. Please "
+"fill it out."
 
 msgid "Review inspection"
 msgstr "Review inspection"
@@ -139,6 +342,9 @@ msgstr "Check all answers and large changes before you submit."
 
 msgid "Go to dashboard"
 msgstr "Go to dashboard"
+
+msgid "Start inspection"
+msgstr "Start inspection"
 
 msgid "Choose a school"
 msgstr "Choose a school"
@@ -152,8 +358,17 @@ msgstr "Could not load schools"
 msgid "Refresh the page to try again."
 msgstr "Refresh the page to try again."
 
-msgid "Start inspection"
-msgstr "Start inspection"
+msgid "No schools available"
+msgstr "No schools available"
+
+msgid "No schools were found in your assigned area."
+msgstr "No schools were found in your assigned area."
+
+msgid "Available for inspection"
+msgstr "Available for inspection"
+
+msgid "Other schools"
+msgstr "Other schools"
 
 msgid "Choose the school, the date and the type of visit."
 msgstr "Choose the school, the date and the type of visit."
@@ -164,58 +379,74 @@ msgstr "Inspection submitted"
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
 
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
+msgid "Not recorded"
+msgstr "Not recorded"
 
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
+msgid "Yes"
+msgstr "Yes"
 
-msgid "Searching within {{districtName}}"
-msgstr "Searching within {{districtName}}"
+msgid "No"
+msgstr "No"
 
-msgid "Searching all available districts"
-msgstr "Searching all available districts"
+msgid "Loading inspection history..."
+msgstr "Loading inspection history..."
 
-msgid "District (optional)"
-msgstr "District (optional)"
+msgid "Could not load inspection history."
+msgstr "Could not load inspection history."
 
-msgid "No schools available for inspection"
-msgstr "No schools available for inspection"
+msgid "No recorded inspection"
+msgstr "No recorded inspection"
 
-msgid "No schools in your assigned area are currently configured for school inspections."
-msgstr "No schools in your assigned area are currently configured for school inspections."
+msgid "Inspection recorded; date unavailable"
+msgstr "Inspection recorded; date unavailable"
 
-msgid "Only schools available for inspection are listed."
-msgstr "Only schools available for inspection are listed."
+msgid "Furniture"
+msgstr "Furniture"
 
-msgid "No matching schools available for inspection."
-msgstr "No matching schools available for inspection."
+msgid "Learner desks"
+msgstr "Learner desks"
 
-msgid "All schools"
-msgstr "All schools"
+msgid "Staff desks"
+msgstr "Staff desks"
 
-msgid "Inspection ready"
-msgstr "Inspection ready"
+msgid "Book shelves"
+msgstr "Book shelves"
 
-msgid "Not available"
-msgstr "Not available"
+msgid "White boards"
+msgstr "White boards"
 
-msgid "This school is not assigned to the inspection program."
-msgstr "This school is not assigned to the inspection program."
+msgid "Buildings and rooms"
+msgstr "Buildings and rooms"
 
-msgid "No schools available"
-msgstr "No schools available"
+msgid "Classrooms"
+msgstr "Classrooms"
 
-msgid "No schools were found in your assigned area."
-msgstr "No schools were found in your assigned area."
+msgid "Toilet stances"
+msgstr "Toilet stances"
 
-msgid "No inspection-ready schools match your search or district selection."
-msgstr "No inspection-ready schools match your search or district selection."
+msgid "Computer lab"
+msgstr "Computer lab"
 
-msgid "Available for inspection"
-msgstr "Available for inspection"
+msgid "Books and materials"
+msgstr "Books and materials"
 
-msgid "Other schools"
-msgstr "Other schools"
+msgid "Books"
+msgstr "Books"
+
+msgid "Teaching materials"
+msgstr "Teaching materials"
+
+msgid "Teachers"
+msgstr "Teachers"
+
+msgid "Qualified teachers"
+msgstr "Qualified teachers"
+
+msgid "Required"
+msgstr "Required"
+
+msgid "Choose a condition"
+msgstr "Choose a condition"
+
+msgid "Cannot be more than the number of classrooms ({{total}})"
+msgstr "Cannot be more than the number of classrooms ({{total}})"

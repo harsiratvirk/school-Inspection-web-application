@@ -16,6 +16,8 @@ import SubmittedPage from '@/pages/SubmittedPage'
 import AnalyticsPage from '@/pages/AnalyticsPage'
 import ReportPage from '@/pages/ReportPage'
 import ResourceCountPage from '@/pages/ResourceCountPage'
+// Step 3 of the inspection flow, static UI preview (resource count phase 1)
+import ResourceCountStepPage from '@/pages/ResourceCountStepPage'
 
 const AppWrapper = () => {
     return (
@@ -60,6 +62,10 @@ const AppWrapper = () => {
                         <Route
                             path="/inspection/submitted"
                             element={<SubmittedPage />}
+                        />
+                        <Route
+                            path="/inspection/resource-count"
+                            element={<ResourceCountStepPage />}
                         />
                         {/* Additional requirements 2 and 5 */}
                         <Route
