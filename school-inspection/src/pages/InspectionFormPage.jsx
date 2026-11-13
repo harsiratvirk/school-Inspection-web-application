@@ -75,7 +75,13 @@ const InspectionFormPage = () => {
             if (report.status !== 'OK') {
                 throw new Error(i18n.t('DHIS2 did not save the inspection'))
             }
-            navigate('/inspection/submitted')
+            // The resource count is step 4, right after the inspection is sent
+            navigate(
+                school
+                    ? `/inspection/resource-count?schoolId=${encodeURIComponent(school.id)}`
+                    : '/inspection/resource-count',
+                { state: { school } }
+            )
         } catch (error) {
             setSubmitError(error.message)
         }
