@@ -16,7 +16,7 @@ import {
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { schoolSelectionQuery } from '../api/schoolQueries.js'
-import InspectionProgress from '../components/InspectionProgress.jsx'
+import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import DemoSchoolSection from '../components/inspectionSetup/DemoSchoolSection.jsx'
 import SchoolFilters from '../components/inspectionSetup/SchoolFilters.jsx'
 import SchoolResults from '../components/inspectionSetup/SchoolResults.jsx'

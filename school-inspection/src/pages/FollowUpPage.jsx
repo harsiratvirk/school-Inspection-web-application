@@ -5,7 +5,11 @@ import React from 'react'
 const FollowUpPage = () => (
     <div>
         <h2>{i18n.t('Follow-up on last visit')}</h2>
-        <p>{i18n.t('Check the recommendations from the last inspection with the head teacher.')}</p>
+        <p>
+            {i18n.t(
+                'Check the recommendations from the last inspection with the head teacher.'
+            )}
+        </p>
     </div>
 )
 

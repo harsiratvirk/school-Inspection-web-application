@@ -19,16 +19,36 @@ export const validate = (values) => {
             const number = toNumber(value)
 
             if (field.required && isEmpty(value)) {
-                problems.push({ fieldId: field.id, label: field.label, message: i18n.t('Required') })
+                problems.push({
+                    fieldId: field.id,
+                    label: field.label,
+                    message: i18n.t('Required'),
+                })
             }
             // Counts must be whole numbers, 0 or more
-            if (field.type === 'number' && !isEmpty(value) && (number === null || number < 0 || !Number.isInteger(number))) {
-                problems.push({ fieldId: field.id, label: field.label, message: i18n.t('Enter a whole number, 0 or more') })
+            if (
+                field.type === 'number' &&
+                !isEmpty(value) &&
+                (number === null || number < 0 || !Number.isInteger(number))
+            ) {
+                problems.push({
+                    fieldId: field.id,
+                    label: field.label,
+                    message: i18n.t('Enter a whole number, 0 or more'),
+                })
             }
             // A condition is needed when the thing exists (Yes, or more than 0)
             const exists = value === 'true' || number > 0
-            if (field.conditionId && exists && isEmpty(values[field.conditionId])) {
-                problems.push({ fieldId: field.conditionId, label: `${field.label}: condition`, message: i18n.t('Choose a condition') })
+            if (
+                field.conditionId &&
+                exists &&
+                isEmpty(values[field.conditionId])
+            ) {
+                problems.push({
+                    fieldId: field.conditionId,
+                    label: `${field.label}: condition`,
+                    message: i18n.t('Choose a condition'),
+                })
             }
         })
     )
@@ -39,7 +59,10 @@ export const validate = (values) => {
         problems.push({
             fieldId: CLEAN_CLASSROOMS,
             label: 'Clean and secure classrooms',
-            message: i18n.t('Cannot be more than the number of classrooms ({{total}})', { total }),
+            message: i18n.t(
+                'Cannot be more than the number of classrooms ({{total}})',
+                { total }
+            ),
         })
     }
     return problems

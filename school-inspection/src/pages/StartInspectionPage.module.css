@@ -11,6 +11,13 @@
     margin-bottom: var(--spacers-dp32, 32px);
 }
 
+.title {
+    margin: 0 0 var(--spacers-dp24, 24px);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--colors-grey900, #212934);
+}
+
 .schoolName {
     margin: 0;
     font-size: 28px;

@@ -87,7 +87,7 @@
     display: flex;
     flex-shrink: 0;
     margin-top: 2px;
-    color: var(--colors-blue700, #147cd7);
+    color: var(--colors-grey700, #4a5768);
 }
 
 .schools-page-school-count {

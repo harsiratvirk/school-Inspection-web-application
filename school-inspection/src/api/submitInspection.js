@@ -1,11 +1,12 @@
 import { useDataMutation } from '@dhis2/app-runtime'
-import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from '@/api/config'
+import {
+    SCHOOL_INSPECTION_PROGRAM,
+    SCHOOL_INSPECTION_STAGE,
+} from '@/api/config'
 // Data access for saving an inspection.
 // Lives in src/api/ so all DHIS2 calls are in one place (Tiwana: app microarchitecture,
 // data access layer). IDs come from config.js. We follow the platform's API rules:
 // /api/tracker with occurredAt, as our DHIS2 2.42 instance requires.
-
-
 
 // async=false waits for the import report, so we know at once if it was saved
 const SUBMIT_MUTATION = {
