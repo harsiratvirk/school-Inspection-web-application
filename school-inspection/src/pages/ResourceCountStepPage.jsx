@@ -1,5 +1,12 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, ButtonStrip, CssVariables, NoticeBox, Tag } from '@dhis2/ui'
+import {
+    Button,
+    ButtonStrip,
+    CssVariables,
+    IconArrowLeft16,
+    NoticeBox,
+    Tag,
+} from '@dhis2/ui'
 import React from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
@@ -32,6 +39,15 @@ const ResourceCountStepPage = () => {
         // Keep the school in the router state when only the query changes
         setSearchParams(next, { replace: true, state })
     }
+
+    const goBack = () =>
+        navigate(
+            school
+                ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}`
+                : '/inspection/form',
+            { state }
+        )
+    const goToReview = () => navigate('/inspection/review', { state })
 
     return (
         <div className={classes.page}>
@@ -99,23 +115,32 @@ const ResourceCountStepPage = () => {
             </div>
 
             {alreadyFilled ? (
-                <ResourceCountComparison counts={PREVIEW_COUNTS} year={year} />
+                <>
+                    <ResourceCountComparison
+                        counts={PREVIEW_COUNTS}
+                        year={year}
+                    />
+                    <div className={classes.actions}>
+                        <Button
+                            large
+                            icon={<IconArrowLeft16 />}
+                            onClick={goBack}
+                        >
+                            {i18n.t('Back to inspection form')}
+                        </Button>
+                        <Button primary large onClick={goToReview}>
+                            {i18n.t('Continue')}
+                        </Button>
+                    </div>
+                </>
             ) : (
                 <ResourceCountForm
                     year={year}
                     lastInspection={PREVIEW_LAST_INSPECTION}
+                    onBack={goBack}
+                    onSubmit={goToReview}
                 />
             )}
-
-            <div className={classes.actions}>
-                <Button
-                    primary
-                    large
-                    onClick={() => navigate('/inspection/submitted', { state })}
-                >
-                    {i18n.t('Continue')}
-                </Button>
-            </div>
         </div>
     )
 }

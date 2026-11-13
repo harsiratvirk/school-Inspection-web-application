@@ -1,21 +1,20 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, InputField } from '@dhis2/ui'
+import { Button, IconArrowLeft16, InputField } from '@dhis2/ui'
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import classes from './ResourceCount.module.css'
-import {
-    COUNT_STATUS,
-    compareResourceCounts,
-} from '@/utils/compareResourceCounts'
 import { getResourceGroups } from '@/utils/resourceCountConfig'
 
 const isValidCount = (value) =>
     value === '' || (/^\d+$/.test(value) && Number(value) >= 0)
 
-// Scenario A: editable form for this year's resource count (static, nothing is saved).
+// Scenario A: editable form for this year's resource count (static, nothing is saved yet).
 // lastInspection: { date, counts: { [resourceId]: number | null } }, shown under each field.
-const ResourceCountForm = ({ year, lastInspection }) => {
+const ResourceCountForm = ({ year, lastInspection, onBack, onSubmit }) => {
     const [values, setValues] = useState({})
+    const hasInvalid = Object.values(values).some(
+        (value) => !isValidCount(value)
+    )
     const groups = getResourceGroups()
     const lastDate = new Date(
         `${lastInspection.date}T00:00:00`
@@ -28,7 +27,12 @@ const ResourceCountForm = ({ year, lastInspection }) => {
     return (
         <form
             className={classes.content}
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={(event) => {
+                event.preventDefault()
+                if (!hasInvalid) {
+                    onSubmit()
+                }
+            }}
             aria-label={i18n.t('Resource count for {{year}}', { year })}
         >
             <p className={classes.formHint}>
@@ -47,15 +51,7 @@ const ResourceCountForm = ({ year, lastInspection }) => {
                             const invalid = !isValidCount(value)
                             const last =
                                 lastInspection.counts[resource.id] ?? null
-                            // Compare with the last inspection as soon as a valid number is typed
-                            const comparison =
-                                value !== '' && !invalid
-                                    ? compareResourceCounts(last, Number(value))
-                                    : null
-                            const largeChange =
-                                comparison?.status === COUNT_STATUS.DECREASE ||
-                                comparison?.status === COUNT_STATUS.INCREASE
-                            const lastText =
+                            const helpText =
                                 last === null
                                     ? i18n.t(
                                           'Last inspection: no number recorded'
@@ -63,25 +59,6 @@ const ResourceCountForm = ({ year, lastInspection }) => {
                                     : i18n.t('Last inspection: {{count}}', {
                                           count: last,
                                       })
-                            const helpText =
-                                last !== null && comparison
-                                    ? `${lastText} \u00b7 ${i18n.t('Change')}: ${comparison.changeText}`
-                                    : lastText
-                            let validationText
-                            if (invalid) {
-                                validationText = i18n.t(
-                                    'Enter a whole number, 0 or more'
-                                )
-                            } else if (largeChange) {
-                                validationText =
-                                    comparison.status === COUNT_STATUS.DECREASE
-                                        ? i18n.t(
-                                              'Large decrease, check the count'
-                                          )
-                                        : i18n.t(
-                                              'Large increase, check the count'
-                                          )
-                            }
                             return (
                                 <InputField
                                     key={resource.id}
@@ -93,8 +70,13 @@ const ResourceCountForm = ({ year, lastInspection }) => {
                                     placeholder="0"
                                     value={value}
                                     error={invalid}
-                                    warning={largeChange}
-                                    validationText={validationText}
+                                    validationText={
+                                        invalid
+                                            ? i18n.t(
+                                                  'Enter a whole number, 0 or more'
+                                              )
+                                            : undefined
+                                    }
                                     helpText={helpText}
                                     onChange={({ value: next }) =>
                                         setValues((prev) => ({
@@ -110,8 +92,11 @@ const ResourceCountForm = ({ year, lastInspection }) => {
             ))}
 
             <div className={classes.actions}>
-                {/* Saving is added in the next phase */}
-                <Button primary disabled>
+                <Button large icon={<IconArrowLeft16 />} onClick={onBack}>
+                    {i18n.t('Back to inspection form')}
+                </Button>
+                {/* Invalid numbers cannot be sent */}
+                <Button primary large type="submit" disabled={hasInvalid}>
                     {i18n.t('Save resource count')}
                 </Button>
                 <span className={classes.year}>
@@ -127,6 +112,8 @@ ResourceCountForm.propTypes = {
         date: PropTypes.string.isRequired,
         counts: PropTypes.objectOf(PropTypes.number).isRequired,
     }).isRequired,
+    onBack: PropTypes.func.isRequired,
+    onSubmit: PropTypes.func.isRequired,
     year: PropTypes.number.isRequired,
 }
 
