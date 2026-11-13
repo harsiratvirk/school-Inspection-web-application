@@ -18,7 +18,7 @@
     gap: var(--spacers-dp16, 16px);
 }
 
-/* Style the public label; keep the Radio's native focus and selection indicators. */
+/* Style the radio buttons */
 .option.option {
     box-sizing: border-box;
     min-height: 72px;

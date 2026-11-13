@@ -7,8 +7,6 @@ import SchoolCard from './SchoolCard.jsx'
 
 const SchoolResults = ({
     inspectionState,
-    readyOnly = false,
-    selectedDistrictName,
     total,
     paginatedSchools,
     currentPage,
@@ -19,11 +17,6 @@ const SchoolResults = ({
 }) => (
     // Main container for the school results section.
     <div className="schools-page-school-section">
-        <p className="schools-page-school-count" role="status">
-            {selectedDistrictName ? `${selectedDistrictName} · ` : ''}
-            {total} {i18n.t('schools')}
-        </p>
-
         {total > 0 ? (
             <>
                 {inspectionState === 'error' ? (
@@ -33,7 +26,7 @@ const SchoolResults = ({
                         title={i18n.t('Inspection history unavailable')}
                     >
                         {i18n.t(
-                            'Schools are sorted alphabetically. Refresh the page to try again.'
+                            'Could not load inspection history. Refresh to try again'
                         )}
                     </NoticeBox>
                 ) : inspectionState !== 'ready' ? (
@@ -55,7 +48,7 @@ const SchoolResults = ({
                     ))}
                 </ul>
 
-                {/* Pagination controls for navigating through the list of schools. */}
+                {/* Show pagination when more than 10 schools match the search. */}
                 {pageCount > 1 && (
                     <Pagination
                         className="schools-page-pagination"
@@ -71,11 +64,9 @@ const SchoolResults = ({
         ) : (
             // If no schools match the search criteria, inform the user that no matching schools were found.
             <div className="schools-page-empty" role="status">
-                {readyOnly
-                    ? i18n.t(
-                          'No inspection-ready schools match your search or district selection.'
-                      )
-                    : i18n.t('No matching schools found.')}
+                {i18n.t(
+                    'No schools available for inspection match your search.'
+                )}
             </div>
         )}
     </div>

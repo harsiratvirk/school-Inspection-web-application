@@ -1,3 +1,4 @@
+// Utility function to generate inspection text for a school, based on its inspection state and date.
 import i18n from '@dhis2/d2-i18n'
 
 // Share inspection messages and visit-date formatting between the list and setup.

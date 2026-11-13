@@ -52,7 +52,7 @@ test('sorts overdue schools oldest first and resolves equal dates alphabetically
 })
 
 test('sorts recent and no-history groups alphabetically, independent of recent inspection date', () => {
-    // Keep the two groups separate, but sort each by name. Schools with recent 
+    // Keep the two groups separate, but sort each by name. Schools with recent
     // inspections and schools with no history are sorted alphabetically within each group.
     const schools = [
         school('noneZ', 'Zeta'),
@@ -69,7 +69,7 @@ test('sorts recent and no-history groups alphabetically, independent of recent i
 })
 
 test('uses the latest completed inspection for each school and ignores active/deleted events', () => {
-    // Only completed, non-deleted inspections count. 
+    // Only completed, non-deleted inspections count.
     // The most recent valid inspection is used.
     const schools = [school('school')]
     const sorted = prepareSchoolsWithHistory(
