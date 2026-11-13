@@ -94,13 +94,10 @@ const useResourceCensus = (schoolId) => {
                 }))
             )
             .sort((a, b) => a.displayName.localeCompare(b.displayName))
-    }, [schools.data])   
+    }, [schools.data])
 
     return {
-        schools: [
-            ...getDemoSchools(),
-            ...apiSchools
-        ],
+        schools: [...getDemoSchools(), ...apiSchools],
         schoolsLoading: schools.loading,
         schoolsError: schools.error,
         censusByUid,

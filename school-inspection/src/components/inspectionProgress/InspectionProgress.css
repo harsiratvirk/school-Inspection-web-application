@@ -11,13 +11,13 @@
 .inspection-progress__step {
     display: flex;
     align-items: center;
-    gap: var(--spacers-dp8, 8px);
-    padding: var(--spacers-dp6, 6px) var(--spacers-dp12, 12px)
-        var(--spacers-dp6, 6px) var(--spacers-dp6, 6px);
+    gap: var(--spacers-dp4, 4px);
+    padding: var(--spacers-dp4, 4px) var(--spacers-dp8, 8px)
+        var(--spacers-dp4, 4px) var(--spacers-dp4, 4px);
     border-radius: 999px;
     background-color: var(--colors-grey300, #e8edf2);
     color: var(--colors-grey700, #4a5768);
-    font-size: 0.875rem;
+    font-size: 13px;
     line-height: 1.25;
     min-width: 0;
     max-width: 100%;
@@ -28,19 +28,19 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background-color: var(--colors-white, #ffffff);
     color: var(--colors-grey800, #404b5a);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .inspection-progress__step[aria-current='step'] {
     background-color: var(--colors-blue700, #1565c0);
     color: var(--colors-white, #ffffff);
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .inspection-progress__step[aria-current='step'] .inspection-progress__number {

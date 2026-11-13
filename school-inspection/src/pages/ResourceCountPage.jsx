@@ -122,8 +122,7 @@ StatusLabel.propTypes = {
 const NumberWithYear = ({ record }) =>
     record ? (
         <>
-            {record.value}{' '}
-            <span className={classes.year}>({record.year})</span>
+            {record.value} <span className={classes.year}>({record.year})</span>
         </>
     ) : (
         '\u2013'

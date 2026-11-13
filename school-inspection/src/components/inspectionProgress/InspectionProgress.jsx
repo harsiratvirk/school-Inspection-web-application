@@ -4,9 +4,9 @@ import './InspectionProgress.css'
 
 const InspectionProgress = ({ currentStep = 1 }) => {
     const steps = [
-        i18n.t('School & type'),
+        i18n.t('School'),
+        i18n.t('Inspection type'),
         i18n.t('Inspection form'),
-        i18n.t('Resource Count'),
         i18n.t('Review'),
         i18n.t('Report'),
     ]

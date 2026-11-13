@@ -2,7 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { Button, Card, InputField, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
-import InspectionProgress from '../components/InspectionProgress.jsx'
+import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionTypeSelector from '../components/inspectionSetup/InspectionTypeSelector.jsx'
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
 import classes from './StartInspectionPage.module.css'
@@ -25,14 +25,17 @@ const StartInspectionPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <InspectionProgress currentStep={1} />
+                <h1 className={classes.title}>
+                    {i18n.t('Choose Inspection Type')}
+                </h1>
+                <InspectionProgress currentStep={2} />
             </header>
             <Card className={classes.card}>
                 {school ? (
                     <>
-                        <h1 className={classes.schoolName}>
+                        <h2 className={classes.schoolName}>
                             {school.displayName}
-                        </h1>
+                        </h2>
                         <p className={classes.schoolDetails}>
                             {school.districtName && (
                                 <>

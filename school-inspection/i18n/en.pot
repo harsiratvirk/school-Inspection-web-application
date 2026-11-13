@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-13T12:46:49.824Z\n"
-"PO-Revision-Date: 2026-11-13T12:46:49.824Z\n"
+"POT-Creation-Date: 2026-11-13T13:48:45.425Z\n"
+"PO-Revision-Date: 2026-11-13T13:48:45.425Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -20,14 +20,25 @@ msgstr "Resource count"
 msgid "Drafts"
 msgstr "Drafts"
 
-msgid "School & type"
-msgstr "School & type"
+msgid "What is the condition?"
+msgstr "What is the condition?"
+
+msgid "Fix {{count}} answers before you send"
+msgid_plural "Fix {{count}} answers before you send"
+msgstr[0] "Fix {{count}} answers before you send"
+msgstr[1] "Fix {{count}} answers before you send"
+
+msgid "Last visit"
+msgstr "Last visit"
+
+msgid "School"
+msgstr "School"
+
+msgid "Inspection type"
+msgstr "Inspection type"
 
 msgid "Inspection form"
 msgstr "Inspection form"
-
-msgid "Resource Count"
-msgstr "Resource Count"
 
 msgid "Review"
 msgstr "Review"
@@ -40,17 +51,6 @@ msgstr "Inspection progress"
 
 msgid "Current step"
 msgstr "Current step"
-
-msgid "What is the condition?"
-msgstr "What is the condition?"
-
-msgid "Fix {{count}} answers before you send"
-msgid_plural "Fix {{count}} answers before you send"
-msgstr[0] "Fix {{count}} answers before you send"
-msgstr[1] "Fix {{count}} answers before you send"
-
-msgid "Last visit"
-msgstr "Last visit"
 
 msgid "Demo scenarios"
 msgstr "Demo scenarios"
@@ -195,11 +195,17 @@ msgstr "Check the recommendations from the last inspection with the head teacher
 msgid "DHIS2 did not save the inspection"
 msgstr "DHIS2 did not save the inspection"
 
+msgid "Routine Inspection Form"
+msgstr "Routine Inspection Form"
+
 msgid "Answer all questions. If something is missing, it is shown in red."
 msgstr "Answer all questions. If something is missing, it is shown in red."
 
 msgid "Could not send the inspection"
 msgstr "Could not send the inspection"
+
+msgid "Back to inspection type"
+msgstr "Back to inspection type"
 
 msgid "Send inspection"
 msgstr "Send inspection"
@@ -243,9 +249,6 @@ msgstr "All districts"
 
 msgid "Choose a district to only show schools within it"
 msgstr "Choose a district to only show schools within it"
-
-msgid "School"
-msgstr "School"
 
 msgid "No schools found"
 msgstr "No schools found"
@@ -361,6 +364,9 @@ msgid ""
 msgstr ""
 "No schools in your assigned area are currently configured for school "
 "inspections."
+
+msgid "Choose Inspection Type"
+msgstr "Choose Inspection Type"
 
 msgid "Demo"
 msgstr "Demo"
