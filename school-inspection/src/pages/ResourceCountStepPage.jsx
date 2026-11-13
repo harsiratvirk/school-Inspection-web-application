@@ -1,7 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, ButtonStrip, CssVariables, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
-import { useLocation, useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
 import ResourceCountComparison from '@/components/resourceCount/ResourceCountComparison'
@@ -12,19 +12,25 @@ import {
     PREVIEW_SCHOOL_NAME,
 } from '@/utils/resourceCountPreview'
 
-// Step 3 of the inspection flow (phase 1: static UI preview, no DHIS2 calls).
-// Preview at #/inspection/resource-count. Add ?scenario=filled to show scenario B.
+// Step 4 of the inspection flow, shown after the inspection is sent
+// (phase 1: static UI preview, no DHIS2 calls).
+// Add ?scenario=filled to show scenario B.
 const ResourceCountStepPage = () => {
+    const navigate = useNavigate()
+    const { state } = useLocation()
     const [searchParams, setSearchParams] = useSearchParams()
-    const schoolName =
-        useLocation().state?.school?.displayName ?? PREVIEW_SCHOOL_NAME
+    // Only use the passed school when it matches the ID in this page's URL.
+    const school =
+        state?.school?.id === searchParams.get('schoolId') ? state.school : null
+    const schoolName = school?.displayName ?? PREVIEW_SCHOOL_NAME
     const year = new Date().getFullYear()
     const alreadyFilled = searchParams.get('scenario') === 'filled'
 
     const showScenario = (scenario) => {
         const next = new URLSearchParams(searchParams)
         next.set('scenario', scenario)
-        setSearchParams(next, { replace: true })
+        // Keep the school in the router state when only the query changes
+        setSearchParams(next, { replace: true, state })
     }
 
     return (
@@ -32,7 +38,7 @@ const ResourceCountStepPage = () => {
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
-                <InspectionProgress currentStep={3} />
+                <InspectionProgress currentStep={4} />
                 <h1 className={classes.heading}>{i18n.t('Resource count')}</h1>
                 <div className={classes.meta}>
                     <Tag>{schoolName}</Tag>
@@ -100,6 +106,16 @@ const ResourceCountStepPage = () => {
                     lastInspection={PREVIEW_LAST_INSPECTION}
                 />
             )}
+
+            <div className={classes.actions}>
+                <Button
+                    primary
+                    large
+                    onClick={() => navigate('/inspection/submitted', { state })}
+                >
+                    {i18n.t('Continue')}
+                </Button>
+            </div>
         </div>
     )
 }

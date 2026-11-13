@@ -1,7 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 import React from 'react'
 
-// Step 4: review all answers before submitting (placeholder, issue #2)
+// Step 5: review all answers before submitting (placeholder, issue #2)
 const ReviewPage = () => (
     <div>
         <h2>{i18n.t('Review inspection')}</h2>

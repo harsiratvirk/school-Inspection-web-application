@@ -42,7 +42,7 @@ const AppWrapper = () => {
                             "New inspection" card and the side menu (issue #4) */}
                         <Route path="/schools" element={<SchoolsPage />} />
 
-                        {/* Inspection flow lives under /inspection/... (steps 1-5) */}
+                        {/* Inspection flow lives under /inspection/... (steps 1-6) */}
                         <Route
                             path="/inspection/start"
                             element={<StartInspectionPage />}
