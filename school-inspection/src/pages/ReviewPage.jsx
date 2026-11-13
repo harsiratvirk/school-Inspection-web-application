@@ -5,9 +5,7 @@ import React from 'react'
 const ReviewPage = () => (
     <div>
         <h2>{i18n.t('Review inspection')}</h2>
-        <p>
-            {i18n.t('Check all answers and large changes before you submit.')}
-        </p>
+        <p>{i18n.t('Check all answers and large changes before you submit.')}</p>
     </div>
 )
 
