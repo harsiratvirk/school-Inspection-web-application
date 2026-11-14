@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-13T15:54:55.682Z\n"
-"PO-Revision-Date: 2026-11-13T15:54:55.683Z\n"
+"POT-Creation-Date: 2026-11-14T20:14:33.085Z\n"
+"PO-Revision-Date: 2026-11-14T20:14:33.086Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -165,8 +165,8 @@ msgstr "Enter a whole number, 0 or more"
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
 
-msgid "Send resource count"
-msgstr "Send resource count"
+msgid "Save resource count"
+msgstr "Save resource count"
 
 msgid "Saving is not connected yet (preview only)."
 msgstr "Saving is not connected yet (preview only)."
@@ -449,11 +449,3 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
