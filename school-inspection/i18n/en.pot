@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-13T15:54:55.682Z\n"
-"PO-Revision-Date: 2026-11-13T15:54:55.683Z\n"
+"POT-Creation-Date: 2026-11-14T10:47:16.573Z\n"
+"PO-Revision-Date: 2026-11-14T10:47:16.574Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -165,8 +165,8 @@ msgstr "Enter a whole number, 0 or more"
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
 
-msgid "Send resource count"
-msgstr "Send resource count"
+msgid "Save resource count"
+msgstr "Save resource count"
 
 msgid "Saving is not connected yet (preview only)."
 msgstr "Saving is not connected yet (preview only)."
@@ -216,8 +216,77 @@ msgstr "Head teacher report"
 msgid "Findings and action points for the head teacher to approve."
 msgstr "Findings and action points for the head teacher to approve."
 
-msgid "Compare counted resources with the last count and the census."
-msgstr "Compare counted resources with the last count and the census."
+msgid "No change"
+msgstr "No change"
+
+msgid "No data"
+msgstr "No data"
+
+msgid "No earlier numbers for this school"
+msgstr "No earlier numbers for this school"
+
+msgid "Nothing to compare yet"
+msgstr "Nothing to compare yet"
+
+msgid ""
+"See how the resources at a school have changed since the last time they "
+"were recorded."
+msgstr ""
+"See how the resources at a school have changed since the last time they "
+"were recorded."
+
+msgid "Could not load the schools"
+msgstr "Could not load the schools"
+
+msgid "Check your connection and reload the page."
+msgstr "Check your connection and reload the page."
+
+msgid "District"
+msgstr "District"
+
+msgid "All districts"
+msgstr "All districts"
+
+msgid "Choose a district to only show schools within it"
+msgstr "Choose a district to only show schools within it"
+
+msgid "No schools found"
+msgstr "No schools found"
+
+msgid "Search for or choose a school"
+msgstr "Search for or choose a school"
+
+msgid "Showing schools in the selected district"
+msgstr "Showing schools in the selected district"
+
+msgid "Showing schools in all districts"
+msgstr "Showing schools in all districts"
+
+msgid "Loading resource numbers"
+msgstr "Loading resource numbers"
+
+msgid "Could not load the resource numbers"
+msgstr "Could not load the resource numbers"
+
+msgid "Check your connection and try again."
+msgstr "Check your connection and try again."
+
+msgid "Example data"
+msgstr "Example data"
+
+msgid ""
+"These numbers are made up to show how the page works. They are not stored "
+"in DHIS2."
+msgstr ""
+"These numbers are made up to show how the page works. They are not stored "
+"in DHIS2."
+
+msgid ""
+"Numbers from the yearly school census. A decrease of {{decrease}}% or an "
+"increase of {{increase}}% or more is marked as large."
+msgstr ""
+"Numbers from the yearly school census. A decrease of {{decrease}}% or an "
+"increase of {{increase}}% or more is marked as large."
 
 msgid "Year {{year}}"
 msgstr "Year {{year}}"
@@ -328,9 +397,6 @@ msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
-
-msgid "No change"
-msgstr "No change"
 
 msgid "Not recorded"
 msgstr "Not recorded"
