@@ -5,8 +5,69 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-14T10:47:16.573Z\n"
-"PO-Revision-Date: 2026-11-14T10:47:16.574Z\n"
+"POT-Creation-Date: 2026-11-15T14:41:52.261Z\n"
+"PO-Revision-Date: 2026-11-15T14:41:52.262Z\n"
+
+msgid "Overall condition score (0-100)"
+msgstr "Overall condition score (0-100)"
+
+msgid "Items rated Good or better"
+msgstr "Items rated Good or better"
+
+msgid "Facilities available"
+msgstr "Facilities available"
+
+msgid "Clean and secure classrooms"
+msgstr "Clean and secure classrooms"
+
+msgid "Learners per classroom (census {{year}})"
+msgstr "Learners per classroom (census {{year}})"
+
+msgid "Learners per toilet (census {{year}})"
+msgstr "Learners per toilet (census {{year}})"
+
+msgid "Key findings"
+msgstr "Key findings"
+
+msgid "First inspection of this school"
+msgstr "First inspection of this school"
+
+msgid ""
+"There are no earlier visits to compare with. This visit is the starting "
+"point for the next one."
+msgstr ""
+"There are no earlier visits to compare with. This visit is the starting "
+"point for the next one."
+
+msgid "No change since the last visit ({{value}})."
+msgstr "No change since the last visit ({{value}})."
+
+msgid "Changed from {{previous}} to {{latest}} since the last visit."
+msgstr "Changed from {{previous}} to {{latest}} since the last visit."
+
+msgid "{{school}} is number {{rank}} of {{total}} schools in the cluster."
+msgstr "{{school}} is number {{rank}} of {{total}} schools in the cluster."
+
+msgid "The school meets the standard."
+msgstr "The school meets the standard."
+
+msgid "The school does not meet the standard."
+msgstr "The school does not meet the standard."
+
+msgid "Summary"
+msgstr "Summary"
+
+msgid "Progress over time"
+msgstr "Progress over time"
+
+msgid "Compare with cluster"
+msgstr "Compare with cluster"
+
+msgid "Results of this visit ({{date}})"
+msgstr "Results of this visit ({{date}})"
+
+msgid "Show"
+msgstr "Show"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -323,8 +384,14 @@ msgstr "Continue"
 msgid "Review inspection"
 msgstr "Review inspection"
 
+msgid "1. Check the registered data"
+msgstr "1. Check the registered data"
+
 msgid "Check all answers and large changes before you submit."
 msgstr "Check all answers and large changes before you submit."
+
+msgid "2. Discuss the results with the head teacher"
+msgstr "2. Discuss the results with the head teacher"
 
 msgid "Go to dashboard"
 msgstr "Go to dashboard"
@@ -398,8 +465,65 @@ msgstr "Inspection submitted"
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
 
+msgid "Condition of facilities"
+msgstr "Condition of facilities"
+
+msgid "Condition"
+msgstr "Condition"
+
 msgid "Not recorded"
 msgstr "Not recorded"
+
+msgid "Higher is better"
+msgstr "Higher is better"
+
+msgid "Lower is better"
+msgstr "Lower is better"
+
+msgid "This visit"
+msgstr "This visit"
+
+msgid "Best school first."
+msgstr "Best school first."
+
+msgid "Dashed line"
+msgstr "Dashed line"
+
+msgid "{{school}} (this school)"
+msgstr "{{school}} (this school)"
+
+msgid "Toilets"
+msgstr "Toilets"
+
+msgid "Missing"
+msgstr "Missing"
+
+msgid "Learners per classroom"
+msgstr "Learners per classroom"
+
+msgid "Learners per toilet"
+msgstr "Learners per toilet"
+
+msgid "Good"
+msgstr "Good"
+
+msgid "Needs improvement"
+msgstr "Needs improvement"
+
+msgid "Not good"
+msgstr "Not good"
+
+msgid "Everything is rated Good or better"
+msgstr "Everything is rated Good or better"
+
+msgid "{{clean}} of {{classrooms}} classrooms are clean and secure"
+msgstr "{{clean}} of {{classrooms}} classrooms are clean and secure"
+
+msgid "The school has an anti-bullying policy"
+msgstr "The school has an anti-bullying policy"
+
+msgid "The school has no anti-bullying policy"
+msgstr "The school has no anti-bullying policy"
 
 msgid "Yes"
 msgstr "Yes"
@@ -515,11 +639,3 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
