@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-14T10:47:16.573Z\n"
-"PO-Revision-Date: 2026-11-14T10:47:16.574Z\n"
+"POT-Creation-Date: 2026-11-15T09:21:10.870Z\n"
+"PO-Revision-Date: 2026-11-15T09:21:10.871Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -51,6 +51,153 @@ msgstr "Inspection progress"
 
 msgid "Current step"
 msgstr "Current step"
+
+msgid "Changed"
+msgstr "Changed"
+
+msgid "Increased by {{amount}}"
+msgstr "Increased by {{amount}}"
+
+msgid "Decreased by {{amount}}"
+msgstr "Decreased by {{amount}}"
+
+msgid "Classrooms"
+msgstr "Classrooms"
+
+msgid "Number of classrooms"
+msgstr "Number of classrooms"
+
+msgid "Clean and secure classrooms"
+msgstr "Clean and secure classrooms"
+
+msgid "Water and sanitation"
+msgstr "Water and sanitation"
+
+msgid "Number of toilets"
+msgstr "Number of toilets"
+
+msgid "Toilet condition"
+msgstr "Toilet condition"
+
+msgid "Needs improvement"
+msgstr "Needs improvement"
+
+msgid "Not good"
+msgstr "Not good"
+
+msgid "Clean water"
+msgstr "Clean water"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "Clean water condition"
+msgstr "Clean water condition"
+
+msgid "Good"
+msgstr "Good"
+
+msgid "Handwashing facilities"
+msgstr "Handwashing facilities"
+
+msgid "Handwashing condition"
+msgstr "Handwashing condition"
+
+msgid "Facilities"
+msgstr "Facilities"
+
+msgid "Electricity"
+msgstr "Electricity"
+
+msgid "Electricity condition"
+msgstr "Electricity condition"
+
+msgid "Computer lab"
+msgstr "Computer lab"
+
+msgid "No"
+msgstr "No"
+
+msgid "Computer lab condition"
+msgstr "Computer lab condition"
+
+msgid "Library"
+msgstr "Library"
+
+msgid "Library condition"
+msgstr "Library condition"
+
+msgid "Playground"
+msgstr "Playground"
+
+msgid "Playground condition"
+msgstr "Playground condition"
+
+msgid "School policies"
+msgstr "School policies"
+
+msgid "Anti-bullying policy"
+msgstr "Anti-bullying policy"
+
+msgid "Example · 1 answer to double-check"
+msgstr "Example · 1 answer to double-check"
+
+msgid ""
+"Number of toilets changed from 10 to 2 since the previous inspection. Check "
+"that the number is correct."
+msgstr ""
+"Number of toilets changed from 10 to 2 since the previous inspection. Check "
+"that the number is correct."
+
+msgid ""
+"A large change can be correct. Review the highlighted answer and correct it "
+"if needed."
+msgstr ""
+"A large change can be correct. Review the highlighted answer and correct it "
+"if needed."
+
+msgid "I have checked this value and confirm it is correct."
+msgstr "I have checked this value and confirm it is correct."
+
+msgid "Edit section"
+msgstr "Edit section"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "This visit"
+msgstr "This visit"
+
+msgid "Previous inspection"
+msgstr "Previous inspection"
+
+msgid "To double-check"
+msgstr "To double-check"
+
+msgid "Not recorded"
+msgstr "Not recorded"
+
+msgid "Review resource counts"
+msgstr "Review resource counts"
+
+msgid ""
+"Example annual counts from the resource count step. These are separate from "
+"inspection answers."
+msgstr ""
+"Example annual counts from the resource count step. These are separate from "
+"inspection answers."
+
+msgid "Edit resource count"
+msgstr "Edit resource count"
+
+msgid "Resource"
+msgstr "Resource"
+
+msgid "Current year"
+msgstr "Current year"
+
+msgid "Previous year"
+msgstr "Previous year"
 
 msgid "Demo scenarios"
 msgstr "Demo scenarios"
@@ -133,9 +280,6 @@ msgid ""
 msgstr ""
 "A decrease of {{decrease}}% or an increase of {{increase}}% or more is "
 "marked as large."
-
-msgid "Resource"
-msgstr "Resource"
 
 msgid "Previous"
 msgstr "Previous"
@@ -323,8 +467,26 @@ msgstr "Continue"
 msgid "Review inspection"
 msgstr "Review inspection"
 
-msgid "Check all answers and large changes before you submit."
-msgstr "Check all answers and large changes before you submit."
+msgid "Atta Awun Islamic LBS"
+msgstr "Atta Awun Islamic LBS"
+
+msgid "Banjul"
+msgstr "Banjul"
+
+msgid "Routine Inspection"
+msgstr "Routine Inspection"
+
+msgid "Review inspection answers"
+msgstr "Review inspection answers"
+
+msgid "I have reviewed the inspection answers and resource counts."
+msgstr "I have reviewed the inspection answers and resource counts."
+
+msgid "Back to resource count"
+msgstr "Back to resource count"
+
+msgid "Continue to report"
+msgstr "Continue to report"
 
 msgid "Go to dashboard"
 msgstr "Go to dashboard"
@@ -397,15 +559,6 @@ msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
-
-msgid "Not recorded"
-msgstr "Not recorded"
-
-msgid "Yes"
-msgstr "Yes"
-
-msgid "No"
-msgstr "No"
 
 msgid "Demo school — older inspection"
 msgstr "Demo school — older inspection"
@@ -483,14 +636,8 @@ msgstr "White boards"
 msgid "Buildings and rooms"
 msgstr "Buildings and rooms"
 
-msgid "Classrooms"
-msgstr "Classrooms"
-
 msgid "Toilet stances"
 msgstr "Toilet stances"
-
-msgid "Computer lab"
-msgstr "Computer lab"
 
 msgid "Books and materials"
 msgstr "Books and materials"
