@@ -41,6 +41,20 @@ const ReviewPage = () => {
           }
         : DEMO_SCHOOL
 
+    // This visit: the answers from the inspection form (step 3), sent along
+    // by the router. They are missing if the page is opened directly or
+    // reloaded, then the example visit is shown instead.
+    const answers = state?.values
+    const visits = answers
+        ? [
+              ...DEMO_VISITS.slice(0, -1),
+              {
+                  date: new Date().toISOString().slice(0, 10),
+                  values: answers,
+              },
+          ]
+        : DEMO_VISITS
+
     return (
         <div className={classes.page}>
             <CssVariables colors spacers theme />
@@ -69,12 +83,18 @@ const ReviewPage = () => {
                     <h2 className={classes.sectionHeading}>
                         {i18n.t('2. Discuss the results with the head teacher')}
                     </h2>
-                    {/* Remove when the page reads from DHIS2 */}
-                    <Tag neutral>{i18n.t('Example data')}</Tag>
+                    {/* Remove when the page reads everything from DHIS2 */}
+                    <Tag neutral>
+                        {answers
+                            ? i18n.t(
+                                  'Earlier visits and learner numbers are example data'
+                              )
+                            : i18n.t('Example data')}
+                    </Tag>
                 </div>
                 <InspectionAnalytics
                     school={school}
-                    visits={DEMO_VISITS}
+                    visits={visits}
                     clusterSchools={DEMO_CLUSTER}
                 />
             </section>
