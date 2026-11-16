@@ -1,10 +1,13 @@
 // resourceCountConfig imports through the '@/' alias, which jest does not resolve
-jest.mock('./resourceCountConfig', () => ({
+jest.mock('../../utils/resourceCountConfig', () => ({
     LARGE_DECREASE_PERCENT: 20,
     LARGE_INCREASE_PERCENT: 50,
 }))
 
-import { COUNT_STATUS, compareResourceCounts } from './compareResourceCounts'
+import {
+    COUNT_STATUS,
+    compareResourceCounts,
+} from '../../utils/compareResourceCounts'
 
 describe('compareResourceCounts', () => {
     it('reports no previous number as nothing to compare', () => {

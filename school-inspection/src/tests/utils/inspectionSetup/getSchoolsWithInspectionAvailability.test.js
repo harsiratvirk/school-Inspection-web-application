@@ -2,7 +2,7 @@
 // which determines which schools are available for inspection based on program assignments.
 // Uses Jest, in line with d2-app-scripts test.
 
-import { getSchoolsWithInspectionAvailability } from './getSchoolsWithInspectionAvailability.js'
+import { getSchoolsWithInspectionAvailability } from '../../../utils/inspectionSetup/getSchoolsWithInspectionAvailability.js'
 
 // Sample districts with schools for testing purposes.
 const districts = [

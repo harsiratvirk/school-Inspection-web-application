@@ -1,7 +1,7 @@
 // Tests for shared inspection messages and date formatting
 // Uses Jest, in line with d2-app-scripts test.
 
-import { getInspectionText } from './getInspectionText.js'
+import { getInspectionText } from '../../../utils/inspectionSetup/getInspectionText.js'
 
 jest.mock('@dhis2/d2-i18n', () => ({
     language: 'en-GB',

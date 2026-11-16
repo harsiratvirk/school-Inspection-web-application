@@ -1,7 +1,7 @@
 // Test cases for sortSchools.js, which sorts schools by inspection history and name.
 // Uses Jest in line with d2-app-scripts test.
 
-import { prepareSchoolsWithHistory } from './sortSchools.js'
+import { prepareSchoolsWithHistory } from '../../../utils/inspectionSetup/sortSchools.js'
 
 // Fix the reference date so priorities stay predictable whenever tests run.
 // With 6 November 2026 as today, the six-month cutoff is 6 May.

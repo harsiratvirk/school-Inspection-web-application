@@ -1,4 +1,4 @@
-import { getAnswerChange } from './getAnswerChange.js'
+import { getAnswerChange } from '../../../utils/inspectionReview/getAnswerChange.js'
 
 // Direction describes the count, not whether the school has improved.
 test.each([
