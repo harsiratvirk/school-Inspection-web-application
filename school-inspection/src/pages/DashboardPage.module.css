@@ -7,9 +7,6 @@
 
 .heading {
     margin: 0 0 var(--spacers-dp24);
-    font-size: 28px;
-    font-weight: 500;
-    color: var(--colors-grey900);
 }
 
 .grid {

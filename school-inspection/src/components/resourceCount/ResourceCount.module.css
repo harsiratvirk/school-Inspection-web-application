@@ -3,23 +3,20 @@
     flex-direction: column;
     gap: var(--spacers-dp24);
     padding: var(--spacers-dp32);
-    background: var(--colors-grey200);
 }
 
 .header {
     display: flex;
     flex-direction: column;
-    gap: var(--spacers-dp8);
+    gap: 0;
 }
 
 .heading {
     margin: 0;
-    color: var(--colors-grey900);
-    font-size: 28px;
-    font-weight: 500;
 }
 
 .meta {
+    margin-top: var(--spacers-dp8, 8px);
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacers-dp8);
@@ -84,6 +81,8 @@
 
 .actions {
     display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacers-dp12);

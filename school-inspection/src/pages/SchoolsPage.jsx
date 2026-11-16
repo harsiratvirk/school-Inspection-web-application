@@ -20,6 +20,7 @@ import InspectionProgress from '../components/inspectionProgress/InspectionProgr
 import DemoSchoolSection from '../components/inspectionSetup/DemoSchoolSection.jsx'
 import SchoolFilters from '../components/inspectionSetup/SchoolFilters.jsx'
 import SchoolResults from '../components/inspectionSetup/SchoolResults.jsx'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useSchoolInspections } from '../hooks/useSchoolInspections.js'
 import {
     createDemoSchool,
@@ -145,8 +146,8 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                         {i18n.t('Go to dashboard')}
                     </Button>
                 </div>
-                <h1>{i18n.t('Start inspection')}</h1>
                 <InspectionProgress currentStep={1} />
+                <PageTitle>{i18n.t('Start inspection')}</PageTitle>
             </header>
 
             <Card className="schools-page-selection-panel">

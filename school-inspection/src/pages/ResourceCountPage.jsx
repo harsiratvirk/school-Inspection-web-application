@@ -18,6 +18,7 @@ import {
 import PropTypes from 'prop-types'
 import React, { useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Resource list and thresholds for large changes (issue #13)
 import {
     getResourceGroups,
@@ -228,7 +229,9 @@ const ResourceCountPage = () => {
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
-                <h1 className={classes.heading}>{i18n.t('Resource count')}</h1>
+                <PageTitle className={classes.heading}>
+                    {i18n.t('Resource count')}
+                </PageTitle>
                 <p className={classes.subtitle}>
                     {i18n.t(
                         'See how the resources at a school have changed since the last time they were recorded.'
