@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-16T18:21:41.852Z\n"
-"PO-Revision-Date: 2026-11-16T18:21:41.853Z\n"
+"POT-Creation-Date: 2026-11-16T18:31:42.484Z\n"
+"PO-Revision-Date: 2026-11-16T18:31:42.486Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -30,6 +30,22 @@ msgstr[1] "Fix {{count}} answers before you send"
 
 msgid "Last visit"
 msgstr "Last visit"
+
+msgid ""
+"DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
+"trying again."
+msgstr ""
+"DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
+"trying again."
+
+msgid "Could not send the inspection"
+msgstr "Could not send the inspection"
+
+msgid "Inspection submitted"
+msgstr "Inspection submitted"
+
+msgid "Send inspection"
+msgstr "Send inspection"
 
 msgid "School"
 msgstr "School"
@@ -595,9 +611,6 @@ msgstr "Start follow-up inspection"
 
 msgid "Start routine inspection"
 msgstr "Start routine inspection"
-
-msgid "Inspection submitted"
-msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
