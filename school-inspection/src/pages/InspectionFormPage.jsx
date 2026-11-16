@@ -2,6 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import classes from './InspectionFormPage.module.css'
 import { SECTIONS } from '@/api/fields'
@@ -96,10 +97,10 @@ const InspectionFormPage = () => {
         return (
             <main className={classes.page}>
                 <header className={classes.header}>
-                    <h1 className={classes.title}>
-                        {i18n.t('Saved inspection')}
-                    </h1>
                     <InspectionProgress currentStep={3} />
+                    <PageTitle className={classes.title}>
+                        {i18n.t('Saved inspection')}
+                    </PageTitle>
                 </header>
                 <NoticeBox
                     title={i18n.t('This inspection has already been saved')}
@@ -126,53 +127,54 @@ const InspectionFormPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <h1 className={classes.title}>
-                    {i18n.t('Routine Inspection Form')}
-                </h1>
                 <InspectionProgress currentStep={3} />
+                <PageTitle className={classes.title}>
+                    {i18n.t('Routine inspection form')}
+                </PageTitle>
                 <p className={classes.description}>
                     {i18n.t(
                         'Answer all questions. If something is missing, it is shown in red.'
                     )}
                 </p>
             </header>
-            {SECTIONS.map((section) => (
-                <FormSection key={section.id} title={section.title}>
-                    {section.fields.map((field) => (
-                        <FieldRow
-                            key={field.id}
-                            field={field}
-                            values={values}
-                            errors={errors}
-                            onChange={onChange}
-                            previousValues={null}
-                        />
-                    ))}
-                </FormSection>
-            ))}
-            {showErrors && <ErrorSummary problems={problems} />}
-            {navigationError && (
-                <NoticeBox error title={i18n.t('Could not continue')}>
-                    {navigationError}
-                </NoticeBox>
-            )}
+            <div className={classes.formContent}>
+                {SECTIONS.map((section) => (
+                    <FormSection key={section.id} title={section.title}>
+                        {section.fields.map((field) => (
+                            <FieldRow
+                                key={field.id}
+                                field={field}
+                                values={values}
+                                errors={errors}
+                                onChange={onChange}
+                                previousValues={null}
+                            />
+                        ))}
+                    </FormSection>
+                ))}
+                {showErrors && <ErrorSummary problems={problems} />}
+                {navigationError && (
+                    <NoticeBox error title={i18n.t('Could not continue')}>
+                        {navigationError}
+                    </NoticeBox>
+                )}
 
-            <div className={classes.actions}>
-                <Button large icon={<IconArrowLeft16 />} onClick={onBack}>
-                    {i18n.t('Back to inspection type')}
-                </Button>
-                <Button
-                    primary
-                    large
-                    disabled={
-                        !school ||
-                        school.isDemo === true ||
-                        school.inspectionReady !== true
-                    }
-                    onClick={onContinue}
-                >
-                    {i18n.t('Continue to resource count')}
-                </Button>
+                <div className={classes.actions}>
+                    <Button icon={<IconArrowLeft16 />} onClick={onBack}>
+                        {i18n.t('Back to inspection type')}
+                    </Button>
+                    <Button
+                        primary
+                        disabled={
+                            !school ||
+                            school.isDemo === true ||
+                            school.inspectionReady !== true
+                        }
+                        onClick={onContinue}
+                    >
+                        {i18n.t('Continue to resource count')}
+                    </Button>
+                </div>
             </div>
         </main>
     )

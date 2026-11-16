@@ -4,6 +4,7 @@ import React from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import ReviewContent from '../components/inspectionReview/ReviewContent.jsx'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useInspectionReview } from '../hooks/useInspectionReview.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import classes from './ReviewPage.module.css'
@@ -18,8 +19,8 @@ const ReviewPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <h1>{i18n.t('Review inspection')}</h1>
                 <InspectionProgress currentStep={5} />
+                <PageTitle>{i18n.t('Review inspection')}</PageTitle>
             </header>
             {review.state === 'loading' && (
                 <div role="status">

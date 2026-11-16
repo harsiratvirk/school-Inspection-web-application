@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-16T17:50:34.283Z\n"
-"PO-Revision-Date: 2026-11-16T17:50:34.284Z\n"
+"POT-Creation-Date: 2026-11-16T18:31:42.484Z\n"
+"PO-Revision-Date: 2026-11-16T18:31:42.486Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -31,14 +31,33 @@ msgstr[1] "Fix {{count}} answers before you send"
 msgid "Last visit"
 msgstr "Last visit"
 
+msgid ""
+"DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
+"trying again."
+msgstr ""
+"DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
+"trying again."
+
+msgid "Could not send the inspection"
+msgstr "Could not send the inspection"
+
+msgid "Inspection submitted"
+msgstr "Inspection submitted"
+
+msgid "Send inspection"
+msgstr "Send inspection"
+
 msgid "School"
 msgstr "School"
 
-msgid "Inspection type"
-msgstr "Inspection type"
+msgid "Type"
+msgstr "Type"
 
-msgid "Inspection form"
-msgstr "Inspection form"
+msgid "Form"
+msgstr "Form"
+
+msgid "Resources"
+msgstr "Resources"
 
 msgid "Review"
 msgstr "Review"
@@ -51,6 +70,12 @@ msgstr "Inspection progress"
 
 msgid "Current step"
 msgstr "Current step"
+
+msgid "Completed step"
+msgstr "Completed step"
+
+msgid "Upcoming step"
+msgstr "Upcoming step"
 
 msgid "No matching census field"
 msgstr "No matching census field"
@@ -340,9 +365,6 @@ msgstr "Back to inspection form"
 msgid "Continue to review"
 msgstr "Continue to review"
 
-msgid "Nothing is saved to DHIS2 while testing this flow."
-msgstr "Nothing is saved to DHIS2 while testing this flow."
-
 msgid "Analytics"
 msgstr "Analytics"
 
@@ -383,8 +405,8 @@ msgstr ""
 msgid "Review saved inspection"
 msgstr "Review saved inspection"
 
-msgid "Routine Inspection Form"
-msgstr "Routine Inspection Form"
+msgid "Routine inspection form"
+msgstr "Routine inspection form"
 
 msgid "Answer all questions. If something is missing, it is shown in red."
 msgstr "Answer all questions. If something is missing, it is shown in red."
@@ -566,8 +588,8 @@ msgstr ""
 "No schools in your assigned area are currently configured for school "
 "inspections."
 
-msgid "Choose Inspection Type"
-msgstr "Choose Inspection Type"
+msgid "Choose inspection type"
+msgstr "Choose inspection type"
 
 msgid "Demo"
 msgstr "Demo"
@@ -581,17 +603,14 @@ msgstr "Date of visit"
 msgid "Select a school before starting an inspection."
 msgstr "Select a school before starting an inspection."
 
-msgid "Back"
-msgstr "Back"
+msgid "Back to school selection"
+msgstr "Back to school selection"
 
 msgid "Start follow-up inspection"
 msgstr "Start follow-up inspection"
 
 msgid "Start routine inspection"
 msgstr "Start routine inspection"
-
-msgid "Inspection submitted"
-msgstr "Inspection submitted"
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."

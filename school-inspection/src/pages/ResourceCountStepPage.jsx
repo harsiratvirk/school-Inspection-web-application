@@ -9,6 +9,7 @@ import {
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
@@ -44,7 +45,11 @@ const ResourceCountStepPage = () => {
     const navigationState = {
         ...state,
         inspectionDraft: draft
-            ? {...draft, resourceValues, resourceScenario: alreadyFilled ? 'filled' : 'empty',}
+            ? {
+                  ...draft,
+                  resourceValues,
+                  resourceScenario: alreadyFilled ? 'filled' : 'empty',
+              }
             : undefined,
     }
 
@@ -60,8 +65,8 @@ const ResourceCountStepPage = () => {
             school
                 ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}${eventId ? `&eventId=${encodeURIComponent(eventId)}` : ''}`
                 : eventId
-                ? `/inspection/form?eventId=${encodeURIComponent(eventId)}`
-                : '/inspection/form',
+                  ? `/inspection/form?eventId=${encodeURIComponent(eventId)}`
+                  : '/inspection/form',
             { state: navigationState }
         )
     const goToReview = () =>
@@ -78,7 +83,9 @@ const ResourceCountStepPage = () => {
 
             <header className={classes.header}>
                 <InspectionProgress currentStep={4} />
-                <h1 className={classes.heading}>{i18n.t('Resource count')}</h1>
+                <PageTitle className={classes.heading}>
+                    {i18n.t('Resource count')}
+                </PageTitle>
                 <div className={classes.meta}>
                     <Tag>{schoolName}</Tag>
                     <Tag>{i18n.t('Year {{year}}', { year })}</Tag>
@@ -144,14 +151,10 @@ const ResourceCountStepPage = () => {
                         year={year}
                     />
                     <div className={classes.actions}>
-                        <Button
-                            large
-                            icon={<IconArrowLeft16 />}
-                            onClick={goBack}
-                        >
+                        <Button icon={<IconArrowLeft16 />} onClick={goBack}>
                             {i18n.t('Back to inspection form')}
                         </Button>
-                        <Button primary large onClick={goToReview}>
+                        <Button primary onClick={goToReview}>
                             {i18n.t('Continue to review')}
                         </Button>
                     </div>

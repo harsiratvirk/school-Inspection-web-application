@@ -59,8 +59,12 @@ const ResourceCountForm = ({
                                 lastInspection.counts[resource.id] ?? null
                             const helpText =
                                 last === null
-                                    ? i18n.t('Last inspection: no number recorded')
-                                    : i18n.t('Last inspection: {{count}}', {count: last,})
+                                    ? i18n.t(
+                                          'Last inspection: no number recorded'
+                                      )
+                                    : i18n.t('Last inspection: {{count}}', {
+                                          count: last,
+                                      })
                             return (
                                 <InputField
                                     key={resource.id}
@@ -74,7 +78,9 @@ const ResourceCountForm = ({
                                     error={invalid}
                                     validationText={
                                         invalid
-                                            ? i18n.t('Enter a whole number, 0 or more')
+                                            ? i18n.t(
+                                                  'Enter a whole number, 0 or more'
+                                              )
                                             : undefined
                                     }
                                     helpText={helpText}
@@ -92,18 +98,13 @@ const ResourceCountForm = ({
             ))}
 
             <div className={classes.actions}>
-                <Button large icon={<IconArrowLeft16 />} onClick={onBack}>
+                <Button icon={<IconArrowLeft16 />} onClick={onBack}>
                     {i18n.t('Back to inspection form')}
                 </Button>
                 {/* Invalid numbers cannot advance to review */}
-                <Button primary large type="submit" disabled={hasInvalid}>
+                <Button primary type="submit" disabled={hasInvalid}>
                     {i18n.t('Continue to review')}
                 </Button>
-                <span className={classes.year}>
-                    {i18n.t(
-                        'Nothing is saved to DHIS2 while testing this flow.'
-                    )}
-                </span>
             </div>
         </form>
     )

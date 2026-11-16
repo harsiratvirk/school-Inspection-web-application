@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionTypeSelector from '../components/inspectionSetup/InspectionTypeSelector.jsx'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
 import classes from './StartInspectionPage.module.css'
 
@@ -27,10 +28,10 @@ const StartInspectionPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <h1 className={classes.title}>
-                    {i18n.t('Choose Inspection Type')}
-                </h1>
                 <InspectionProgress currentStep={2} />
+                <PageTitle className={classes.title}>
+                    {i18n.t('Choose inspection type')}
+                </PageTitle>
             </header>
             <Card className={classes.card}>
                 {school ? (
@@ -48,7 +49,10 @@ const StartInspectionPage = () => {
                             {getInspectionText(school.inspection)}
                         </p>
                         {school.isDemo && (
-                            <NoticeBox title={i18n.t('Demo')}>
+                            <NoticeBox
+                                className={classes.demoNotice}
+                                title={i18n.t('Demo')}
+                            >
                                 {i18n.t(
                                     'This is a fictional school. Inspection submission is disabled.'
                                 )}
@@ -88,7 +92,7 @@ const StartInspectionPage = () => {
             {school && (
                 <div className={classes.actions}>
                     <Button onClick={() => navigate('/schools')}>
-                        {i18n.t('Back')}
+                        {i18n.t('Back to school selection')}
                     </Button>
                     <Button
                         primary

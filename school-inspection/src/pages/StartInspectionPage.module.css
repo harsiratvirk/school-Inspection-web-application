@@ -12,10 +12,7 @@
 }
 
 .title {
-    margin: 0 0 var(--spacers-dp24, 24px);
-    font-size: 28px;
-    font-weight: 500;
-    color: var(--colors-grey900, #212934);
+    margin: 0;
 }
 
 .schoolName {
@@ -29,6 +26,10 @@
     color: var(--colors-grey700, #4a5768);
     font-size: 16px;
     line-height: 1.5;
+}
+
+.demoNotice {
+    margin-top: var(--spacers-dp16, 16px);
 }
 
 .card.card {

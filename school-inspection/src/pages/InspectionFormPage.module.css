@@ -12,9 +12,7 @@
 }
 
 .title {
-    margin: 0 0 var(--spacers-dp24, 24px);
-    font-size: 28px;
-    font-weight: 500;
+    margin: 0;
 }
 
 .description {
@@ -24,9 +22,13 @@
     line-height: 1.5;
 }
 
+.formContent {
+    max-width: 900px;
+}
+
 .actions {
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--spacers-dp16, 16px);
     margin-top: var(--spacers-dp24, 24px);

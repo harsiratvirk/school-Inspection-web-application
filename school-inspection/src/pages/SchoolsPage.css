@@ -18,10 +18,7 @@
 }
 
 .schools-page-header h1 {
-    margin: 0 0 var(--spacers-dp24, 24px);
-    font-size: 28px;
-    font-weight: 500;
-    color: var(--colors-grey900, #212934);
+    margin: 0;
 }
 
 .schools-page-back-navigation {
