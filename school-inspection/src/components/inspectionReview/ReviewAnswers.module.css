@@ -1,3 +1,4 @@
+/* Shared layout for the inspection and resource tables. */
 .groups {
     display: grid;
     gap: var(--spacers-dp16, 16px);
@@ -50,9 +51,9 @@
 
 .tableScroll .columnHeader.columnHeader {
     font-weight: 500;
-    border-bottom: 2px solid var(--colors-grey400, #d5dde5);
 }
 
+/* Labels used when an answer needs checking. */
 .warningText {
     margin: 0 0 var(--spacers-dp12, 12px);
     line-height: 1.5;
@@ -64,4 +65,38 @@
     color: var(--colors-grey800, #404b5a);
     font-size: 12px;
     font-weight: 500;
+}
+
+.warningCount {
+    margin-top: var(--spacers-dp8, 8px);
+}
+
+/* Keep the recorded year visible below each census value. */
+.recordYear {
+    display: block;
+    margin-top: var(--spacers-dp4, 4px);
+    font-size: 12px;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.resourceStatus {
+    padding: var(--spacers-dp16, 16px);
+}
+
+.resourceChange {
+    margin-top: var(--spacers-dp8, 8px);
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tableScroll .highlightedCell {
+    background-color: var(--colors-yellow050, #fffaeb);
 }

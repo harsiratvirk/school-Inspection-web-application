@@ -1,58 +1,57 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, Card, Checkbox, IconArrowLeft16, Tag } from '@dhis2/ui'
-import React, { useState } from 'react'
+import { CircularLoader, NoticeBox } from '@dhis2/ui'
+import React from 'react'
+import { useLocation, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
-import ReviewInspections from '../components/inspectionReview/ReviewInspections.jsx'
-import ReviewResourceCounts from '../components/inspectionReview/ReviewResourceCounts.jsx'
+import ReviewContent from '../components/inspectionReview/ReviewContent.jsx'
+import { useInspectionReview } from '../hooks/useInspectionReview.js'
+import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import classes from './ReviewPage.module.css'
 
+// Open a saved inspection by ID, or use the unsaved answers from the form.
 const ReviewPage = () => {
-    const [checkedAnswers, setCheckedAnswers] = useState(false)
-
+    const [searchParams] = useSearchParams()
+    const { state } = useLocation()
+    const eventId = searchParams.get('eventId')
+    const draft = getInspectionDraft(state, searchParams.get('schoolId'))
+    const review = useInspectionReview(eventId, draft)
     return (
         <main className={classes.page}>
             <header className={classes.header}>
                 <h1>{i18n.t('Review inspection')}</h1>
                 <InspectionProgress currentStep={5} />
             </header>
-            <Card className={classes.schoolCard}>
-                <div>
-                    <div className={classes.schoolHeading}>
-                        <h2>{i18n.t('Atta Awun Islamic LBS')}</h2>
-                    </div>
-                    <p>{i18n.t('Banjul')}</p>
+            {review.state === 'loading' && (
+                <div role="status">
+                    <CircularLoader small />
+                    <p>{i18n.t('Loading inspection...')}</p>
                 </div>
-                <Tag neutral>{i18n.t('Routine Inspection')}</Tag>
-            </Card>
-            <Card className={classes.reviewCard}>
-                <div className={classes.content}>
-                    <div className={classes.sectionHeading}>
-                        <h2>{i18n.t('Review inspection answers')}</h2>
-                    </div>
-                    <ReviewInspections />
-                    <ReviewResourceCounts />
-                    <div className={classes.confirmation}>
-                        <Checkbox
-                            name="reviewPreviewChecked"
-                            checked={checkedAnswers}
-                            onChange={({ checked }) =>
-                                setCheckedAnswers(checked)
-                            }
-                            label={i18n.t(
-                                'I have reviewed the inspection answers and resource counts.'
-                            )}
-                        />
-                    </div>
-                </div>
-            </Card>
-            <footer className={classes.actions}>
-                <Button secondary icon={<IconArrowLeft16 />} disabled>
-                    {i18n.t('Back to resource count')}
-                </Button>
-                <Button primary disabled>
-                    {i18n.t('Continue to report')}
-                </Button>
-            </footer>
+            )}
+            {review.state === 'missing-id' && (
+                <NoticeBox title={i18n.t('No inspection selected')}>
+                    {i18n.t(
+                        'Complete the inspection form and continue through resource count to review your answers.'
+                    )}
+                </NoticeBox>
+            )}
+            {review.state === 'error' && (
+                <NoticeBox
+                    error
+                    title={i18n.t('Could not load the inspection')}
+                >
+                    {i18n.t(
+                        'Check that the inspection exists and you have access, then refresh the page.'
+                    )}
+                </NoticeBox>
+            )}
+            {review.state === 'ready' && (
+                <ReviewContent
+                    key={eventId ?? JSON.stringify(draft)}
+                    {...review}
+                    draft={draft}
+                    navigationState={state}
+                />
+            )}
         </main>
     )
 }

@@ -1,11 +1,11 @@
 import { useDataQuery } from '@dhis2/app-runtime'
 import { useEffect, useMemo } from 'react'
+import { prepareCensus } from '../utils/prepareCensus.js'
 import { CENSUS_DATA_SET } from '@/api/config'
-// Example schools for the presentation (issue #13)
+// Example schools use local demo data.
 import { getDemoDataValues, getDemoSchools } from '@/utils/resourceCountDemo'
 
-// Districts assigned to the logged-in user, with their schools as children.
-// Same approach as the schools page (issue #13)
+// Get the user districts and their schools.
 const schoolsQuery = {
     me: {
         resource: 'me',
@@ -14,7 +14,7 @@ const schoolsQuery = {
         },
     },
 }
-// All census years for one school, as resources can have different latest years (issue #13)
+// Resources may have different last recorded years.
 const censusQuery = {
     census: {
         resource: 'dataValueSets.json',
@@ -27,41 +27,16 @@ const censusQuery = {
     },
 }
 
-// A resource can have several rows per year, for example one per sex or condition.
-// Adds them up, and keeps the two latest years for each resource (issue #13)
-export const prepareCensus = (dataValues = []) => {
-    const totals = {}
+// Keep this export so existing imports still work.
+export { prepareCensus } from '../utils/prepareCensus.js'
 
-    dataValues.forEach(({ dataElement, period, value }) => {
-        const number = Number(value)
-        if (value === '' || !Number.isFinite(number)) {
-            return
-        }
-        totals[dataElement] ??= {}
-        totals[dataElement][period] =
-            (totals[dataElement][period] ?? 0) + number
-    })
-
-    const records = {}
-    Object.entries(totals).forEach(([dataElement, years]) => {
-        const [latestYear, previousYear] = Object.keys(years).sort().reverse()
-        records[dataElement] = {
-            latest: { year: latestYear, value: years[latestYear] },
-            previous: previousYear
-                ? { year: previousYear, value: years[previousYear] }
-                : undefined,
-        }
-    })
-    return records
-}
-
-// Fetches the schools, and the census numbers for the selected school (issue #13)
+// Load the school list and the selected school counts.
 const useResourceCensus = (schoolId) => {
     const schools = useDataQuery(schoolsQuery)
     const census = useDataQuery(censusQuery, { lazy: true })
     const { refetch } = census
 
-    // Example schools use made-up numbers instead of the API (issue #13)
+    // Demo schools do not use real DHIS2 data.
     const isDemo = getDemoSchools().some(({ id }) => id === schoolId)
 
     useEffect(() => {
@@ -79,7 +54,7 @@ const useResourceCensus = (schoolId) => {
             ),
         [isDemo, schoolId, census.data]
     )
-    // Flattens the districts into one school list, and keeps the district on each school (issue #13)
+    // Make one school list and keep each school district.
     const apiSchools = useMemo(() => {
         const districts = schools.data?.me?.organisationUnits ?? []
         return districts

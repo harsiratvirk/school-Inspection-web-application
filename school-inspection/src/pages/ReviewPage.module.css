@@ -1,3 +1,4 @@
+/* Review page layout. */
 .page {
     max-width: 1200px;
     margin: 0 auto;
@@ -32,6 +33,7 @@
     margin-top: 2px;
 }
 
+/* Use the same compact card style for the school and review content. */
 .schoolCard.schoolCard,
 .reviewCard.reviewCard {
     display: block;
@@ -97,15 +99,17 @@
 
 .confirmation {
     padding: var(--spacers-dp16, 16px);
-    background: var(--colors-grey100, #fbfcfd);
-    border: 1px solid var(--colors-grey400, #d5dde5);
+    background: var(--colors-blue050, #f5fbff);
+    border: 1px solid var(--colors-blue200, #cce7ff);
     border-radius: 4px;
 }
 
 .actions {
+    align-items: flex-start;
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacers-dp16, 16px);
+    justify-content: space-between;
     margin-top: var(--spacers-dp24, 24px);
 }
 
@@ -117,4 +121,64 @@
     .reviewCard.reviewCard {
         padding: var(--spacers-dp16, 16px);
     }
+}
+
+.draftNotice {
+    margin-bottom: var(--spacers-dp16, 16px);
+}
+
+.schoolDetail {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp8, 8px);
+}
+
+.detailIcon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.continueAction {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp16, 16px);
+}
+
+.continueFeedback {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp8, 8px);
+    max-width: 340px;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.continueFeedback p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.confirmationLabel {
+    display: grid;
+    gap: var(--spacers-dp4, 4px);
+    line-height: 1.5;
+}
+
+.confirmationLabel strong {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .continueAction {
+        width: 100%;
+    }
+}
+
+.censusDescription {
+    margin: 0;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+    line-height: 1.5;
 }

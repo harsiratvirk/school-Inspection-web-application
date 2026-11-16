@@ -3,6 +3,7 @@ import { IconArrowDown16, IconArrowUp16, Tag } from '@dhis2/ui'
 import React from 'react'
 import { getAnswerChange } from '../../utils/inspectionReview/getAnswerChange.js'
 
+// Show a small change label. An arrow shows a number change, not improvement.
 const ReviewChangeIndicator = ({ current, previous }) => {
     const change = getAnswerChange(current, previous)
     if (!change) {
