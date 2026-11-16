@@ -1,6 +1,6 @@
 // Tests for the inspection type description function.
 // Uses Jest, in line with d2-app-scripts test.
-import { getInspectionTypeDescription } from './getInspectionTypeDescription.js'
+import { getInspectionTypeDescription } from '../../../utils/inspectionSetup/getInspectionTypeDescription.js'
 
 // Keep each reason distinct: missing history must not imply an older visit.
 test.each([

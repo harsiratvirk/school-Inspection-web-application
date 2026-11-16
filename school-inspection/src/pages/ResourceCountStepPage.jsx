@@ -7,8 +7,9 @@ import {
     NoticeBox,
     Tag,
 } from '@dhis2/ui'
-import React from 'react'
+import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
 import ResourceCountComparison from '@/components/resourceCount/ResourceCountComparison'
@@ -19,35 +20,57 @@ import {
     PREVIEW_SCHOOL_NAME,
 } from '@/utils/resourceCountPreview'
 
-// Step 4 of the inspection flow, shown after the inspection is sent
-// (phase 1: static UI preview, no DHIS2 calls).
-// Add ?scenario=filled to show scenario B.
+// Step 4: enter resource counts before Review.
+// This page still uses example data. ?scenario=filled opens the read-only example.
 const ResourceCountStepPage = () => {
     const navigate = useNavigate()
     const { state } = useLocation()
     const [searchParams, setSearchParams] = useSearchParams()
-    // Only use the passed school when it matches the ID in this page's URL.
+    // Use the school details only when the ID matches the URL.
     const school =
         state?.school?.id === searchParams.get('schoolId') ? state.school : null
-    const schoolName = school?.displayName ?? PREVIEW_SCHOOL_NAME
+    const eventId = searchParams.get('eventId')
+    const draft = getInspectionDraft(state, school?.id)
+    const [resourceValues, setResourceValues] = useState(
+        draft?.resourceValues ?? {}
+    )
+    const schoolName =
+        school?.displayName ??
+        searchParams.get('schoolId') ??
+        PREVIEW_SCHOOL_NAME
     const year = new Date().getFullYear()
-    const alreadyFilled = searchParams.get('scenario') === 'filled'
+    const alreadyFilled =
+        (searchParams.get('scenario') ?? draft?.resourceScenario) === 'filled'
+    const navigationState = {
+        ...state,
+        inspectionDraft: draft
+            ? {...draft, resourceValues, resourceScenario: alreadyFilled ? 'filled' : 'empty',}
+            : undefined,
+    }
 
     const showScenario = (scenario) => {
         const next = new URLSearchParams(searchParams)
         next.set('scenario', scenario)
-        // Keep the school in the router state when only the query changes
-        setSearchParams(next, { replace: true, state })
+        // Keep the school and entered values when switching examples.
+        setSearchParams(next, { replace: true, state: navigationState })
     }
 
     const goBack = () =>
         navigate(
             school
-                ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}`
+                ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}${eventId ? `&eventId=${encodeURIComponent(eventId)}` : ''}`
+                : eventId
+                ? `/inspection/form?eventId=${encodeURIComponent(eventId)}`
                 : '/inspection/form',
-            { state }
+            { state: navigationState }
         )
-    const goToReview = () => navigate('/inspection/review', { state })
+    const goToReview = () =>
+        navigate(
+            eventId
+                ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
+                : `/inspection/review?schoolId=${encodeURIComponent(school?.id ?? '')}`,
+            { state: navigationState }
+        )
 
     return (
         <div className={classes.page}>
@@ -67,7 +90,7 @@ const ResourceCountStepPage = () => {
                 </div>
             </header>
 
-            {/* Only for the local preview, replaced by the real check later */}
+            {/* Example switch only; it does not check DHIS2. */}
             <div className={classes.previewSwitch}>
                 <span className={classes.previewLabel}>
                     {i18n.t('Preview scenario:')}
@@ -129,12 +152,14 @@ const ResourceCountStepPage = () => {
                             {i18n.t('Back to inspection form')}
                         </Button>
                         <Button primary large onClick={goToReview}>
-                            {i18n.t('Continue')}
+                            {i18n.t('Continue to review')}
                         </Button>
                     </div>
                 </>
             ) : (
                 <ResourceCountForm
+                    values={resourceValues}
+                    onChange={setResourceValues}
                     year={year}
                     lastInspection={PREVIEW_LAST_INSPECTION}
                     onBack={goBack}

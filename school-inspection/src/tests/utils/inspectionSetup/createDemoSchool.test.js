@@ -3,9 +3,9 @@
 import {
     createDemoSchool,
     createDemoSchoolWithoutHistory,
-} from './createDemoSchool.js'
-import { getInspectionText } from './getInspectionText.js'
-import { getInspectionTypeDescription } from './getInspectionTypeDescription.js'
+} from '../../../utils/inspectionSetup/createDemoSchool.js'
+import { getInspectionText } from '../../../utils/inspectionSetup/getInspectionText.js'
+import { getInspectionTypeDescription } from '../../../utils/inspectionSetup/getInspectionTypeDescription.js'
 
 test('the fictional school has a dated inspection outside the follow-up window', () => {
     const school = createDemoSchool(new Date(2026, 10, 6, 12))

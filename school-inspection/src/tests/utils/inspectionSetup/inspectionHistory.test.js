@@ -1,7 +1,7 @@
 // Test cases for inspectionHistory.js, which summarises a single inspection event for display in the school list.
 // Uses Jest in line with d2-app-scripts test.
 
-import { getInspectionSummary } from './inspectionHistory.js'
+import { getInspectionSummary } from '../../../utils/inspectionSetup/inspectionHistory.js'
 
 // Keep "today" fixed at 6 November 2026 so results do not change over time.
 // JavaScript counts months from zero: 10 means November.

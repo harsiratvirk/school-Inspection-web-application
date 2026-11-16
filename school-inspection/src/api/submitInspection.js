@@ -3,21 +3,17 @@ import {
     SCHOOL_INSPECTION_PROGRAM,
     SCHOOL_INSPECTION_STAGE,
 } from '@/api/config'
-// Data access for saving an inspection.
-// Lives in src/api/ so all DHIS2 calls are in one place (Tiwana: app microarchitecture,
-// data access layer). IDs come from config.js. We follow the platform's API rules:
-// /api/tracker with occurredAt, as our DHIS2 2.42 instance requires.
+// Save an inspection with the Tracker API. IDs come from config.js.
 
-// async=false waits for the import report, so we know at once if it was saved
+// Wait for the result so we can check whether the save succeeded.
 const SUBMIT_MUTATION = {
     resource: 'tracker',
     type: 'create',
-    params: { async: false },
+    params: { async: false, reportMode: 'FULL', importStrategy: 'CREATE' },
     data: ({ events }) => ({ events }),
 }
 
-// One inspection = one event in the School Inspection program.
-// Empty answers are left out instead of being saved as blank values.
+// Build one inspection event. Leave out empty answers.
 export const toEvent = ({ orgUnit, values }) => ({
     program: SCHOOL_INSPECTION_PROGRAM,
     programStage: SCHOOL_INSPECTION_STAGE,
@@ -29,5 +25,5 @@ export const toEvent = ({ orgUnit, values }) => ({
         .map(([dataElement, value]) => ({ dataElement, value })),
 })
 
-// Hook used by the form page to send the inspection
+// Save helper for later use. The current test flow does not call it.
 export const useSubmitInspection = () => useDataMutation(SUBMIT_MUTATION)

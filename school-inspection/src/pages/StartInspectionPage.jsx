@@ -7,13 +7,15 @@ import InspectionTypeSelector from '../components/inspectionSetup/InspectionType
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
 import classes from './StartInspectionPage.module.css'
 
-// Initial inspection setup using the school supplied by the school selector.
+// Choose an inspection type for the selected school.
 const StartInspectionPage = () => {
     const { state } = useLocation()
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
-    const [inspectionType, setInspectionType] = useState('routine')
-    // Only display the passed school when it matches the ID in this page's URL.
+    const [inspectionType, setInspectionType] = useState(
+        state?.inspectionType ?? 'routine'
+    )
+    // Show this school only when its ID matches the URL.
     const school =
         state?.school?.id === searchParams.get('schoolId') ? state.school : null
     const selectedInspectionType =
@@ -58,7 +60,7 @@ const StartInspectionPage = () => {
                                 onChange={setInspectionType}
                                 inspection={school.inspection}
                             />
-                            {/* Date entry stays visual until visit-date rules are agreed. */}
+                            {/* Date entry is read-only for now. */}
                             <InputField
                                 className={classes.visitDate}
                                 label={i18n.t('Date of visit')}
@@ -103,6 +105,7 @@ const StartInspectionPage = () => {
                                 `${path}?schoolId=${encodeURIComponent(school.id)}`,
                                 {
                                     state: {
+                                        ...state,
                                         school,
                                         inspectionType: selectedInspectionType,
                                     },
