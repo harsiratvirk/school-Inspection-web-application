@@ -3,14 +3,16 @@ import { Button, NoticeBox } from '@dhis2/ui'
 import React, { useRef, useState } from 'react'
 import { getCreatedInspectionId } from '../../api/getCreatedInspectionId.js'
 import { toEvent, useSubmitInspection } from '../../api/submitInspection.js'
+import { getVisitDateError } from '../../utils/inspectionSetup/visitDate.js'
 import { validate } from '../../utils/validate.js'
 import ErrorSummary from './ErrorSummary.jsx'
 
 // Submission logic kept from InspectionFormPage (df325db), for later use.
-// This component is not rendered by the current inspection flow.
+// Takes in occuredAt (chosen visit date), checks that it's valid, and sends it.
 const SubmitInspectionButton = ({
     school,
     values,
+    occurredAt,
     onSubmitted,
     disabled = false,
 }) => {
@@ -32,6 +34,11 @@ const SubmitInspectionButton = ({
         }
         setShowErrors(true)
         setSubmitError(null)
+        const dateError = getVisitDateError(occurredAt)
+        if (dateError) {
+            setSubmitError(dateError)
+            return
+        }
         if (problems.length > 0) {
             return
         }
@@ -40,7 +47,7 @@ const SubmitInspectionButton = ({
         let eventId
         try {
             const report = await submit({
-                events: [toEvent({ orgUnit: school.id, values })],
+                events: [toEvent({ orgUnit: school.id, values, occurredAt })],
             })
             eventId = getCreatedInspectionId(report)
             if (!eventId) {

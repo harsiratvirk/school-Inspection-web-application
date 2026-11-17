@@ -27,5 +27,5 @@ test('the second demo has confirmed empty history and explains why follow-up is 
     expect(getInspectionText(school.inspection)).toBe('No recorded inspection')
     expect(
         getInspectionTypeDescription(school.inspection, 'routine')
-    ).toContain('no recorded completed inspection')
+    ).toContain('no previous inspection')
 })

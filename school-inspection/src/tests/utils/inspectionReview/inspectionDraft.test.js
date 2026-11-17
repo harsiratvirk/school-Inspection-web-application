@@ -48,6 +48,7 @@ test('maps the draft into the comparison model without inventing a saved event I
         program: 'program',
         programStage: 'stage',
         status: 'DRAFT',
+        occurredAt: draft.occurredAt,
     })
     expect(current.dataValues).toEqual([
         { dataElement: 'count', value: '0' },

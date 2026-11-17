@@ -1,8 +1,6 @@
 import { useDataMutation } from '@dhis2/app-runtime'
-import {
-    SCHOOL_INSPECTION_PROGRAM,
-    SCHOOL_INSPECTION_STAGE,
-} from '@/api/config'
+import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
+import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
 // Save an inspection with the Tracker API. IDs come from config.js.
 
 // Wait for the result so we can check whether the save succeeded.
@@ -14,16 +12,23 @@ const SUBMIT_MUTATION = {
 }
 
 // Build one inspection event. Leave out empty answers.
-export const toEvent = ({ orgUnit, values }) => ({
-    program: SCHOOL_INSPECTION_PROGRAM,
-    programStage: SCHOOL_INSPECTION_STAGE,
-    orgUnit,
-    occurredAt: new Date().toISOString().slice(0, 10),
-    status: 'COMPLETED',
-    dataValues: Object.entries(values)
-        .filter(([, value]) => value !== undefined && value !== '')
-        .map(([dataElement, value]) => ({ dataElement, value })),
-})
+// Uses occuredAt instead of todays date to accomodate for the calendar in StartInspectionPage.
+export const toEvent = ({ orgUnit, values, occurredAt }) => {
+    const error = getVisitDateError(occurredAt)
+    if (error) {
+        throw new Error(error)
+    }
+    return {
+        program: SCHOOL_INSPECTION_PROGRAM,
+        programStage: SCHOOL_INSPECTION_STAGE,
+        orgUnit,
+        occurredAt,
+        status: 'COMPLETED',
+        dataValues: Object.entries(values)
+            .filter(([, value]) => value !== undefined && value !== '')
+            .map(([dataElement, value]) => ({ dataElement, value })),
+    }
+}
 
 // Save helper for later use. The current test flow does not call it.
 export const useSubmitInspection = () => useDataMutation(SUBMIT_MUTATION)

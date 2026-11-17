@@ -1,11 +1,17 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, Card, InputField, NoticeBox } from '@dhis2/ui'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionTypeSelector from '../components/inspectionSetup/InspectionTypeSelector.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
+import { useVisitInspection } from '../hooks/useVisitInspection.js'
+import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
+import {
+    getToday,
+    getVisitDateError,
+} from '../utils/inspectionSetup/visitDate.js'
 import classes from './StartInspectionPage.module.css'
 
 // Choose an inspection type for the selected school.
@@ -13,17 +19,43 @@ const StartInspectionPage = () => {
     const { state } = useLocation()
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
-    const [inspectionType, setInspectionType] = useState(
-        state?.inspectionType ?? 'routine'
-    )
     // Show this school only when its ID matches the URL.
     const school =
         state?.school?.id === searchParams.get('schoolId') ? state.school : null
-    const selectedInspectionType =
-        school?.inspection?.state === 'recorded' &&
-        school.inspection.followUpPossible === true
-            ? inspectionType
-            : 'routine'
+    const draft = getInspectionDraft(state, school?.id)
+    const [inspectionType, setInspectionType] = useState(
+        state?.inspectionType ?? draft?.inspectionType ?? null
+    )
+    const today = getToday()
+    const [visitDate, setVisitDate] = useState(draft?.occurredAt ?? today)
+    const [dateFeedback, setDateFeedback] = useState('')
+    const dateError = getVisitDateError(visitDate, today)
+    const inspection = useVisitInspection(school, visitDate)
+    const followUpAvailable = inspection.followUpPossible === true
+    const selectedInspectionType = followUpAvailable
+        ? (inspectionType ?? 'follow-up')
+        : 'routine'
+
+    useEffect(() => {
+        // Choose a default only after history is loaded.
+        if (inspectionType === null && inspection.state !== 'loading') {
+            setInspectionType(followUpAvailable ? 'follow-up' : 'routine')
+            return
+        }
+        // Wait for the new date's history before changing the user's choice.
+        if (
+            inspectionType === 'follow-up' &&
+            inspection.state !== 'loading' &&
+            !followUpAvailable
+        ) {
+            setInspectionType('routine')
+            setDateFeedback(
+                i18n.t(
+                    'Follow-up is no longer available for this visit date. Routine inspection has been selected.'
+                )
+            )
+        }
+    }, [inspectionType, inspection.state, followUpAvailable])
 
     return (
         <main className={classes.page}>
@@ -46,7 +78,9 @@ const StartInspectionPage = () => {
                                     {' · '}
                                 </>
                             )}
-                            {getInspectionText(school.inspection)}
+                            {getInspectionText(
+                                dateError ? school.inspection : inspection
+                            )}
                         </p>
                         {school.isDemo && (
                             <NoticeBox
@@ -59,21 +93,36 @@ const StartInspectionPage = () => {
                             </NoticeBox>
                         )}
                         <div className={classes.fields}>
-                            <InspectionTypeSelector
-                                value={selectedInspectionType}
-                                onChange={setInspectionType}
-                                inspection={school.inspection}
-                            />
-                            {/* Date entry is read-only for now. */}
                             <InputField
                                 className={classes.visitDate}
                                 label={i18n.t('Date of visit')}
                                 name="visitDate"
                                 type="date"
-                                value=""
-                                readOnly
+                                value={visitDate}
+                                max={today}
+                                required
+                                error={Boolean(dateError)}
+                                validationText={dateError ?? undefined}
+                                helpText={i18n.t(
+                                    'Select the actual date you visited the school, even if you are filling out the form later.'
+                                )}
+                                onChange={({ value }) => {
+                                    setVisitDate(value)
+                                    setDateFeedback('')
+                                }}
                                 inputWidth="240px"
                             />
+                            <InspectionTypeSelector
+                                value={selectedInspectionType}
+                                onChange={(value) => {
+                                    setInspectionType(value)
+                                    setDateFeedback('')
+                                }}
+                                inspection={inspection}
+                            />
+                            {dateFeedback && (
+                                <p role="status">{dateFeedback}</p>
+                            )}
                         </div>
                     </>
                 ) : (
@@ -96,9 +145,17 @@ const StartInspectionPage = () => {
                     </Button>
                     <Button
                         primary
-                        disabled={school.isDemo === true}
+                        disabled={
+                            school.isDemo === true ||
+                            Boolean(dateError) ||
+                            inspection.state === 'loading'
+                        }
                         onClick={() => {
-                            if (school.isDemo) {
+                            if (
+                                school.isDemo ||
+                                getVisitDateError(visitDate) ||
+                                inspection.state === 'loading'
+                            ) {
                                 return
                             }
                             const path =
@@ -112,6 +169,15 @@ const StartInspectionPage = () => {
                                         ...state,
                                         school,
                                         inspectionType: selectedInspectionType,
+                                        inspectionDraft: {
+                                            ...draft,
+                                            schoolId: school.id,
+                                            school,
+                                            occurredAt: visitDate,
+                                            inspectionType:
+                                                selectedInspectionType,
+                                            values: draft?.values ?? {},
+                                        },
                                     },
                                 }
                             )
