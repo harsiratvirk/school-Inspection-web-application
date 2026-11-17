@@ -12,7 +12,13 @@ import {
 import React from 'react'
 import { getInspectionText } from '../../utils/inspectionSetup/getInspectionText.js'
 
-const SchoolCard = ({ school, onStartInspection }) => {
+const SchoolCard = ({
+    school,
+    onStartInspection,
+    selectable = school.inspectionReady === true,
+    actionLabel = i18n.t('Select school'),
+    description,
+}) => {
     const inspection = school.inspection ?? { state: 'loading' }
     const inspectionText = getInspectionText(inspection)
     // Format the current local date as YYYY-MM-DD for inspection date comparisons.
@@ -54,39 +60,28 @@ const SchoolCard = ({ school, onStartInspection }) => {
                         </span>
                         {inspectionText}
                     </p>
-                    {/* Clarify that demo schools are illustrative and do not save data to DHIS2. */}
-                    {school.isDemo && (
-                        <p>
-                            {inspection.state === 'none'
-                                ? i18n.t(
-                                      'Fictional school with no previous inspection. No data is saved to DHIS2.'
-                                  )
-                                : i18n.t(
-                                      'Fictional school with an inspection older than six months. No data is saved to DHIS2.'
-                                  )}
-                        </p>
-                    )}
+                    {description && <p>{description}</p>}
                 </div>
 
                 {/* Display inspection status and actions for eligible schools. */}
                 <div className="schools-page-card-actions">
                     {/* Indicate when a follow-up inspection is available. */}
-                    {school.inspectionReady && inspection.followUpPossible && (
+                    {selectable && inspection.followUpPossible && (
                         <Tag neutral>{i18n.t('Follow-up possible')}</Tag>
                     )}
                     {/* Indicate when a routine inspection is due. */}
-                    {school.inspectionReady && routineDue && (
+                    {selectable && routineDue && (
                         <Tag>{i18n.t('Routine due')}</Tag>
                     )}
                     {/* Show the select school button if the school is ready for inspection */}
-                    {school.inspectionReady && (
+                    {selectable && (
                         <Button
                             primary
                             disabled={!onStartInspection}
                             onClick={() => onStartInspection?.(school)}
                         >
                             <span className="schools-page-select-label">
-                                {i18n.t('Select school')}
+                                {actionLabel}
                                 <span aria-hidden="true">
                                     <IconArrowRight16 />
                                 </span>

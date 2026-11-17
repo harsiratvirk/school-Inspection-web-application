@@ -3,6 +3,7 @@ import { Button, NoticeBox } from '@dhis2/ui'
 import React, { useRef, useState } from 'react'
 import { getCreatedInspectionId } from '../../api/getCreatedInspectionId.js'
 import { toEvent, useSubmitInspection } from '../../api/submitInspection.js'
+import { isInspectionSchool } from '../../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../../utils/inspectionSetup/visitDate.js'
 import { validate } from '../../utils/validate.js'
 import ErrorSummary from './ErrorSummary.jsx'
@@ -22,11 +23,7 @@ const SubmitInspectionButton = ({
     const [savedEventId, setSavedEventId] = useState(null)
     const sending = useRef(false)
     const problems = validate(values)
-    const unavailable =
-        disabled ||
-        !school?.id ||
-        school.isDemo === true ||
-        school.inspectionReady !== true
+    const unavailable = disabled || !isInspectionSchool(school)
 
     const onSend = async () => {
         if (unavailable || loading || sending.current || savedEventId) {

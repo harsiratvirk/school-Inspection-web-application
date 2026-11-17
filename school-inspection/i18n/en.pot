@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-17T11:55:51.883Z\n"
-"PO-Revision-Date: 2026-11-17T11:55:51.884Z\n"
+"POT-Creation-Date: 2026-11-17T12:10:22.892Z\n"
+"PO-Revision-Date: 2026-11-17T12:10:22.893Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -267,28 +267,38 @@ msgstr "Routine inspection"
 msgid "Follow-up inspection"
 msgstr "Follow-up inspection"
 
-msgid "Demo scenarios"
-msgstr "Demo scenarios"
+msgid "Only schools available for inspection are shown."
+msgstr "Only schools available for inspection are shown."
+
+msgid "Loading schools..."
+msgstr "Loading schools..."
+
+msgid "Could not load schools"
+msgstr "Could not load schools"
+
+msgid "1 school"
+msgstr "1 school"
+
+msgid "{{count}} schools"
+msgid_plural "{{count}} schools"
+msgstr[0] "{{count}} schools"
+msgstr[1] "{{count}} schools"
+
+msgid "No schools available for inspection"
+msgstr "No schools available for inspection"
 
 msgid ""
-"Fictional examples for exploring inspection types. These schools are "
-"separate from the DHIS2 school list, and inspections cannot be submitted."
+"No schools in your assigned area are currently configured for school "
+"inspections."
 msgstr ""
-"Fictional examples for exploring inspection types. These schools are "
-"separate from the DHIS2 school list, and inspections cannot be submitted."
+"No schools in your assigned area are currently configured for school "
+"inspections."
 
 msgid "Type of inspection"
 msgstr "Type of inspection"
 
-msgid "Fictional school with no previous inspection. No data is saved to DHIS2."
-msgstr "Fictional school with no previous inspection. No data is saved to DHIS2."
-
-msgid ""
-"Fictional school with an inspection older than six months. No data is saved "
-"to DHIS2."
-msgstr ""
-"Fictional school with an inspection older than six months. No data is saved "
-"to DHIS2."
+msgid "Select school"
+msgstr "Select school"
 
 msgid "Follow-up possible"
 msgstr "Follow-up possible"
@@ -296,11 +306,18 @@ msgstr "Follow-up possible"
 msgid "Routine due"
 msgstr "Routine due"
 
-msgid "Select school"
-msgstr "Select school"
-
 msgid "Search inspection schools..."
 msgstr "Search inspection schools..."
+
+msgid "Date of visit"
+msgstr "Date of visit"
+
+msgid ""
+"Select the actual date you visited the school, even if you are filling out "
+"the form later."
+msgstr ""
+"Select the actual date you visited the school, even if you are filling out "
+"the form later."
 
 msgid "Inspection history unavailable"
 msgstr "Inspection history unavailable"
@@ -360,6 +377,54 @@ msgstr "Back to inspection form"
 
 msgid "Continue to review"
 msgstr "Continue to review"
+
+msgid "Local demonstration"
+msgstr "Local demonstration"
+
+msgid ""
+"Explore dates and inspection types for this fictional school. No data is "
+"loaded from or saved to DHIS2."
+msgstr ""
+"Explore dates and inspection types for this fictional school. No data is "
+"loaded from or saved to DHIS2."
+
+msgid "Back to demo scenarios"
+msgstr "Back to demo scenarios"
+
+msgid "Demo scenarios"
+msgstr "Demo scenarios"
+
+msgid ""
+"Local examples for exploring inspection types. These fictional schools are "
+"separate from the DHIS2 school list. No data is loaded or saved."
+msgstr ""
+"Local examples for exploring inspection types. These fictional schools are "
+"separate from the DHIS2 school list. No data is loaded or saved."
+
+msgid "Explore scenario"
+msgstr "Explore scenario"
+
+msgid "Demo school — older inspection"
+msgstr "Demo school — older inspection"
+
+msgid "Demo district"
+msgstr "Demo district"
+
+msgid "Fictional school with an inspection older than six months."
+msgstr "Fictional school with an inspection older than six months."
+
+msgid "Demo school — no recorded inspection"
+msgstr "Demo school — no recorded inspection"
+
+msgid "Fictional school with no previous inspection."
+msgstr "Fictional school with no previous inspection."
+
+msgid ""
+"Follow-up is no longer available for this visit date. Routine inspection "
+"has been selected."
+msgstr ""
+"Follow-up is no longer available for this visit date. Routine inspection "
+"has been selected."
 
 msgid "Analytics"
 msgstr "Analytics"
@@ -557,61 +622,8 @@ msgstr "Choose a school"
 msgid "Inspection schools"
 msgstr "Inspection schools"
 
-msgid "Only schools available for inspection are shown."
-msgstr "Only schools available for inspection are shown."
-
-msgid "Loading schools..."
-msgstr "Loading schools..."
-
-msgid "Could not load schools"
-msgstr "Could not load schools"
-
-msgid "1 school"
-msgstr "1 school"
-
-msgid "{{count}} schools"
-msgid_plural "{{count}} schools"
-msgstr[0] "{{count}} schools"
-msgstr[1] "{{count}} schools"
-
-msgid "No schools available for inspection"
-msgstr "No schools available for inspection"
-
-msgid ""
-"No schools in your assigned area are currently configured for school "
-"inspections."
-msgstr ""
-"No schools in your assigned area are currently configured for school "
-"inspections."
-
-msgid ""
-"Follow-up is no longer available for this visit date. Routine inspection "
-"has been selected."
-msgstr ""
-"Follow-up is no longer available for this visit date. Routine inspection "
-"has been selected."
-
 msgid "Choose inspection type"
 msgstr "Choose inspection type"
-
-msgid "Demo"
-msgstr "Demo"
-
-msgid "This is a fictional school. Inspection submission is disabled."
-msgstr "This is a fictional school. Inspection submission is disabled."
-
-msgid "Date of visit"
-msgstr "Date of visit"
-
-msgid ""
-"Select the actual date you visited the school, even if you are filling out "
-"the form later."
-msgstr ""
-"Select the actual date you visited the school, even if you are filling out "
-"the form later."
-
-msgid "Select a school before starting an inspection."
-msgstr "Select a school before starting an inspection."
 
 msgid "Back to school selection"
 msgstr "Back to school selection"
@@ -622,6 +634,9 @@ msgstr "Start follow-up inspection"
 msgid "Start routine inspection"
 msgstr "Start routine inspection"
 
+msgid "Select a school before starting an inspection."
+msgstr "Select a school before starting an inspection."
+
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
 
@@ -630,15 +645,6 @@ msgstr "Yes"
 
 msgid "No"
 msgstr "No"
-
-msgid "Demo school — older inspection"
-msgstr "Demo school — older inspection"
-
-msgid "Demo district"
-msgstr "Demo district"
-
-msgid "Demo school — no recorded inspection"
-msgstr "Demo school — no recorded inspection"
 
 msgid "Loading inspection history..."
 msgstr "Loading inspection history..."

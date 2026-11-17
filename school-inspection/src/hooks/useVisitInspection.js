@@ -6,13 +6,13 @@ import {
 } from '../api/config.js'
 import { loadPreviousInspection } from '../api/loadInspectionReview.js'
 import { getInspectionSummary } from '../utils/inspectionSetup/inspectionHistory.js'
+import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
 
 // Use the same previous-visit selection as Review, without a six-month fetch limit.
 export const useVisitInspection = (school, visitDate) => {
     const engine = useDataEngine()
-    const schoolId = school?.id
-    const isDemo = school?.isDemo === true
+    const schoolId = isInspectionSchool(school) ? school.id : null
     const validDate = !getVisitDateError(visitDate)
     const key = `${schoolId}:${visitDate}`
     const [result, setResult] = useState({
@@ -21,7 +21,7 @@ export const useVisitInspection = (school, visitDate) => {
     })
 
     useEffect(() => {
-        if (!schoolId || !validDate || isDemo) {
+        if (!schoolId || !validDate) {
             return undefined
         }
         const controller = new AbortController()
@@ -52,21 +52,10 @@ export const useVisitInspection = (school, visitDate) => {
                 }
             })
         return () => controller.abort()
-    }, [engine, schoolId, visitDate, validDate, isDemo, key])
+    }, [engine, schoolId, visitDate, validDate, key])
 
     if (!validDate || !schoolId) {
         return { state: 'invalid-date' }
-    }
-    // Demos stay local and never issue history queries for fictional IDs.
-    if (isDemo) {
-        const date = school.inspection?.date
-        if (!date || date >= visitDate) {
-            return { state: 'none' }
-        }
-        return getInspectionSummary(
-            { orgUnit: schoolId, status: 'COMPLETED', occurredAt: date },
-            new Date(`${visitDate}T12:00:00`)
-        )
     }
     return result.key === key ? result.inspection : { state: 'loading' }
 }

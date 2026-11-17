@@ -112,17 +112,6 @@
     margin-bottom: var(--spacers-dp16, 16px);
 }
 
-.schools-page-demo-section h2 {
-    margin: 0 0 var(--spacers-dp8, 8px);
-    font-size: 1.25rem;
-    font-weight: 500;
-}
-
-.schools-page-demo-description {
-    margin: 0 0 var(--spacers-dp16, 16px);
-    color: var(--colors-grey700, #4a5768);
-}
-
 /* Field labels */
 .schools-page-search label {
     font-weight: 500;
