@@ -59,10 +59,10 @@ const SchoolCard = ({ school, onStartInspection }) => {
                         <p>
                             {inspection.state === 'none'
                                 ? i18n.t(
-                                      'This fictional school demonstrates a school with no previous recorded inspection. No data is saved to DHIS2.'
+                                      'Fictional school with no previous inspection. No data is saved to DHIS2.'
                                   )
                                 : i18n.t(
-                                      'This fictional school demonstrates an inspection older than six months. No data is saved to DHIS2.'
+                                      'Fictional school with an inspection older than six months. No data is saved to DHIS2.'
                                   )}
                         </p>
                     )}

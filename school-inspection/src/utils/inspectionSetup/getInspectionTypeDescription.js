@@ -9,16 +9,16 @@ export const getInspectionTypeDescription = (inspection, selectedValue) => {
     ) {
         return selectedValue === 'routine'
             ? i18n.t(
-                  'A routine inspection records a general assessment of the school.'
+                  "A routine inspection checks the school's overall condition."
               )
             : i18n.t(
-                  'A follow-up inspection reviews findings from a previous inspection.'
+                  ' A follow-up inspection checks what has changed since the last inspection.'
               )
     }
 
     if (inspection?.state === 'none') {
         return i18n.t(
-            'Follow-up inspection is unavailable because this school has no recorded completed inspection. Start a routine inspection instead.'
+            'Follow-up is unavailable because this school has no previous inspection before the selected visit date. Please choose a routine inspection instead.'
         )
     }
 
@@ -41,6 +41,6 @@ export const getInspectionTypeDescription = (inspection, selectedValue) => {
     }
 
     return i18n.t(
-        'Follow-up requires an inspection within the last six months.'
+        'Follow-up is only available if the school was inspected in the six months before the selected visit date.'
     )
 }

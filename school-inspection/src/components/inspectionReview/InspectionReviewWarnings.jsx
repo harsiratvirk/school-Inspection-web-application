@@ -7,12 +7,12 @@ import classes from './ReviewAnswers.module.css'
 const getCountLabel = (count, confirmed) => {
     if (count === 1) {
         return confirmed
-            ? i18n.t('1 answer checked')
-            : i18n.t('1 answer to check')
+            ? i18n.t('1 change checked')
+            : i18n.t('1 change to check')
     }
     return confirmed
-        ? i18n.t('{{count}} answers checked', { count })
-        : i18n.t('{{count}} answers to check', { count })
+        ? i18n.t('{{count}} changes checked', { count })
+        : i18n.t('{{count}} changes to check', { count })
 }
 
 // Ask the user to check large changes. The page keeps the checkbox value.
@@ -26,8 +26,8 @@ const InspectionReviewWarnings = ({ rows, confirmed, onConfirmChange }) => {
             valid={confirmed}
             title={
                 confirmed
-                    ? i18n.t('Highlighted changes confirmed')
-                    : i18n.t('Double-check highlighted changes')
+                    ? i18n.t('Changes checked')
+                    : i18n.t('Check large changes')
             }
         >
             <div className={classes.warningCount}>

@@ -11,6 +11,7 @@ import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { getToday } from '../utils/inspectionSetup/visitDate.js'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
 import ResourceCountComparison from '@/components/resourceCount/ResourceCountComparison'
@@ -39,9 +40,12 @@ const ResourceCountStepPage = () => {
         school?.displayName ??
         searchParams.get('schoolId') ??
         PREVIEW_SCHOOL_NAME
-    const year = new Date().getFullYear()
+    // Use the visit year, so a late entry stays with the year of the school visit.
+    // Use the current year only when no visit date was passed.
+    const year = Number((draft?.occurredAt ?? getToday()).slice(0, 4))
     const alreadyFilled =
         (searchParams.get('scenario') ?? draft?.resourceScenario) === 'filled'
+    // Keep the visit date and entered counts when going back or continuing to Review.
     const navigationState = {
         ...state,
         inspectionDraft: draft
@@ -97,7 +101,7 @@ const ResourceCountStepPage = () => {
                 </div>
             </header>
 
-            {/* Example switch only; it does not check DHIS2. */}
+            {/* These examples and messages use the visit year; they do not check DHIS2. */}
             <div className={classes.previewSwitch}>
                 <span className={classes.previewLabel}>
                     {i18n.t('Preview scenario:')}
@@ -108,7 +112,7 @@ const ResourceCountStepPage = () => {
                         primary={!alreadyFilled}
                         onClick={() => showScenario('empty')}
                     >
-                        {i18n.t('A: No count for this year')}
+                        {i18n.t('A: No count for {{year}}', { year })}
                     </Button>
                     <Button
                         small
@@ -127,8 +131,8 @@ const ResourceCountStepPage = () => {
                         title={i18n.t('Resource count already filled in')}
                     >
                         {i18n.t(
-                            'Resource count already filled in for {{school}} for the current year. View and compare previously recorded data below.',
-                            { school: schoolName }
+                            'Resource count already filled in for {{school}} for {{year}}. View and compare previously recorded data below.',
+                            { school: schoolName, year }
                         )}
                     </NoticeBox>
                 ) : (
@@ -137,8 +141,8 @@ const ResourceCountStepPage = () => {
                         title={i18n.t('Resource count is missing')}
                     >
                         {i18n.t(
-                            "Resource count for {{school}} doesn't exist for the current year. Please fill it out.",
-                            { school: schoolName }
+                            "Resource count for {{school}} doesn't exist for {{year}}. Please fill it out.",
+                            { school: schoolName, year }
                         )}
                     </NoticeBox>
                 )}

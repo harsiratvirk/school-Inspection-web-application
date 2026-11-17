@@ -49,7 +49,9 @@ const schoolQuery = {
 }
 
 // Read all result pages before choosing the previous visit.
-const loadPrevious = async (engine, current, signal) => {
+// Changed to allow both the date picker and Review to reuse the same function to
+// find the last completed inspection prior to the selected visit date.
+export const loadPreviousInspection = async (engine, current, signal) => {
     const events = []
     let page = 1
     while (true) {
@@ -112,7 +114,7 @@ export const loadInspectionReview = async (engine, eventId, signal) => {
     }
     // Keep current answers visible if previous answers cannot be loaded.
     try {
-        const previous = await loadPrevious(engine, current, signal)
+        const previous = await loadPreviousInspection(engine, current, signal)
         return { current, school, previous, historyState: 'ready' }
     } catch (error) {
         if (signal?.aborted) {
@@ -142,7 +144,7 @@ export const loadDraftInspectionReview = async (engine, draft, signal) => {
         }
     }
     try {
-        const previous = await loadPrevious(engine, current, signal)
+        const previous = await loadPreviousInspection(engine, current, signal)
         return { current, school, previous, historyState: 'ready' }
     } catch (error) {
         if (signal?.aborted) {

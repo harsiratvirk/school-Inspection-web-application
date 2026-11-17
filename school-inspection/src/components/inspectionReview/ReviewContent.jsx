@@ -55,12 +55,12 @@ const ReviewContent = ({
                 state: draft
                     ? navigationState
                     : {
-                        school: {
-                            ...school,
-                            districtName: school.parent?.displayName,
-                        },
-                        eventId: current.event,
-                    },
+                          school: {
+                              ...school,
+                              districtName: school.parent?.displayName,
+                          },
+                          eventId: current.event,
+                      },
             }
         )
     const inspectionType =
@@ -75,7 +75,7 @@ const ReviewContent = ({
             <Card className={classes.reviewCard}>
                 <div className={classes.content}>
                     <div className={classes.sectionHeading}>
-                        <h2>{i18n.t('Review inspection answers')}</h2>
+                        <h2>{i18n.t('Check inspection answers')}</h2>
                     </div>
                     {historyState === 'error' && (
                         <NoticeBox

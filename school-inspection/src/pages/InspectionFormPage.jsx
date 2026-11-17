@@ -4,6 +4,10 @@ import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import {
+    getToday,
+    getVisitDateError,
+} from '../utils/inspectionSetup/visitDate.js'
 import classes from './InspectionFormPage.module.css'
 import { SECTIONS } from '@/api/fields'
 import ErrorSummary from '@/components/form/ErrorSummary'
@@ -36,7 +40,8 @@ const InspectionFormPage = () => {
         values,
         inspectionType:
             state?.inspectionType ?? draft?.inspectionType ?? 'routine',
-        occurredAt: draft?.occurredAt ?? new Date().toISOString().slice(0, 10),
+        // Keep the date chosen in setup. Use the local date only if none was passed.
+        occurredAt: draft?.occurredAt ?? getToday(),
     }
 
     const problems = validate(values)
@@ -80,10 +85,17 @@ const InspectionFormPage = () => {
             )
             return
         }
+        // Stop here if the visit date is invalid or in the future.
+        const dateError = getVisitDateError(updatedDraft.occurredAt)
+        if (dateError) {
+            setNavigationError(dateError)
+            return
+        }
         setShowErrors(true)
         if (problems.length > 0) {
             return
         }
+        // Pass the same visit date and answers to Resource Count and later Review.
         navigate(
             `/inspection/resource-count?schoolId=${encodeURIComponent(school.id)}`,
             {
