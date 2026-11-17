@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import {
     getToday,
     getVisitDateError,
@@ -79,7 +80,7 @@ const InspectionFormPage = () => {
 
     // Pass unsaved answers to the next step. Do not submit here.
     const onContinue = () => {
-        if (!school || school.isDemo || school.inspectionReady !== true) {
+        if (!isInspectionSchool(school)) {
             setNavigationError(
                 i18n.t('Choose an available school before continuing.')
             )
@@ -177,11 +178,7 @@ const InspectionFormPage = () => {
                     </Button>
                     <Button
                         primary
-                        disabled={
-                            !school ||
-                            school.isDemo === true ||
-                            school.inspectionReady !== true
-                        }
+                        disabled={!isInspectionSchool(school)}
                         onClick={onContinue}
                     >
                         {i18n.t('Continue to resource count')}

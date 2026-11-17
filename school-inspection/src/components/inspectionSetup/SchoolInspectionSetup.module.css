@@ -1,0 +1,43 @@
+.schoolName {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.schoolDetails {
+    margin: var(--spacers-dp8, 8px) 0 0;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.notice {
+    margin-top: var(--spacers-dp16, 16px);
+}
+
+.card.card {
+    display: block;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 320px;
+    padding: var(--spacers-dp32, 32px);
+    border: 1px solid var(--colors-grey400, #d5dde5);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.fields {
+    display: grid;
+    gap: var(--spacers-dp32, 32px);
+    margin-top: var(--spacers-dp32, 32px);
+}
+
+.visitDate label {
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .card.card {
+        padding: var(--spacers-dp16, 16px);
+    }
+}
