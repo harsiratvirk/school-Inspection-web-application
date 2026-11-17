@@ -28,6 +28,6 @@ test.each([
 
 test('formats the visit date in the current language without shifting the UTC day', () => {
     expect(getInspectionText({ state: 'recorded', date: '2026-11-06' })).toBe(
-        'Last inspection: 6 Nov 2026'
+        'Previous Inspection: 6 Nov 2026'
     )
 })

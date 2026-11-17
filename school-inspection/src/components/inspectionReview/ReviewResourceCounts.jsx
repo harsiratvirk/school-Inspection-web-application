@@ -19,13 +19,14 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
     // Library is not a form field. Show its counts only in the history view.
     const reviewResources = hasNewCounts
         ? resources
-        : [...resources,
-            {
-                id: 'library',
-                label: i18n.t('Library'),
-                censusUid: CENSUS_LIBRARY,
-            },
-        ]
+        : [
+              ...resources,
+              {
+                  id: 'library',
+                  label: i18n.t('Library'),
+                  censusUid: CENSUS_LIBRARY,
+              },
+          ]
     const rows = reviewResources
         .map((resource) => {
             const record = history.records?.[resource.censusUid]
@@ -66,7 +67,9 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
                             ? i18n.t(
                                   'Counts entered during this visit. Not saved yet.'
                               )
-                            : i18n.t('No new resource count entered.')}
+                            : i18n.t(
+                                  'No new resource count was entered during this visit.'
+                              )}
                     </p>
                 </div>
                 {hasNewCounts && onEdit && (

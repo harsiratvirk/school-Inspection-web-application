@@ -27,9 +27,9 @@ const getConfirmationMessage = ({
         )
     }
     if (!checkedAnswers) {
-        return i18n.t('Tick “Confirm review” below the tables to continue.')
+        return i18n.t('Press “Confirm review” below the tables to continue.')
     }
-    return i18n.t('Review confirmed. You can continue to the report.')
+    return i18n.t('Review complete. You can continue to the report.')
 }
 
 export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
@@ -43,7 +43,9 @@ export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
                     <strong>{i18n.t('Confirm review')}</strong>
                     <span>
                         {hasWarnings
-                            ? i18n.t('I have reviewed all inspection answers, including the highlighted changes.')
+                            ? i18n.t(
+                                  'I have reviewed all inspection answers, including the highlighted changes.'
+                              )
                             : i18n.t('I have reviewed all inspection answers.')}
                     </span>
                 </span>

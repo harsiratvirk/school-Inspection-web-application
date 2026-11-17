@@ -26,7 +26,7 @@ const InspectionProgress = ({ currentStep = 1 }) => {
                     const stepNumber = index + 1
                     const isActive = stepNumber === validCurrentStep
                     // Earlier steps are treated as completed in this sequential flow.
-                    // This indicates progress, not confirmation of a server-side save.
+                    // This indicates progress, and does not handle navigation in itself.
                     const isCompleted = stepNumber < validCurrentStep
 
                     return (
