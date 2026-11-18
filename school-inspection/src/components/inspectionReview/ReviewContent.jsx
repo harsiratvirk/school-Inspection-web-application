@@ -173,12 +173,15 @@ const ReviewContent = ({
                                     ))}
                             </section>
                         )}
-                        <ReviewResourceCountsView
-                            schoolId={current.orgUnit}
-                            year={year}
-                            values={resourceValues}
-                            history={resourceHistory}
-                        />
+                        {/* Not shown when the user chose not to fill out a missing count. */}
+                        {!navigationState?.resourceSkipped && (
+                            <ReviewResourceCountsView
+                                schoolId={current.orgUnit}
+                                year={year}
+                                values={resourceValues}
+                                history={resourceHistory}
+                            />
+                        )}
                         <ReviewConfirmation
                             checked={checkedAnswers}
                             onChange={setCheckedAnswers}

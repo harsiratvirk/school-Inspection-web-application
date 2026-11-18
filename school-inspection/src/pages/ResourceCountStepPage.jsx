@@ -252,8 +252,11 @@ const ResourceCountStepPage = () => {
     // The count is saved to DHIS2 before Review, so Review reads it from there.
     // Counts entered in this visit are passed on as totals, so Review can show
     // them as new instead of as already registered counts.
-    const getNavigationState = (enteredTotals) => ({
+    // skipped: the user chose not to fill out the missing count, so Review
+    // should not show resource counts at all.
+    const getNavigationState = (enteredTotals, skipped = false) => ({
         ...state,
+        resourceSkipped: skipped,
         inspectionDraft: draft
             ? enteredTotals
                 ? {
@@ -281,12 +284,12 @@ const ResourceCountStepPage = () => {
                   : '/inspection/form',
             { state: navigationState }
         )
-    const goToReview = (enteredTotals) =>
+    const goToReview = (enteredTotals, skipped) =>
         navigate(
             eventId
                 ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
                 : `/inspection/review?schoolId=${encodeURIComponent(schoolId)}`,
-            { state: getNavigationState(enteredTotals) }
+            { state: getNavigationState(enteredTotals, skipped) }
         )
 
     // Added: save one value per combo, then continue to review (issue #35)
@@ -436,7 +439,7 @@ const ResourceCountStepPage = () => {
                             <Button primary onClick={() => setFillOut(true)}>
                                 {i18n.t('Yes, fill it out')}
                             </Button>
-                            <Button onClick={() => goToReview()}>
+                            <Button onClick={() => goToReview(undefined, true)}>
                                 {i18n.t('No, continue to review')}
                             </Button>
                         </ButtonStrip>
@@ -457,7 +460,7 @@ const ResourceCountStepPage = () => {
                                 'Clicked yes by mistake? You can continue without filling it out.'
                             )}
                         </p>
-                        <Button onClick={() => goToReview()}>
+                        <Button onClick={() => goToReview(undefined, true)}>
                             {i18n.t("I don't want to fill it out")}
                         </Button>
                     </NoticeBox>
@@ -488,7 +491,7 @@ const ResourceCountStepPage = () => {
                         <Button icon={<IconArrowLeft16 />} onClick={goBack}>
                             {i18n.t('Back to inspection form')}
                         </Button>
-                        <Button primary onClick={goToReview}>
+                        <Button primary onClick={() => goToReview()}>
                             {i18n.t('Continue to review')}
                         </Button>
                     </div>
