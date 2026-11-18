@@ -69,3 +69,57 @@
 .ok {
     color: var(--colors-grey700);
 }
+/* Added: one block per resource with its categories (issue #35) */
+.resourceBlock {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacers-dp12);
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.resourceTitle {
+    padding: 0;
+    margin-bottom: var(--spacers-dp8);
+    color: var(--colors-grey900);
+    font-weight: 500;
+}
+
+/* Added: subject x level grid for books and teaching materials (issue #35) */
+.gridWrapper {
+    overflow-x: auto;
+}
+
+.grid {
+    border-collapse: collapse;
+}
+
+.grid th {
+    padding: var(--spacers-dp4) var(--spacers-dp8);
+    color: var(--colors-grey800);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.grid td {
+    min-width: 80px;
+    padding: var(--spacers-dp4);
+    vertical-align: top;
+}
+
+/* Added: last counted number under each grid cell (issue #35) */
+.cellHint {
+    display: block;
+    margin-top: 2px;
+    color: var(--colors-grey700);
+    font-size: 12px;
+}
+/* Added: subject tabs with one field per level for books and teaching materials (issue #35) */
+.subjectPanel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacers-dp12);
+}

@@ -18,3 +18,4 @@ export const CENSUS_RESOURCES = {
     teachingMaterials: 'EceDxuePkVN',
     qualifiedTeachers: 'RJi5MW86kCs',
 }
+
