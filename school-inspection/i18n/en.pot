@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-18T12:23:42.605Z\n"
-"PO-Revision-Date: 2026-11-18T12:23:42.606Z\n"
+"POT-Creation-Date: 2026-11-18T12:43:50.855Z\n"
+"PO-Revision-Date: 2026-11-18T12:43:50.856Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -190,11 +190,8 @@ msgstr "Type"
 msgid "Form"
 msgstr "Form"
 
-msgid "Review"
-msgstr "Review"
-
-msgid "Report"
-msgstr "Report"
+msgid "Review & Submit"
+msgstr "Review & Submit"
 
 msgid "Inspection progress"
 msgstr "Inspection progress"
@@ -382,6 +379,9 @@ msgstr "1. Check answers"
 msgid "2. Discuss results"
 msgstr "2. Discuss results"
 
+msgid "3. Report and approval"
+msgstr "3. Report and approval"
+
 msgid "Check inspection answers"
 msgstr "Check inspection answers"
 
@@ -407,6 +407,27 @@ msgstr ""
 
 msgid "Return to check answers"
 msgstr "Return to check answers"
+
+msgid "Inspection report"
+msgstr "Inspection report"
+
+msgid "Review the findings and agree on school improvements with the head teacher."
+msgstr "Review the findings and agree on school improvements with the head teacher."
+
+msgid "Agreed actions"
+msgstr "Agreed actions"
+
+msgid "What improvements have you agreed on?"
+msgstr "What improvements have you agreed on?"
+
+msgid "Write what will be done, who will do it, and when."
+msgstr "Write what will be done, who will do it, and when."
+
+msgid "Head teacher approval"
+msgstr "Head teacher approval"
+
+msgid "Approval has not been recorded. Approval and submission will be added here."
+msgstr "Approval has not been recorded. Approval and submission will be added here."
 
 msgid "Library"
 msgstr "Library"
@@ -661,12 +682,6 @@ msgstr "Back to inspection type"
 
 msgid "Continue to resource count"
 msgstr "Continue to resource count"
-
-msgid "Head teacher report"
-msgstr "Head teacher report"
-
-msgid "Findings and action points for the head teacher to approve."
-msgstr "Findings and action points for the head teacher to approve."
 
 msgid "No change"
 msgstr "No change"

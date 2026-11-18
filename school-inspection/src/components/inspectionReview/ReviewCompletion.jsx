@@ -56,6 +56,7 @@ export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
 
 // Keep navigation buttons and their feedback together.
 export const ReviewActions = ({
+    showContinue = true,
     onBack,
     onContinue,
     canContinue,
@@ -73,25 +74,31 @@ export const ReviewActions = ({
             <Button secondary icon={<IconArrowLeft16 />} onClick={onBack}>
                 {i18n.t('Back to resource count')}
             </Button>
-            <div className={classes.continueAction}>
-                <div
-                    className={classes.continueFeedback}
-                    role="status"
-                    aria-live="polite"
-                >
-                    <span className={classes.detailIcon} aria-hidden="true">
-                        {canContinue ? (
-                            <IconCheckmarkCircle16 />
-                        ) : (
-                            <IconInfo16 />
-                        )}
-                    </span>
-                    <Help valid={canContinue}>{confirmationMessage}</Help>
+            {showContinue && (
+                <div className={classes.continueAction}>
+                    <div
+                        className={classes.continueFeedback}
+                        role="status"
+                        aria-live="polite"
+                    >
+                        <span className={classes.detailIcon} aria-hidden="true">
+                            {canContinue ? (
+                                <IconCheckmarkCircle16 />
+                            ) : (
+                                <IconInfo16 />
+                            )}
+                        </span>
+                        <Help valid={canContinue}>{confirmationMessage}</Help>
+                    </div>
+                    <Button
+                        primary
+                        disabled={!canContinue}
+                        onClick={onContinue}
+                    >
+                        {i18n.t('Continue to report')}
+                    </Button>
                 </div>
-                <Button primary disabled={!canContinue} onClick={onContinue}>
-                    {i18n.t('Continue to report')}
-                </Button>
-            </div>
+            )}
         </footer>
     )
 }
