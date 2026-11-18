@@ -35,6 +35,17 @@
     max-width: 340px;
 }
 
+/* "Cluster: Banjul" above the cluster chart */
+.clusterInfo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacers-dp8);
+    margin-bottom: var(--spacers-dp12);
+    color: var(--colors-grey900);
+    font-size: 14px;
+}
+
 /* Number tiles at the top of the summary */
 .tiles {
     display: grid;
@@ -65,11 +76,19 @@
     line-height: 18px;
 }
 
-/* Chart to the left, key findings to the right. One column on small screens. */
+/* Chart to the left (a bit wider), key findings to the right */
 .columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: var(--spacers-dp16);
+    align-items: start;
+}
+
+/* Below each other on narrow screens, e.g. a tablet held upright */
+@media (max-width: 800px) {
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .card {
@@ -80,57 +99,9 @@
     border-radius: 6px;
 }
 
-.cardTitle {
-    margin: 0 0 var(--spacers-dp12);
-    color: var(--colors-grey900);
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.findings {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacers-dp12);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.finding {
-    display: flex;
-    gap: var(--spacers-dp8);
-    color: var(--colors-grey900);
-    font-size: 14px;
-    line-height: 20px;
-}
-
-.iconOk,
-.iconCheck {
-    flex-shrink: 0;
-    margin-top: 2px;
-}
-
-.iconOk {
-    color: var(--colors-green700);
-}
-
-.iconCheck {
-    color: var(--colors-red600);
-}
-
 .note {
     margin: var(--spacers-dp12) 0 0;
     color: var(--colors-grey800);
     font-size: 14px;
     line-height: 20px;
-}
-
-/* Read by screen readers, not shown on screen */
-.hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
 }

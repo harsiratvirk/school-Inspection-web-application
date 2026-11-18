@@ -1,7 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
 import {
-    IconCheckmarkCircle16,
-    IconWarningFilled16,
     NoticeBox,
     SingleSelectField,
     SingleSelectOption,
@@ -12,6 +10,8 @@ import {
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import classes from './InspectionAnalytics.module.css'
+import KeyFindings from './KeyFindings'
+import ResourceTab from './ResourceTab'
 import Chart from '@/components/charts/Chart'
 import {
     buildClusterOptions,
@@ -86,36 +86,7 @@ const SummaryTab = ({ school, visit }) => {
                     <Chart options={buildConditionOptions(summary.items)} />
                 </div>
                 <div className={classes.card}>
-                    <h2 className={classes.cardTitle}>
-                        {i18n.t('Key findings')}
-                    </h2>
-                    <ul className={classes.findings}>
-                        {findings.map(({ ok, text }) => (
-                            <li key={text} className={classes.finding}>
-                                {/* Icon and hidden text, so status does not depend on colour alone */}
-                                <span
-                                    className={
-                                        ok ? classes.iconOk : classes.iconCheck
-                                    }
-                                    aria-hidden="true"
-                                >
-                                    {ok ? (
-                                        <IconCheckmarkCircle16 />
-                                    ) : (
-                                        <IconWarningFilled16 />
-                                    )}
-                                </span>
-                                <span>
-                                    <span className={classes.hidden}>
-                                        {ok
-                                            ? i18n.t('OK:')
-                                            : i18n.t('Needs attention:')}{' '}
-                                    </span>
-                                    {text}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
+                    <KeyFindings findings={findings} />
                 </div>
             </div>
         </>
@@ -196,22 +167,46 @@ ProgressTab.propTypes = {
 }
 
 // Tab 3: this school next to the other schools in the cluster
-const ClusterTab = ({ school, schools, indicator }) => {
+const ClusterTab = ({ school, schools, indicator, clusterName }) => {
     const position = getClusterPosition(indicator, schools, school.id)
+    // Fallback while the name is loading or if it could not be read
+    const cluster = clusterName ?? i18n.t('the cluster')
 
     return (
         <div className={classes.card}>
+            {/* Shows which cluster the school is compared with */}
+            <div className={classes.clusterInfo}>
+                <Tag neutral bold>
+                    {i18n.t('Cluster: {{cluster}}', {
+                        cluster,
+                        interpolation: { escapeValue: false },
+                    })}
+                </Tag>
+                <span>
+                    {i18n.t(
+                        '{{school}} is compared with the other inspected schools in this cluster.',
+                        {
+                            school: school.displayName,
+                            interpolation: { escapeValue: false },
+                        }
+                    )}
+                </span>
+            </div>
             <Chart
-                options={buildClusterOptions(indicator, schools, school.id)}
+                options={buildClusterOptions(indicator, schools, {
+                    schoolId: school.id,
+                    clusterName,
+                })}
             />
             {position && (
                 <p className={classes.note}>
                     {i18n.t(
-                        '{{school}} is number {{rank}} of {{total}} schools in the cluster.',
+                        '{{school}} is number {{rank}} of {{total}} schools in {{cluster}}.',
                         {
                             school: school.displayName,
                             rank: position.rank,
                             total: position.total,
+                            cluster,
                             interpolation: { escapeValue: false },
                         }
                     )}{' '}
@@ -226,6 +221,7 @@ const ClusterTab = ({ school, schools, indicator }) => {
 
 ClusterTab.propTypes = {
     indicator: indicatorShape.isRequired,
+    clusterName: PropTypes.string,
     school: schoolShape.isRequired,
     schools: PropTypes.arrayOf(schoolShape).isRequired,
 }
@@ -233,7 +229,16 @@ ClusterTab.propTypes = {
 // school: { id, displayName, learners }
 // visits: [{ date, values }], oldest first. The last one is this visit.
 // clusterSchools: [{ id, displayName, learners, values }], the other schools
-const InspectionAnalytics = ({ school, visits, clusterSchools }) => {
+// clusterName: name of the cluster from DHIS2, e.g. "Banjul"
+// resourceCounts: { counts, year } from the census, or null (see ResourceTab)
+const InspectionAnalytics = ({
+    school,
+    visits,
+    clusterSchools,
+    clusterName,
+    resourceCounts,
+    resourcesLoading,
+}) => {
     const [tab, setTab] = useState('summary')
     const [indicatorId, setIndicatorId] = useState('score')
 
@@ -250,6 +255,7 @@ const InspectionAnalytics = ({ school, visits, clusterSchools }) => {
         { id: 'summary', label: i18n.t('Summary') },
         { id: 'progress', label: i18n.t('Progress over time') },
         { id: 'cluster', label: i18n.t('Compare with cluster') },
+        { id: 'resources', label: i18n.t('Resources') },
     ]
 
     return (
@@ -288,9 +294,14 @@ const InspectionAnalytics = ({ school, visits, clusterSchools }) => {
                 </Tag>
             </div>
 
-            {tab === 'summary' ? (
-                <SummaryTab school={school} visit={visit} />
-            ) : (
+            {tab === 'summary' && <SummaryTab school={school} visit={visit} />}
+            {tab === 'resources' && (
+                <ResourceTab
+                    resourceCounts={resourceCounts}
+                    loading={resourcesLoading}
+                />
+            )}
+            {(tab === 'progress' || tab === 'cluster') && (
                 <>
                     {/* The same choice is used for both charts */}
                     <div className={classes.select}>
@@ -321,6 +332,7 @@ const InspectionAnalytics = ({ school, visits, clusterSchools }) => {
                             school={school}
                             schools={schools}
                             indicator={indicator}
+                            clusterName={clusterName}
                         />
                     )}
                 </>
@@ -331,6 +343,9 @@ const InspectionAnalytics = ({ school, visits, clusterSchools }) => {
 
 InspectionAnalytics.propTypes = {
     clusterSchools: PropTypes.arrayOf(schoolShape).isRequired,
+    clusterName: PropTypes.string,
+    resourceCounts: PropTypes.object,
+    resourcesLoading: PropTypes.bool,
     school: schoolShape.isRequired,
     visits: PropTypes.arrayOf(visitShape).isRequired,
 }

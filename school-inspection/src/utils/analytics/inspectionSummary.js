@@ -146,13 +146,15 @@ export const getSummary = ({ values, learners }) => {
     }
 }
 
-// Short sentences for the head teacher: { ok, text }.
-// ok = false means the point needs attention.
+// Key findings for the head teacher: one point per thing, so the list is easy
+// to scan. { ok, title, detail }, ok = false means the point needs attention.
+// Points that need attention come first.
 export const getKeyFindings = ({ values, learners }) => {
     const findings = []
     const labels = getConditionLabels()
     const items = getConditionItems(values)
 
+    // Ratios with a standard, e.g. learners per toilet
     getIndicators()
         .filter((indicator) => !indicator.higherIsBetter)
         .forEach((indicator) => {
@@ -160,39 +162,38 @@ export const getKeyFindings = ({ values, learners }) => {
             if (value !== null) {
                 findings.push({
                     ok: meetsStandard(indicator, value),
-                    text: `${indicator.label}: ${value} (${getStandardText(indicator).toLowerCase()})`,
+                    title: indicator.label,
+                    detail: `${value} \u00b7 ${getStandardText(indicator).toLowerCase()}`,
                 })
             }
         })
 
-    const missing = items.filter((item) => item.score === 0)
-    if (missing.length > 0) {
-        findings.push({
-            ok: false,
-            text: i18n.t('Missing: {{list}}', {
-                list: missing.map((item) => item.label).join(', '),
-            }),
+    // Every facility below Good gets its own point
+    items
+        .filter(
+            (item) =>
+                item.score !== null && item.score < STANDARDS.goodCondition
+        )
+        .forEach((item) => {
+            findings.push({
+                ok: false,
+                title: item.label,
+                detail: labels[item.score],
+            })
         })
-    }
 
-    const poor = items.filter(
-        (item) => item.score > 0 && item.score < STANDARDS.goodCondition
-    )
-    if (poor.length > 0) {
-        findings.push({
-            ok: false,
-            text: i18n.t('Below Good: {{list}}', {
-                list: poor
-                    .map((item) => `${item.label} (${labels[item.score]})`)
-                    .join(', '),
-            }),
-        })
-    }
-
-    if (missing.length === 0 && poor.length === 0) {
+    const rated = items.filter((item) => item.score !== null)
+    const good = rated.filter((item) => item.score >= STANDARDS.goodCondition)
+    if (good.length > 0) {
         findings.push({
             ok: true,
-            text: i18n.t('Everything is rated Good or better'),
+            title: i18n.t('Facilities in good condition'),
+            detail:
+                good.length === rated.length
+                    ? i18n.t('All {{count}} rated Good or better', {
+                          count: rated.length,
+                      })
+                    : good.map((item) => item.label).join(', '),
         })
     }
 
@@ -201,10 +202,11 @@ export const getKeyFindings = ({ values, learners }) => {
     if (classrooms !== null && clean !== null) {
         findings.push({
             ok: clean >= classrooms,
-            text: i18n.t(
-                '{{clean}} of {{classrooms}} classrooms are clean and secure',
-                { clean, classrooms }
-            ),
+            title: i18n.t('Clean and secure classrooms'),
+            detail: i18n.t('{{clean}} of {{classrooms}}', {
+                clean,
+                classrooms,
+            }),
         })
     }
 
@@ -212,11 +214,14 @@ export const getKeyFindings = ({ values, learners }) => {
         const hasPolicy = values[ANTI_BULLYING] === 'true'
         findings.push({
             ok: hasPolicy,
-            text: hasPolicy
-                ? i18n.t('The school has an anti-bullying policy')
-                : i18n.t('The school has no anti-bullying policy'),
+            title: i18n.t('Anti-bullying policy'),
+            detail: hasPolicy ? i18n.t('In place') : i18n.t('Missing'),
         })
     }
 
-    return findings
+    // Needs attention first, then what is OK
+    return [
+        ...findings.filter((finding) => !finding.ok),
+        ...findings.filter((finding) => finding.ok),
+    ]
 }

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-15T14:41:52.261Z\n"
-"PO-Revision-Date: 2026-11-15T14:41:52.262Z\n"
+"POT-Creation-Date: 2026-11-18T10:34:33.849Z\n"
+"PO-Revision-Date: 2026-11-18T10:34:33.850Z\n"
 
 msgid "Overall condition score (0-100)"
 msgstr "Overall condition score (0-100)"
@@ -20,11 +20,11 @@ msgstr "Facilities available"
 msgid "Clean and secure classrooms"
 msgstr "Clean and secure classrooms"
 
-msgid "Learners per classroom (census {{year}})"
-msgstr "Learners per classroom (census {{year}})"
+msgid "Learners per classroom"
+msgstr "Learners per classroom"
 
-msgid "Learners per toilet (census {{year}})"
-msgstr "Learners per toilet (census {{year}})"
+msgid "Learners per toilet"
+msgstr "Learners per toilet"
 
 msgid "Key findings"
 msgstr "Key findings"
@@ -45,8 +45,14 @@ msgstr "No change since the last visit ({{value}})."
 msgid "Changed from {{previous}} to {{latest}} since the last visit."
 msgstr "Changed from {{previous}} to {{latest}} since the last visit."
 
-msgid "{{school}} is number {{rank}} of {{total}} schools in the cluster."
-msgstr "{{school}} is number {{rank}} of {{total}} schools in the cluster."
+msgid "the cluster"
+msgstr "the cluster"
+
+msgid "{{school}} is compared with the other inspected schools in this cluster."
+msgstr "{{school}} is compared with the other inspected schools in this cluster."
+
+msgid "{{school}} is number {{rank}} of {{total}} schools in {{cluster}}."
+msgstr "{{school}} is number {{rank}} of {{total}} schools in {{cluster}}."
 
 msgid "The school meets the standard."
 msgstr "The school meets the standard."
@@ -63,11 +69,24 @@ msgstr "Progress over time"
 msgid "Compare with cluster"
 msgstr "Compare with cluster"
 
+msgid "Resources"
+msgstr "Resources"
+
 msgid "Results of this visit ({{date}})"
 msgstr "Results of this visit ({{date}})"
 
 msgid "Show"
 msgstr "Show"
+
+msgid "No resource count for this school"
+msgstr "No resource count for this school"
+
+msgid ""
+"The resources are shown here when the school has numbers from the census or "
+"a resource count."
+msgstr ""
+"The resources are shown here when the school has numbers from the census or "
+"a resource count."
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -393,6 +412,32 @@ msgstr "Check all answers and large changes before you submit."
 msgid "2. Discuss the results with the head teacher"
 msgstr "2. Discuss the results with the head teacher"
 
+msgid "Learner numbers are example data"
+msgstr "Learner numbers are example data"
+
+msgid "Could not load earlier inspections"
+msgstr "Could not load earlier inspections"
+
+msgid ""
+"Check the connection and open the page again to compare with earlier visits "
+"and other schools."
+msgstr ""
+"Check the connection and open the page again to compare with earlier visits "
+"and other schools."
+
+msgid "No inspection to show"
+msgstr "No inspection to show"
+
+msgid ""
+"Fill in and send the inspection form first. The results are shown here "
+"afterwards."
+msgstr ""
+"Fill in and send the inspection form first. The results are shown here "
+"afterwards."
+
+msgid "Back to resource count"
+msgstr "Back to resource count"
+
 msgid "Go to dashboard"
 msgstr "Go to dashboard"
 
@@ -492,17 +537,24 @@ msgstr "Dashed line"
 msgid "{{school}} (this school)"
 msgstr "{{school}} (this school)"
 
+msgid "Change in resources since the last count"
+msgstr "Change in resources since the last count"
+
+msgid ""
+"Count from {{year}} compared with the one before. Dashed lines = when a "
+"change is marked as large."
+msgstr ""
+"Count from {{year}} compared with the one before. Dashed lines = when a "
+"change is marked as large."
+
+msgid "Change (%)"
+msgstr "Change (%)"
+
 msgid "Toilets"
 msgstr "Toilets"
 
 msgid "Missing"
 msgstr "Missing"
-
-msgid "Learners per classroom"
-msgstr "Learners per classroom"
-
-msgid "Learners per toilet"
-msgstr "Learners per toilet"
 
 msgid "Good"
 msgstr "Good"

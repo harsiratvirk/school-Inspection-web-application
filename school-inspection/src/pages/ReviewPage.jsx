@@ -8,13 +8,16 @@ import {
     NoticeBox,
     Tag,
 } from '@dhis2/ui'
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import classes from './ReviewPage.module.css'
 import InspectionAnalytics from '@/components/analytics/InspectionAnalytics'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import useInspectionHistory from '@/hooks/useInspectionHistory'
+import useResourceCensus from '@/hooks/useResourceCensus'
 import { getClusterSchools } from '@/utils/analytics/inspectionHistory'
+import { toResourceCounts } from '@/utils/analytics/resourceCounts'
+import { getResourceGroups } from '@/utils/resourceCountConfig'
 
 // Used when the page is opened without going through the inspection flow.
 // Same school as the inspection form saves to for now.
@@ -59,6 +62,18 @@ const ReviewPage = () => {
               { date: today, values: answers },
           ]
         : savedVisits
+
+    // Resource numbers for the Resources tab, read the same way as on the
+    // resource count step (census in DHIS2), so both pages show the same numbers
+    const census = useResourceCensus(school.id)
+    const resourceCounts = useMemo(
+        () =>
+            toResourceCounts(
+                census.censusByUid,
+                getResourceGroups().flatMap((group) => group.resources)
+            ),
+        [census.censusByUid]
+    )
 
     const clusterSchools = getClusterSchools({
         schools: history.schools,
@@ -121,6 +136,9 @@ const ReviewPage = () => {
                             school={school}
                             visits={visits}
                             clusterSchools={clusterSchools}
+                            clusterName={history.clusterName}
+                            resourceCounts={resourceCounts}
+                            resourcesLoading={census.censusLoading}
                         />
                     ) : (
                         <NoticeBox title={i18n.t('No inspection to show')}>

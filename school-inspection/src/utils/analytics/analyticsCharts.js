@@ -4,18 +4,21 @@ import {
     getConditionLabels,
     getStandardText,
     meetsStandard,
-    STANDARDS,
 } from './inspectionSummary'
 
 // Builds the Highcharts options for the analytics page (requirement 5).
 // No React here: data in, options object out.
 
-const conditionColor = (score) => {
-    if (score === 0) {
-        return colors.red600
-    }
-    return score >= STANDARDS.goodCondition ? colors.green700 : colors.yellow700
-}
+// One colour per level, from red (missing) to green (very good), using the
+// DHIS2 colour palette. Before, "Not good" and "Needs improvement" had the
+// same orange colour.
+const CONDITION_COLORS = [
+    colors.red800, // 0 Missing
+    colors.red500, // 1 Not good
+    colors.yellow500, // 2 Needs improvement
+    colors.green400, // 3 Good
+    colors.green700, // 4 Very good
+]
 
 // Dashed line that shows the standard for the indicator
 const standardLine = (indicator) => ({
@@ -26,51 +29,64 @@ const standardLine = (indicator) => ({
     zIndex: 4,
 })
 
-// "2026-05-12" -> "May 2026"
-const formatMonth = (date) =>
+// "2026-05-12" -> "12 May 2026"
+const formatDate = (date) =>
     new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+        day: 'numeric',
         month: 'short',
         year: 'numeric',
         timeZone: 'UTC',
     })
 
+// The progress chart shows at most this many visits, so it stays readable
+const MAX_VISITS_IN_CHART = 8
+
+// One visit per day (the last one that day) and only the latest visits.
+// Several inspections on the same day are usually test or duplicate entries.
+const getVisitsForChart = (visits) => {
+    const byDate = new Map()
+    visits.forEach((visit) => byDate.set(visit.date, visit))
+    return [...byDate.values()].slice(-MAX_VISITS_IN_CHART)
+}
+
 // Summary: the condition of each item, from Missing to Very good.
 // items: [{ label, score }] from getConditionItems
+// The axis shows the level in words and each level has its own colour.
+// The exact word is in the tooltip, so no text is written on the bars
+// (it overlapped the item names when the chart was narrow).
 export const buildConditionOptions = (items) => {
     const labels = getConditionLabels()
     return {
-        chart: { type: 'bar', height: 110 + items.length * 38 },
+        chart: { type: 'bar', height: 120 + items.length * 44 },
         title: { text: i18n.t('Condition of facilities') },
         xAxis: { categories: items.map((item) => item.label) },
-        // The axis shows the words from the form instead of the numbers 0-4
         yAxis: {
             min: 0,
-            // One step of extra room, so the label after the longest bar fits
-            max: labels.length,
-            endOnTick: false,
+            max: labels.length - 1,
             tickInterval: 1,
             title: { text: null },
             labels: {
+                // Words instead of the numbers 0-4, on two lines when needed
+                autoRotation: false,
                 formatter() {
-                    return labels[this.value] ?? ''
+                    return (labels[this.value] ?? '').replace(' ', '<br>')
                 },
             },
         },
         legend: { enabled: false },
-        tooltip: { pointFormat: '<b>{point.conditionLabel}</b>' },
-        // The label says the condition in words, so colour is not the only signal
+        tooltip: {
+            headerFormat: '{point.key}<br/>',
+            pointFormat: '<b>{point.conditionLabel}</b>',
+        },
         plotOptions: {
-            bar: {
-                minPointLength: 4,
-                dataLabels: { enabled: true, format: '{point.conditionLabel}' },
-            },
+            bar: { minPointLength: 4, pointPadding: 0.1, groupPadding: 0.1 },
         },
         series: [
             {
                 name: i18n.t('Condition'),
                 data: items.map((item) => ({
                     y: item.score,
-                    color: conditionColor(item.score),
+                    color: CONDITION_COLORS[item.score] ?? colors.grey500,
                     conditionLabel:
                         item.score === null
                             ? i18n.t('Not recorded')
@@ -81,45 +97,70 @@ export const buildConditionOptions = (items) => {
     }
 }
 
-// Progress over time: one indicator for every visit to the school.
+// Progress over time: one indicator for the latest visits to the school.
 // visits: [{ date, values }], oldest first. The last one is this visit.
-export const buildProgressOptions = (indicator, visits, learners) => ({
-    chart: { type: 'line', height: 360 },
-    title: { text: indicator.label },
-    subtitle: {
-        text: indicator.higherIsBetter
-            ? i18n.t('Higher is better')
-            : i18n.t('Lower is better'),
-    },
-    xAxis: {
-        categories: visits.map((visit, index) =>
-            index === visits.length - 1
-                ? i18n.t('This visit')
-                : formatMonth(visit.date)
-        ),
-    },
-    yAxis: {
-        min: 0,
+export const buildProgressOptions = (indicator, visits, learners) => {
+    const shown = getVisitsForChart(visits)
+    return {
+        chart: { type: 'line', height: 340 },
         title: { text: indicator.label },
-        plotLines: [
+        subtitle: {
+            text: `${
+                indicator.higherIsBetter
+                    ? i18n.t('Higher is better')
+                    : i18n.t('Lower is better')
+            } \u00b7 ${i18n.t('Last {{count}} visits', { count: shown.length })}`,
+        },
+        xAxis: {
+            categories: shown.map((visit, index) =>
+                index === shown.length - 1
+                    ? i18n.t('This visit')
+                    : formatDate(visit.date)
+            ),
+            labels: { autoRotation: [-45] },
+        },
+        yAxis: {
+            min: 0,
+            title: { text: indicator.label },
+            gridLineColor: colors.grey300,
+            plotLines: [
+                {
+                    ...standardLine(indicator),
+                    label: {
+                        text: getStandardText(indicator),
+                        align: 'right',
+                        x: -4,
+                        style: { color: colors.grey800 },
+                    },
+                },
+            ],
+        },
+        legend: { enabled: false },
+        plotOptions: {
+            line: {
+                lineWidth: 3,
+                marker: { radius: 5, symbol: 'circle' },
+                dataLabels: { enabled: true, y: -6 },
+            },
+        },
+        series: [
             {
-                ...standardLine(indicator),
-                label: { text: getStandardText(indicator) },
+                name: indicator.label,
+                color: colors.blue600,
+                data: shown.map(({ values }, index) => {
+                    const y = indicator.getValue({ values, learners })
+                    // This visit gets a bigger, darker point
+                    return index === shown.length - 1
+                        ? {
+                              y,
+                              marker: { radius: 7, fillColor: colors.blue800 },
+                          }
+                        : y
+                }),
             },
         ],
-    },
-    legend: { enabled: false },
-    plotOptions: { line: { dataLabels: { enabled: true } } },
-    series: [
-        {
-            name: indicator.label,
-            color: colors.blue600,
-            data: visits.map(({ values }) =>
-                indicator.getValue({ values, learners })
-            ),
-        },
-    ],
-})
+    }
+}
 
 // One row per school, best first. Schools without a number are left out.
 export const getClusterRows = (indicator, schools) =>
@@ -136,11 +177,21 @@ export const getClusterRows = (indicator, schools) =>
 
 // Compare with cluster: the same indicator for every school in the cluster.
 // schools: [{ id, displayName, learners, values }], this school included.
-export const buildClusterOptions = (indicator, schools, schoolId) => {
+// schoolId: this school, shown in blue and bold
+// clusterName: shown in the title, so it is clear which cluster this is
+export const buildClusterOptions = (
+    indicator,
+    schools,
+    { schoolId, clusterName }
+) => {
     const rows = getClusterRows(indicator, schools)
     return {
         chart: { type: 'bar', height: 150 + rows.length * 40 },
-        title: { text: indicator.label },
+        title: {
+            text: clusterName
+                ? `${indicator.label} \u2013 ${clusterName}`
+                : indicator.label,
+        },
         // The standard is explained here, as a label on the line would cover the bars
         subtitle: {
             text: `${i18n.t('Best school first.')} ${i18n.t('Dashed line')} = ${getStandardText(indicator).toLowerCase()}`,
@@ -154,6 +205,13 @@ export const buildClusterOptions = (indicator, schools, schoolId) => {
                       })
                     : row.label
             ),
+            labels: {
+                // This school's name in bold, in addition to the blue bar
+                formatter() {
+                    const isThisSchool = rows[this.pos]?.id === schoolId
+                    return isThisSchool ? `<b>${this.value}</b>` : this.value
+                },
+            },
         },
         yAxis: {
             min: 0,
@@ -189,3 +247,61 @@ export const getClusterPosition = (indicator, schools, schoolId) => {
         meetsStandard: meetsStandard(indicator, rows[index].value),
     }
 }
+
+// Resource count: the previous count next to the latest count for every
+// resource, as two bars. Grey = previous count, blue = latest count.
+// The numbers are written on the bars, so small resources (2 white boards)
+// can still be read next to large ones (300 books).
+// rows: from getResourceComparison, [{ label, previous, latest, changeText }]
+export const buildResourceCompareOptions = (rows, year) => ({
+    chart: { type: 'bar', height: 140 + rows.length * 60 },
+    title: { text: i18n.t('Resources: previous count and {{year}}', { year }) },
+    xAxis: { categories: rows.map((row) => row.label) },
+    yAxis: {
+        min: 0,
+        title: { text: i18n.t('Number') },
+        gridLineColor: colors.grey300,
+    },
+    legend: { enabled: true, align: 'left', verticalAlign: 'top' },
+    tooltip: {
+        shared: true,
+        // Both numbers and the change, when hovering a resource
+        formatter() {
+            const points = this.points ?? []
+            const change = points[0]?.point.changeText
+            return [
+                `<b>${points[0]?.key ?? ''}</b>`,
+                ...points.map(
+                    (point) =>
+                        `${point.series.name}: <b>${point.y ?? '\u2013'}</b>`
+                ),
+                change ? `${i18n.t('Change')}: ${change}` : '',
+            ].join('<br/>')
+        },
+    },
+    plotOptions: {
+        bar: {
+            groupPadding: 0.15,
+            pointPadding: 0.05,
+            dataLabels: { enabled: true },
+        },
+    },
+    series: [
+        {
+            name: i18n.t('Previous count'),
+            color: colors.grey500,
+            data: rows.map((row) => ({
+                y: row.previous,
+                changeText: row.changeText,
+            })),
+        },
+        {
+            name: i18n.t('Latest count ({{year}})', { year }),
+            color: colors.blue600,
+            data: rows.map((row) => ({
+                y: row.latest,
+                changeText: row.changeText,
+            })),
+        },
+    ],
+})

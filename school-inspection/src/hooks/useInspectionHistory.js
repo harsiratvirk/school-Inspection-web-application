@@ -22,6 +22,11 @@ const historyQuery = {
             pageSize: 1000,
         },
     },
+    // The name of the cluster, so the page can say which cluster it compares with
+    cluster: {
+        resource: `organisationUnits/${BANJUL_DISTRICT}`,
+        params: { fields: 'displayName' },
+    },
     // The schools assigned to the School Inspection program
     program: {
         resource: `programs/${SCHOOL_INSPECTION_PROGRAM}`,
@@ -35,10 +40,11 @@ const learnersQuery = {
     learners: { resource: 'dataStore/school-inspection/exampleLearners' },
 }
 
-// Returns { loading, error, visitsBySchool, schools, learners }
+// Returns { loading, error, visitsBySchool, schools, learners, clusterName }
 // visitsBySchool: { [schoolId]: [{ date, values }] }, oldest first
 // schools: [{ id, displayName }] assigned to the inspection program
 // learners: { [schoolId]: number }, empty if the numbers are not in DHIS2
+// clusterName: e.g. "Banjul", null until it is loaded
 const useInspectionHistory = () => {
     const { loading, error, data } = useDataQuery(historyQuery)
     const learners = useDataQuery(learnersQuery)
@@ -57,6 +63,7 @@ const useInspectionHistory = () => {
         visitsBySchool,
         schools: data?.program?.organisationUnits ?? [],
         learners: learners.data?.learners ?? {},
+        clusterName: data?.cluster?.displayName ?? null,
     }
 }
 
