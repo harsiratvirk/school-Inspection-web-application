@@ -1,10 +1,19 @@
 import i18n from '@dhis2/d2-i18n'
-import { Card, NoticeBox } from '@dhis2/ui'
+import {
+    Button,
+    Card,
+    NoticeBox,
+    Tab,
+    TabBar,
+    IconCheckmark16,
+    IconVisualizationColumn16,
+} from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useReviewComparisons } from '../../hooks/useReviewComparisons.js'
 import classes from '../../pages/ReviewPage.module.css'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import ReviewAnalytics from './ReviewAnalytics.jsx'
 import { ReviewConfirmation, ReviewActions } from './ReviewCompletion.jsx'
 import ReviewInspections from './ReviewInspections.jsx'
 import { ReviewResourceCountsView } from './ReviewResourceCounts.jsx'
@@ -19,6 +28,8 @@ const ReviewContent = ({
     draft,
     navigationState,
 }) => {
+    const [activeTab, setActiveTab] = useState('answers')
+    const [analyticsOpened, setAnalyticsOpened] = useState(false)
     const [checkedAnswers, setCheckedAnswers] = useState(false)
     const [checkedValues, setCheckedValues] = useState(false)
     const {
@@ -73,52 +84,99 @@ const ReviewContent = ({
                 inspectionType={inspectionType}
             />
             <Card className={classes.reviewCard}>
-                <div className={classes.content}>
-                    <div className={classes.sectionHeading}>
-                        <h2>{i18n.t('Check inspection answers')}</h2>
+                <TabBar className={classes.reviewTabs}>
+                    <Tab
+                        className={classes.reviewTab}
+                        icon={<IconCheckmark16 />}
+                        selected={activeTab === 'answers'}
+                        onClick={() => setActiveTab('answers')}
+                    >
+                        {i18n.t('1. Check answers')}
+                    </Tab>
+                    <Tab
+                        className={classes.reviewTab}
+                        icon={<IconVisualizationColumn16 />}
+                        selected={activeTab === 'results'}
+                        onClick={() => {
+                            setAnalyticsOpened(true)
+                            setActiveTab('results')
+                        }}
+                    >
+                        {i18n.t('2. Discuss results')}
+                    </Tab>
+                </TabBar>
+                {/* Keep the answer panel mounted so confirmations survive tab changes. */}
+                <div hidden={activeTab !== 'answers'}>
+                    <div className={classes.content}>
+                        <div className={classes.sectionHeading}>
+                            <h2>{i18n.t('Check inspection answers')}</h2>
+                        </div>
+                        {historyState === 'error' && (
+                            <NoticeBox
+                                warning
+                                title={i18n.t(
+                                    'Previous inspection unavailable'
+                                )}
+                            >
+                                {i18n.t(
+                                    'The current answers are shown, but historical comparisons could not be loaded. Refresh the page to try again.'
+                                )}
+                            </NoticeBox>
+                        )}
+                        {historyState === 'date-unavailable' && (
+                            <NoticeBox
+                                warning
+                                title={i18n.t('Inspection date unavailable')}
+                            >
+                                {i18n.t(
+                                    'The inspection has no valid visit date, so a previous inspection cannot be selected reliably.'
+                                )}
+                            </NoticeBox>
+                        )}
+                        <ReviewInspections
+                            groups={groups}
+                            historyState={historyState}
+                            showPreviousInspection={showPreviousInspection}
+                            previousVisitDate={getVisitDay(
+                                previous?.occurredAt
+                            )}
+                            confirmed={checkedValues}
+                            onConfirmChange={setCheckedValues}
+                            censusState={censusState}
+                        />
+                        <ReviewResourceCountsView
+                            onEdit={goToResourceCount}
+                            schoolId={current.orgUnit}
+                            year={year}
+                            values={resourceValues}
+                            history={resourceHistory}
+                        />
+                        <ReviewConfirmation
+                            checked={checkedAnswers}
+                            onChange={setCheckedAnswers}
+                            hasWarnings={hasWarnings}
+                        />
                     </div>
-                    {historyState === 'error' && (
-                        <NoticeBox
-                            warning
-                            title={i18n.t('Previous inspection unavailable')}
-                        >
-                            {i18n.t(
-                                'The current answers are shown, but historical comparisons could not be loaded. Refresh the page to try again.'
-                            )}
-                        </NoticeBox>
-                    )}
-                    {historyState === 'date-unavailable' && (
-                        <NoticeBox
-                            warning
-                            title={i18n.t('Inspection date unavailable')}
-                        >
-                            {i18n.t(
-                                'The inspection has no valid visit date, so a previous inspection cannot be selected reliably.'
-                            )}
-                        </NoticeBox>
-                    )}
-                    <ReviewInspections
-                        groups={groups}
-                        historyState={historyState}
-                        showPreviousInspection={showPreviousInspection}
-                        previousVisitDate={getVisitDay(previous?.occurredAt)}
-                        confirmed={checkedValues}
-                        onConfirmChange={setCheckedValues}
-                        censusState={censusState}
-                    />
-                    <ReviewResourceCountsView
-                        onEdit={goToResourceCount}
-                        schoolId={current.orgUnit}
-                        year={year}
-                        values={resourceValues}
-                        history={resourceHistory}
-                    />
-                    <ReviewConfirmation
-                        checked={checkedAnswers}
-                        onChange={setCheckedAnswers}
-                        hasWarnings={hasWarnings}
-                    />
                 </div>
+                {analyticsOpened && (
+                    <div hidden={activeTab !== 'results'}>
+                        <div className={classes.content}>
+                            <ReviewAnalytics
+                                current={current}
+                                school={school}
+                            />
+                            {!canContinue && (
+                                <div>
+                                    <Button
+                                        onClick={() => setActiveTab('answers')}
+                                    >
+                                        {i18n.t('Return to check answers')}
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )}
             </Card>
             <ReviewActions
                 onBack={goToResourceCount}
