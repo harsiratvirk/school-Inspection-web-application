@@ -34,6 +34,51 @@
     gap: var(--spacers-dp16);
 }
 
+/* Dropdown around the read-only comparison, closed by default */
+.comparisonDetails {
+    min-width: 0;
+}
+
+.comparisonSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacers-dp12, 12px);
+    padding: var(--spacers-dp12, 12px) var(--spacers-dp16, 16px);
+    margin-bottom: var(--spacers-dp12, 12px);
+    background: var(--colors-grey100);
+    border: 1px solid var(--colors-grey300);
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.comparisonSummary::-webkit-details-marker {
+    display: none;
+}
+
+.comparisonSummary::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--colors-grey700);
+    border-bottom: 2px solid var(--colors-grey700);
+    transform: rotate(45deg);
+    transition: transform 0.15s;
+}
+
+details[open] > .comparisonSummary::after {
+    transform: rotate(-135deg);
+}
+
+.comparisonSummary:focus-visible {
+    outline: 2px solid var(--colors-blue600, #147cd7);
+    outline-offset: -2px;
+}
+
 /* Preview switch, only for the local static preview */
 .previewSwitch {
     display: flex;

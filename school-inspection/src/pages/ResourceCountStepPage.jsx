@@ -440,11 +440,16 @@ const ResourceCountStepPage = () => {
             {!showForm ? (
                 <>
                     {/* Changed: uses counts from DHIS2 and the year of the last count (issue #35) */}
-                    <ResourceCountComparison
-                        counts={counts}
-                        year={year}
-                        previousYear={previousYear}
-                    />
+                    <details className={classes.comparisonDetails}>
+                        <summary className={classes.comparisonSummary}>
+                            {i18n.t('Previously recorded data')}
+                        </summary>
+                        <ResourceCountComparison
+                            counts={counts}
+                            year={year}
+                            previousYear={previousYear}
+                        />
+                    </details>
                     <div className={classes.actions}>
                         <Button icon={<IconArrowLeft16 />} onClick={goBack}>
                             {i18n.t('Back to inspection form')}
