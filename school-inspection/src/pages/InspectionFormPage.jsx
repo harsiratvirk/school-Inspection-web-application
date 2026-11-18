@@ -2,6 +2,14 @@ import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { SECTIONS } from '../api/fields.js'
+import { usePreviousInspection } from '../api/previousInspection.js'
+import ErrorSummary from '../components/form/ErrorSummary'
+import FieldRow from '../components/form/FieldRow'
+import FormSection from '../components/form/FormSection'
+import ObservationsField from '../components/form/ObservationsField.jsx'
+import PreviousVisitNotice from '../components/form/PreviousVisitNotice.jsx'
+import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
@@ -9,19 +17,14 @@ import {
     getToday,
     getVisitDateError,
 } from '../utils/inspectionSetup/visitDate.js'
+import { validate } from '../utils/validate.js'
 import classes from './InspectionFormPage.module.css'
-import { SECTIONS } from '@/api/fields'
-import ErrorSummary from '@/components/form/ErrorSummary'
-import FieldRow from '@/components/form/FieldRow'
-import FormSection from '@/components/form/FormSection'
-import InspectionProgress from '@/components/inspectionProgress/InspectionProgress.jsx'
-import { validate } from '@/utils/validate'
 
 // Check these fields as soon as the user enters a value.
 const LIVE_FIELDS = ['XIgpDhDC4Ol'] // clean and secure classrooms
 
 // Step 3: the inspection form, used for both routine and follow-up
-const InspectionFormPage = () => {
+const InspectionFormPage = ({ inspectionType: routeType }) => {
     const navigate = useNavigate()
     const { state } = useLocation()
     const [searchParams] = useSearchParams()
@@ -29,6 +32,12 @@ const InspectionFormPage = () => {
     const school =
         state?.school?.id === searchParams.get('schoolId') ? state.school : null
     const draft = getInspectionDraft(state, school?.id)
+    const inspectionType =
+        routeType ?? state?.inspectionType ?? draft?.inspectionType ?? 'routine'
+    const isFollowUp = inspectionType === 'follow-up'
+    const visitDate = draft?.occurredAt ?? getToday()
+    const previousVisit = usePreviousInspection(school, visitDate, isFollowUp)
+    const [observations, setObservations] = useState(draft?.observations ?? '')
     // Restore unsaved answers when the user comes back.
     const [values, setValues] = useState(draft?.values ?? {})
     // Show missing required answers only after Continue is pressed.
@@ -39,8 +48,8 @@ const InspectionFormPage = () => {
         schoolId: school?.id,
         school,
         values,
-        inspectionType:
-            state?.inspectionType ?? draft?.inspectionType ?? 'routine',
+        inspectionType,
+        observations,
         // Keep the date chosen in setup. Use the local date only if none was passed.
         occurredAt: draft?.occurredAt ?? getToday(),
     }
@@ -80,6 +89,9 @@ const InspectionFormPage = () => {
 
     // Pass unsaved answers to the next step. Do not submit here.
     const onContinue = () => {
+        if (isFollowUp && !previousVisit.followUpPossible) {
+            return
+        }
         if (!isInspectionSchool(school)) {
             setNavigationError(
                 i18n.t('Choose an available school before continuing.')
@@ -100,7 +112,12 @@ const InspectionFormPage = () => {
         navigate(
             `/inspection/resource-count?schoolId=${encodeURIComponent(school.id)}`,
             {
-                state: { ...state, school, inspectionDraft: updatedDraft },
+                state: {
+                    ...state,
+                    school,
+                    inspectionType,
+                    inspectionDraft: updatedDraft,
+                },
             }
         )
     }
@@ -142,7 +159,9 @@ const InspectionFormPage = () => {
             <header className={classes.header}>
                 <InspectionProgress currentStep={3} />
                 <PageTitle className={classes.title}>
-                    {i18n.t('Routine inspection form')}
+                    {isFollowUp
+                        ? i18n.t('Follow-up inspection form')
+                        : i18n.t('Routine inspection form')}
                 </PageTitle>
                 <p className={classes.description}>
                     {i18n.t(
@@ -151,6 +170,25 @@ const InspectionFormPage = () => {
                 </p>
             </header>
             <div className={classes.formContent}>
+                {isFollowUp && (
+                    <div className={classes.previousVisit}>
+                        <PreviousVisitNotice {...previousVisit} />
+                    </div>
+                )}
+                {isFollowUp &&
+                    !previousVisit.loading &&
+                    !previousVisit.error &&
+                    previousVisit.previous &&
+                    !previousVisit.followUpPossible && (
+                        <NoticeBox
+                            warning
+                            title={i18n.t('Follow-up is unavailable')}
+                        >
+                            {i18n.t(
+                                'Follow-up requires an inspection within six months before the selected visit date. Go back to inspection type and choose routine inspection.'
+                            )}
+                        </NoticeBox>
+                    )}
                 {SECTIONS.map((section) => (
                     <FormSection key={section.id} title={section.title}>
                         {section.fields.map((field) => (
@@ -160,11 +198,19 @@ const InspectionFormPage = () => {
                                 values={values}
                                 errors={errors}
                                 onChange={onChange}
-                                previousValues={null}
+                                previousValues={
+                                    isFollowUp
+                                        ? previousVisit.previous?.values
+                                        : null
+                                }
                             />
                         ))}
                     </FormSection>
                 ))}
+                <ObservationsField
+                    value={observations}
+                    onChange={setObservations}
+                />
                 {showErrors && <ErrorSummary problems={problems} />}
                 {navigationError && (
                     <NoticeBox error title={i18n.t('Could not continue')}>
@@ -178,7 +224,10 @@ const InspectionFormPage = () => {
                     </Button>
                     <Button
                         primary
-                        disabled={!isInspectionSchool(school)}
+                        disabled={
+                            !isInspectionSchool(school) ||
+                            (isFollowUp && !previousVisit.followUpPossible)
+                        }
                         onClick={onContinue}
                     >
                         {i18n.t('Continue to resource count')}

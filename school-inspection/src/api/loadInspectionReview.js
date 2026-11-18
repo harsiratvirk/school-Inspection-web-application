@@ -9,7 +9,7 @@ import { createDraftInspection } from '../utils/inspectionReview/inspectionDraft
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
 
 const EVENT_FIELDS =
-    'event,orgUnit,program,programStage,status,occurredAt,deleted,dataValues[dataElement,value]'
+    'event,orgUnit,program,programStage,status,occurredAt,deleted,dataValues[dataElement,value],notes[value]'
 const PAGE_SIZE = 100
 
 // Load the exact inspection selected by its ID.

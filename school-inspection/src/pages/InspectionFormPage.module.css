@@ -39,3 +39,7 @@
         padding: var(--spacers-dp16, 16px);
     }
 }
+
+.previousVisit {
+    margin-bottom: var(--spacers-dp16, 16px);
+}

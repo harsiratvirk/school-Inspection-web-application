@@ -13,7 +13,7 @@ const SUBMIT_MUTATION = {
 
 // Build one inspection event. Leave out empty answers.
 // Uses occuredAt instead of todays date to accomodate for the calendar in StartInspectionPage.
-export const toEvent = ({ orgUnit, values, occurredAt }) => {
+export const toEvent = ({ orgUnit, values, occurredAt, observations = '' }) => {
     const error = getVisitDateError(occurredAt)
     if (error) {
         throw new Error(error)
@@ -24,6 +24,7 @@ export const toEvent = ({ orgUnit, values, occurredAt }) => {
         orgUnit,
         occurredAt,
         status: 'COMPLETED',
+        notes: observations.trim() ? [{ value: observations.trim() }] : [],
         dataValues: Object.entries(values)
             .filter(([, value]) => value !== undefined && value !== '')
             .map(([dataElement, value]) => ({ dataElement, value })),
