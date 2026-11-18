@@ -174,7 +174,6 @@ const ReviewContent = ({
                             </section>
                         )}
                         <ReviewResourceCountsView
-                            onEdit={goToResourceCount}
                             schoolId={current.orgUnit}
                             year={year}
                             values={resourceValues}

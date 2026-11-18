@@ -79,12 +79,6 @@ details[open] > .groupSummary::after {
     display: block;
 }
 
-.groupActions {
-    display: flex;
-    justify-content: flex-end;
-    padding: var(--spacers-dp8, 8px) var(--spacers-dp16, 16px) 0;
-}
-
 .groupDescription {
     display: block;
     margin: var(--spacers-dp4, 4px) 0 0;

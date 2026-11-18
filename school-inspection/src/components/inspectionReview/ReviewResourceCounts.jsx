@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, CircularLoader, IconEdit16, NoticeBox } from '@dhis2/ui'
+import { CircularLoader, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { CENSUS_LIBRARY } from '../../api/config.js'
 import { useResourceCountReview } from '../../hooks/useResourceCountReview.js'
@@ -9,7 +9,7 @@ import ResourceCountReviewTable from './ResourceCountReviewTable.jsx'
 import classes from './ReviewAnswers.module.css'
 
 // Show either new counts or recorded counts in the review table.
-export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
+export const ReviewResourceCountsView = ({ values, year, history }) => {
     const hasNewCounts = hasEnteredResourceCounts(values)
     const resources = getResourceGroups().flatMap((group) => group.resources)
     // Library is not a form field. Show its counts only in the history view.
@@ -68,18 +68,6 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
                     </span>
                 </span>
             </summary>
-            {hasNewCounts && onEdit && (
-                <div className={classes.groupActions}>
-                    <Button
-                        small
-                        secondary
-                        icon={<IconEdit16 />}
-                        onClick={onEdit}
-                    >
-                        {i18n.t('Edit resource count')}
-                    </Button>
-                </div>
-            )}
             {history.state === 'loading' && (
                 <div className={classes.resourceStatus} role="status">
                     <CircularLoader small />
