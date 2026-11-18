@@ -68,7 +68,8 @@ const CHANGE_CLASS = {
 
 // Scenario B: read-only comparison of this year's count with the previous year.
 // counts: { [resourceId]: [previousYearValue, currentYearValue] }
-const ResourceCountComparison = ({ counts, year }) => {
+// Changed: previousYear is the year of the last count, not always year - 1 (issue #35)
+const ResourceCountComparison = ({ counts, year, previousYear }) => {
     const groups = getResourceGroups().map((group) => ({
         ...group,
         rows: group.resources.map((resource) => {
@@ -176,9 +177,10 @@ const ResourceCountComparison = ({ counts, year }) => {
                                                 error={decrease}
                                                 warning={increase}
                                             >
+                                                {/* Changed: show the year of the last count (issue #35) */}
                                                 <NumberWithYear
                                                     value={row.previous}
-                                                    year={year - 1}
+                                                    year={previousYear ?? year - 1}
                                                 />
                                             </DataTableCell>
                                             <DataTableCell
@@ -227,6 +229,8 @@ const ResourceCountComparison = ({ counts, year }) => {
 ResourceCountComparison.propTypes = {
     counts: PropTypes.objectOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
     year: PropTypes.number.isRequired,
+    // Added: year of the last count, null when there is none (issue #35)
+    previousYear: PropTypes.number,
 }
 
 export default ResourceCountComparison
