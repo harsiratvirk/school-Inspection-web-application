@@ -219,7 +219,7 @@ const ResourceCountForm = ({
                                             ))}
                                         </TabBar>
 
-                                        <div className={classes.fields}>
+                                        <div className={classes.fieldsCompact}>
                                             {subjectCombos.map((combo) =>
                                                 renderField(
                                                     resource,

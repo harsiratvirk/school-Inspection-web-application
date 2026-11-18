@@ -83,6 +83,13 @@
     gap: var(--spacers-dp16);
 }
 
+/* Narrow fields for the level inputs in books and teaching materials */
+.fieldsCompact {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 140px);
+    gap: var(--spacers-dp12);
+}
+
 .actions {
     display: flex;
     justify-content: space-between;
