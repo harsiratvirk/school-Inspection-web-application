@@ -53,16 +53,13 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
         })
         .filter((row) => row.latest || (hasNewCounts && row.entered !== null))
     return (
-        <section
-            className={classes.group}
-            aria-labelledby="review-resource-counts"
-        >
-            <div className={classes.groupHeader}>
-                <div>
+        <details className={classes.group}>
+            <summary className={classes.groupSummary}>
+                <span className={classes.groupSummaryText}>
                     <h3 id="review-resource-counts">
                         {i18n.t('Review resource counts')}
                     </h3>
-                    <p className={classes.groupDescription}>
+                    <span className={classes.groupDescription}>
                         {hasNewCounts
                             ? i18n.t(
                                   'Counts entered during this visit. Not saved yet.'
@@ -70,9 +67,11 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
                             : i18n.t(
                                   'No new resource count was entered during this visit.'
                               )}
-                    </p>
-                </div>
-                {hasNewCounts && onEdit && (
+                    </span>
+                </span>
+            </summary>
+            {hasNewCounts && onEdit && (
+                <div className={classes.groupActions}>
                     <Button
                         small
                         secondary
@@ -81,8 +80,8 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
                     >
                         {i18n.t('Edit resource count')}
                     </Button>
-                )}
-            </div>
+                </div>
+            )}
             {history.state === 'loading' && (
                 <div className={classes.resourceStatus} role="status">
                     <CircularLoader small />
@@ -113,7 +112,7 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
                     </p>
                 )
             )}
-        </section>
+        </details>
     )
 }
 

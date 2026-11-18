@@ -33,7 +33,60 @@
     font-weight: 500;
 }
 
+/* Collapsible group: the header is the clickable summary with an arrow. */
+.groupSummary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp12, 12px);
+    padding: var(--spacers-dp16, 16px);
+    background: var(--colors-grey100, #fbfcfd);
+    cursor: pointer;
+    list-style: none;
+}
+
+.groupSummary::-webkit-details-marker {
+    display: none;
+}
+
+.groupSummary::after {
+    content: '';
+    flex: none;
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--colors-grey700, #4a5768);
+    border-bottom: 2px solid var(--colors-grey700, #4a5768);
+    transform: rotate(45deg);
+    transition: transform 0.15s;
+}
+
+details[open] > .groupSummary::after {
+    transform: rotate(-135deg);
+}
+
+.groupSummary:focus-visible {
+    outline: 2px solid var(--colors-blue600, #147cd7);
+    outline-offset: -2px;
+}
+
+.groupSummary h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.groupSummaryText {
+    display: block;
+}
+
+.groupActions {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--spacers-dp8, 8px) var(--spacers-dp16, 16px) 0;
+}
+
 .groupDescription {
+    display: block;
     margin: var(--spacers-dp4, 4px) 0 0;
     color: var(--colors-grey700, #4a5768);
     font-size: 14px;
