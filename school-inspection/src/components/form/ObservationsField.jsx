@@ -12,8 +12,8 @@ const ObservationsField = ({
     onChange,
     name,
     title = i18n.t('Observations and recommendations'),
-    label = i18n.t('What did you see, and what should the school do next?'),
-    helpText = i18n.t('Discuss this with the head teacher before you send.'),
+    label = i18n.t('Observations and discussions with head teacher'),
+    helpText,
     rows = 4,
 }) => (
     <FormSection title={title}>

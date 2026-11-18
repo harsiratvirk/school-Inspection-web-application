@@ -36,7 +36,6 @@ const ReviewContent = ({
         draft?.agreedActions ?? navigationState?.agreedActions ?? ''
     )
     const [checkedAnswers, setCheckedAnswers] = useState(false)
-    const [checkedValues, setCheckedValues] = useState(false)
     const {
         year,
         resourceValues,
@@ -46,7 +45,7 @@ const ReviewContent = ({
         hasWarnings,
         censusState,
     } = useReviewComparisons({ current, previous, historyState, draft })
-    const canContinue = checkedAnswers && (!hasWarnings || checkedValues)
+    const canContinue = checkedAnswers
     const navigate = useNavigate()
     // Keep the report plan with the same draft when navigating back.
     // This is navigation state only; no server save or approval happens here.
@@ -154,8 +153,7 @@ const ReviewContent = ({
                             previousVisitDate={getVisitDay(
                                 previous?.occurredAt
                             )}
-                            confirmed={checkedValues}
-                            onConfirmChange={setCheckedValues}
+                            confirmed={checkedAnswers}
                             censusState={censusState}
                         />
                         {current.notes?.some((note) => note.value?.trim()) && (
@@ -224,7 +222,6 @@ const ReviewContent = ({
                 onContinue={goToReport}
                 canContinue={canContinue}
                 checkedAnswers={checkedAnswers}
-                checkedValues={checkedValues}
                 hasWarnings={hasWarnings}
             />
         </>

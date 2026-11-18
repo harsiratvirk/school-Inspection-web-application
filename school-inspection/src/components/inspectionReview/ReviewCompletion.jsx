@@ -1,54 +1,31 @@
 import i18n from '@dhis2/d2-i18n'
-import {
-    Button,
-    Checkbox,
-    Help,
-    IconArrowLeft16,
-    IconInfo16,
-    IconCheckmarkCircle16,
-} from '@dhis2/ui'
+import { Button, Checkbox, Help, IconArrowLeft16, IconInfo16 } from '@dhis2/ui'
 import React from 'react'
 import classes from '../../pages/ReviewPage.module.css'
 
 // Explain what the user still needs to check before continuing.
-const getConfirmationMessage = ({
-    checkedAnswers,
-    checkedValues,
-    hasWarnings,
-}) => {
-    if (!checkedAnswers && hasWarnings && !checkedValues) {
-        return i18n.t(
-            'Confirm the highlighted changes and the overall review to continue.'
-        )
+const getConfirmationMessage = ({ checkedAnswers, hasWarnings }) => {
+    if (checkedAnswers) {
+        return null
     }
-    if (hasWarnings && !checkedValues) {
-        return i18n.t(
-            'Confirm the highlighted changes in the warning box to continue.'
-        )
-    }
-    if (!checkedAnswers) {
-        return i18n.t('Press “Confirm review” below the tables to continue.')
-    }
-    return i18n.t('Review complete. You can continue to the report.')
+    return hasWarnings
+        ? i18n.t('Confirm the highlighted changes and review to continue.')
+        : i18n.t('Press “Confirm review” to continue.')
 }
 
 export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
-    <div className={classes.confirmation}>
+    <div className={`${classes.confirmation} ${classes.confirmationLabel}`}>
+        <strong>{i18n.t('Confirm review')}</strong>
         <Checkbox
             name="reviewChecked"
             checked={checked}
             onChange={({ checked }) => onChange(checked)}
             label={
-                <span className={classes.confirmationLabel}>
-                    <strong>{i18n.t('Confirm review')}</strong>
-                    <span>
-                        {hasWarnings
-                            ? i18n.t(
-                                  'I have reviewed all inspection answers, including the highlighted changes.'
-                              )
-                            : i18n.t('I have reviewed all inspection answers.')}
-                    </span>
-                </span>
+                hasWarnings
+                    ? i18n.t(
+                          'I have reviewed all inspection answers, including the highlighted changes.'
+                      )
+                    : i18n.t('I have reviewed all inspection answers.')
             }
         />
     </div>
@@ -61,12 +38,10 @@ export const ReviewActions = ({
     onContinue,
     canContinue,
     checkedAnswers,
-    checkedValues,
     hasWarnings,
 }) => {
     const confirmationMessage = getConfirmationMessage({
         checkedAnswers,
-        checkedValues,
         hasWarnings,
     })
     return (
@@ -76,20 +51,21 @@ export const ReviewActions = ({
             </Button>
             {showContinue && (
                 <div className={classes.continueAction}>
-                    <div
-                        className={classes.continueFeedback}
-                        role="status"
-                        aria-live="polite"
-                    >
-                        <span className={classes.detailIcon} aria-hidden="true">
-                            {canContinue ? (
-                                <IconCheckmarkCircle16 />
-                            ) : (
+                    {confirmationMessage && (
+                        <div
+                            className={classes.continueFeedback}
+                            role="status"
+                            aria-live="polite"
+                        >
+                            <span
+                                className={classes.detailIcon}
+                                aria-hidden="true"
+                            >
                                 <IconInfo16 />
-                            )}
-                        </span>
-                        <Help valid={canContinue}>{confirmationMessage}</Help>
-                    </div>
+                            </span>
+                            <Help>{confirmationMessage}</Help>
+                        </div>
+                    )}
                     <Button
                         primary
                         disabled={!canContinue}

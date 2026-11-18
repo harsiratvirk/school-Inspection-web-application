@@ -120,8 +120,33 @@ details[open] > .groupSummary::after {
     font-weight: 500;
 }
 
-.warningCount {
-    margin-top: var(--spacers-dp8, 8px);
+.warningDetails {
+    margin: 0;
+}
+
+.warningSummary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: var(--spacers-dp8, 8px);
+    list-style: none;
+}
+
+.warningSummary::-webkit-details-marker {
+    display: none;
+}
+
+.warningSummary::before {
+    content: '▸';
+    transition: transform 0.15s;
+}
+
+.warningDetails[open] > .warningSummary::before {
+    transform: rotate(90deg);
+}
+
+.warningDetails[open] > .warningSummary {
+    margin-bottom: var(--spacers-dp8, 8px);
 }
 
 /* Keep the recorded year visible below each census value. */

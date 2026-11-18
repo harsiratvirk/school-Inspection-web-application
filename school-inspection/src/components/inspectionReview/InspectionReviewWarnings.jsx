@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { Checkbox, NoticeBox, Tag } from '@dhis2/ui'
+import { NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
 import classes from './ReviewAnswers.module.css'
 
@@ -15,50 +15,37 @@ const getCountLabel = (count, confirmed) => {
         : i18n.t('{{count}} changes to check', { count })
 }
 
-// Ask the user to check large changes. The page keeps the checkbox value.
-const InspectionReviewWarnings = ({ rows, confirmed, onConfirmChange }) => {
+// Show the large changes. They are confirmed together with the whole review.
+const InspectionReviewWarnings = ({ rows, confirmed }) => {
     if (rows.length === 0) {
         return null
     }
     return (
-        <NoticeBox
-            warning={!confirmed}
-            valid={confirmed}
-            title={
-                confirmed
-                    ? i18n.t('Changes checked')
-                    : i18n.t('Check large changes')
-            }
-        >
-            <div className={classes.warningCount}>
-                <Tag>{getCountLabel(rows.length, confirmed)}</Tag>
-            </div>
-            <ul>
-                {rows.map((row) => (
-                    <li key={row.id}>
-                        {i18n.t(
-                            '{{question}} changed from {{previous}} to {{current}} since the previous inspection. Please check that the number is correct.',
-                            {
-                                question: i18n.t(row.label),
-                                previous: row.previous,
-                                current: row.current,
-                            }
-                        )}
-                    </li>
-                ))}
-            </ul>
-            <Checkbox
-                name="reviewQualityConfirmed"
-                checked={confirmed}
-                onChange={({ checked }) => onConfirmChange(checked)}
-                label={
+        <NoticeBox warning={!confirmed} valid={confirmed}>
+            <details className={classes.warningDetails} open>
+                <summary className={classes.warningSummary}>
                     <strong>
-                        {i18n.t(
-                            'I have checked the highlighted changes and confirm they are correct.'
-                        )}
+                        {confirmed
+                            ? i18n.t('Changes checked')
+                            : i18n.t('Check large changes')}
                     </strong>
-                }
-            />
+                    <Tag>{getCountLabel(rows.length, confirmed)}</Tag>
+                </summary>
+                <ul>
+                    {rows.map((row) => (
+                        <li key={row.id}>
+                            {i18n.t(
+                                '{{question}} changed from {{previous}} to {{current}} since the previous inspection. Please check that the number is correct.',
+                                {
+                                    question: i18n.t(row.label),
+                                    previous: row.previous,
+                                    current: row.current,
+                                }
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            </details>
         </NoticeBox>
     )
 }

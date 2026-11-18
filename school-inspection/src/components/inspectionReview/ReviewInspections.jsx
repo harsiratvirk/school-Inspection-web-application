@@ -10,7 +10,6 @@ const ReviewInspections = ({
     groups,
     historyState,
     confirmed,
-    onConfirmChange,
     censusState = 'ready',
     showPreviousInspection = true,
     previousVisitDate,
@@ -25,13 +24,7 @@ const ReviewInspections = ({
             <InspectionReviewWarnings
                 rows={flaggedRows}
                 confirmed={confirmed}
-                onConfirmChange={onConfirmChange}
             />
-            <Help className={classes.censusHelp}>
-                {i18n.t(
-                    'School census: “—” means this question is not linked to a census field. “Not recorded” means a field is linked, but no recorded value is available for this school.'
-                )}
-            </Help>
             {groups.map((group) => (
                 <InspectionReviewTable
                     key={group.id}
@@ -43,6 +36,11 @@ const ReviewInspections = ({
                     confirmed={confirmed}
                 />
             ))}
+            <Help className={classes.censusHelp}>
+                {i18n.t(
+                    'School census: “—” means this question is not linked to a census field. “Not recorded” means a field is linked, but no recorded value is available for this school.'
+                )}
+            </Help>
         </div>
     )
 }

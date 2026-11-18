@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-18T13:19:37.771Z\n"
-"PO-Revision-Date: 2026-11-18T13:19:37.772Z\n"
+"POT-Creation-Date: 2026-11-18T20:21:50.683Z\n"
+"PO-Revision-Date: 2026-11-18T20:21:50.683Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -137,11 +137,8 @@ msgstr "Last visit"
 msgid "Observations and recommendations"
 msgstr "Observations and recommendations"
 
-msgid "What did you see, and what should the school do next?"
-msgstr "What did you see, and what should the school do next?"
-
-msgid "Discuss this with the head teacher before you send."
-msgstr "Discuss this with the head teacher before you send."
+msgid "Observations and discussions with head teacher"
+msgstr "Observations and discussions with head teacher"
 
 msgid "Could not load the last visit"
 msgstr "Could not load the last visit"
@@ -270,15 +267,6 @@ msgstr ""
 msgid "I have checked the highlighted changes and confirm they are correct."
 msgstr "I have checked the highlighted changes and confirm they are correct."
 
-msgid "Nothing to compare"
-msgstr "Nothing to compare"
-
-msgid "Large decrease"
-msgstr "Large decrease"
-
-msgid "Large increase"
-msgstr "Large increase"
-
 msgid "New resource counts"
 msgstr "New resource counts"
 
@@ -299,9 +287,6 @@ msgstr "Previous count"
 
 msgid "Earlier count"
 msgstr "Earlier count"
-
-msgid "Change"
-msgstr "Change"
 
 msgid "Visit date unavailable"
 msgstr "Visit date unavailable"
@@ -441,9 +426,6 @@ msgstr "Counts entered during this visit. Not saved yet."
 msgid "No new resource count was entered during this visit."
 msgstr "No new resource count was entered during this visit."
 
-msgid "Edit resource count"
-msgstr "Edit resource count"
-
 msgid "Loading earlier counts..."
 msgstr "Loading earlier counts..."
 
@@ -526,8 +508,14 @@ msgstr "Loading inspection history. Schools are temporarily sorted alphabeticall
 msgid "No schools available for inspection match your search."
 msgstr "No schools available for inspection match your search."
 
+msgid "Large decrease"
+msgstr "Large decrease"
+
 msgid "Large increase, check the count"
 msgstr "Large increase, check the count"
+
+msgid "Nothing to compare"
+msgstr "Nothing to compare"
 
 msgid "OK"
 msgstr "OK"
@@ -550,6 +538,9 @@ msgstr "Previous"
 
 msgid "Latest"
 msgstr "Latest"
+
+msgid "Change"
+msgstr "Change"
 
 msgid "Status"
 msgstr "Status"
@@ -796,11 +787,21 @@ msgstr "Could not load resource counts"
 msgid "Year {{year}}"
 msgstr "Year {{year}}"
 
+msgid "Editable form"
+msgstr "Editable form"
+
 msgid "Read-only"
 msgstr "Read-only"
 
-msgid "Editable form"
-msgstr "Editable form"
+msgid "Editing resource count"
+msgstr "Editing resource count"
+
+msgid ""
+"You can change the resource count you entered during this visit. Saving "
+"updates the values for {{year}}."
+msgstr ""
+"You can change the resource count you entered during this visit. Saving "
+"updates the values for {{year}}."
 
 msgid "Resource count already filled in"
 msgstr "Resource count already filled in"
@@ -816,14 +817,36 @@ msgid "Resource count is missing"
 msgstr "Resource count is missing"
 
 msgid ""
+"Resource count for {{school}} doesn't exist for {{year}}. Do you want to "
+"fill it out this inspection?"
+msgstr ""
+"Resource count for {{school}} doesn't exist for {{year}}. Do you want to "
+"fill it out this inspection?"
+
+msgid "Yes, fill it out"
+msgstr "Yes, fill it out"
+
+msgid "No, continue to review"
+msgstr "No, continue to review"
+
+msgid ""
 "Resource count for {{school}} doesn't exist for {{year}}. Please fill it "
 "out."
 msgstr ""
 "Resource count for {{school}} doesn't exist for {{year}}. Please fill it "
 "out."
 
+msgid "Clicked yes by mistake? You can continue without filling it out."
+msgstr "Clicked yes by mistake? You can continue without filling it out."
+
+msgid "I don't want to fill it out"
+msgstr "I don't want to fill it out"
+
 msgid "Could not save"
 msgstr "Could not save"
+
+msgid "Previously recorded data"
+msgstr "Previously recorded data"
 
 msgid "Continue to review"
 msgstr "Continue to review"
@@ -1059,11 +1082,3 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
