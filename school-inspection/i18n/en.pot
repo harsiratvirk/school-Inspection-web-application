@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-14T20:14:33.085Z\n"
-"PO-Revision-Date: 2026-11-14T20:14:33.086Z\n"
+"POT-Creation-Date: 2026-11-18T11:44:05.094Z\n"
+"PO-Revision-Date: 2026-11-18T11:44:05.094Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -149,27 +149,36 @@ msgstr "Change"
 msgid "Status"
 msgstr "Status"
 
+msgid "Enter a whole number, 0 or more"
+msgstr "Enter a whole number, 0 or more"
+
 msgid "Resource count for {{year}}"
 msgstr "Resource count for {{year}}"
 
 msgid ""
-"The number from the last inspection ({{date}}) is shown under each field, "
-"so you can compare it with what you count today."
+"Count each resource by category. The number from the last count ({{year}}) "
+"is shown under each field, so you can compare it with what you count today."
 msgstr ""
-"The number from the last inspection ({{date}}) is shown under each field, "
-"so you can compare it with what you count today."
+"Count each resource by category. The number from the last count ({{year}}) "
+"is shown under each field, so you can compare it with what you count today."
 
-msgid "Enter a whole number, 0 or more"
-msgstr "Enter a whole number, 0 or more"
+msgid "Count each resource by category. No earlier count was found for this school."
+msgstr "Count each resource by category. No earlier count was found for this school."
+
+msgid "(no earlier total)"
+msgstr "(no earlier total)"
+
+msgid "No categories found for this resource in DHIS2."
+msgstr "No categories found for this resource in DHIS2."
+
+msgid "{{subject}} (check)"
+msgstr "{{subject}} (check)"
 
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
 
 msgid "Save resource count"
 msgstr "Save resource count"
-
-msgid "Saving is not connected yet (preview only)."
-msgstr "Saving is not connected yet (preview only)."
 
 msgid "Analytics"
 msgstr "Analytics"
@@ -288,6 +297,32 @@ msgstr ""
 "Numbers from the yearly school census. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
 
+msgid "The import failed"
+msgstr "The import failed"
+
+msgid "{{count}} values were ignored by DHIS2"
+msgid_plural "{{count}} values were ignored by DHIS2"
+msgstr[0] "{{count}} values were ignored by DHIS2"
+msgstr[1] "{{count}} values were ignored by DHIS2"
+
+msgid "Selected school"
+msgstr "Selected school"
+
+msgid "Enter at least one number before saving."
+msgstr "Enter at least one number before saving."
+
+msgid "Could not save the resource count"
+msgstr "Could not save the resource count"
+
+msgid "No school selected"
+msgstr "No school selected"
+
+msgid "Go back to the inspection form and select a school."
+msgstr "Go back to the inspection form and select a school."
+
+msgid "Could not load resource counts"
+msgstr "Could not load resource counts"
+
 msgid "Year {{year}}"
 msgstr "Year {{year}}"
 
@@ -316,6 +351,9 @@ msgid ""
 msgstr ""
 "Resource count for {{school}} doesn't exist for the current year. Please "
 "fill it out."
+
+msgid "Could not save"
+msgstr "Could not save"
 
 msgid "Continue"
 msgstr "Continue"

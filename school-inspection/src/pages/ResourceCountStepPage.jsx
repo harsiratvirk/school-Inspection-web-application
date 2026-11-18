@@ -294,8 +294,8 @@ const ResourceCountStepPage = () => {
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
-                <InspectionProgress currentStep={4} />
                 <h1 className={classes.heading}>{i18n.t('Resource count')}</h1>
+                <InspectionProgress currentStep={4} />
                 <div className={classes.meta}>
                     <Tag>{schoolName}</Tag>
                     <Tag>{i18n.t('Year {{year}}', { year })}</Tag>
