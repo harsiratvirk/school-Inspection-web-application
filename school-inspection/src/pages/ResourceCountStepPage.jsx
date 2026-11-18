@@ -1,7 +1,8 @@
+import { useDataMutation, useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import {
     Button,
-    ButtonStrip,
+    CircularLoader,
     CssVariables,
     IconArrowLeft16,
     NoticeBox,
@@ -9,60 +10,211 @@ import {
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
-import PageTitle from '../components/pageTitle/PageTitle.jsx'
-import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
-import { getToday } from '../utils/inspectionSetup/visitDate.js'
+// Added: resource counts are stored in the yearly census data set (issue #35)
+import { CENSUS_DATA_SET } from '@/api/config'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
 import ResourceCountComparison from '@/components/resourceCount/ResourceCountComparison'
 import ResourceCountForm from '@/components/resourceCount/ResourceCountForm'
-import {
-    PREVIEW_COUNTS,
-    PREVIEW_LAST_INSPECTION,
-    PREVIEW_SCHOOL_NAME,
-} from '@/utils/resourceCountPreview'
+// Changed: preview data is no longer used, everything is read from DHIS2 (issue #35)
+import { getResourceGroups } from '@/utils/resourceCountConfig'
 
-// Step 4: enter resource counts before Review.
-// This page still uses example data. ?scenario=filled opens the read-only example.
+// Added: how many years back we look for the latest earlier count.
+// The census baseline is from 2024 (issue #35)
+const YEARS_BACK = 5
+
+// Added: flat list of all resources from the config (issue #35)
+const getResources = () =>
+    getResourceGroups().flatMap((group) => group.resources)
+
+// Added: census values for the school, and the category option combos of each
+// resource data element. All census resource data elements are disaggregated
+// (condition, status, sex or subject/grade), so values are stored per combo (issue #35)
+const RESOURCE_COUNT_QUERY = {
+    dataValues: {
+        resource: 'dataValueSets',
+        params: ({ orgUnit, year }) => ({
+            dataSet: CENSUS_DATA_SET,
+            orgUnit,
+            startDate: `${year - YEARS_BACK}-01-01`,
+            endDate: `${year}-12-31`,
+        }),
+    },
+    dataElements: {
+        resource: 'dataElements',
+        params: () => ({
+            filter: `id:in:[${getResources()
+                .map((resource) => resource.censusUid)
+                .join(',')}]`,
+            fields: 'id,categoryCombo[categoryOptionCombos[id,displayName]]',
+            paging: false,
+        }),
+    },
+}
+
+// Added: save the count as yearly aggregate values, one per combo (issue #35)
+const SAVE_MUTATION = {
+    resource: 'dataValueSets',
+    type: 'create',
+    data: ({ orgUnit, period, dataValues }) => ({
+        dataSet: CENSUS_DATA_SET,
+        period,
+        orgUnit,
+        dataValues,
+    }),
+}
+
+// Added: index values as { [dataElement]: { [period]: { [comboId]: number } } } (issue #35)
+const indexDataValues = (dataValues) => {
+    const index = {}
+    dataValues.forEach(({ dataElement, period, categoryOptionCombo, value }) => {
+        if (!index[dataElement]) {
+            index[dataElement] = {}
+        }
+        if (!index[dataElement][period]) {
+            index[dataElement][period] = {}
+        }
+        index[dataElement][period][categoryOptionCombo] = Number(value)
+    })
+    return index
+}
+
+// Added: total per resource for one year, summed over all combos:
+// { [resourceId]: number | null } (issue #35)
+const totalsForYear = (index, year) =>
+    Object.fromEntries(
+        getResources().map((resource) => {
+            const byCombo = index[resource.censusUid]?.[String(year)]
+            return [
+                resource.id,
+                byCombo
+                    ? Object.values(byCombo).reduce((sum, v) => sum + v, 0)
+                    : null,
+            ]
+        })
+    )
+
+// Added: values per combo for one year: { [resourceId]: { [comboId]: number } } (issue #35)
+const combosForYear = (index, year) =>
+    Object.fromEntries(
+        getResources().map((resource) => [
+            resource.id,
+            index[resource.censusUid]?.[String(year)] ?? {},
+        ])
+    )
+
+// Added: the latest year before this year that has any resource value.
+// We compare with the last count, not just last year (issue #35)
+const findPreviousYear = (dataValues, year) => {
+    const years = dataValues
+        .map((dv) => Number(dv.period))
+        .filter((period) => period < year)
+    return years.length > 0 ? Math.max(...years) : null
+}
+
+// Added: { [resourceId]: [{ id, name }] } with the combos of each data element (issue #35)
+const getCombosByResource = (dataElements) => {
+    const byDataElement = Object.fromEntries(
+        dataElements.map((de) => [
+            de.id,
+            de.categoryCombo?.categoryOptionCombos ?? [],
+        ])
+    )
+    return Object.fromEntries(
+        getResources().map((resource) => [
+            resource.id,
+            (byDataElement[resource.censusUid] ?? []).map((combo) => ({
+                id: combo.id,
+                name: combo.displayName,
+            })),
+        ])
+    )
+}
+
+// Added: convert form values { [resourceId]: { [comboId]: value } } to DHIS2
+// dataValues, skipping empty fields (issue #35)
+const valuesToDataValues = (values) =>
+    getResources().flatMap((resource) =>
+        Object.entries(values[resource.id] ?? {})
+            .filter(
+                ([, value]) =>
+                    value !== '' && value !== null && value !== undefined
+            )
+            .map(([comboId, value]) => ({
+                dataElement: resource.censusUid,
+                categoryOptionCombo: comboId,
+                value: String(value),
+            }))
+    )
+
+// Added: find problems in the import summary. Newer DHIS2 versions wrap
+// the summary in "response" (issue #35)
+const getImportProblem = (result) => {
+    const summary = result?.response ?? result
+    if (summary?.conflicts?.length) {
+        return summary.conflicts.map((conflict) => conflict.value).join(' ')
+    }
+    if (summary?.status === 'ERROR') {
+        return summary.description ?? i18n.t('The import failed')
+    }
+    if (summary?.importCount?.ignored > 0) {
+        return i18n.t('{{count}} values were ignored by DHIS2', {
+            count: summary.importCount.ignored,
+        })
+    }
+    return null
+}
+
+// Step 4 of the inspection flow, shown after the inspection is sent.
+// Changed: reads and saves resource counts through the DHIS2 API (issue #35)
 const ResourceCountStepPage = () => {
     const navigate = useNavigate()
     const { state } = useLocation()
-    const [searchParams, setSearchParams] = useSearchParams()
-    // Use the school details only when the ID matches the URL.
-    const school =
-        state?.school?.id === searchParams.get('schoolId') ? state.school : null
-    const eventId = searchParams.get('eventId')
-    const draft = getInspectionDraft(state, school?.id)
-    const [resourceValues, setResourceValues] = useState(
-        draft?.resourceValues ?? {}
-    )
-    const schoolName =
-        school?.displayName ??
-        searchParams.get('schoolId') ??
-        PREVIEW_SCHOOL_NAME
-    // Use the visit year, so a late entry stays with the year of the school visit.
-    // Use the current year only when no visit date was passed.
-    const year = Number((draft?.occurredAt ?? getToday()).slice(0, 4))
-    const alreadyFilled =
-        (searchParams.get('scenario') ?? draft?.resourceScenario) === 'filled'
-    // Keep the visit date and entered counts when going back or continuing to Review.
-    const navigationState = {
-        ...state,
-        inspectionDraft: draft
-            ? {
-                  ...draft,
-                  resourceValues,
-                  resourceScenario: alreadyFilled ? 'filled' : 'empty',
-              }
-            : undefined,
-    }
+    const [searchParams] = useSearchParams()
+    // Added: the school ID from the URL is used as the org unit in API calls (issue #35)
+    const schoolId = searchParams.get('schoolId')
+    // Only use the passed school when it matches the ID in this page's URL.
+    const school = state?.school?.id === schoolId ? state.school : null
+    // Changed: fall back to a generic label instead of the preview name (issue #35)
+    const schoolName = school?.displayName ?? i18n.t('Selected school')
+    const year = new Date().getFullYear()
 
-    const showScenario = (scenario) => {
-        const next = new URLSearchParams(searchParams)
-        next.set('scenario', scenario)
-        // Keep the school and entered values when switching examples.
-        setSearchParams(next, { replace: true, state: navigationState })
-    }
+    // Added: load census values and combos (issue #35)
+    const { data, loading, error } = useDataQuery(RESOURCE_COUNT_QUERY, {
+        variables: { orgUnit: schoolId, year },
+        lazy: !schoolId,
+    })
+    const [mutate, { loading: saving }] = useDataMutation(SAVE_MUTATION)
+    const [saveError, setSaveError] = useState(null)
+
+    // Added: the census data set also has learner data, so keep only resource values (issue #35)
+    const resourceUids = new Set(getResources().map((r) => r.censusUid))
+    const dataValues = (data?.dataValues?.dataValues ?? []).filter((dv) =>
+        resourceUids.has(dv.dataElement)
+    )
+    const index = indexDataValues(dataValues)
+    const currentTotals = totalsForYear(index, year)
+    const previousYear = findPreviousYear(dataValues, year)
+    const previousTotals = previousYear ? totalsForYear(index, previousYear) : {}
+    const previousCombos = previousYear ? combosForYear(index, previousYear) : {}
+    const combosByResource = getCombosByResource(
+        data?.dataElements?.dataElements ?? []
+    )
+
+    // Changed: replaces the preview scenario switch. The count is filled in
+    // when any resource has a value for this year (issue #35)
+    const alreadyFilled = Object.values(currentTotals).some(
+        (value) => value !== null
+    )
+
+    // Changed: shape expected by ResourceCountComparison:
+    // { [resourceId]: [previous, current] } (issue #35)
+    const counts = Object.fromEntries(
+        getResources().map((resource) => [
+            resource.id,
+            [previousTotals[resource.id] ?? null, currentTotals[resource.id]],
+        ])
+    )
 
     const goBack = () =>
         navigate(
@@ -73,23 +225,79 @@ const ResourceCountStepPage = () => {
                   : '/inspection/form',
             { state: navigationState }
         )
-    const goToReview = () =>
-        navigate(
-            eventId
-                ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
-                : `/inspection/review?schoolId=${encodeURIComponent(school?.id ?? '')}`,
-            { state: navigationState }
+    const goToReview = () => navigate('/inspection/review', { state })
+
+    // Added: save one value per combo, then continue to review (issue #35)
+    const handleSubmit = async (values) => {
+        setSaveError(null)
+        const newDataValues = valuesToDataValues(values)
+        if (newDataValues.length === 0) {
+            setSaveError(i18n.t('Enter at least one number before saving.'))
+            return
+        }
+        try {
+            const result = await mutate({
+                orgUnit: schoolId,
+                period: String(year),
+                dataValues: newDataValues,
+            })
+            // A successful HTTP response can still contain conflicts
+            const problem = getImportProblem(result)
+            if (problem) {
+                setSaveError(problem)
+                return
+            }
+            goToReview()
+        } catch (e) {
+            setSaveError(
+                getImportProblem(e?.details) ??
+                    e?.message ??
+                    i18n.t('Could not save the resource count')
+            )
+        }
+    }
+
+    // Added: the page cannot load or save data without a school (issue #35)
+    if (!schoolId) {
+        return (
+            <div className={classes.page}>
+                <NoticeBox error title={i18n.t('No school selected')}>
+                    {i18n.t(
+                        'Go back to the inspection form and select a school.'
+                    )}
+                </NoticeBox>
+            </div>
         )
+    }
+
+    // Added: loading and error states for the initial fetch (issue #35)
+    if (loading) {
+        return (
+            <div className={classes.page}>
+                <CircularLoader />
+            </div>
+        )
+    }
+    if (error) {
+        return (
+            <div className={classes.page}>
+                <NoticeBox
+                    error
+                    title={i18n.t('Could not load resource counts')}
+                >
+                    {error.message}
+                </NoticeBox>
+            </div>
+        )
+    }
 
     return (
         <div className={classes.page}>
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
+                <h1 className={classes.heading}>{i18n.t('Resource count')}</h1>
                 <InspectionProgress currentStep={4} />
-                <PageTitle className={classes.heading}>
-                    {i18n.t('Resource count')}
-                </PageTitle>
                 <div className={classes.meta}>
                     <Tag>{schoolName}</Tag>
                     <Tag>{i18n.t('Year {{year}}', { year })}</Tag>
@@ -101,28 +309,7 @@ const ResourceCountStepPage = () => {
                 </div>
             </header>
 
-            {/* These examples and messages use the visit year; they do not check DHIS2. */}
-            <div className={classes.previewSwitch}>
-                <span className={classes.previewLabel}>
-                    {i18n.t('Preview scenario:')}
-                </span>
-                <ButtonStrip>
-                    <Button
-                        small
-                        primary={!alreadyFilled}
-                        onClick={() => showScenario('empty')}
-                    >
-                        {i18n.t('A: No count for {{year}}', { year })}
-                    </Button>
-                    <Button
-                        small
-                        primary={alreadyFilled}
-                        onClick={() => showScenario('filled')}
-                    >
-                        {i18n.t('B: Count already filled in')}
-                    </Button>
-                </ButtonStrip>
-            </div>
+            {/* Removed: preview scenario switch, replaced by the real check above (issue #35) */}
 
             <div className={classes.content}>
                 {alreadyFilled ? (
@@ -146,13 +333,22 @@ const ResourceCountStepPage = () => {
                         )}
                     </NoticeBox>
                 )}
+
+                {/* Added: show import errors from DHIS2 (issue #35) */}
+                {saveError && (
+                    <NoticeBox error title={i18n.t('Could not save')}>
+                        {saveError}
+                    </NoticeBox>
+                )}
             </div>
 
             {alreadyFilled ? (
                 <>
+                    {/* Changed: uses counts from DHIS2 and the year of the last count (issue #35) */}
                     <ResourceCountComparison
-                        counts={PREVIEW_COUNTS}
+                        counts={counts}
                         year={year}
+                        previousYear={previousYear}
                     />
                     <div className={classes.actions}>
                         <Button icon={<IconArrowLeft16 />} onClick={goBack}>
@@ -164,13 +360,21 @@ const ResourceCountStepPage = () => {
                     </div>
                 </>
             ) : (
+                // Changed: the form gets combos and the last count from DHIS2,
+                // and saves before continuing to review (issue #35)
                 <ResourceCountForm
                     values={resourceValues}
                     onChange={setResourceValues}
                     year={year}
-                    lastInspection={PREVIEW_LAST_INSPECTION}
+                    combosByResource={combosByResource}
+                    previous={{
+                        year: previousYear,
+                        totals: previousTotals,
+                        combos: previousCombos,
+                    }}
+                    saving={saving}
                     onBack={goBack}
-                    onSubmit={goToReview}
+                    onSubmit={handleSubmit}
                 />
             )}
         </div>
