@@ -11,6 +11,8 @@ import {
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 // Added: resource counts are stored in the yearly census data set (issue #35)
+import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { getToday } from '../utils/inspectionSetup/visitDate.js'
 import { CENSUS_DATA_SET } from '@/api/config'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
@@ -177,7 +179,10 @@ const ResourceCountStepPage = () => {
     const school = state?.school?.id === schoolId ? state.school : null
     // Changed: fall back to a generic label instead of the preview name (issue #35)
     const schoolName = school?.displayName ?? i18n.t('Selected school')
-    const year = new Date().getFullYear()
+    const eventId = searchParams.get('eventId')
+    const draft = getInspectionDraft(state, school?.id)
+    // Use the visit year, so a late entry stays with the year of the school visit.
+    const year = Number((draft?.occurredAt ?? getToday()).slice(0, 4))
 
     // Added: load census values and combos (issue #35)
     const { data, loading, error } = useDataQuery(RESOURCE_COUNT_QUERY, {
@@ -216,6 +221,15 @@ const ResourceCountStepPage = () => {
         ])
     )
 
+    // Keep the visit date and entered answers when going back or continuing to Review.
+    // The count is saved to DHIS2 before Review, so Review reads it from there.
+    const navigationState = {
+        ...state,
+        inspectionDraft: draft
+            ? { ...draft, resourceScenario: 'filled' }
+            : undefined,
+    }
+
     const goBack = () =>
         navigate(
             school
@@ -225,7 +239,13 @@ const ResourceCountStepPage = () => {
                   : '/inspection/form',
             { state: navigationState }
         )
-    const goToReview = () => navigate('/inspection/review', { state })
+    const goToReview = () =>
+        navigate(
+            eventId
+                ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
+                : `/inspection/review?schoolId=${encodeURIComponent(schoolId)}`,
+            { state: navigationState }
+        )
 
     // Added: save one value per combo, then continue to review (issue #35)
     const handleSubmit = async (values) => {
@@ -363,8 +383,6 @@ const ResourceCountStepPage = () => {
                 // Changed: the form gets combos and the last count from DHIS2,
                 // and saves before continuing to review (issue #35)
                 <ResourceCountForm
-                    values={resourceValues}
-                    onChange={setResourceValues}
                     year={year}
                     combosByResource={combosByResource}
                     previous={{

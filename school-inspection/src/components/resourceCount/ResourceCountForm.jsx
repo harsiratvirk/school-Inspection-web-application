@@ -1,7 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, InputField, Tab, TabBar } from '@dhis2/ui'
 import PropTypes from 'prop-types'
-import React from 'react'
+import React, { useState } from 'react'
 import classes from './ResourceCount.module.css'
 import { getResourceGroups } from '@/utils/resourceCountConfig'
 
@@ -77,7 +77,7 @@ const ResourceCountForm = ({
         setSelectedSubjects((prev) => ({ ...prev, [resourceId]: subject }))
 
     // Added: one number field for one combo, used both with and without tabs (issue #35)
-    const renderField = (resource, combo, label, lastCombos) => {
+    const renderField = (resource, { combo, label }, lastCombos) => {
         const value = values[resource.id]?.[combo.id] ?? ''
         const invalid = !isValidCount(value)
         return (
@@ -223,8 +223,10 @@ const ResourceCountForm = ({
                                             {subjectCombos.map((combo) =>
                                                 renderField(
                                                     resource,
-                                                    combo,
-                                                    combo.column,
+                                                    {
+                                                        combo,
+                                                        label: combo.column,
+                                                    },
                                                     lastCombos
                                                 )
                                             )}
@@ -256,8 +258,10 @@ const ResourceCountForm = ({
                                         {combos.map((combo) =>
                                             renderField(
                                                 resource,
-                                                combo,
-                                                combo.name,
+                                                {
+                                                    combo,
+                                                    label: combo.name,
+                                                },
                                                 lastCombos
                                             )
                                         )}
