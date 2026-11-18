@@ -87,7 +87,7 @@ const button = (text) =>
     [...container.querySelectorAll('button')].find(
         (b) => b.textContent === text
     )
-const render = async () =>
+const render = async (draft = { schoolId: school.id }) =>
     act(async () =>
         root.render(
             <ReviewContent
@@ -95,7 +95,7 @@ const render = async () =>
                 previous={null}
                 school={school}
                 historyState="ready"
-                draft={{ schoolId: school.id }}
+                draft={draft}
                 navigationState={{ inspectionDraft: { schoolId: school.id } }}
             />
         )
@@ -144,5 +144,58 @@ test('history failure keeps current answers visible and does not claim this is t
     await act(async () => button('Return to check answers').click())
     expect(button('1. Check answers').getAttribute('aria-selected')).toBe(
         'true'
+    )
+})
+
+// The chart must use the same unsaved resource values and history as the first tab.
+test('Resources compares this visit counts with recorded counts and shows both years', async () => {
+    const original = query.getMockImplementation()
+    query.mockImplementation((request, ...args) =>
+        request.census
+            ? Promise.resolve({
+                  census: {
+                      dataValues: [
+                          {
+                              dataElement: 'n0wlUuIV7ff',
+                              orgUnit: school.id,
+                              period: '2025',
+                              value: '8',
+                          },
+                      ],
+                  },
+              })
+            : original(request, ...args)
+    )
+    await render({
+        schoolId: school.id,
+        resourceScenario: 'empty',
+        resourceValues: { toilets: '6' },
+    })
+    await act(async () => button('2. Discuss results').click())
+    await act(async () => button('Resources').click())
+    const chart = container.querySelector(
+        '[role="img"][aria-label="Resource counts"]'
+    )
+    const series = JSON.parse(chart.textContent)
+    expect(series[0].data[0]).toMatchObject({ y: 8, recordedYear: '2025' })
+    expect(series[1].name).toBe('This count')
+    expect(series[1].data[0]).toMatchObject({ y: 6, recordedYear: 2026 })
+})
+
+test('Resources reports a history error separately from no recorded counts', async () => {
+    const original = query.getMockImplementation()
+    query.mockImplementation((request, ...args) =>
+        request.census
+            ? Promise.reject(new Error('Unavailable'))
+            : original(request, ...args)
+    )
+    await render()
+    await act(async () => button('2. Discuss results').click())
+    await act(async () => button('Resources').click())
+    expect(container.textContent).toContain(
+        'Resource count history unavailable'
+    )
+    expect(container.textContent).not.toContain(
+        'No resource count for this school'
     )
 })

@@ -5,7 +5,8 @@ const schoolsQuery = {
     school: {
         resource: 'organisationUnits',
         id: ({ schoolId }) => schoolId,
-        params: { fields: 'id,parent[id]' },
+        // The district's name is shown as the cluster in the comparison
+        params: { fields: 'id,parent[id,displayName]' },
     },
     program: {
         resource: `programs/${SCHOOL_INSPECTION_PROGRAM}`,
@@ -91,5 +92,6 @@ export const loadAnalyticsHistory = async (
             throw error
         }
     }
-    return { events, schools, learners }
+    const clusterName = metadata.school.parent?.displayName ?? null
+    return { events, schools, learners, clusterName }
 }

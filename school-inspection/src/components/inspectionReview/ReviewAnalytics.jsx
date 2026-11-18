@@ -2,12 +2,22 @@ import i18n from '@dhis2/d2-i18n'
 import { CircularLoader, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
 import useInspectionHistory from '../../hooks/useInspectionHistory.js'
+import { toResourceCounts } from '../../utils/analytics/resourceCounts.js'
 import { prepareReviewAnalytics } from '../../utils/analytics/reviewAnalytics.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import { getResourceGroups } from '../../utils/resourceCountConfig.js'
 import InspectionAnalytics from '../analytics/InspectionAnalytics.jsx'
 
 // Adapter for the analytics from feature/school-analytics; the current visit may be unsaved.
-const ReviewAnalytics = ({ current, school }) => {
+// resourceValues, resourceHistory and year come from ReviewContent, so the
+// Resources tab uses the same resource numbers as "1. Check answers".
+const ReviewAnalytics = ({
+    current,
+    school,
+    resourceValues,
+    resourceHistory,
+    year,
+}) => {
     const day = getVisitDay(current.occurredAt)
     const history = useInspectionHistory(school.id, day)
     if (!day) {
@@ -18,6 +28,12 @@ const ReviewAnalytics = ({ current, school }) => {
         )
     }
     const analytics = prepareReviewAnalytics(current, school, history)
+    const resourceCounts = toResourceCounts({
+        records: resourceHistory?.records,
+        values: resourceValues,
+        year,
+        resources: getResourceGroups().flatMap((group) => group.resources),
+    })
     return (
         <>
             <div>
@@ -53,6 +69,10 @@ const ReviewAnalytics = ({ current, school }) => {
                 <InspectionAnalytics
                     {...analytics}
                     historyAvailable={!history.error}
+                    clusterName={history.clusterName}
+                    resourceCounts={resourceCounts}
+                    resourcesLoading={resourceHistory?.state === 'loading'}
+                    resourcesError={resourceHistory?.state === 'error'}
                 />
             )}
         </>

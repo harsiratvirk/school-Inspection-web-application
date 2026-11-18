@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-18T11:55:04.559Z\n"
-"PO-Revision-Date: 2026-11-18T11:55:04.559Z\n"
+"POT-Creation-Date: 2026-11-18T12:23:42.605Z\n"
+"PO-Revision-Date: 2026-11-18T12:23:42.606Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -38,9 +38,6 @@ msgstr "Learners per classroom"
 msgid "Learners per toilet"
 msgstr "Learners per toilet"
 
-msgid "Key findings"
-msgstr "Key findings"
-
 msgid "First inspection of this school"
 msgstr "First inspection of this school"
 
@@ -57,8 +54,14 @@ msgstr "No change since the last visit ({{value}})."
 msgid "Changed from {{previous}} to {{latest}} since the last visit."
 msgstr "Changed from {{previous}} to {{latest}} since the last visit."
 
-msgid "{{school}} is number {{rank}} of {{total}} schools in the cluster."
-msgstr "{{school}} is number {{rank}} of {{total}} schools in the cluster."
+msgid "the cluster"
+msgstr "the cluster"
+
+msgid "{{school}} is compared with the other inspected schools in this cluster."
+msgstr "{{school}} is compared with the other inspected schools in this cluster."
+
+msgid "{{school}} is number {{rank}} of {{total}} schools in {{cluster}}."
+msgstr "{{school}} is number {{rank}} of {{total}} schools in {{cluster}}."
 
 msgid "The school meets the standard."
 msgstr "The school meets the standard."
@@ -75,11 +78,50 @@ msgstr "Progress over time"
 msgid "Compare with cluster"
 msgstr "Compare with cluster"
 
+msgid "Resources"
+msgstr "Resources"
+
 msgid "Results of this visit ({{date}})"
 msgstr "Results of this visit ({{date}})"
 
 msgid "Show"
 msgstr "Show"
+
+msgid "Key findings"
+msgstr "Key findings"
+
+msgid "{{count}} need attention"
+msgid_plural "{{count}} need attention"
+msgstr[0] "{{count}} need attention"
+msgstr[1] "{{count}} need attention"
+
+msgid "All OK"
+msgstr "All OK"
+
+msgid "Needs attention"
+msgstr "Needs attention"
+
+msgid "Looks good"
+msgstr "Looks good"
+
+msgid "Resource count history unavailable"
+msgstr "Resource count history unavailable"
+
+msgid "Recorded counts could not be loaded. Refresh the page to try again."
+msgstr "Recorded counts could not be loaded. Refresh the page to try again."
+
+msgid "No resource count for this school"
+msgstr "No resource count for this school"
+
+msgid ""
+"The chart is shown when resources have been counted in step 4 or the school "
+"has census numbers."
+msgstr ""
+"The chart is shown when resources have been counted in step 4 or the school "
+"has census numbers."
+
+msgid "All numbers and large changes are listed in \"1. Check answers\"."
+msgstr "All numbers and large changes are listed in \"1. Check answers\"."
 
 msgid "What is the condition?"
 msgstr "What is the condition?"
@@ -147,9 +189,6 @@ msgstr "Type"
 
 msgid "Form"
 msgstr "Form"
-
-msgid "Resources"
-msgstr "Resources"
 
 msgid "Review"
 msgstr "Review"
@@ -794,6 +833,11 @@ msgstr "Higher is better"
 msgid "Lower is better"
 msgstr "Lower is better"
 
+msgid "Last {{count}} visits"
+msgid_plural "Last {{count}} visits"
+msgstr[0] "Last {{count}} visits"
+msgstr[1] "Last {{count}} visits"
+
 msgid "Best school first."
 msgstr "Best school first."
 
@@ -802,6 +846,12 @@ msgstr "Dashed line"
 
 msgid "{{school}} (this school)"
 msgstr "{{school}} (this school)"
+
+msgid "Resource counts"
+msgstr "Resource counts"
+
+msgid "Number"
+msgstr "Number"
 
 msgid "Toilets"
 msgstr "Toilets"
@@ -818,17 +868,22 @@ msgstr "Needs improvement"
 msgid "Not good"
 msgstr "Not good"
 
-msgid "Everything is rated Good or better"
-msgstr "Everything is rated Good or better"
+msgid "Facilities in good condition"
+msgstr "Facilities in good condition"
 
-msgid "{{clean}} of {{classrooms}} classrooms are clean and secure"
-msgstr "{{clean}} of {{classrooms}} classrooms are clean and secure"
+msgid "All {{count}} rated Good or better"
+msgid_plural "All {{count}} rated Good or better"
+msgstr[0] "All {{count}} rated Good or better"
+msgstr[1] "All {{count}} rated Good or better"
 
-msgid "The school has an anti-bullying policy"
-msgstr "The school has an anti-bullying policy"
+msgid "{{clean}} of {{classrooms}}"
+msgstr "{{clean}} of {{classrooms}}"
 
-msgid "The school has no anti-bullying policy"
-msgstr "The school has no anti-bullying policy"
+msgid "Anti-bullying policy"
+msgstr "Anti-bullying policy"
+
+msgid "In place"
+msgstr "In place"
 
 msgid "Yes"
 msgstr "Yes"

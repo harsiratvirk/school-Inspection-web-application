@@ -179,6 +179,9 @@ const ReviewContent = ({
                             <ReviewAnalytics
                                 current={current}
                                 school={school}
+                                resourceValues={resourceValues}
+                                resourceHistory={resourceHistory}
+                                year={year}
                             />
                             {!canContinue && (
                                 <div>
