@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-18T12:23:42.605Z\n"
-"PO-Revision-Date: 2026-11-18T12:23:42.606Z\n"
+"POT-Creation-Date: 2026-11-18T12:37:06.663Z\n"
+"PO-Revision-Date: 2026-11-18T12:37:06.663Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -549,20 +549,32 @@ msgstr ""
 msgid "Count each resource by category. No earlier count was found for this school."
 msgstr "Count each resource by category. No earlier count was found for this school."
 
+msgid "{{subject}} (check)"
+msgstr "{{subject}} (check)"
+
+msgid "{{subject}} ✓"
+msgstr "{{subject}} ✓"
+
+msgid "{{subject}} ({{filled}}/{{total}})"
+msgstr "{{subject}} ({{filled}}/{{total}})"
+
 msgid "(no earlier total)"
 msgstr "(no earlier total)"
+
+msgid "Check the numbers"
+msgstr "Check the numbers"
+
+msgid "{{filled}} of {{total}} filled in"
+msgstr "{{filled}} of {{total}} filled in"
 
 msgid "No categories found for this resource in DHIS2."
 msgstr "No categories found for this resource in DHIS2."
 
-msgid "{{subject}} (check)"
-msgstr "{{subject}} (check)"
-
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
 
-msgid "Continue to review"
-msgstr "Continue to review"
+msgid "Save resource count"
+msgstr "Save resource count"
 
 msgid "Local demonstration"
 msgstr "Local demonstration"
@@ -806,6 +818,12 @@ msgid ""
 msgstr ""
 "Resource count for {{school}} doesn't exist for {{year}}. Please fill it "
 "out."
+
+msgid "Could not save"
+msgstr "Could not save"
+
+msgid "Continue to review"
+msgstr "Continue to review"
 
 msgid "Review inspection"
 msgstr "Review inspection"
