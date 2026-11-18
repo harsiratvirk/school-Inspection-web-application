@@ -69,15 +69,17 @@ const SAVE_MUTATION = {
 // Added: index values as { [dataElement]: { [period]: { [comboId]: number } } } (issue #35)
 const indexDataValues = (dataValues) => {
     const index = {}
-    dataValues.forEach(({ dataElement, period, categoryOptionCombo, value }) => {
-        if (!index[dataElement]) {
-            index[dataElement] = {}
+    dataValues.forEach(
+        ({ dataElement, period, categoryOptionCombo, value }) => {
+            if (!index[dataElement]) {
+                index[dataElement] = {}
+            }
+            if (!index[dataElement][period]) {
+                index[dataElement][period] = {}
+            }
+            index[dataElement][period][categoryOptionCombo] = Number(value)
         }
-        if (!index[dataElement][period]) {
-            index[dataElement][period] = {}
-        }
-        index[dataElement][period][categoryOptionCombo] = Number(value)
-    })
+    )
     return index
 }
 
@@ -200,8 +202,12 @@ const ResourceCountStepPage = () => {
     const index = indexDataValues(dataValues)
     const currentTotals = totalsForYear(index, year)
     const previousYear = findPreviousYear(dataValues, year)
-    const previousTotals = previousYear ? totalsForYear(index, previousYear) : {}
-    const previousCombos = previousYear ? combosForYear(index, previousYear) : {}
+    const previousTotals = previousYear
+        ? totalsForYear(index, previousYear)
+        : {}
+    const previousCombos = previousYear
+        ? combosForYear(index, previousYear)
+        : {}
     const combosByResource = getCombosByResource(
         data?.dataElements?.dataElements ?? []
     )
@@ -210,6 +216,23 @@ const ResourceCountStepPage = () => {
     // when any resource has a value for this year (issue #35)
     const alreadyFilled = Object.values(currentTotals).some(
         (value) => value !== null
+    )
+
+    // A count entered during this visit can be edited again from Review,
+    // even though it is already saved.
+    const editingThisVisit =
+        alreadyFilled && draft?.resourceScenario === 'empty'
+    const showForm = !alreadyFilled || editingThisVisit
+    const savedValues = Object.fromEntries(
+        Object.entries(combosForYear(index, year)).map(([id, byCombo]) => [
+            id,
+            Object.fromEntries(
+                Object.entries(byCombo).map(([combo, value]) => [
+                    combo,
+                    String(value),
+                ])
+            ),
+        ])
     )
 
     // Changed: shape expected by ResourceCountComparison:
@@ -223,12 +246,27 @@ const ResourceCountStepPage = () => {
 
     // Keep the visit date and entered answers when going back or continuing to Review.
     // The count is saved to DHIS2 before Review, so Review reads it from there.
-    const navigationState = {
+    // Counts entered in this visit are passed on as totals, so Review can show
+    // them as new instead of as already registered counts.
+    const getNavigationState = (enteredTotals) => ({
         ...state,
         inspectionDraft: draft
-            ? { ...draft, resourceScenario: 'filled' }
+            ? enteredTotals
+                ? {
+                      ...draft,
+                      resourceScenario: 'empty',
+                      resourceValues: enteredTotals,
+                  }
+                : {
+                      ...draft,
+                      resourceScenario:
+                          draft.resourceScenario === 'empty'
+                              ? 'empty'
+                              : 'filled',
+                  }
             : undefined,
-    }
+    })
+    const navigationState = getNavigationState()
 
     const goBack = () =>
         navigate(
@@ -239,12 +277,12 @@ const ResourceCountStepPage = () => {
                   : '/inspection/form',
             { state: navigationState }
         )
-    const goToReview = () =>
+    const goToReview = (enteredTotals) =>
         navigate(
             eventId
                 ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
                 : `/inspection/review?schoolId=${encodeURIComponent(schoolId)}`,
-            { state: navigationState }
+            { state: getNavigationState(enteredTotals) }
         )
 
     // Added: save one value per combo, then continue to review (issue #35)
@@ -255,19 +293,49 @@ const ResourceCountStepPage = () => {
             setSaveError(i18n.t('Enter at least one number before saving.'))
             return
         }
+        // DHIS2 ignores values that are unchanged, which would look like a failed save.
+        const changedDataValues = newDataValues.filter(
+            (item) =>
+                index[item.dataElement]?.[String(year)]?.[
+                    item.categoryOptionCombo
+                ] !== Number(item.value)
+        )
         try {
-            const result = await mutate({
-                orgUnit: schoolId,
-                period: String(year),
-                dataValues: newDataValues,
-            })
-            // A successful HTTP response can still contain conflicts
-            const problem = getImportProblem(result)
-            if (problem) {
-                setSaveError(problem)
-                return
+            if (changedDataValues.length > 0) {
+                const result = await mutate({
+                    orgUnit: schoolId,
+                    period: String(year),
+                    dataValues: changedDataValues,
+                })
+                // A successful HTTP response can still contain conflicts
+                const problem = getImportProblem(result)
+                if (problem) {
+                    setSaveError(problem)
+                    return
+                }
             }
-            goToReview()
+            goToReview(
+                Object.fromEntries(
+                    getResources()
+                        .map((resource) => {
+                            const entered = newDataValues.filter(
+                                (item) =>
+                                    item.dataElement === resource.censusUid
+                            )
+                            return [
+                                resource.id,
+                                entered.length > 0
+                                    ? entered.reduce(
+                                          (sum, item) =>
+                                              sum + Number(item.value),
+                                          0
+                                      )
+                                    : null,
+                            ]
+                        })
+                        .filter(([, total]) => total !== null)
+                )
+            )
         } catch (e) {
             setSaveError(
                 getImportProblem(e?.details) ??
@@ -321,10 +389,10 @@ const ResourceCountStepPage = () => {
                 <div className={classes.meta}>
                     <Tag>{schoolName}</Tag>
                     <Tag>{i18n.t('Year {{year}}', { year })}</Tag>
-                    <Tag positive={alreadyFilled} neutral={!alreadyFilled}>
-                        {alreadyFilled
-                            ? i18n.t('Read-only')
-                            : i18n.t('Editable form')}
+                    <Tag positive={!showForm} neutral={showForm}>
+                        {showForm
+                            ? i18n.t('Editable form')
+                            : i18n.t('Read-only')}
                     </Tag>
                 </div>
             </header>
@@ -332,7 +400,14 @@ const ResourceCountStepPage = () => {
             {/* Removed: preview scenario switch, replaced by the real check above (issue #35) */}
 
             <div className={classes.content}>
-                {alreadyFilled ? (
+                {editingThisVisit ? (
+                    <NoticeBox title={i18n.t('Editing resource count')}>
+                        {i18n.t(
+                            'You can change the resource count you entered during this visit. Saving updates the values for {{year}}.',
+                            { year }
+                        )}
+                    </NoticeBox>
+                ) : alreadyFilled ? (
                     <NoticeBox
                         valid
                         title={i18n.t('Resource count already filled in')}
@@ -362,7 +437,7 @@ const ResourceCountStepPage = () => {
                 )}
             </div>
 
-            {alreadyFilled ? (
+            {!showForm ? (
                 <>
                     {/* Changed: uses counts from DHIS2 and the year of the last count (issue #35) */}
                     <ResourceCountComparison
@@ -390,6 +465,7 @@ const ResourceCountStepPage = () => {
                         totals: previousTotals,
                         combos: previousCombos,
                     }}
+                    initialValues={editingThisVisit ? savedValues : undefined}
                     saving={saving}
                     onBack={goBack}
                     onSubmit={handleSubmit}

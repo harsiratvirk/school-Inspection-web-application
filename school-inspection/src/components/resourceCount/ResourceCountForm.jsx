@@ -51,13 +51,14 @@ const ResourceCountForm = ({
     year,
     combosByResource,
     previous,
+    initialValues,
     saving,
     onBack,
     onSubmit,
 }) => {
     // Changed: values are stored per resource and combo:
     // { [resourceId]: { [comboId]: string } } (issue #35)
-    const [values, setValues] = useState({})
+    const [values, setValues] = useState(initialValues ?? {})
     // Added: selected subject tab per resource: { [resourceId]: subject } (issue #35)
     const [selectedSubjects, setSelectedSubjects] = useState({})
     const hasInvalid = Object.values(values)
@@ -92,7 +93,9 @@ const ResourceCountForm = ({
                 value={value}
                 error={invalid}
                 validationText={
-                    invalid ? i18n.t('Enter a whole number, 0 or more') : undefined
+                    invalid
+                        ? i18n.t('Enter a whole number, 0 or more')
+                        : undefined
                 }
                 helpText={lastCountText(lastCombos[combo.id])}
                 onChange={({ value: next }) =>
@@ -137,7 +140,7 @@ const ResourceCountForm = ({
 
                         // Added: the selected subject and its numbers (issue #35)
                         const subject = grid
-                            ? selectedSubjects[resource.id] ?? grid.rows[0]
+                            ? (selectedSubjects[resource.id] ?? grid.rows[0])
                             : null
                         const subjectCombos = grid
                             ? combosForSubject(grid, subject)
@@ -179,9 +182,12 @@ const ResourceCountForm = ({
                                     <span className={classes.year}>
                                         {lastTotal === null
                                             ? i18n.t('(no earlier total)')
-                                            : i18n.t('(last total: {{count}})', {
-                                                  count: lastTotal,
-                                              })}
+                                            : i18n.t(
+                                                  '(last total: {{count}})',
+                                                  {
+                                                      count: lastTotal,
+                                                  }
+                                              )}
                                     </span>
                                 </legend>
 
@@ -202,12 +208,14 @@ const ResourceCountForm = ({
                                                 <Tab
                                                     key={row}
                                                     selected={row === subject}
-                                                    onClick={() =>
+                                                    onClick={(_, event) => {
+                                                        // A tab is a button in the form, and must not submit it.
+                                                        event?.preventDefault()
                                                         selectSubject(
                                                             resource.id,
                                                             row
                                                         )
-                                                    }
+                                                    }}
                                                 >
                                                     {subjectHasInvalid(row)
                                                         ? i18n.t(
@@ -296,6 +304,8 @@ const ResourceCountForm = ({
 
 // Changed: new props for combos, the last count and saving state (issue #35)
 ResourceCountForm.propTypes = {
+    // Values to start with when a saved count is edited again
+    initialValues: PropTypes.objectOf(PropTypes.objectOf(PropTypes.string)),
     combosByResource: PropTypes.objectOf(
         PropTypes.arrayOf(
             PropTypes.shape({

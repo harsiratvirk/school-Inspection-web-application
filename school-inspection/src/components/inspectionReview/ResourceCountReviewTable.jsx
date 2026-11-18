@@ -6,11 +6,8 @@ import {
     DataTableColumnHeader,
     DataTableHead,
     DataTableRow,
-    IconWarningFilled16,
-    Tag,
 } from '@dhis2/ui'
 import React from 'react'
-import { COUNT_STATUS } from '../../utils/compareResourceCounts.js'
 import classes from './ReviewAnswers.module.css'
 
 // Show a recorded count and its year, or explain why it is missing.
@@ -32,38 +29,8 @@ const RecordedCount = ({ record, state }) => {
     )
 }
 
-// Show the change calculated by the parent. Mark large changes for checking.
-const CountChange = ({ row, state }) => {
-    if (row.entered === null) {
-        return '—'
-    }
-    if (state === 'loading') {
-        return i18n.t('Loading...')
-    }
-    if (state === 'error') {
-        return i18n.t('Unavailable')
-    }
-    if (!row.change || row.change.status === COUNT_STATUS.NO_PREVIOUS) {
-        return i18n.t('Nothing to compare')
-    }
-    return (
-        <>
-            {row.change.changeText}
-            {row.flagged && (
-                <div className={classes.resourceChange}>
-                    <Tag neutral icon={<IconWarningFilled16 />}>
-                        {row.change.status === COUNT_STATUS.DECREASE
-                            ? i18n.t('Large decrease')
-                            : i18n.t('Large increase')}
-                    </Tag>
-                </div>
-            )}
-        </>
-    )
-}
-
-// Scenario A: compare new, unsaved counts with the last recorded counts.
-// Scenario B: compare the last two recorded counts. No new counts were entered.
+// Scenario A: show new counts next to the last recorded counts.
+// Scenario B: show the last two recorded counts. No new counts were entered.
 const ResourceCountReviewTable = ({ rows, newCounts, historyState, year }) => (
     <div className={classes.tableScroll}>
         <DataTable layout="fixed">
@@ -82,7 +49,7 @@ const ResourceCountReviewTable = ({ rows, newCounts, historyState, year }) => (
                     </DataTableColumnHeader>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width={newCounts ? '22%' : '33%'}
+                        width="33%"
                     >
                         {newCounts
                             ? i18n.t('This count')
@@ -90,79 +57,49 @@ const ResourceCountReviewTable = ({ rows, newCounts, historyState, year }) => (
                     </DataTableColumnHeader>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width={newCounts ? '22%' : '33%'}
+                        width="33%"
                     >
                         {newCounts
                             ? i18n.t('Previous count')
                             : i18n.t('Earlier count')}
                     </DataTableColumnHeader>
-                    {/* Only new counts need the Change column. */}
-                    {newCounts && (
-                        <DataTableColumnHeader
-                            className={classes.columnHeader}
-                            width="22%"
-                        >
-                            {i18n.t('Change')}
-                        </DataTableColumnHeader>
-                    )}
                 </DataTableRow>
             </DataTableHead>
             <DataTableBody>
-                {rows.map((row) => {
-                    const highlight = row.flagged
-                        ? {backgroundColor:'var(--colors-yellow050, #fffaeb)',}
-                        : {}
-                    return (
-                        <DataTableRow key={row.id}>
-                            <DataTableCell
-                                tag="th"
-                                scope="row"
-                                staticStyle
-                                {...highlight}
-                            >
-                                {row.label}
-                            </DataTableCell>
-                            <DataTableCell staticStyle {...highlight}>
-                                {/* A shows the new value. B shows the last recorded value and year. */}
-                                {newCounts ? (
-                                    <>
-                                        <strong>
-                                            {row.entered ??
-                                                i18n.t('Not recorded')}
-                                        </strong>
-                                        {row.entered !== null && (
-                                            <span
-                                                className={classes.recordYear}
-                                            >
-                                                {year}
-                                            </span>
-                                        )}
-                                    </>
-                                ) : (
-                                    <RecordedCount
-                                        record={row.latest}
-                                        state={historyState}
-                                    />
-                                )}
-                            </DataTableCell>
-                            {/* A uses the last recorded count. B uses the older count. */}
-                            <DataTableCell staticStyle {...highlight}>
+                {rows.map((row) => (
+                    <DataTableRow key={row.id}>
+                        <DataTableCell tag="th" scope="row" staticStyle>
+                            {row.label}
+                        </DataTableCell>
+                        <DataTableCell staticStyle>
+                            {/* A shows the new value. B shows the last recorded value and year. */}
+                            {newCounts ? (
+                                <>
+                                    <strong>
+                                        {row.entered ?? i18n.t('Not recorded')}
+                                    </strong>
+                                    {row.entered !== null && (
+                                        <span className={classes.recordYear}>
+                                            {year}
+                                        </span>
+                                    )}
+                                </>
+                            ) : (
                                 <RecordedCount
-                                    record={row.previous}
+                                    record={row.latest}
                                     state={historyState}
                                 />
-                            </DataTableCell>
-                            {newCounts && (
-                                <DataTableCell staticStyle {...highlight}>
-                                    <CountChange
-                                        row={row}
-                                        state={historyState}
-                                    />
-                                </DataTableCell>
                             )}
-                        </DataTableRow>
-                    )
-                })}
+                        </DataTableCell>
+                        {/* A uses the last recorded count. B uses the older count. */}
+                        <DataTableCell staticStyle>
+                            <RecordedCount
+                                record={row.previous}
+                                state={historyState}
+                            />
+                        </DataTableCell>
+                    </DataTableRow>
+                ))}
             </DataTableBody>
         </DataTable>
     </div>

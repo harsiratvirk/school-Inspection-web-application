@@ -1,0 +1,59 @@
+import React, { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { CENSUS_RESOURCES } from '../../../api/config.js'
+import { ReviewResourceCountsView } from '../../../components/inspectionReview/ReviewResourceCounts.jsx'
+
+jest.mock('@/api/config', () => jest.requireActual('../../../api/config.js'), {
+    virtual: true,
+})
+
+let container, root
+beforeEach(() => {
+    global.IS_REACT_ACT_ENVIRONMENT = true
+    container = document.createElement('div')
+    document.body.appendChild(container)
+    root = createRoot(container)
+})
+afterEach(() => {
+    act(() => root.unmount())
+    container.remove()
+})
+
+const record = (year) => ({ latest: { year, value: 10 } })
+const render = (props) =>
+    act(async () =>
+        root.render(<ReviewResourceCountsView year={2026} {...props} />)
+    )
+
+test('is hidden when resource counts are already registered for the year', async () => {
+    await render({
+        values: undefined,
+        history: {
+            state: 'ready',
+            records: { [CENSUS_RESOURCES.classrooms]: record('2026') },
+        },
+    })
+    expect(container.textContent).toBe('')
+})
+
+test('is shown when the year has no registered resource counts', async () => {
+    await render({
+        values: undefined,
+        history: {
+            state: 'ready',
+            records: { [CENSUS_RESOURCES.classrooms]: record('2025') },
+        },
+    })
+    expect(container.textContent).toContain('Review resource counts')
+})
+
+test('is shown when counts were entered during this visit', async () => {
+    await render({
+        values: { classrooms: '12' },
+        history: {
+            state: 'ready',
+            records: { [CENSUS_RESOURCES.classrooms]: record('2026') },
+        },
+    })
+    expect(container.textContent).toContain('Review resource counts')
+})

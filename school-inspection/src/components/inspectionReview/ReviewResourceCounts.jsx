@@ -3,10 +3,6 @@ import { Button, CircularLoader, IconEdit16, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { CENSUS_LIBRARY } from '../../api/config.js'
 import { useResourceCountReview } from '../../hooks/useResourceCountReview.js'
-import {
-    COUNT_STATUS,
-    compareResourceCounts,
-} from '../../utils/compareResourceCounts.js'
 import { hasEnteredResourceCounts } from '../../utils/inspectionReview/resourceCountHistory.js'
 import { getResourceGroups } from '../../utils/resourceCountConfig.js'
 import ResourceCountReviewTable from './ResourceCountReviewTable.jsx'
@@ -27,6 +23,18 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
                   censusUid: CENSUS_LIBRARY,
               },
           ]
+    // Counts already registered for this year are not reviewed again.
+    const registeredThisYear =
+        !hasNewCounts &&
+        history.state === 'ready' &&
+        reviewResources.some(
+            (resource) =>
+                history.records?.[resource.censusUid]?.latest?.year ===
+                String(year)
+        )
+    if (registeredThisYear) {
+        return null
+    }
     const rows = reviewResources
         .map((resource) => {
             const record = history.records?.[resource.censusUid]
@@ -34,21 +42,11 @@ export const ReviewResourceCountsView = ({ values, year, onEdit, history }) => {
             const entered =
                 raw != null && String(raw).trim() !== '' ? Number(raw) : null
             const previous = hasNewCounts ? record?.latest : record?.previous
-            // Use the same change limits as the resource overview.
-            const change =
-                hasNewCounts && entered !== null && history.state === 'ready'
-                    ? compareResourceCounts(previous?.value, entered)
-                    : null
-            const flagged =
-                change?.status === COUNT_STATUS.DECREASE ||
-                change?.status === COUNT_STATUS.INCREASE
             return {
                 ...resource,
                 entered,
                 latest: record?.latest,
                 previous,
-                change,
-                flagged,
             }
         })
         .filter((row) => row.latest || (hasNewCounts && row.entered !== null))
