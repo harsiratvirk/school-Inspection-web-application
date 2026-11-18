@@ -1,7 +1,7 @@
 // Tests for shared inspection messages and date formatting
 // Uses Jest, in line with d2-app-scripts test.
 
-import { getInspectionText } from './getInspectionText.js'
+import { getInspectionText } from '../../../utils/inspectionSetup/getInspectionText.js'
 
 jest.mock('@dhis2/d2-i18n', () => ({
     language: 'en-GB',
@@ -28,6 +28,6 @@ test.each([
 
 test('formats the visit date in the current language without shifting the UTC day', () => {
     expect(getInspectionText({ state: 'recorded', date: '2026-11-06' })).toBe(
-        'Last inspection: 6 Nov 2026'
+        'Previous Inspection: 6 Nov 2026'
     )
 })

@@ -1,17 +1,23 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, InputField } from '@dhis2/ui'
 import PropTypes from 'prop-types'
-import React, { useState } from 'react'
+import React from 'react'
 import classes from './ResourceCount.module.css'
 import { getResourceGroups } from '@/utils/resourceCountConfig'
 
+// Check if value is empty or a number that is 0 or larger.
 const isValidCount = (value) =>
     value === '' || (/^\d+$/.test(value) && Number(value) >= 0)
 
-// Scenario A: editable form for this year's resource count (static, nothing is saved yet).
-// lastInspection: { date, counts: { [resourceId]: number | null } }, shown under each field.
-const ResourceCountForm = ({ year, lastInspection, onBack, onSubmit }) => {
-    const [values, setValues] = useState({})
+// Enter new counts for this year. Nothing is saved to DHIS2 yet.
+const ResourceCountForm = ({
+    year,
+    lastInspection,
+    onBack,
+    onSubmit,
+    values,
+    onChange,
+}) => {
     const hasInvalid = Object.values(values).some(
         (value) => !isValidCount(value)
     )
@@ -79,10 +85,10 @@ const ResourceCountForm = ({ year, lastInspection, onBack, onSubmit }) => {
                                     }
                                     helpText={helpText}
                                     onChange={({ value: next }) =>
-                                        setValues((prev) => ({
-                                            ...prev,
+                                        onChange({
+                                            ...values,
                                             [resource.id]: next,
-                                        }))
+                                        })
                                     }
                                 />
                             )
@@ -92,22 +98,21 @@ const ResourceCountForm = ({ year, lastInspection, onBack, onSubmit }) => {
             ))}
 
             <div className={classes.actions}>
-                <Button large icon={<IconArrowLeft16 />} onClick={onBack}>
+                <Button icon={<IconArrowLeft16 />} onClick={onBack}>
                     {i18n.t('Back to inspection form')}
                 </Button>
-                {/* Invalid numbers cannot be sent */}
-                <Button primary large type="submit" disabled={hasInvalid}>
-                    {i18n.t('Save resource count')}
+                {/* Invalid numbers cannot advance to review */}
+                <Button primary type="submit" disabled={hasInvalid}>
+                    {i18n.t('Continue to review')}
                 </Button>
-                <span className={classes.year}>
-                    {i18n.t('Saving is not connected yet (preview only).')}
-                </span>
             </div>
         </form>
     )
 }
 
 ResourceCountForm.propTypes = {
+    values: PropTypes.objectOf(PropTypes.string).isRequired,
+    onChange: PropTypes.func.isRequired,
     lastInspection: PropTypes.shape({
         date: PropTypes.string.isRequired,
         counts: PropTypes.objectOf(PropTypes.number).isRequired,

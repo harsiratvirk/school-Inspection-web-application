@@ -1,11 +1,10 @@
-// DHIS2 metadata IDs in one place – never hard-code them in components.
-// If the app is moved to another DHIS2 instance, only this file changes.
+// Keep DHIS2 IDs here so they are easy to update.
 export const SCHOOL_INSPECTION_PROGRAM = 'UxK2o06ScIe' // event program for inspections
 export const SCHOOL_INSPECTION_STAGE = 'eJiBjm9Rl7E' // needed when submitting an inspection
 export const CENSUS_DATA_SET = 'x0V4c4DxJHE' // yearly census (learners, resources)
 export const BANJUL_DISTRICT = 'RlPlK44dtoo' // parent of the schools (issue #13)
 
-// Census data elements used on the resource count page (issue #13)
+// IDs for the recorded resource counts.
 export const CENSUS_RESOURCES = {
     learnerDesks: 'KJrMNhHKpFj',
     staffDesks: 'SQlUksosv0p',
@@ -18,3 +17,19 @@ export const CENSUS_RESOURCES = {
     teachingMaterials: 'EceDxuePkVN',
     qualifiedTeachers: 'RJi5MW86kCs',
 }
+
+// Match inspection questions to school census fields for Review.
+export const INSPECTION_CENSUS_FIELDS = {
+    ya5SyA5hej4: { dataElement: CENSUS_RESOURCES.classrooms, type: 'number' },
+    I13NTyLrHBm: { dataElement: CENSUS_RESOURCES.toilets, type: 'number' },
+    StSl5ec9ROz: { dataElement: 'jsIM64TwSUm', type: 'yesno' },
+    I5QJq5pVF4N: {
+        dataElement: 'b0YUzqNJf5v',
+        type: 'yesno',
+        label: 'Drinking water',
+    },
+    n9KwS4rY2HC: { dataElement: 'v02n6FHpyKe', type: 'yesno' },
+}
+
+// Show library counts in resource review, not beside Yes/No answers.
+export const CENSUS_LIBRARY = 'L1oRLuJzDXN'

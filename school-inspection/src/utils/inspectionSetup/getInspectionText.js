@@ -14,7 +14,7 @@ export const getInspectionText = (inspection = { state: 'loading' }) => {
             if (!inspection.date) {
                 return i18n.t('Inspection recorded; date unavailable')
             }
-            return i18n.t('Last inspection: {{date}}', {
+            return i18n.t('Previous Inspection: {{date}}', {
                 date: new Intl.DateTimeFormat(i18n.language || 'en', {
                     day: 'numeric',
                     month: 'short',

@@ -4,7 +4,7 @@ import {
     getConditionLabels,
     getStandardText,
     meetsStandard,
-} from './inspectionSummary'
+} from './inspectionSummary.js'
 
 // Builds the Highcharts options for the analytics page (requirement 5).
 // No React here: data in, options object out.

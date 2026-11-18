@@ -9,22 +9,22 @@ import {
 } from '@dhis2/ui'
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
-import classes from './InspectionAnalytics.module.css'
-import KeyFindings from './KeyFindings'
-import ResourceTab from './ResourceTab'
-import Chart from '@/components/charts/Chart'
 import {
     buildClusterOptions,
     buildConditionOptions,
     buildProgressOptions,
     getClusterPosition,
-} from '@/utils/analytics/analyticsCharts'
+} from '../../utils/analytics/analyticsCharts.js'
 import {
     getIndicators,
     getKeyFindings,
     getScoreStatus,
     getSummary,
-} from '@/utils/analytics/inspectionSummary'
+} from '../../utils/analytics/inspectionSummary.js'
+import Chart from '../charts/Chart.jsx'
+import classes from './InspectionAnalytics.module.css'
+import KeyFindings from './KeyFindings.jsx'
+import ResourceTab from './ResourceTab.jsx'
 
 // Additional requirement 5: the inspector and the head teacher go through the
 // results together. Used as part 2 of the review page (step 5).
@@ -238,6 +238,7 @@ const InspectionAnalytics = ({
     clusterName,
     resourceCounts,
     resourcesLoading,
+    historyAvailable = true,
 }) => {
     const [tab, setTab] = useState('summary')
     const [indicatorId, setIndicatorId] = useState('score')
@@ -251,10 +252,16 @@ const InspectionAnalytics = ({
     const score = indicators[0].getValue({ values: visit.values })
     const status = getScoreStatus(score)
 
+    // Progress and cluster need earlier inspections, so they are hidden when
+    // those could not be loaded
     const tabs = [
         { id: 'summary', label: i18n.t('Summary') },
-        { id: 'progress', label: i18n.t('Progress over time') },
-        { id: 'cluster', label: i18n.t('Compare with cluster') },
+        ...(historyAvailable
+            ? [
+                  { id: 'progress', label: i18n.t('Progress over time') },
+                  { id: 'cluster', label: i18n.t('Compare with cluster') },
+              ]
+            : []),
         { id: 'resources', label: i18n.t('Resources') },
     ]
 
@@ -344,6 +351,7 @@ const InspectionAnalytics = ({
 InspectionAnalytics.propTypes = {
     clusterSchools: PropTypes.arrayOf(schoolShape).isRequired,
     clusterName: PropTypes.string,
+    historyAvailable: PropTypes.bool,
     resourceCounts: PropTypes.object,
     resourcesLoading: PropTypes.bool,
     school: schoolShape.isRequired,

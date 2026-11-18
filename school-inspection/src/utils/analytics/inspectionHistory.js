@@ -4,6 +4,7 @@
 
 // One DHIS2 event -> one visit
 const toVisit = (event) => ({
+    eventId: event.event,
     date: (event.occurredAt ?? '').slice(0, 10),
     values: Object.fromEntries(
         (event.dataValues ?? []).map(({ dataElement, value }) => [

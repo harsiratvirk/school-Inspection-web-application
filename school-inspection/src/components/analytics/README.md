@@ -1,0 +1,26 @@
+# Inspection analytics integration
+
+Imported from `origin/feature/school-analytics`, commit `f4836a5`.
+
+The chart component, analytics tabs, chart options and summary calculations come
+from that branch. `scripts/seedExampleInspections.mjs` is also preserved unchanged.
+It is a standalone script, is not called by the app, and was not run for this integration.
+
+Integration changes:
+
+- Review has two main tabs: Check answers and Discuss results. Switching tabs keeps
+  the existing review confirmations and navigation state.
+- `ReviewAnalytics` passes the exact reviewed event or unsaved draft to the graphs.
+  There is no fixed test school or substitution with the newest saved event.
+- `prepareReviewAnalytics` only includes completed history before the selected visit
+  day, excludes the current event, and appends the reviewed answers once.
+- `loadAnalyticsHistory` loads all history pages for the selected school's district.
+  Only program-assigned schools in that district enter the cluster comparison.
+- A failed history request leaves the current summary visible, with an explicit
+  warning. Historical charts are unavailable rather than showing a false first visit.
+- Example learner numbers are still read from the source branch's DHIS2 data-store
+  entry and labelled as examples. When absent, ratios stay unavailable.
+- Reference targets and the condition score are the original project assumptions;
+  they are not official Ministry standards.
+
+The integration performs GET requests only. No submission workflow was added.

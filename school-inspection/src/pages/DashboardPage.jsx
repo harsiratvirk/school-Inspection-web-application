@@ -2,6 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { CssVariables, IconEdit24, IconList24 } from '@dhis2/ui'
 import React from 'react'
 import { useNavigate } from 'react-router'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import classes from './DashboardPage.module.css'
 import DashboardCard from '@/components/DashboardCard'
 
@@ -13,7 +14,9 @@ const DashboardPage = () => {
             {/* Makes DHIS2 colors and spacers available as CSS variables */}
             <CssVariables colors spacers theme />
 
-            <h1 className={classes.heading}>{i18n.t('Dashboard')}</h1>
+            <PageTitle className={classes.heading}>
+                {i18n.t('Dashboard')}
+            </PageTitle>
 
             <div className={classes.grid}>
                 <DashboardCard

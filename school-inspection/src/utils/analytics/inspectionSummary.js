@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
-import { CONDITION_OPTIONS, SECTIONS } from '@/api/fields'
-import { toNumber } from '@/utils/toNumber'
+import { CONDITION_OPTIONS, SECTIONS } from '../../api/fields.js'
+import { toNumber } from '../toNumber.js'
 
 // Calculations for the analytics page (requirement 5).
 // "values" is one inspection: { [dataElementId]: value }, the same shape the

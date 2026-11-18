@@ -1,11 +1,14 @@
 // resourceCountConfig imports through the '@/' alias, which jest does not resolve
-jest.mock('../resourceCountConfig', () => ({
+jest.mock('../../../utils/resourceCountConfig', () => ({
     LARGE_DECREASE_PERCENT: 20,
     LARGE_INCREASE_PERCENT: 50,
 }))
 
-import { COUNT_STATUS } from '../compareResourceCounts'
-import { getResourceComparison, toResourceCounts } from './resourceCounts'
+import {
+    getResourceComparison,
+    toResourceCounts,
+} from '../../../utils/analytics/resourceCounts.js'
+import { COUNT_STATUS } from '../../../utils/compareResourceCounts.js'
 
 const resources = [
     { id: 'desks', label: 'Desks', censusUid: 'uidDesks' },
@@ -13,24 +16,42 @@ const resources = [
     { id: 'toilets', label: 'Toilets', censusUid: 'uidToilets' },
 ]
 
+const records = {
+    uidDesks: {
+        latest: { year: '2025', value: 60 },
+        previous: { year: '2024', value: 55 },
+    },
+    uidBooks: { latest: { year: '2025', value: 200 } },
+}
+
 describe('toResourceCounts', () => {
-    it('turns census records into [previous, latest] per resource', () => {
-        const census = {
-            uidDesks: {
-                latest: { year: '2025', value: 30 },
-                previous: { year: '2024', value: 60 },
-            },
-            uidBooks: { latest: { year: '2025', value: 240 } },
-        }
-        expect(toResourceCounts(census, resources)).toEqual({
-            counts: { desks: [60, 30], books: [null, 240] },
+    it('compares the counts typed this visit with the latest census year', () => {
+        expect(
+            toResourceCounts({
+                records,
+                values: { desks: '30', books: '', toilets: '4' },
+                year: 2026,
+                resources,
+            })
+        ).toEqual({
+            counts: { desks: [60, 30], toilets: [null, 4] },
+            year: 2026,
+        })
+    })
+
+    it('compares the two latest census years when nothing was counted this visit', () => {
+        expect(
+            toResourceCounts({ records, values: {}, year: 2026, resources })
+        ).toEqual({
+            counts: { desks: [55, 60], books: [null, 200] },
             year: 2025,
         })
     })
 
-    it('returns null when the school has no census numbers', () => {
-        expect(toResourceCounts({}, resources)).toBeNull()
-        expect(toResourceCounts(undefined, resources)).toBeNull()
+    it('returns null when there is nothing to show', () => {
+        expect(
+            toResourceCounts({ records: {}, values: undefined, resources })
+        ).toBeNull()
     })
 })
 
