@@ -4,13 +4,11 @@ import React from 'react'
 import classes from '../../pages/ReviewPage.module.css'
 
 // Explain what the user still needs to check before continuing.
-const getConfirmationMessage = ({ checkedAnswers, hasWarnings }) => {
+const getConfirmationMessage = ({ checkedAnswers }) => {
     if (checkedAnswers) {
         return null
     }
-    return hasWarnings
-        ? i18n.t('Confirm the highlighted changes and review to continue.')
-        : i18n.t('Press “Confirm review” to continue.')
+    return i18n.t('Press “Confirm review” to continue.')
 }
 
 export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
@@ -38,12 +36,8 @@ export const ReviewActions = ({
     onContinue,
     canContinue,
     checkedAnswers,
-    hasWarnings,
 }) => {
-    const confirmationMessage = getConfirmationMessage({
-        checkedAnswers,
-        hasWarnings,
-    })
+    const confirmationMessage = getConfirmationMessage({ checkedAnswers })
     return (
         <footer className={classes.actions}>
             <Button secondary icon={<IconArrowLeft16 />} onClick={onBack}>

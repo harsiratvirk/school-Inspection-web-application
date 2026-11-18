@@ -222,7 +222,6 @@ const ReviewContent = ({
                 onContinue={goToReport}
                 canContinue={canContinue}
                 checkedAnswers={checkedAnswers}
-                hasWarnings={hasWarnings}
             />
         </>
     )
