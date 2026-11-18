@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-17T12:10:22.892Z\n"
-"PO-Revision-Date: 2026-11-17T12:10:22.893Z\n"
+"POT-Creation-Date: 2026-11-18T11:14:00.408Z\n"
+"PO-Revision-Date: 2026-11-18T11:14:00.409Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -19,6 +19,67 @@ msgstr "Resource count"
 
 msgid "Drafts"
 msgstr "Drafts"
+
+msgid "Overall condition score (0-100)"
+msgstr "Overall condition score (0-100)"
+
+msgid "Items rated Good or better"
+msgstr "Items rated Good or better"
+
+msgid "Facilities available"
+msgstr "Facilities available"
+
+msgid "Clean and secure classrooms"
+msgstr "Clean and secure classrooms"
+
+msgid "Learners per classroom"
+msgstr "Learners per classroom"
+
+msgid "Learners per toilet"
+msgstr "Learners per toilet"
+
+msgid "Key findings"
+msgstr "Key findings"
+
+msgid "First inspection of this school"
+msgstr "First inspection of this school"
+
+msgid ""
+"There are no earlier visits to compare with. This visit is the starting "
+"point for the next one."
+msgstr ""
+"There are no earlier visits to compare with. This visit is the starting "
+"point for the next one."
+
+msgid "No change since the last visit ({{value}})."
+msgstr "No change since the last visit ({{value}})."
+
+msgid "Changed from {{previous}} to {{latest}} since the last visit."
+msgstr "Changed from {{previous}} to {{latest}} since the last visit."
+
+msgid "{{school}} is number {{rank}} of {{total}} schools in the cluster."
+msgstr "{{school}} is number {{rank}} of {{total}} schools in the cluster."
+
+msgid "The school meets the standard."
+msgstr "The school meets the standard."
+
+msgid "The school does not meet the standard."
+msgstr "The school does not meet the standard."
+
+msgid "Summary"
+msgstr "Summary"
+
+msgid "Progress over time"
+msgstr "Progress over time"
+
+msgid "Compare with cluster"
+msgstr "Compare with cluster"
+
+msgid "Results of this visit ({{date}})"
+msgstr "Results of this visit ({{date}})"
+
+msgid "Show"
+msgstr "Show"
 
 msgid "What is the condition?"
 msgstr "What is the condition?"
@@ -175,6 +236,40 @@ msgstr "Earlier count"
 msgid "Change"
 msgstr "Change"
 
+msgid "Visit date unavailable"
+msgstr "Visit date unavailable"
+
+msgid "Choose a valid visit date to view the results."
+msgstr "Choose a valid visit date to view the results."
+
+msgid "Discuss the results with the head teacher"
+msgstr "Discuss the results with the head teacher"
+
+msgid ""
+"These results use the same answers and visit date as the answer review. "
+"Comparison schools are from the same district. Reference targets are "
+"project assumptions."
+msgstr ""
+"These results use the same answers and visit date as the answer review. "
+"Comparison schools are from the same district. Reference targets are "
+"project assumptions."
+
+msgid "Learner numbers are example data"
+msgstr "Learner numbers are example data"
+
+msgid "Loading earlier inspections..."
+msgstr "Loading earlier inspections..."
+
+msgid "Could not load earlier inspections"
+msgstr "Could not load earlier inspections"
+
+msgid ""
+"Current answers are shown. Historical and school comparisons are "
+"unavailable. Refresh the page to try again."
+msgstr ""
+"Current answers are shown. Historical and school comparisons are "
+"unavailable. Refresh the page to try again."
+
 msgid "Changed"
 msgstr "Changed"
 
@@ -211,6 +306,12 @@ msgstr "Back to resource count"
 msgid "Continue to report"
 msgstr "Continue to report"
 
+msgid "1. Check answers"
+msgstr "1. Check answers"
+
+msgid "2. Discuss results"
+msgstr "2. Discuss results"
+
 msgid "Check inspection answers"
 msgstr "Check inspection answers"
 
@@ -233,6 +334,9 @@ msgid ""
 msgstr ""
 "The inspection has no valid visit date, so a previous inspection cannot be "
 "selected reliably."
+
+msgid "Return to check answers"
+msgstr "Return to check answers"
 
 msgid "Library"
 msgstr "Library"
@@ -639,6 +743,54 @@ msgstr "Select a school before starting an inspection."
 
 msgid "The inspection is saved in DHIS2."
 msgstr "The inspection is saved in DHIS2."
+
+msgid "Condition of facilities"
+msgstr "Condition of facilities"
+
+msgid "Condition"
+msgstr "Condition"
+
+msgid "Higher is better"
+msgstr "Higher is better"
+
+msgid "Lower is better"
+msgstr "Lower is better"
+
+msgid "Best school first."
+msgstr "Best school first."
+
+msgid "Dashed line"
+msgstr "Dashed line"
+
+msgid "{{school}} (this school)"
+msgstr "{{school}} (this school)"
+
+msgid "Toilets"
+msgstr "Toilets"
+
+msgid "Missing"
+msgstr "Missing"
+
+msgid "Good"
+msgstr "Good"
+
+msgid "Needs improvement"
+msgstr "Needs improvement"
+
+msgid "Not good"
+msgstr "Not good"
+
+msgid "Everything is rated Good or better"
+msgstr "Everything is rated Good or better"
+
+msgid "{{clean}} of {{classrooms}} classrooms are clean and secure"
+msgstr "{{clean}} of {{classrooms}} classrooms are clean and secure"
+
+msgid "The school has an anti-bullying policy"
+msgstr "The school has an anti-bullying policy"
+
+msgid "The school has no anti-bullying policy"
+msgstr "The school has no anti-bullying policy"
 
 msgid "Yes"
 msgstr "Yes"

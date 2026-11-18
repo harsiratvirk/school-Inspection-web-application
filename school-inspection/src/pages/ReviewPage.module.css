@@ -180,3 +180,13 @@
     font-size: 14px;
     line-height: 1.5;
 }
+
+/* Public DHIS2 tab classes: stronger labels without changing native focus behavior. */
+.reviewTabs {
+    margin-top: var(--spacers-dp8, 8px);
+}
+.reviewTab.reviewTab {
+    font-size: 16px;
+    font-weight: 500;
+    min-height: 56px;
+}
