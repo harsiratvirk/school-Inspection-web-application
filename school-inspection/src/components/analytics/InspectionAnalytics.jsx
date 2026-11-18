@@ -73,15 +73,11 @@ const SummaryTab = ({ school, visit }) => {
                 />
                 <StatTile
                     value={show(summary.learnersPerClassroom)}
-                    label={i18n.t('Learners per classroom (census {{year}})', {
-                        year: school.censusYear,
-                    })}
+                    label={i18n.t('Learners per classroom')}
                 />
                 <StatTile
                     value={show(summary.learnersPerToilet)}
-                    label={i18n.t('Learners per toilet (census {{year}})', {
-                        year: school.censusYear,
-                    })}
+                    label={i18n.t('Learners per toilet')}
                 />
             </div>
 
@@ -130,7 +126,6 @@ const schoolShape = PropTypes.shape({
     id: PropTypes.string.isRequired,
     displayName: PropTypes.string.isRequired,
     learners: PropTypes.number,
-    censusYear: PropTypes.number,
 })
 const visitShape = PropTypes.shape({
     date: PropTypes.string.isRequired,
@@ -235,7 +230,7 @@ ClusterTab.propTypes = {
     schools: PropTypes.arrayOf(schoolShape).isRequired,
 }
 
-// school: { id, displayName, learners, censusYear }
+// school: { id, displayName, learners }
 // visits: [{ date, values }], oldest first. The last one is this visit.
 // clusterSchools: [{ id, displayName, learners, values }], the other schools
 const InspectionAnalytics = ({ school, visits, clusterSchools }) => {
