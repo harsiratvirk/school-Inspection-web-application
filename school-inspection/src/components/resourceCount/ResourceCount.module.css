@@ -79,6 +79,16 @@ details[open] > .comparisonSummary::after {
     outline-offset: -2px;
 }
 
+/* Question shown when this year's count is missing */
+.questionText {
+    margin: 0 0 var(--spacers-dp16, 16px);
+    line-height: 1.5;
+}
+
+.questionButtons {
+    margin-top: var(--spacers-dp8, 8px);
+}
+
 /* Preview switch, only for the local static preview */
 .previewSwitch {
     display: flex;

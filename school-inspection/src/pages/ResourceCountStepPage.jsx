@@ -3,6 +3,7 @@ import i18n from '@dhis2/d2-i18n'
 import {
     Button,
     CircularLoader,
+    ButtonStrip,
     CssVariables,
     IconArrowLeft16,
     NoticeBox,
@@ -193,6 +194,8 @@ const ResourceCountStepPage = () => {
     })
     const [mutate, { loading: saving }] = useDataMutation(SAVE_MUTATION)
     const [saveError, setSaveError] = useState(null)
+    // Missing counts are optional: null until the user answers the question.
+    const [fillOut, setFillOut] = useState(null)
 
     // Added: the census data set also has learner data, so keep only resource values (issue #35)
     const resourceUids = new Set(getResources().map((r) => r.censusUid))
@@ -223,6 +226,7 @@ const ResourceCountStepPage = () => {
     const editingThisVisit =
         alreadyFilled && draft?.resourceScenario === 'empty'
     const showForm = !alreadyFilled || editingThisVisit
+    const asking = !alreadyFilled && fillOut === null
     const savedValues = Object.fromEntries(
         Object.entries(combosForYear(index, year)).map(([id, byCombo]) => [
             id,
@@ -417,6 +421,26 @@ const ResourceCountStepPage = () => {
                             { school: schoolName, year }
                         )}
                     </NoticeBox>
+                ) : asking ? (
+                    <NoticeBox
+                        warning
+                        title={i18n.t('Resource count is missing')}
+                    >
+                        <p className={classes.questionText}>
+                            {i18n.t(
+                                "Resource count for {{school}} doesn't exist for {{year}}. Do you want to fill it out this inspection?",
+                                { school: schoolName, year }
+                            )}
+                        </p>
+                        <ButtonStrip className={classes.questionButtons}>
+                            <Button primary onClick={() => setFillOut(true)}>
+                                {i18n.t('Yes, fill it out')}
+                            </Button>
+                            <Button onClick={() => goToReview()}>
+                                {i18n.t('No, continue to review')}
+                            </Button>
+                        </ButtonStrip>
+                    </NoticeBox>
                 ) : (
                     <NoticeBox
                         warning
@@ -459,7 +483,7 @@ const ResourceCountStepPage = () => {
                         </Button>
                     </div>
                 </>
-            ) : (
+            ) : asking ? null : (
                 // Changed: the form gets combos and the last count from DHIS2,
                 // and saves before continuing to review (issue #35)
                 <ResourceCountForm
