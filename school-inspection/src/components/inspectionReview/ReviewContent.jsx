@@ -6,6 +6,7 @@ import {
     Tab,
     TabBar,
     IconCheckmark16,
+    IconEdit16,
     IconVisualizationColumn16,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
@@ -16,6 +17,7 @@ import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.j
 import ReviewAnalytics from './ReviewAnalytics.jsx'
 import { ReviewConfirmation, ReviewActions } from './ReviewCompletion.jsx'
 import ReviewInspections from './ReviewInspections.jsx'
+import ReviewReport from './ReviewReport.jsx'
 import { ReviewResourceCountsView } from './ReviewResourceCounts.jsx'
 import ReviewSchoolSummary from './ReviewSchoolSummary.jsx'
 
@@ -30,6 +32,9 @@ const ReviewContent = ({
 }) => {
     const [activeTab, setActiveTab] = useState('answers')
     const [analyticsOpened, setAnalyticsOpened] = useState(false)
+    const [agreedActions, setAgreedActions] = useState(
+        draft?.agreedActions ?? navigationState?.agreedActions ?? ''
+    )
     const [checkedAnswers, setCheckedAnswers] = useState(false)
     const [checkedValues, setCheckedValues] = useState(false)
     const {
@@ -43,29 +48,29 @@ const ReviewContent = ({
     } = useReviewComparisons({ current, previous, historyState, draft })
     const canContinue = checkedAnswers && (!hasWarnings || checkedValues)
     const navigate = useNavigate()
+    // Keep the report plan with the same draft when navigating back.
+    // This is navigation state only; no server save or approval happens here.
+    const reviewState = {
+        ...navigationState,
+        ...(draft
+            ? { inspectionDraft: { ...draft, agreedActions } }
+            : { agreedActions }),
+    }
     const goToReport = () => {
         // Continue only after the required boxes are checked.
         if (!canContinue) {
             return
         }
-        navigate(
-            current.event
-                ? `/report?eventId=${encodeURIComponent(current.event)}`
-                : `/report?schoolId=${encodeURIComponent(current.orgUnit)}`,
-            {
-                state: draft
-                    ? navigationState
-                    : { ...navigationState, school, eventId: current.event },
-            }
-        )
+        setActiveTab('report')
     }
     const goToResourceCount = () =>
         navigate(
             `/inspection/resource-count?schoolId=${encodeURIComponent(current.orgUnit)}${current.event ? `&eventId=${encodeURIComponent(current.event)}` : ''}`,
             {
                 state: draft
-                    ? navigationState
+                    ? reviewState
                     : {
+                          ...reviewState,
                           school: {
                               ...school,
                               districtName: school.parent?.displayName,
@@ -103,6 +108,15 @@ const ReviewContent = ({
                         }}
                     >
                         {i18n.t('2. Discuss results')}
+                    </Tab>
+                    <Tab
+                        className={classes.reviewTab}
+                        icon={<IconEdit16 />}
+                        selected={activeTab === 'report'}
+                        disabled={!canContinue}
+                        onClick={() => setActiveTab('report')}
+                    >
+                        {i18n.t('3. Report and approval')}
                     </Tab>
                 </TabBar>
                 {/* Keep the answer panel mounted so confirmations survive tab changes. */}
@@ -195,8 +209,15 @@ const ReviewContent = ({
                         </div>
                     </div>
                 )}
+                <div hidden={activeTab !== 'report'}>
+                    <ReviewReport
+                        value={agreedActions}
+                        onChange={setAgreedActions}
+                    />
+                </div>
             </Card>
             <ReviewActions
+                showContinue={activeTab !== 'report'}
                 onBack={goToResourceCount}
                 onContinue={goToReport}
                 canContinue={canContinue}

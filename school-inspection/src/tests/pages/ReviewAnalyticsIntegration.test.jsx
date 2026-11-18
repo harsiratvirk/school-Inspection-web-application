@@ -1,6 +1,7 @@
 import { useDataEngine } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Simulate } from 'react-dom/test-utils'
 import { useNavigate } from 'react-router'
 import { SCHOOL_INSPECTION_STAGE } from '../../api/config.js'
 import ReviewContent from '../../components/inspectionReview/ReviewContent.jsx'
@@ -120,10 +121,10 @@ test('switches between answers and results, preserves confirmation, and keeps re
     await act(async () => button('1. Check answers').click())
     expect(checkbox.checked).toBe(true)
     await act(async () => button('Continue to report').click())
-    expect(navigate).toHaveBeenCalledWith(
-        `/report?schoolId=${school.id}`,
-        expect.objectContaining({ state: expect.any(Object) })
+    expect(button('3. Report and approval').getAttribute('aria-selected')).toBe(
+        'true'
     )
+    expect(navigate).not.toHaveBeenCalled()
 })
 
 test('history failure keeps current answers visible and does not claim this is the first visit', async () => {
@@ -197,5 +198,41 @@ test('Resources reports a history error separately from no recorded counts', asy
     )
     expect(container.textContent).not.toContain(
         'No resource count for this school'
+    )
+})
+
+// Agreed actions are a plan, not an extra approval checkbox or an API write.
+test('keeps the report plan across tabs and back navigation without leaving Review', async () => {
+    await render({
+        schoolId: school.id,
+        agreedActions: 'Keep the existing plan',
+    })
+    expect(button('3. Report and approval').getAttribute('aria-disabled')).toBe(
+        'true'
+    )
+    await act(async () => button('3. Report and approval').click())
+    expect(button('3. Report and approval').getAttribute('aria-selected')).toBe(
+        'false'
+    )
+    await act(async () =>
+        container.querySelector('input[name="reviewChecked"]').click()
+    )
+    await act(async () => button('Continue to report').click())
+    const input = container.querySelector('textarea[name="agreedActions"]')
+    expect(input.value).toBe('Keep the existing plan')
+    await act(async () =>
+        Simulate.change(input, {
+            target: { value: 'Repair the library. Head teacher, by December.' },
+        })
+    )
+    expect(button('Continue to report')).toBeUndefined()
+    expect(navigate).not.toHaveBeenCalled()
+    expect(query.mock.calls.some(([request]) => request.school)).toBe(false)
+    await act(async () => button('1. Check answers').click())
+    await act(async () => button('3. Report and approval').click())
+    expect(input.value).toContain('Repair the library.')
+    await act(async () => button('Back to resource count').click())
+    expect(navigate.mock.calls[0][1].state.inspectionDraft.agreedActions).toBe(
+        input.value
     )
 })

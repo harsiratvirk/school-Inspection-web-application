@@ -9,8 +9,7 @@ const InspectionProgress = ({ currentStep = 1 }) => {
         i18n.t('Type'),
         i18n.t('Form'),
         i18n.t('Resources'),
-        i18n.t('Review'),
-        i18n.t('Report'),
+        i18n.t('Review & Submit'),
     ]
 
     // Ensure currentStep is within the valid range

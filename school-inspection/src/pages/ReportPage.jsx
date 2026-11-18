@@ -1,17 +1,9 @@
-import i18n from '@dhis2/d2-i18n'
 import React from 'react'
-import PageTitle from '../components/pageTitle/PageTitle.jsx'
+import { Navigate, useLocation } from 'react-router'
 
-// Additional requirement 5: inspection report for head teacher approval (placeholder, issue #2)
-const ReportPage = () => (
-    <div>
-        <PageTitle>{i18n.t('Head teacher report')}</PageTitle>
-        <p>
-            {i18n.t(
-                'Findings and action points for the head teacher to approve.'
-            )}
-        </p>
-    </div>
-)
-
+// Keep old report links usable after moving the report into Review.
+const ReportPage = () => {
+    const { search, state } = useLocation()
+    return <Navigate to={`/inspection/review${search}`} state={state} replace />
+}
 export default ReportPage
