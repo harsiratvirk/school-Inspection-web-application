@@ -494,30 +494,18 @@ msgstr "Latest"
 msgid "Status"
 msgstr "Status"
 
-msgid "Enter a whole number, 0 or more"
-msgstr "Enter a whole number, 0 or more"
-
 msgid "Resource count for {{year}}"
 msgstr "Resource count for {{year}}"
 
 msgid ""
-"Count each resource by category. The number from the last count ({{year}}) "
-"is shown under each field, so you can compare it with what you count today."
+"The number from the last inspection ({{date}}) is shown under each field, "
+"so you can compare it with what you count today."
 msgstr ""
-"Count each resource by category. The number from the last count ({{year}}) "
-"is shown under each field, so you can compare it with what you count today."
+"The number from the last inspection ({{date}}) is shown under each field, "
+"so you can compare it with what you count today."
 
-msgid "Count each resource by category. No earlier count was found for this school."
-msgstr "Count each resource by category. No earlier count was found for this school."
-
-msgid "(no earlier total)"
-msgstr "(no earlier total)"
-
-msgid "No categories found for this resource in DHIS2."
-msgstr "No categories found for this resource in DHIS2."
-
-msgid "{{subject}} (check)"
-msgstr "{{subject}} (check)"
+msgid "Enter a whole number, 0 or more"
+msgstr "Enter a whole number, 0 or more"
 
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
@@ -712,32 +700,6 @@ msgid ""
 msgstr ""
 "Numbers from the yearly school census. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
-
-msgid "The import failed"
-msgstr "The import failed"
-
-msgid "{{count}} values were ignored by DHIS2"
-msgid_plural "{{count}} values were ignored by DHIS2"
-msgstr[0] "{{count}} values were ignored by DHIS2"
-msgstr[1] "{{count}} values were ignored by DHIS2"
-
-msgid "Selected school"
-msgstr "Selected school"
-
-msgid "Enter at least one number before saving."
-msgstr "Enter at least one number before saving."
-
-msgid "Could not save the resource count"
-msgstr "Could not save the resource count"
-
-msgid "No school selected"
-msgstr "No school selected"
-
-msgid "Go back to the inspection form and select a school."
-msgstr "Go back to the inspection form and select a school."
-
-msgid "Could not load resource counts"
-msgstr "Could not load resource counts"
 
 msgid "Year {{year}}"
 msgstr "Year {{year}}"
@@ -983,3 +945,11 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "school-inspection"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""
