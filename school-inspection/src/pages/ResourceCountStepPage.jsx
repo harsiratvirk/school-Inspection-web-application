@@ -446,10 +446,20 @@ const ResourceCountStepPage = () => {
                         warning
                         title={i18n.t('Resource count is missing')}
                     >
-                        {i18n.t(
-                            "Resource count for {{school}} doesn't exist for {{year}}. Please fill it out.",
-                            { school: schoolName, year }
-                        )}
+                        <p className={classes.questionText}>
+                            {i18n.t(
+                                "Resource count for {{school}} doesn't exist for {{year}}. Please fill it out.",
+                                { school: schoolName, year }
+                            )}
+                        </p>
+                        <p className={classes.questionText}>
+                            {i18n.t(
+                                'Clicked yes by mistake? You can continue without filling it out.'
+                            )}
+                        </p>
+                        <Button onClick={() => goToReview()}>
+                            {i18n.t("I don't want to fill it out")}
+                        </Button>
                     </NoticeBox>
                 )}
 
