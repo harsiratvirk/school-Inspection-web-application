@@ -190,3 +190,12 @@
     font-weight: 500;
     min-height: 56px;
 }
+
+.observations p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.observations h2 {
+    font-size: 20px;
+    font-weight: 500;
+}

@@ -16,6 +16,9 @@ export const createDraftInspection = (draft, program, programStage) => ({
     program,
     programStage,
     occurredAt: draft.occurredAt,
+    notes: draft.observations?.trim()
+        ? [{ value: draft.observations.trim() }]
+        : [],
     status: 'DRAFT', // Used for review only; not saved to DHIS2.
     dataValues: Object.entries(draft.values ?? {})
         .filter(([, value]) => value != null && value !== '')

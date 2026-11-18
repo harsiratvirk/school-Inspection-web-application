@@ -14,6 +14,7 @@ const SubmitInspectionButton = ({
     school,
     values,
     occurredAt,
+    observations = '',
     onSubmitted,
     disabled = false,
 }) => {
@@ -44,7 +45,14 @@ const SubmitInspectionButton = ({
         let eventId
         try {
             const report = await submit({
-                events: [toEvent({ orgUnit: school.id, values, occurredAt })],
+                events: [
+                    toEvent({
+                        orgUnit: school.id,
+                        values,
+                        occurredAt,
+                        observations,
+                    }),
+                ],
             })
             eventId = getCreatedInspectionId(report)
             if (!eventId) {

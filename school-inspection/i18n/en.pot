@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-18T11:14:00.408Z\n"
-"PO-Revision-Date: 2026-11-18T11:14:00.409Z\n"
+"POT-Creation-Date: 2026-11-18T11:55:04.559Z\n"
+"PO-Revision-Date: 2026-11-18T11:55:04.559Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -91,6 +91,37 @@ msgstr[1] "Fix {{count}} answers before you send"
 
 msgid "Last visit"
 msgstr "Last visit"
+
+msgid "Observations and recommendations"
+msgstr "Observations and recommendations"
+
+msgid "What did you see, and what should the school do next?"
+msgstr "What did you see, and what should the school do next?"
+
+msgid "Discuss this with the head teacher before you send."
+msgstr "Discuss this with the head teacher before you send."
+
+msgid "Could not load the last visit"
+msgstr "Could not load the last visit"
+
+msgid ""
+"You can fill in the answers, but go back to inspection type before "
+"continuing if the last visit cannot be loaded."
+msgstr ""
+"You can fill in the answers, but go back to inspection type before "
+"continuing if the last visit cannot be loaded."
+
+msgid "No previous inspection found"
+msgstr "No previous inspection found"
+
+msgid "Go back to inspection type and choose routine inspection."
+msgstr "Go back to inspection type and choose routine inspection."
+
+msgid "The answers from that visit are shown under each question."
+msgstr "The answers from that visit are shown under each question."
+
+msgid "Recommendations from last visit"
+msgstr "Recommendations from last visit"
 
 msgid ""
 "DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
@@ -545,12 +576,6 @@ msgstr "Count and compare school resources"
 msgid "No drafts yet"
 msgstr "No drafts yet"
 
-msgid "Follow-up on last visit"
-msgstr "Follow-up on last visit"
-
-msgid "Check the recommendations from the last inspection with the head teacher."
-msgstr "Check the recommendations from the last inspection with the head teacher."
-
 msgid "Choose an available school before continuing."
 msgstr "Choose an available school before continuing."
 
@@ -570,11 +595,24 @@ msgstr ""
 msgid "Review saved inspection"
 msgstr "Review saved inspection"
 
+msgid "Follow-up inspection form"
+msgstr "Follow-up inspection form"
+
 msgid "Routine inspection form"
 msgstr "Routine inspection form"
 
 msgid "Answer all questions. If something is missing, it is shown in red."
 msgstr "Answer all questions. If something is missing, it is shown in red."
+
+msgid "Follow-up is unavailable"
+msgstr "Follow-up is unavailable"
+
+msgid ""
+"Follow-up requires an inspection within six months before the selected "
+"visit date. Go back to inspection type and choose routine inspection."
+msgstr ""
+"Follow-up requires an inspection within six months before the selected "
+"visit date. Go back to inspection type and choose routine inspection."
 
 msgid "Could not continue"
 msgstr "Could not continue"
@@ -907,3 +945,11 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "school-inspection"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""

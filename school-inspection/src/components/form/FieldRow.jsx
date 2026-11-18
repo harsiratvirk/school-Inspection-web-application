@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
 import React from 'react'
-import { toNumber } from '@/utils/toNumber'
+import { toNumber } from '../../utils/toNumber'
 import ConditionField from './ConditionField'
 import classes from './Form.module.css'
 import LastVisitNote from './LastVisitNote'
@@ -46,8 +46,14 @@ const FieldRow = ({ field, values, errors, onChange, previousValues }) => {
                     onChange={onMainChange}
                 />
             )}
+            {/* Everything from the last visit in one place, always visible on follow-up */}
             {previousValues && (
-                <LastVisitNote value={previousValues[field.id]} />
+                <LastVisitNote
+                    value={previousValues[field.id]}
+                    conditionValue={
+                        field.conditionId && previousValues[field.conditionId]
+                    }
+                />
             )}
 
             {/* Condition is hidden until it is relevant (Norman: constraints) */}
@@ -59,12 +65,6 @@ const FieldRow = ({ field, values, errors, onChange, previousValues }) => {
                         error={errors[field.conditionId]}
                         onChange={onChange}
                     />
-                    {previousValues && (
-                        <LastVisitNote
-                            value={previousValues[field.conditionId]}
-                            isCondition
-                        />
-                    )}
                 </div>
             )}
         </div>

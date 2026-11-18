@@ -144,6 +144,21 @@ const ReviewContent = ({
                             onConfirmChange={setCheckedValues}
                             censusState={censusState}
                         />
+                        {current.notes?.some((note) => note.value?.trim()) && (
+                            <section
+                                className={classes.observations}
+                                aria-labelledby="review-observations-heading"
+                            >
+                                <h2 id="review-observations-heading">
+                                    {i18n.t('Observations and recommendations')}
+                                </h2>
+                                {current.notes
+                                    .filter((note) => note.value?.trim())
+                                    .map((note, index) => (
+                                        <p key={index}>{note.value}</p>
+                                    ))}
+                            </section>
+                        )}
                         <ReviewResourceCountsView
                             onEdit={goToResourceCount}
                             schoolId={current.orgUnit}

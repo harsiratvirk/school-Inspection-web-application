@@ -28,6 +28,7 @@ const school = {
     parent: { id: 'district', displayName: 'Banjul' },
 }
 const current = {
+    notes: [{ value: 'Repair the library.' }],
     event: null,
     orgUnit: school.id,
     occurredAt: '2026-03-10',
@@ -102,6 +103,7 @@ const render = async () =>
 
 test('switches between answers and results, preserves confirmation, and keeps report navigation', async () => {
     await render()
+    expect(container.textContent).toContain('Repair the library.')
     expect(button('Continue to report').disabled).toBe(true)
     expect(query.mock.calls.some(([q]) => q.school)).toBe(false)
     const checkbox = container.querySelector('input[name="reviewChecked"]')
