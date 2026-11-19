@@ -1,6 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 // issue #4: added icons to the import
 import {
+    IconClockHistory24,
     IconEdit24,
     IconFile24,
     IconHome24,
@@ -36,7 +37,7 @@ const AppMenu = () => {
         {
             path: '/previous-inspections',
             label: i18n.t('Previous inspections'),
-            icon: <IconFile24 />,
+            icon: <IconClockHistory24 />,
             active: pathname === '/previous-inspections',
         },
         // Resource count is now a regular menu item (no longer "Later")

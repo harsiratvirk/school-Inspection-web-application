@@ -3,6 +3,7 @@ import i18n from '@dhis2/d2-i18n'
 import React, { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { schoolSelectionQuery } from '../api/schoolQueries.js'
+import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import InspectionSchoolPicker from '../components/previousInspections/InspectionSchoolPicker.jsx'
 import SchoolInspectionHistory from '../components/previousInspections/SchoolInspectionHistory.jsx'
@@ -39,6 +40,7 @@ const PreviousInspectionsPage = () => {
     // 2. SchoolInspectionHistory: show visits and details for the chosen school.
     return (
         <main className="schools-page">
+            <BackToDashboard />
             <PageTitle>{i18n.t('Previous inspections')}</PageTitle>
             {!loading && !error && selectedSchool ? (
                 <SchoolInspectionHistory

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T11:39:44.725Z\n"
-"PO-Revision-Date: 2026-11-19T11:39:44.725Z\n"
+"POT-Creation-Date: 2026-11-19T12:16:54.137Z\n"
+"PO-Revision-Date: 2026-11-19T12:16:54.138Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -371,6 +371,29 @@ msgstr ""
 "Current answers are shown. Historical and school comparisons are "
 "unavailable. Refresh the page to try again."
 
+msgid "Check inspection answers"
+msgstr "Check inspection answers"
+
+msgid "Previous inspection unavailable"
+msgstr "Previous inspection unavailable"
+
+msgid ""
+"The current answers are shown, but historical comparisons could not be "
+"loaded. Refresh the page to try again."
+msgstr ""
+"The current answers are shown, but historical comparisons could not be "
+"loaded. Refresh the page to try again."
+
+msgid "Inspection date unavailable"
+msgstr "Inspection date unavailable"
+
+msgid ""
+"The inspection has no valid visit date, so a previous inspection cannot be "
+"selected reliably."
+msgstr ""
+"The inspection has no valid visit date, so a previous inspection cannot be "
+"selected reliably."
+
 msgid "Changed"
 msgstr "Changed"
 
@@ -412,29 +435,6 @@ msgstr "2. View results"
 
 msgid "3. Report and approval"
 msgstr "3. Report and approval"
-
-msgid "Check inspection answers"
-msgstr "Check inspection answers"
-
-msgid "Previous inspection unavailable"
-msgstr "Previous inspection unavailable"
-
-msgid ""
-"The current answers are shown, but historical comparisons could not be "
-"loaded. Refresh the page to try again."
-msgstr ""
-"The current answers are shown, but historical comparisons could not be "
-"loaded. Refresh the page to try again."
-
-msgid "Inspection date unavailable"
-msgstr "Inspection date unavailable"
-
-msgid ""
-"The inspection has no valid visit date, so a previous inspection cannot be "
-"selected reliably."
-msgstr ""
-"The inspection has no valid visit date, so a previous inspection cannot be "
-"selected reliably."
 
 msgid "Back to resource count"
 msgstr "Back to resource count"
@@ -796,6 +796,9 @@ msgstr "Routine or follow-up visit"
 
 msgid "Count and compare school resources"
 msgstr "Count and compare school resources"
+
+msgid "View past visits and agreed improvements"
+msgstr "View past visits and agreed improvements"
 
 msgid "No drafts yet"
 msgstr "No drafts yet"

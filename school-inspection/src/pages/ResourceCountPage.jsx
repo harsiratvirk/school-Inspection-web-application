@@ -18,6 +18,7 @@ import {
 import PropTypes from 'prop-types'
 import React, { useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
+import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Resource list and thresholds for large changes (issue #13)
 import {
@@ -228,16 +229,19 @@ const ResourceCountPage = () => {
             {/* Makes DHIS2 colors and spacers available as CSS variables (issue #13) */}
             <CssVariables colors spacers theme />
 
-            <header className={classes.header}>
-                <PageTitle className={classes.heading}>
-                    {i18n.t('Resource count')}
-                </PageTitle>
-                <p className={classes.subtitle}>
-                    {i18n.t(
-                        'See how the resources at a school have changed since the last time they were recorded.'
-                    )}
-                </p>
-            </header>
+            <div>
+                <BackToDashboard />
+                <header className={classes.header}>
+                    <PageTitle className={classes.heading}>
+                        {i18n.t('Resource count')}
+                    </PageTitle>
+                    <p className={classes.subtitle}>
+                        {i18n.t(
+                            'See how the resources at a school have changed since the last time they were recorded.'
+                        )}
+                    </p>
+                </header>
+            </div>
 
             {schoolsError && (
                 <NoticeBox error title={i18n.t('Could not load the schools')}>
