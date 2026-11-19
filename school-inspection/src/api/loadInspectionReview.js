@@ -3,26 +3,16 @@
 import {
     getVisitDay,
     selectPreviousInspection,
-    selectLatestInspection,
     mapInspectionValues,
 } from '../utils/inspectionReview/inspectionComparison.js'
 import { createDraftInspection } from '../utils/inspectionReview/inspectionDraft.js'
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
+import { inspectionReviewQuery } from './inspectionQueries.js'
+import { loadCompletedInspection } from './loadCompletedInspection.js'
 
-const EVENT_FIELDS =
-    'event,orgUnit,program,programStage,status,occurredAt,deleted,dataValues[dataElement,value],notes[value]'
 const PAGE_SIZE = 100
 
-// Load the exact inspection selected by its ID.
-export const inspectionReviewQuery = {
-    inspection: {
-        resource: 'tracker/events',
-        id: ({ eventId }) => eventId,
-        params: { fields: EVENT_FIELDS },
-    },
-}
-
-// Find completed visits for this school before the current visit.
+// Include the selected day. The shared selector applies the exact date boundary.
 export const previousInspectionsQuery = {
     inspections: {
         resource: 'tracker/events',
@@ -32,7 +22,7 @@ export const previousInspectionsQuery = {
             orgUnitMode: 'SELECTED',
             status: 'COMPLETED',
             ...(day ? { occurredBefore: day } : {}),
-            fields: EVENT_FIELDS,
+            fields: inspectionReviewQuery.inspection.params.fields,
             order: 'occurredAt:desc',
             pageSize: PAGE_SIZE,
             page,
@@ -49,9 +39,18 @@ const schoolQuery = {
     },
 }
 
-// Read all result pages before choosing the previous visit.
-// Changed to allow both the date picker and Review to reuse the same function to
-// find the last completed inspection prior to the selected visit date.
+// occurredBefore is an exclusive boundary, so request through the following day.
+export const dayAfter = (value) => {
+    const day = getVisitDay(value)
+    if (!day) {
+        return null
+    }
+    const next = new Date(`${day}T00:00:00Z`)
+    next.setUTCDate(next.getUTCDate() + 1)
+    return next.toISOString().slice(0, 10)
+}
+
+// Read every page before selecting a reference visit.
 const loadInspectionEvents = async (engine, current, signal) => {
     const events = []
     let page = 1
@@ -59,7 +58,7 @@ const loadInspectionEvents = async (engine, current, signal) => {
         const result = await engine.query(previousInspectionsQuery, {
             variables: {
                 schoolId: current.orgUnit,
-                day: getVisitDay(current.occurredAt),
+                day: dayAfter(current.occurredAt),
                 page,
             },
             signal,
@@ -79,44 +78,45 @@ const loadInspectionEvents = async (engine, current, signal) => {
     return events
 }
 
+// A draft keeps its selected event ID through the form and Review.
+// undefined means an older draft needs a lookup; null means no previous visit was found.
 export const loadPreviousInspection = async (engine, current, signal) => {
+    const { referenceEventId } = current
+    if (referenceEventId === null) {
+        return null
+    }
+    if (referenceEventId !== undefined) {
+        const previous = await loadCompletedInspection(
+            engine,
+            {
+                eventId: referenceEventId,
+                schoolId: current.orgUnit,
+            },
+            signal
+        )
+        if (!selectPreviousInspection(current, [previous])) {
+            throw new Error(
+                'Reference inspection is outside the selected visit history'
+            )
+        }
+        return previous
+    }
     const events = await loadInspectionEvents(engine, current, signal)
     const previous = selectPreviousInspection(current, events)
     mapInspectionValues(previous)
     return previous
 }
 
-// Setup also checks the selected day for duplicates. Review keeps its strict earlier-date rule.
 export const loadInspectionSetupHistory = async (engine, current, signal) => {
-    const day = getVisitDay(current.occurredAt)
-    const nextDay = new Date(`${day}T00:00:00Z`)
-    nextDay.setUTCDate(nextDay.getUTCDate() + 1)
-    const until = nextDay.toISOString().slice(0, 10)
-    const events = await loadInspectionEvents(
-        engine,
-        { ...current, occurredAt: until },
-        signal
-    )
-    const previous = selectPreviousInspection(current, events)
-    const latest = selectPreviousInspection(
-        { ...current, occurredAt: until },
-        events
-    )
+    const previous = await loadPreviousInspection(engine, current, signal)
     return {
         previous,
-        sameDay: getVisitDay(latest?.occurredAt) === day ? latest : null,
+        sameDay:
+            getVisitDay(previous?.occurredAt) ===
+            getVisitDay(current.occurredAt)
+                ? previous
+                : null,
     }
-}
-
-// No date bound: recommendations always belong to the latest completed school visit.
-export const loadLatestSchoolInspection = async (engine, schoolId, signal) => {
-    const school = {
-        orgUnit: schoolId,
-        program: SCHOOL_INSPECTION_PROGRAM,
-        programStage: SCHOOL_INSPECTION_STAGE,
-    }
-    const events = await loadInspectionEvents(engine, school, signal)
-    return selectLatestInspection(school, events)
 }
 
 // Check the saved inspection, then load its school and previous visit.
@@ -183,7 +183,11 @@ export const loadDraftInspectionReview = async (engine, draft, signal) => {
         }
     }
     try {
-        const previous = await loadPreviousInspection(engine, current, signal)
+        const previous = await loadPreviousInspection(
+            engine,
+            { ...current, referenceEventId: draft.referenceEventId },
+            signal
+        )
         return { current, school, previous, historyState: 'ready' }
     } catch (error) {
         if (signal?.aborted) {

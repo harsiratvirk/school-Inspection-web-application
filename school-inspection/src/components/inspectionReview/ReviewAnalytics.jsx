@@ -14,6 +14,7 @@ import InspectionAnalytics from '../analytics/InspectionAnalytics.jsx'
 // Resources tab uses the same resource numbers as "1. Check answers".
 const ReviewAnalytics = ({
     current,
+    previous,
     school,
     resourceValues,
     resourceHistory,
@@ -28,7 +29,10 @@ const ReviewAnalytics = ({
             </NoticeBox>
         )
     }
-    const analytics = prepareReviewAnalytics(current, school, history)
+    const analytics = prepareReviewAnalytics(current, school, {
+        ...history,
+        reference: previous,
+    })
     const resourceCounts = toResourceCounts({
         records: resourceHistory?.records,
         values: resourceValues,

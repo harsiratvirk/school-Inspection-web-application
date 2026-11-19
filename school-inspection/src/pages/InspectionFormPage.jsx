@@ -36,7 +36,12 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
         routeType ?? state?.inspectionType ?? draft?.inspectionType ?? 'routine'
     const isFollowUp = inspectionType === 'follow-up'
     const visitDate = draft?.occurredAt ?? getToday()
-    const previousVisit = usePreviousInspection(school, visitDate, isFollowUp)
+    const previousVisit = usePreviousInspection({
+        school,
+        visitDate,
+        isFollowUp,
+        referenceEventId: draft?.referenceEventId,
+    })
     const [observations, setObservations] = useState(draft?.observations ?? '')
     // Restore unsaved answers when the user comes back.
     const [values, setValues] = useState(draft?.values ?? {})

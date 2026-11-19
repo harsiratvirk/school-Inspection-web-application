@@ -114,6 +114,7 @@ const ReviewContent = ({
                         <div className={classes.content}>
                             <ReviewAnalytics
                                 current={current}
+                                previous={previous}
                                 school={school}
                                 resourceValues={resourceValues}
                                 resourceHistory={resourceHistory}

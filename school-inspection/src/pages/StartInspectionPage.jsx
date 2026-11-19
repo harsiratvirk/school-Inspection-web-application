@@ -9,9 +9,7 @@ import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectio
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useFollowUpImprovements } from '../hooks/useFollowUpImprovements.js'
 import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.js'
-import { useLatestInspection } from '../hooks/useLatestInspection.js'
 import { useVisitInspection } from '../hooks/useVisitInspection.js'
-import { getVisitDay } from '../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
@@ -36,15 +34,6 @@ const StartInspectionPage = () => {
     const [visitDate, setVisitDate] = useState(draft?.occurredAt ?? today)
     const dateError = getVisitDateError(visitDate, today)
     const inspection = useVisitInspection(school, visitDate)
-    // Share the latest visit between the school heading and recommendations.
-    const latest = useLatestInspection(school?.id)
-    const latestSummary =
-        latest.state === 'ready'
-            ? {
-                  state: latest.event ? 'recorded' : 'none',
-                  date: getVisitDay(latest.event?.occurredAt),
-              }
-            : latest
     const { inspectionType, feedback, clearFeedback, onTypeChange } =
         useInspectionTypeSelection(
             inspection,
@@ -52,7 +41,7 @@ const StartInspectionPage = () => {
         )
     const followUp = useFollowUpImprovements({
         schoolId: school?.id,
-        latest,
+        inspection,
         visitDate,
         inspectionType,
         initial: draft?.followUpReview,
@@ -60,7 +49,6 @@ const StartInspectionPage = () => {
     const cannotContinue =
         Boolean(dateError) ||
         inspection.state === 'loading' ||
-        (inspectionType === 'follow-up' && latest.state === 'loading') ||
         (followUp.enabled && followUp.report.state === 'loading')
     const onStart = () => {
         if (
@@ -74,6 +62,11 @@ const StartInspectionPage = () => {
             inspectionType === 'follow-up'
                 ? '/inspection/follow-up'
                 : '/inspection/form'
+        // Reuse this exact source throughout the inspection flow.
+        const referenceEventId =
+            inspection.state === 'error'
+                ? undefined
+                : (inspection.previousEventId ?? null)
         navigate(`${path}?schoolId=${encodeURIComponent(school.id)}`, {
             state: {
                 ...state,
@@ -85,6 +78,7 @@ const StartInspectionPage = () => {
                     school,
                     occurredAt: visitDate,
                     inspectionType,
+                    referenceEventId,
                     followUpReview: followUp.review,
                     // Changed confirmations must be approved again in the new report.
                     ...(draft?.reportPlan &&
@@ -116,9 +110,7 @@ const StartInspectionPage = () => {
                     <SchoolInspectionSetup
                         school={school}
                         inspection={inspection}
-                        inspectionText={getInspectionText(latestSummary, {
-                            latest: true,
-                        })}
+                        inspectionText={getInspectionText(inspection)}
                         visitDate={visitDate}
                         today={today}
                         dateError={dateError}
@@ -139,7 +131,6 @@ const StartInspectionPage = () => {
                             schoolId={school.id}
                             inspection={inspection}
                             visitDate={visitDate}
-                            latest={latest}
                             followUp={followUp}
                         />
                     </SchoolInspectionSetup>

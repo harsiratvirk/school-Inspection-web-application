@@ -64,7 +64,7 @@ test.each([
     }
 )
 
-test('selects the latest visit before the chosen date, excluding later and same-day entries', () => {
+test('selects the latest visit before the chosen date, including same-day entries and excluding later entries', () => {
     const current = {
         event: null,
         orgUnit: 'school',
@@ -84,7 +84,7 @@ test('selects the latest visit before the chosen date, excluding later and same-
         event('older', '2026-01-01'),
         event('previous', '2026-06-01'),
     ])
-    expect(previous.event).toBe('previous')
+    expect(previous.event).toBe('same-day')
     expect(
         selectPreviousInspection(current, [event('later', '2026-10-01')])
     ).toBeNull()

@@ -2,20 +2,24 @@ import { useState } from 'react'
 import { getVisitDay } from '../utils/inspectionReview/inspectionComparison.js'
 import { useInspectionReport } from './useInspectionReport.js'
 
-// Follow-up checks the latest saved improvements, independently of the chosen date.
+// Recommendations and form answers belong to the same reference visit.
 export const useFollowUpImprovements = ({
     schoolId,
-    latest,
+    inspection,
     visitDate,
     inspectionType,
     initial,
 }) => {
-    const sourceEventId = latest.event?.event
+    const sourceEventId = inspection.event?.event
     const enabled =
         inspectionType === 'follow-up' &&
-        latest.state === 'ready' &&
+        inspection.state === 'recorded' &&
         Boolean(sourceEventId)
-    const report = useInspectionReport(sourceEventId, schoolId, enabled)
+    const report = useInspectionReport(
+        sourceEventId,
+        schoolId,
+        Boolean(sourceEventId) && inspection.state === 'recorded'
+    )
     const [selection, setSelection] = useState(initial ?? null)
     const matchesSource = selection?.sourceEventId === sourceEventId
     const items =
@@ -37,7 +41,7 @@ export const useFollowUpImprovements = ({
     const review = items.length
         ? {
               sourceEventId,
-              sourceVisitDate: getVisitDay(latest.event.occurredAt),
+              sourceVisitDate: getVisitDay(inspection.event.occurredAt),
               visitDate,
               items,
           }

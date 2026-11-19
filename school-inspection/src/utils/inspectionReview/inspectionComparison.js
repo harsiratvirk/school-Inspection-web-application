@@ -17,40 +17,65 @@ const matchesCompletedInspection = (current, event) =>
     event.programStage === current.programStage &&
     Boolean(getVisitDay(event.occurredAt))
 
-// Latest recommendations use the school's newest visit, independent of the date being entered.
-export const selectLatestInspection = (current, events) =>
-    events
-        .filter((event) => matchesCompletedInspection(current, event))
-        .sort(
-            (a, b) =>
-                b.occurredAt.localeCompare(a.occurredAt) ||
-                b.event.localeCompare(a.event)
-        )[0] ?? null
-
-// Choose the latest completed visit before this visit, for the same school and program.
-export const selectPreviousInspection = (current, events) => {
-    const day = getVisitDay(current.occurredAt)
-    if (!day) {
-        return null
+const timestamp = (value) => {
+    // Tracker timestamps can omit a timezone. Compare them consistently with date-only values.
+    if (typeof value !== 'string') {
+        return 0
     }
+    let normalized = value
+    if (!value.includes('T')) {
+        normalized = `${value}T00:00:00Z`
+    } else if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) {
+        normalized = `${value}Z`
+    }
+    const time = Date.parse(normalized)
+    return Number.isFinite(time) ? time : 0
+}
+
+// Visit date comes first. Creation time resolves visits with the same occurredAt.
+export const newestVisitFirst = (a, b) =>
+    (getVisitDay(b.occurredAt) ?? '').localeCompare(
+        getVisitDay(a.occurredAt) ?? ''
+    ) ||
+    timestamp(b.occurredAt) - timestamp(a.occurredAt) ||
+    timestamp(b.createdAt) - timestamp(a.createdAt) ||
+    (b.event ?? '').localeCompare(a.event ?? '')
+
+// New visits can follow up a visit recorded on the same day.
+// For a saved visit, only include same-day events that are known to precede it.
+export const isEarlierInspection = (current, event) => {
+    const day = getVisitDay(current.occurredAt)
+    const previousDay = getVisitDay(event.occurredAt)
+    if (
+        !day ||
+        !previousDay ||
+        (current.event && current.event === event.event)
+    ) {
+        return false
+    }
+    if (previousDay !== day) {
+        return previousDay < day
+    }
+    if (!current.event) {
+        return true
+    }
+    // Date-only forms are saved at midnight. Creation time tells us which
+    // same-day records already existed when this inspection was registered.
+    // An ID is not evidence that one saved visit happened before another.
     return (
-        events
-            .filter((event) => {
-                const previousDay = getVisitDay(event.occurredAt)
-                return (
-                    matchesCompletedInspection(current, event) &&
-                    previousDay < day
-                )
-            })
-            .sort(
-                (a, b) =>
-                    b.occurredAt
-                        .slice(0, 10)
-                        .localeCompare(a.occurredAt.slice(0, 10)) ||
-                    b.event.localeCompare(a.event)
-            )[0] ?? null
+        Boolean(timestamp(current.createdAt) && timestamp(event.createdAt)) &&
+        timestamp(event.createdAt) < timestamp(current.createdAt)
     )
 }
+
+export const selectPreviousInspection = (current, events) =>
+    events
+        .filter(
+            (event) =>
+                matchesCompletedInspection(current, event) &&
+                isEarlierInspection(current, event)
+        )
+        .sort(newestVisitFirst)[0] ?? null
 
 // Find each answer by its data element ID.
 export const mapInspectionValues = (event) => {

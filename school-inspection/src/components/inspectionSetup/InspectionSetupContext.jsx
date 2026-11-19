@@ -2,33 +2,25 @@ import i18n from '@dhis2/d2-i18n'
 import { Button, IconFileDocument16, IconInfo24, NoticeBox } from '@dhis2/ui'
 import React, { useId } from 'react'
 import { useNavigate } from 'react-router'
-import { useInspectionReport } from '../../hooks/useInspectionReport.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import FollowUpImprovements from './FollowUpImprovements.jsx'
 import classes from './SchoolInspectionSetup.module.css'
 
-// Latest recommendations and date-based visit warnings serve different purposes.
+// Use the same reference visit for recommendations, answers and duplicate warnings.
 const InspectionSetupContext = ({
     schoolId,
     inspection,
     visitDate,
-    latest,
     followUp,
 }) => {
     const headingId = useId()
     const navigate = useNavigate()
     const previousId = inspection.previousEventId
-    const latestId = latest.event?.event
-    const latestDate = getVisitDay(latest.event?.occurredAt)
-    const sharedReport =
-        followUp?.enabled && followUp.sourceEventId === latestId
-    const latestReport = useInspectionReport(
-        latestId,
-        schoolId,
-        Boolean(latestId) && !sharedReport
-    )
-    const report = sharedReport ? followUp.report : latestReport
-    const reportState = latest.state === 'ready' ? report.state : latest.state
+    const referenceId = inspection.event?.event
+    const referenceDate = getVisitDay(inspection.event?.occurredAt)
+    const report = followUp.report
+    const reportState =
+        inspection.state === 'recorded' ? report.state : inspection.state
     const days = inspection.date
         ? (Date.parse(`${visitDate}T00:00:00Z`) -
               Date.parse(`${inspection.date}T00:00:00Z`)) /
@@ -62,13 +54,13 @@ const InspectionSetupContext = ({
         )
     return (
         <>
-            {(latest.state !== 'ready' || latestId) && (
+            {!['none', 'invalid-date'].includes(inspection.state) && (
                 <section
                     className={classes.setupSection}
                     aria-labelledby={headingId}
                 >
                     <h3 id={headingId} className={classes.sectionHeading}>
-                        {i18n.t('Latest recommendations')}
+                        {i18n.t('Previous recommendations')}
                     </h3>
                     <div
                         className={`${classes.sectionContent} ${classes.recommendationPanel}`}
@@ -80,11 +72,11 @@ const InspectionSetupContext = ({
                             <IconInfo24 />
                         </span>
                         <div className={classes.panelContent}>
-                            {latestDate && (
+                            {referenceDate && (
                                 <p className={classes.supportingText}>
                                     {i18n.t(
                                         'From the inspection on {{date}}.',
-                                        { date: latestDate }
+                                        { date: referenceDate }
                                     )}
                                 </p>
                             )}
@@ -106,11 +98,11 @@ const InspectionSetupContext = ({
                             {reportState === 'error' && (
                                 <p className={classes.supportingText}>
                                     {i18n.t(
-                                        'Latest recommendations could not be loaded. You can still continue.'
+                                        'Previous recommendations could not be loaded. You can still continue.'
                                     )}
                                 </p>
                             )}
-                            {sharedReport && followUp.review ? (
+                            {followUp.enabled && followUp.review ? (
                                 <FollowUpImprovements
                                     compact
                                     review={followUp.review}
@@ -137,12 +129,12 @@ const InspectionSetupContext = ({
                                 ))
                             )}
                         </div>
-                        {latestId && (
+                        {referenceId && (
                             <div className={classes.previousAction}>
                                 <Button
                                     small
                                     icon={<IconFileDocument16 />}
-                                    onClick={() => viewVisit(latestId)}
+                                    onClick={() => viewVisit(referenceId)}
                                 >
                                     {i18n.t('View inspection')}
                                 </Button>

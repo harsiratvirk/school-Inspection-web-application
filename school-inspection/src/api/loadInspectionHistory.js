@@ -1,6 +1,6 @@
 // Utility functions to load inspection history for districts and schools.
 
-import { SCHOOL_INSPECTION_PROGRAM } from './config.js'
+import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
 
 // Ask DHIS2 for maximum of 100 inspections per page.
 const PAGE_SIZE = 100
@@ -14,7 +14,7 @@ export const districtInspectionQuery = {
             orgUnit: districtId,
             orgUnitMode: 'DESCENDANTS',
             status: 'COMPLETED',
-            fields: 'event,orgUnit,status,occurredAt,deleted',
+            fields: 'event,orgUnit,program,programStage,status,occurredAt,createdAt,deleted',
             order: 'occurredAt:desc',
             pageSize: PAGE_SIZE,
             page,
@@ -51,12 +51,21 @@ export const loadInspectionHistory = async (engine, districtIds, signal) => {
                 }
 
                 // Add the events to the list and check if there are more pages to fetch.
-                events.push(...items)
+                events.push(
+                    ...items.filter(
+                        (event) =>
+                            event.program === SCHOOL_INSPECTION_PROGRAM &&
+                            event.programStage === SCHOOL_INSPECTION_STAGE &&
+                            event.status === 'COMPLETED' &&
+                            !event.deleted
+                    )
+                )
                 const pageCount =
                     response.pager?.pageCount ?? response.pageCount
                 if (
-                    items.length < PAGE_SIZE ||
-                    (pageCount != null && page >= pageCount)
+                    pageCount != null
+                        ? page >= pageCount
+                        : items.length < PAGE_SIZE
                 ) {
                     return events
                 }

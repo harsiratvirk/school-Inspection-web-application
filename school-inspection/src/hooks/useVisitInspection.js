@@ -32,7 +32,7 @@ export const useVisitInspection = (school, visitDate) => {
             programStage: SCHOOL_INSPECTION_STAGE,
             occurredAt: visitDate,
         }
-        // Finds the most recent completed inspection prior to the visit date.
+        // Use the newest completed visit on or before the selected date.
         // It also searches for inspections that are older than six months.
         loadInspectionSetupHistory(engine, current, controller.signal)
             .then(({ previous, sameDay }) => {
@@ -47,6 +47,7 @@ export const useVisitInspection = (school, visitDate) => {
                         key,
                         inspection: {
                             ...inspection,
+                            event: previous,
                             previousEventId: previous?.event ?? null,
                             sameDayEventId: sameDay?.event ?? null,
                         },

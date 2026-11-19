@@ -1,6 +1,6 @@
 import { mapInspectionValues } from '../utils/inspectionReview/inspectionComparison.js'
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
-import { inspectionReviewQuery } from './loadInspectionReview.js'
+import { inspectionReviewQuery } from './inspectionQueries.js'
 
 // Load a completed inspection for the selected school.
 export const loadCompletedInspection = async (

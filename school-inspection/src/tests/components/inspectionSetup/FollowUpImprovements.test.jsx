@@ -32,8 +32,8 @@ const original = {
         approvedAt: '2026-11-18T12:00:00Z',
     },
 }
-const latest = {
-    state: 'ready',
+const inspection = {
+    state: 'recorded',
     event: { event: sourceEventId, occurredAt: '2026-11-18' },
 }
 let root, container, snapshot
@@ -50,7 +50,7 @@ afterEach(() => {
 const Harness = (props) => {
     const followUp = useFollowUpImprovements({
         schoolId,
-        latest,
+        inspection,
         visitDate: '2026-11-19',
         inspectionType: 'follow-up',
         ...props,
@@ -110,15 +110,18 @@ test('keeps confirmations when the visit date changes, but never reuses another 
     ])
     expect(snapshot.visitDate).toBe('2026-11-20')
     await render({
-        latest: { ...latest, event: { ...latest.event, event: 'c1234567890' } },
+        inspection: {
+            ...inspection,
+            event: { ...inspection.event, event: 'c1234567890' },
+        },
     })
     expect(snapshot).toBeNull()
 })
 
 test.each([
     { inspectionType: 'routine' },
-    { latest: { state: 'ready', event: null } },
-    { latest: { state: 'error' } },
+    { inspection: { state: 'none', event: null } },
+    { inspection: { state: 'error' } },
 ])(
     'offers no checklist for routine or when the latest inspection is unavailable: %j',
     async (props) => {
@@ -128,9 +131,9 @@ test.each([
     }
 )
 
-// The latest report remains the source, even for a same-day or backdated visit.
-test.each(['2026-11-18', '2026-11-17'])(
-    'offers checkboxes for follow-up on %s, regardless of the source date',
+// The date-based loader supplies the reference; the checklist uses that same source.
+test.each(['2026-11-18', '2026-11-19'])(
+    'offers checkboxes for follow-up on %s, for the selected reference',
     async (visitDate) => {
         await render({ visitDate })
         expect(

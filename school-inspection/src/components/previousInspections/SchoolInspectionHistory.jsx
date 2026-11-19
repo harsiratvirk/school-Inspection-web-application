@@ -8,7 +8,10 @@ import {
     Pagination,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
-import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import {
+    getVisitDay,
+    newestVisitFirst,
+} from '../../utils/inspectionReview/inspectionComparison.js'
 import InspectionDetails from './InspectionDetails.jsx'
 import classes from './PreviousInspections.module.css'
 
@@ -30,11 +33,7 @@ const SchoolInspectionHistory = ({
                 event.status === 'COMPLETED' &&
                 !event.deleted
         )
-        .sort((a, b) =>
-            (getVisitDay(b.occurredAt) ?? '').localeCompare(
-                getVisitDay(a.occurredAt) ?? ''
-            )
-        )
+        .sort(newestVisitFirst)
     const pageCount = Math.max(1, Math.ceil(inspections.length / PAGE_SIZE))
     // A link to a specific visit must open its page, even when it is older than the first ten.
     const linkedIndex = inspections.findIndex(
