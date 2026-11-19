@@ -1,6 +1,7 @@
 import React from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
 import ScrollToTop from './components/navigation/ScrollToTop.jsx'
+import PreviousInspectionsPage from './pages/PreviousInspectionsPage.jsx'
 import classes from '@/App.module.css'
 import AppMenu from '@/components/AppMenu'
 // Previous start page, now reached through /schools (issue #2)
@@ -43,6 +44,10 @@ const AppWrapper = () => {
                         {/* School list moved from / to /schools, reached from the
                             "New inspection" card and the side menu (issue #4) */}
                         <Route path="/schools" element={<SchoolsPage />} />
+                        <Route
+                            path="/previous-inspections"
+                            element={<PreviousInspectionsPage />}
+                        />
 
                         {/* Inspection flow lives under /inspection/... (steps 1-6) */}
                         <Route

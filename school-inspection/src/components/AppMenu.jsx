@@ -33,6 +33,12 @@ const AppMenu = () => {
             active:
                 pathname === '/schools' || pathname.startsWith('/inspection'),
         },
+        {
+            path: '/previous-inspections',
+            label: i18n.t('Previous inspections'),
+            icon: <IconFile24 />,
+            active: pathname === '/previous-inspections',
+        },
         // Resource count is now a regular menu item (no longer "Later")
         {
             path: '/resources',

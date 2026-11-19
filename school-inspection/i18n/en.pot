@@ -5,14 +5,17 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T08:28:39.927Z\n"
-"PO-Revision-Date: 2026-11-19T08:28:39.928Z\n"
+"POT-Creation-Date: 2026-11-19T09:58:28.401Z\n"
+"PO-Revision-Date: 2026-11-19T09:58:28.401Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
 
 msgid "New inspection"
 msgstr "New inspection"
+
+msgid "Previous inspections"
+msgstr "Previous inspections"
 
 msgid "Resource count"
 msgstr "Resource count"
@@ -541,6 +544,46 @@ msgstr "Loading inspection history. Schools are temporarily sorted alphabeticall
 msgid "No schools available for inspection match your search."
 msgstr "No schools available for inspection match your search."
 
+msgid "Repair two damaged classroom doors"
+msgstr "Repair two damaged classroom doors"
+
+msgid "Check toilet facilities weekly"
+msgstr "Check toilet facilities weekly"
+
+msgid "Ensure clean drinking water is available"
+msgstr "Ensure clean drinking water is available"
+
+msgid "Visit on {{date}}"
+msgstr "Visit on {{date}}"
+
+msgid ""
+"Classrooms are generally in good condition, but two doors need repairs. "
+"Toilet facilities have improved since the last visit."
+msgstr ""
+"Classrooms are generally in good condition, but two doors need repairs. "
+"Toilet facilities have improved since the last visit."
+
+msgid "Approved by head teacher {{name}}"
+msgstr "Approved by head teacher {{name}}"
+
+msgid "Ola Nordmann"
+msgstr "Ola Nordmann"
+
+msgid "Hide whole report"
+msgstr "Hide whole report"
+
+msgid "Show whole report"
+msgstr "Show whole report"
+
+msgid "Inspection answers"
+msgstr "Inspection answers"
+
+msgid "Answer"
+msgstr "Answer"
+
+msgid "{{resource}} condition"
+msgstr "{{resource}} condition"
+
 msgid "Large decrease"
 msgstr "Large decrease"
 
@@ -718,6 +761,47 @@ msgstr "Back to inspection type"
 
 msgid "Continue to resource count"
 msgstr "Continue to resource count"
+
+msgid "Find a school and view its previous inspections."
+msgstr "Find a school and view its previous inspections."
+
+msgid "Find a school"
+msgstr "Find a school"
+
+msgid "Choose a school"
+msgstr "Choose a school"
+
+msgid "Select a school to see its completed inspections."
+msgstr "Select a school to see its completed inspections."
+
+msgid "No schools match your search."
+msgstr "No schools match your search."
+
+msgid "View inspections"
+msgstr "View inspections"
+
+msgid "Change school"
+msgstr "Change school"
+
+msgid "Inspection history"
+msgstr "Inspection history"
+
+msgid "{{count}} completed inspections · newest first"
+msgid_plural "{{count}} completed inspections · newest first"
+msgstr[0] "{{count}} completed inspections · newest first"
+msgstr[1] "{{count}} completed inspections · newest first"
+
+msgid "Loading inspection history..."
+msgstr "Loading inspection history..."
+
+msgid "No recorded inspection"
+msgstr "No recorded inspection"
+
+msgid "Inspection details"
+msgstr "Inspection details"
+
+msgid "Choose a school, then select an inspection to preview its report."
+msgstr "Choose a school, then select an inspection to preview its report."
 
 msgid "No change"
 msgstr "No change"
@@ -912,9 +996,6 @@ msgstr "Go to dashboard"
 msgid "Start inspection"
 msgstr "Start inspection"
 
-msgid "Choose a school"
-msgstr "Choose a school"
-
 msgid "Inspection schools"
 msgstr "Inspection schools"
 
@@ -1012,14 +1093,8 @@ msgstr "Yes"
 msgid "No"
 msgstr "No"
 
-msgid "Loading inspection history..."
-msgstr "Loading inspection history..."
-
 msgid "Could not load inspection history."
 msgstr "Could not load inspection history."
-
-msgid "No recorded inspection"
-msgstr "No recorded inspection"
 
 msgid "Inspection recorded; date unavailable"
 msgstr "Inspection recorded; date unavailable"
