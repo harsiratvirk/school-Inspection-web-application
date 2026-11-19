@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T08:28:39.927Z\n"
-"PO-Revision-Date: 2026-11-19T08:28:39.928Z\n"
+"POT-Creation-Date: 2026-11-19T16:19:28.056Z\n"
+"PO-Revision-Date: 2026-11-19T16:19:28.056Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -1121,11 +1121,3 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
