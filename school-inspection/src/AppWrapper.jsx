@@ -1,5 +1,6 @@
 import React from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
+import ScrollToTop from './components/navigation/ScrollToTop.jsx'
 import classes from '@/App.module.css'
 import AppMenu from '@/components/AppMenu'
 // Previous start page, now reached through /schools (issue #2)
@@ -31,6 +32,7 @@ const AppWrapper = () => {
                     <AppMenu />
                 </div>
                 <div className={classes.main}>
+                    <ScrollToTop />
                     <Routes>
                         {/* Start page: DashboardPage (issue #4) */}
                         <Route path="/" element={<DashboardPage />} />

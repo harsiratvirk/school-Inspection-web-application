@@ -1,8 +1,9 @@
 .analytics {
     display: flex;
     flex-direction: column;
-    gap: var(--spacers-dp16);
+    gap: var(--spacers-dp24, 24px);
     min-width: 0;
+    line-height: 1.5;
 }
 
 /* School name to the left, overall result to the right */
@@ -11,23 +12,23 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacers-dp12);
-    padding: var(--spacers-dp16);
-    background: var(--colors-white);
-    border: 1px solid var(--colors-grey300);
+    gap: var(--spacers-dp12, 12px);
+    padding: var(--spacers-dp24, 24px);
+    background: var(--colors-white, #ffffff);
+    border: 1px solid var(--colors-grey300, #e8edf2);
     border-radius: 6px;
 }
 
 .schoolName {
     margin: 0;
-    color: var(--colors-grey900);
+    color: var(--colors-grey900, #212934);
     font-size: 18px;
     font-weight: 500;
 }
 
 .schoolNote {
-    margin: var(--spacers-dp4) 0 0;
-    color: var(--colors-grey700);
+    margin: var(--spacers-dp4, 4px) 0 0;
+    color: var(--colors-grey700, #4a5768);
     font-size: 14px;
 }
 
@@ -40,52 +41,54 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--spacers-dp8);
-    margin-bottom: var(--spacers-dp12);
-    color: var(--colors-grey900);
+    gap: var(--spacers-dp8, 8px);
+    margin-bottom: var(--spacers-dp12, 12px);
+    color: var(--colors-grey900, #212934);
     font-size: 14px;
 }
 
 /* Number tiles at the top of the summary */
 .tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: var(--spacers-dp12);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacers-dp12, 12px);
 }
 
 .tile {
     display: flex;
     flex-direction: column;
-    gap: var(--spacers-dp4);
-    padding: var(--spacers-dp16);
+    gap: var(--spacers-dp8, 8px);
+    min-width: 0;
+    padding: var(--spacers-dp16, 16px);
     text-align: center;
-    background: var(--colors-white);
-    border: 1px solid var(--colors-grey300);
+    background: var(--colors-white, #ffffff);
+    border: 1px solid var(--colors-grey300, #e8edf2);
     border-radius: 6px;
 }
 
 .tileValue {
-    color: var(--colors-grey900);
+    color: var(--colors-grey900, #212934);
     font-size: 28px;
     font-weight: 500;
+    line-height: 1.2;
 }
 
 .tileLabel {
-    color: var(--colors-grey700);
-    font-size: 13px;
-    line-height: 18px;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 /* Chart to the left (a bit wider), key findings to the right */
 .columns {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: var(--spacers-dp16);
+    gap: var(--spacers-dp24, 24px);
     align-items: start;
 }
 
 /* Below each other on narrow screens, e.g. a tablet held upright */
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
     .columns {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -93,15 +96,32 @@
 
 .card {
     min-width: 0;
-    padding: var(--spacers-dp16);
-    background: var(--colors-white);
-    border: 1px solid var(--colors-grey300);
+    padding: var(--spacers-dp24, 24px);
+    background: var(--colors-white, #ffffff);
+    border: 1px solid var(--colors-grey300, #e8edf2);
     border-radius: 6px;
 }
 
 .note {
-    margin: var(--spacers-dp12) 0 0;
-    color: var(--colors-grey800);
+    margin: var(--spacers-dp12, 12px) 0 0;
+    color: var(--colors-grey800, #404b5a);
     font-size: 14px;
     line-height: 20px;
+}
+
+@media (max-width: 700px) {
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .school,
+    .card {
+        padding: var(--spacers-dp16, 16px);
+    }
+}
+
+@media (max-width: 420px) {
+    .tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

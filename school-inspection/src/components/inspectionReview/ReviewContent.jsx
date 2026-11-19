@@ -1,6 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 import {
     Button,
+    IconArrowLeft16,
     Card,
     NoticeBox,
     Tab,
@@ -9,17 +10,22 @@ import {
     IconEdit16,
     IconVisualizationColumn16,
 } from '@dhis2/ui'
-import React, { useState } from 'react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useReviewComparisons } from '../../hooks/useReviewComparisons.js'
 import classes from '../../pages/ReviewPage.module.css'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import ReviewAnalytics from './ReviewAnalytics.jsx'
-import { ReviewConfirmation, ReviewActions } from './ReviewCompletion.jsx'
+import {
+    ReviewConfirmation,
+    ReviewActions,
+    ReviewContinueAction,
+} from './ReviewCompletion.jsx'
 import ReviewInspections from './ReviewInspections.jsx'
 import ReviewReport from './ReviewReport.jsx'
 import { ReviewResourceCountsView } from './ReviewResourceCounts.jsx'
 import ReviewSchoolSummary from './ReviewSchoolSummary.jsx'
+import ReviewSubmission from './ReviewSubmission.jsx'
 
 // Keep the confirmations and navigation for the current inspection together.
 const ReviewContent = ({
@@ -30,11 +36,33 @@ const ReviewContent = ({
     draft,
     navigationState,
 }) => {
+    const tabsRef = useRef(null)
+    const scrollToTab = useRef(false)
+    const focusTab = useRef(false)
     const [activeTab, setActiveTab] = useState('answers')
     const [analyticsOpened, setAnalyticsOpened] = useState(false)
-    const [agreedActions, setAgreedActions] = useState(
-        draft?.agreedActions ?? navigationState?.agreedActions ?? ''
-    )
+    const [reportPlan, setReportPlan] = useState(() => {
+        const existingPlan = draft?.reportPlan ?? navigationState?.reportPlan
+        if (existingPlan) {
+            return existingPlan
+        }
+        // Keep any text entered with the previous report design.
+        return {
+            improvements: [
+                {
+                    id: 1,
+                    description:
+                        draft?.agreedActions ??
+                        navigationState?.agreedActions ??
+                        '',
+                    responsible: '',
+                    dueDate: '',
+                },
+            ],
+            headTeacherName: '',
+            approved: false,
+        }
+    })
     const [checkedAnswers, setCheckedAnswers] = useState(false)
     const {
         year,
@@ -52,15 +80,46 @@ const ReviewContent = ({
     const reviewState = {
         ...navigationState,
         ...(draft
-            ? { inspectionDraft: { ...draft, agreedActions } }
-            : { agreedActions }),
+            ? { inspectionDraft: { ...draft, reportPlan } }
+            : { reportPlan }),
     }
-    const goToReport = () => {
-        // Continue only after the required boxes are checked.
-        if (!canContinue) {
+    // Scroll after React shows the new panel, so its height cannot move us back down.
+    useLayoutEffect(() => {
+        if (!scrollToTab.current) {
             return
         }
-        setActiveTab('report')
+        scrollToTab.current = false
+        tabsRef.current?.scrollIntoView?.({
+            block: 'start',
+            behavior: 'instant',
+        })
+        if (focusTab.current) {
+            focusTab.current = false
+            const index = ['answers', 'results', 'report'].indexOf(activeTab)
+            tabsRef.current
+                ?.querySelectorAll('[role="tab"]')
+                [index]?.focus({ preventScroll: true })
+        }
+    }, [activeTab])
+
+    // Use the same confirmation rule for tabs and the Continue button.
+    const selectTab = (tab) => {
+        if (tab !== 'answers' && !canContinue) {
+            return false
+        }
+        if (tab === 'results') {
+            setAnalyticsOpened(true)
+        }
+        if (tab !== activeTab) {
+            scrollToTab.current = true
+        }
+        setActiveTab(tab)
+        return true
+    }
+    const goToTab = (tab) => {
+        if (selectTab(tab)) {
+            focusTab.current = true
+        }
     }
     const goToResourceCount = () =>
         navigate(
@@ -88,36 +147,36 @@ const ReviewContent = ({
                 inspectionType={inspectionType}
             />
             <Card className={classes.reviewCard}>
-                <TabBar className={classes.reviewTabs}>
-                    <Tab
-                        className={classes.reviewTab}
-                        icon={<IconCheckmark16 />}
-                        selected={activeTab === 'answers'}
-                        onClick={() => setActiveTab('answers')}
-                    >
-                        {i18n.t('1. Check answers')}
-                    </Tab>
-                    <Tab
-                        className={classes.reviewTab}
-                        icon={<IconVisualizationColumn16 />}
-                        selected={activeTab === 'results'}
-                        onClick={() => {
-                            setAnalyticsOpened(true)
-                            setActiveTab('results')
-                        }}
-                    >
-                        {i18n.t('2. Discuss results')}
-                    </Tab>
-                    <Tab
-                        className={classes.reviewTab}
-                        icon={<IconEdit16 />}
-                        selected={activeTab === 'report'}
-                        disabled={!canContinue}
-                        onClick={() => setActiveTab('report')}
-                    >
-                        {i18n.t('3. Report and approval')}
-                    </Tab>
-                </TabBar>
+                <div ref={tabsRef}>
+                    <TabBar className={classes.reviewTabs}>
+                        <Tab
+                            className={classes.reviewTab}
+                            icon={<IconCheckmark16 />}
+                            selected={activeTab === 'answers'}
+                            onClick={() => selectTab('answers')}
+                        >
+                            {i18n.t('1. Check answers')}
+                        </Tab>
+                        <Tab
+                            className={classes.reviewTab}
+                            icon={<IconVisualizationColumn16 />}
+                            selected={activeTab === 'results'}
+                            disabled={!canContinue}
+                            onClick={() => selectTab('results')}
+                        >
+                            {i18n.t('2. View results')}
+                        </Tab>
+                        <Tab
+                            className={classes.reviewTab}
+                            icon={<IconEdit16 />}
+                            selected={activeTab === 'report'}
+                            disabled={!canContinue}
+                            onClick={() => selectTab('report')}
+                        >
+                            {i18n.t('3. Report and approval')}
+                        </Tab>
+                    </TabBar>
+                </div>
                 {/* Keep the answer panel mounted so confirmations survive tab changes. */}
                 <div hidden={activeTab !== 'answers'}>
                     <div className={classes.content}>
@@ -156,21 +215,6 @@ const ReviewContent = ({
                             confirmed={checkedAnswers}
                             censusState={censusState}
                         />
-                        {current.notes?.some((note) => note.value?.trim()) && (
-                            <section
-                                className={classes.observations}
-                                aria-labelledby="review-observations-heading"
-                            >
-                                <h2 id="review-observations-heading">
-                                    {i18n.t('Observations and recommendations')}
-                                </h2>
-                                {current.notes
-                                    .filter((note) => note.value?.trim())
-                                    .map((note, index) => (
-                                        <p key={index}>{note.value}</p>
-                                    ))}
-                            </section>
-                        )}
                         {/* Not shown when the user chose not to fill out a missing count. */}
                         {!navigationState?.resourceSkipped && (
                             <ReviewResourceCountsView
@@ -184,7 +228,13 @@ const ReviewContent = ({
                             checked={checkedAnswers}
                             onChange={setCheckedAnswers}
                             hasWarnings={hasWarnings}
-                        />
+                        >
+                            <ReviewContinueAction
+                                onContinue={() => goToTab('results')}
+                                canContinue={canContinue}
+                                checkedAnswers={checkedAnswers}
+                            />
+                        </ReviewConfirmation>
                     </div>
                 </div>
                 {analyticsOpened && (
@@ -197,32 +247,61 @@ const ReviewContent = ({
                                 resourceHistory={resourceHistory}
                                 year={year}
                             />
-                            {!canContinue && (
-                                <div>
-                                    <Button
-                                        onClick={() => setActiveTab('answers')}
-                                    >
-                                        {i18n.t('Return to check answers')}
-                                    </Button>
-                                </div>
-                            )}
+                            <ReviewActions
+                                onBack={() => goToTab('answers')}
+                                onContinue={() => goToTab('report')}
+                                disabled={!canContinue}
+                            />
                         </div>
                     </div>
                 )}
                 <div hidden={activeTab !== 'report'}>
                     <ReviewReport
-                        value={agreedActions}
-                        onChange={setAgreedActions}
-                    />
+                        notes={current.notes}
+                        plan={reportPlan}
+                        onChange={setReportPlan}
+                    >
+                        {/* Keep submission state when switching tabs to prevent duplicate sends. */}
+                        <ReviewSubmission
+                            current={current}
+                            school={school}
+                            canSubmit={
+                                activeTab === 'report' &&
+                                canContinue &&
+                                reportPlan.approved &&
+                                Boolean(reportPlan.headTeacherName.trim())
+                            }
+                            onBack={() => goToTab('results')}
+                            onSubmitted={({ eventId }) =>
+                                navigate(
+                                    `/inspection/submitted?eventId=${encodeURIComponent(eventId)}`,
+                                    {
+                                        state: {
+                                            ...reviewState,
+                                            school,
+                                            occurredAt: getVisitDay(
+                                                current.occurredAt
+                                            ),
+                                            eventId,
+                                        },
+                                        replace: true,
+                                    }
+                                )
+                            }
+                        />
+                    </ReviewReport>
                 </div>
             </Card>
-            <ReviewActions
-                showContinue={activeTab !== 'report'}
-                onBack={goToResourceCount}
-                onContinue={goToReport}
-                canContinue={canContinue}
-                checkedAnswers={checkedAnswers}
-            />
+            {/* This button leaves Review, so it stays outside the tab content. */}
+            <footer className={classes.actions}>
+                <Button
+                    secondary
+                    icon={<IconArrowLeft16 />}
+                    onClick={goToResourceCount}
+                >
+                    {i18n.t('Back to resource count')}
+                </Button>
+            </footer>
         </>
     )
 }

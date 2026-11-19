@@ -1,41 +1,111 @@
 import i18n from '@dhis2/d2-i18n'
-import { NoticeBox } from '@dhis2/ui'
+import {
+    Checkbox,
+    Help,
+    InputField,
+    IconEdit24,
+    IconCheckmarkCircle24,
+} from '@dhis2/ui'
 import React from 'react'
-import classes from '../../pages/ReviewPage.module.css'
-import ObservationsField from '../form/ObservationsField.jsx'
+import AgreedImprovements from './AgreedImprovements.jsx'
+import classes from './ReviewReport.module.css'
 
-// The report stays inside Review; approval and submission are not connected yet.
-const ReviewReport = ({ value, onChange }) => (
-    <section
-        className={classes.content}
-        aria-labelledby="inspection-report-heading"
-    >
-        <div className={classes.sectionHeading}>
-            <h2 id="inspection-report-heading">
-                {i18n.t('Inspection report')}
-            </h2>
-            <p>
-                {i18n.t(
-                    'Review the findings and agree on school improvements with the head teacher.'
+// Report details stay in the review draft; no approval or API save happens here.
+const ReviewReport = ({ notes = [], plan, onChange, children }) => {
+    const comments = notes.filter((note) => note.value?.trim())
+    const hasName = Boolean(plan.headTeacherName.trim())
+    return (
+        <section
+            className={classes.report}
+            aria-labelledby="inspection-report-heading"
+        >
+            <div className={classes.heading}>
+                <h2 id="inspection-report-heading">
+                    {i18n.t('Inspection report')}
+                </h2>
+                <p>
+                    {i18n.t(
+                        'Review the findings and agree on school improvements with the head teacher.'
+                    )}
+                </p>
+            </div>
+            <section
+                className={classes.section}
+                aria-labelledby="inspector-comments-heading"
+            >
+                <h3
+                    id="inspector-comments-heading"
+                    className={classes.sectionTitle}
+                >
+                    <span className={classes.titleIcon} aria-hidden="true">
+                        <IconEdit24 />
+                    </span>
+                    {i18n.t('Inspector’s comments')}
+                </h3>
+                {comments.length > 0 ? (
+                    <div className={classes.comments}>
+                        {comments.map((note, index) => (
+                            <p key={index}>{note.value}</p>
+                        ))}
+                    </div>
+                ) : (
+                    <p>
+                        {i18n.t(
+                            'No comments were entered in the inspection form.'
+                        )}
+                    </p>
                 )}
-            </p>
-        </div>
-        <ObservationsField
-            name="agreedActions"
-            title={i18n.t('Agreed actions')}
-            label={i18n.t('What improvements have you agreed on?')}
-            helpText={i18n.t(
-                'Write what will be done, who will do it, and when.'
-            )}
-            value={value}
-            onChange={onChange}
-            rows={6}
-        />
-        <NoticeBox title={i18n.t('Head teacher approval')}>
-            {i18n.t(
-                'Approval has not been recorded. Approval and submission will be added here.'
-            )}
-        </NoticeBox>
-    </section>
-)
+            </section>
+            <AgreedImprovements
+                improvements={plan.improvements}
+                onChange={(improvements) =>
+                    onChange({ ...plan, improvements, approved: false })
+                }
+            />
+            <section
+                className={`${classes.section} ${classes.approval}`}
+                aria-labelledby="head-teacher-approval-heading"
+            >
+                <h3
+                    id="head-teacher-approval-heading"
+                    className={classes.sectionTitle}
+                >
+                    <span className={classes.approvalIcon} aria-hidden="true">
+                        <IconCheckmarkCircle24 />
+                    </span>
+                    {i18n.t('Head teacher approval')}
+                </h3>
+                <p>
+                    {i18n.t(
+                        'Review the report and agreed improvements before confirming.'
+                    )}
+                </p>
+                <InputField
+                    name="headTeacherName"
+                    label={i18n.t('Head teacher’s full name')}
+                    value={plan.headTeacherName}
+                    onChange={({ value }) =>
+                        onChange({
+                            ...plan,
+                            headTeacherName: value,
+                            approved: false,
+                        })
+                    }
+                />
+                <Checkbox
+                    name="headTeacherApproved"
+                    checked={plan.approved && hasName}
+                    disabled={!hasName}
+                    label={i18n.t(
+                        'I have reviewed and approve this report and the agreed improvements.'
+                    )}
+                    onChange={({ checked }) =>
+                        onChange({ ...plan, approved: checked && hasName })
+                    }
+                />
+            </section>
+            {children}
+        </section>
+    )
+}
 export default ReviewReport
