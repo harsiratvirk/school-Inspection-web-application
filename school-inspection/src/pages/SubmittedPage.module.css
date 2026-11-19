@@ -1,0 +1,92 @@
+/* Confirmation page, same layout as the other inspection steps. */
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacers-dp24, 24px) var(--spacers-dp32, 32px);
+    box-sizing: border-box;
+    color: var(--colors-grey900, #212934);
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+.header {
+    margin-bottom: var(--spacers-dp32, 32px);
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp12, 12px);
+}
+
+.successIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--colors-green100, #e8f5e9);
+    color: var(--colors-green700, #1b5e20);
+}
+
+.successIcon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.title {
+    margin: 0;
+}
+
+.message {
+    margin: 0;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* One narrow box in the middle of the page with title, message and buttons. */
+.card.card {
+    display: grid;
+    gap: var(--spacers-dp24, 24px);
+    max-width: 480px;
+    margin: var(--spacers-dp48, 48px) auto 0;
+    height: auto;
+    box-sizing: border-box;
+    padding: var(--spacers-dp24, 24px);
+    border: 1px solid var(--colors-grey400, #d5dde5);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--spacers-dp8, 8px) var(--spacers-dp24, 24px);
+    margin: 0;
+}
+
+.summary dt {
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+}
+
+.summary dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacers-dp16, 16px);
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: var(--spacers-dp16, 16px);
+    }
+}

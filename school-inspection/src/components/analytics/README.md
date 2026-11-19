@@ -8,7 +8,7 @@ It is a standalone script, is not called by the app, and was not run for this in
 
 Integration changes:
 
-- Review has two main tabs: Check answers and Discuss results. Switching tabs keeps
+- Review has two main tabs: Check answers and View results. Switching tabs keeps
   the existing review confirmations and navigation state.
 - `ReviewAnalytics` passes the exact reviewed event or unsaved draft to the graphs.
   There is no fixed test school or substitution with the newest saved event.

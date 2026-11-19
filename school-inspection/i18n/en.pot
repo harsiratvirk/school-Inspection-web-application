@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-18T20:21:50.683Z\n"
-"PO-Revision-Date: 2026-11-18T20:21:50.683Z\n"
+"POT-Creation-Date: 2026-11-19T08:28:39.927Z\n"
+"PO-Revision-Date: 2026-11-19T08:28:39.928Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -162,15 +162,15 @@ msgstr "The answers from that visit are shown under each question."
 msgid "Recommendations from last visit"
 msgstr "Recommendations from last visit"
 
+msgid "Could not send the inspection"
+msgstr "Could not send the inspection"
+
 msgid ""
 "DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
 "trying again."
 msgstr ""
 "DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
 "trying again."
-
-msgid "Could not send the inspection"
-msgstr "Could not send the inspection"
 
 msgid "Inspection submitted"
 msgstr "Inspection submitted"
@@ -201,6 +201,30 @@ msgstr "Completed step"
 
 msgid "Upcoming step"
 msgstr "Upcoming step"
+
+msgid "Agreed improvements"
+msgstr "Agreed improvements"
+
+msgid "Add the improvements you agree on with the head teacher."
+msgstr "Add the improvements you agree on with the head teacher."
+
+msgid "Improvement {{number}}"
+msgstr "Improvement {{number}}"
+
+msgid "What will be done?"
+msgstr "What will be done?"
+
+msgid "Responsible person"
+msgstr "Responsible person"
+
+msgid "Due date"
+msgstr "Due date"
+
+msgid "Remove improvement {{number}}"
+msgstr "Remove improvement {{number}}"
+
+msgid "Add improvement"
+msgstr "Add improvement"
 
 msgid "No matching census field"
 msgstr "No matching census field"
@@ -263,9 +287,6 @@ msgid ""
 msgstr ""
 "{{question}} changed from {{previous}} to {{current}} since the previous "
 "inspection. Please check that the number is correct."
-
-msgid "I have checked the highlighted changes and confirm they are correct."
-msgstr "I have checked the highlighted changes and confirm they are correct."
 
 msgid "New resource counts"
 msgstr "New resource counts"
@@ -331,17 +352,11 @@ msgstr "Increased by {{amount}}"
 msgid "Decreased by {{amount}}"
 msgstr "Decreased by {{amount}}"
 
-msgid "Confirm the highlighted changes and the overall review to continue."
-msgstr "Confirm the highlighted changes and the overall review to continue."
+msgid "Confirm that you have reviewed the answers to continue."
+msgstr "Confirm that you have reviewed the answers to continue."
 
-msgid "Confirm the highlighted changes in the warning box to continue."
-msgstr "Confirm the highlighted changes in the warning box to continue."
-
-msgid "Press “Confirm review” below the tables to continue."
-msgstr "Press “Confirm review” below the tables to continue."
-
-msgid "Review complete. You can continue to the report."
-msgstr "Review complete. You can continue to the report."
+msgid "Review confirmed. You can continue."
+msgstr "Review confirmed. You can continue."
 
 msgid "Confirm review"
 msgstr "Confirm review"
@@ -352,17 +367,20 @@ msgstr "I have reviewed all inspection answers, including the highlighted change
 msgid "I have reviewed all inspection answers."
 msgstr "I have reviewed all inspection answers."
 
-msgid "Back to resource count"
-msgstr "Back to resource count"
+msgid "Continue to view results"
+msgstr "Continue to view results"
 
-msgid "Continue to report"
-msgstr "Continue to report"
+msgid "Back to check answers"
+msgstr "Back to check answers"
+
+msgid "Continue to report and approval"
+msgstr "Continue to report and approval"
 
 msgid "1. Check answers"
 msgstr "1. Check answers"
 
-msgid "2. Discuss results"
-msgstr "2. Discuss results"
+msgid "2. View results"
+msgstr "2. View results"
 
 msgid "3. Report and approval"
 msgstr "3. Report and approval"
@@ -390,8 +408,8 @@ msgstr ""
 "The inspection has no valid visit date, so a previous inspection cannot be "
 "selected reliably."
 
-msgid "Return to check answers"
-msgstr "Return to check answers"
+msgid "Back to resource count"
+msgstr "Back to resource count"
 
 msgid "Inspection report"
 msgstr "Inspection report"
@@ -399,20 +417,23 @@ msgstr "Inspection report"
 msgid "Review the findings and agree on school improvements with the head teacher."
 msgstr "Review the findings and agree on school improvements with the head teacher."
 
-msgid "Agreed actions"
-msgstr "Agreed actions"
+msgid "Inspector’s comments"
+msgstr "Inspector’s comments"
 
-msgid "What improvements have you agreed on?"
-msgstr "What improvements have you agreed on?"
-
-msgid "Write what will be done, who will do it, and when."
-msgstr "Write what will be done, who will do it, and when."
+msgid "No comments were entered in the inspection form."
+msgstr "No comments were entered in the inspection form."
 
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
 
-msgid "Approval has not been recorded. Approval and submission will be added here."
-msgstr "Approval has not been recorded. Approval and submission will be added here."
+msgid "Review the report and agreed improvements before confirming."
+msgstr "Review the report and agreed improvements before confirming."
+
+msgid "Head teacher’s full name"
+msgstr "Head teacher’s full name"
+
+msgid "I have reviewed and approve this report and the agreed improvements."
+msgstr "I have reviewed and approve this report and the agreed improvements."
 
 msgid "Library"
 msgstr "Library"
@@ -443,6 +464,18 @@ msgstr "Routine inspection"
 
 msgid "Follow-up inspection"
 msgstr "Follow-up inspection"
+
+msgid "This inspection has already been submitted."
+msgstr "This inspection has already been submitted."
+
+msgid "Back to view results"
+msgstr "Back to view results"
+
+msgid "Ready to send the inspection."
+msgstr "Ready to send the inspection."
+
+msgid "Confirm the review and head teacher approval to send the inspection."
+msgstr "Confirm the review and head teacher approval to send the inspection."
 
 msgid "Only schools available for inspection are shown."
 msgstr "Only schools available for inspection are shown."
@@ -900,8 +933,14 @@ msgstr "Start routine inspection"
 msgid "Select a school before starting an inspection."
 msgstr "Select a school before starting an inspection."
 
-msgid "The inspection is saved in DHIS2."
-msgstr "The inspection is saved in DHIS2."
+msgid "The inspection has been submitted."
+msgstr "The inspection has been submitted."
+
+msgid "Visit date"
+msgstr "Visit date"
+
+msgid "Back to dashboard"
+msgstr "Back to dashboard"
 
 msgid "Condition of facilities"
 msgstr "Condition of facilities"
@@ -1082,3 +1121,11 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "school-inspection"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""

@@ -2,6 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { CircularLoader, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
 import useInspectionHistory from '../../hooks/useInspectionHistory.js'
+import classes from '../../pages/ReviewPage.module.css'
 import { toResourceCounts } from '../../utils/analytics/resourceCounts.js'
 import { prepareReviewAnalytics } from '../../utils/analytics/reviewAnalytics.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
@@ -36,7 +37,7 @@ const ReviewAnalytics = ({
     })
     return (
         <>
-            <div>
+            <div className={classes.sectionHeading}>
                 <h2>{i18n.t('Discuss the results with the head teacher')}</h2>
                 <p>
                     {i18n.t(

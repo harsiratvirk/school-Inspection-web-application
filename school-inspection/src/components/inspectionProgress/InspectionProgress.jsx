@@ -13,7 +13,11 @@ const InspectionProgress = ({ currentStep = 1 }) => {
     ]
 
     // Ensure currentStep is within the valid range
-    const validCurrentStep = Math.max(1, Math.min(currentStep, steps.length))
+    // One step past the last shows every step as completed.
+    const validCurrentStep = Math.max(
+        1,
+        Math.min(currentStep, steps.length + 1)
+    )
     return (
         <div
             className="inspection-progress-container"
