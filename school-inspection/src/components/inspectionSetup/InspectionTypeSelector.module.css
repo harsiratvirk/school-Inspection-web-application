@@ -18,6 +18,45 @@
     gap: var(--spacers-dp16, 16px);
 }
 
+.compactOptions {
+    display: grid;
+    gap: var(--spacers-dp8, 8px);
+}
+
+.option.option.compactOption {
+    align-items: flex-start;
+    min-height: 0;
+    padding: var(--spacers-dp12, 12px);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.option.compactOption.selected {
+    border-color: var(--colors-blue300, #90caf9);
+    background: var(--colors-blue050, #f5fbff);
+}
+
+.optionText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacers-dp4, 4px);
+    min-width: 0;
+}
+
+.optionTitle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp8, 8px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.optionDescription {
+    color: var(--colors-grey700, #4a5768);
+    line-height: 1.5;
+}
+
 /* Style the radio buttons */
 .option.option {
     box-sizing: border-box;

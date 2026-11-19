@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T12:16:54.137Z\n"
-"PO-Revision-Date: 2026-11-19T12:16:54.138Z\n"
+"POT-Creation-Date: 2026-11-19T13:50:03.302Z\n"
+"PO-Revision-Date: 2026-11-19T13:50:03.303Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -209,8 +209,8 @@ msgstr "Send inspection"
 msgid "School"
 msgstr "School"
 
-msgid "Type"
-msgstr "Type"
+msgid "Visit details"
+msgstr "Visit details"
 
 msgid "Form"
 msgstr "Form"
@@ -545,8 +545,76 @@ msgstr ""
 "No schools in your assigned area are currently configured for school "
 "inspections."
 
+msgid "This school was already inspected on {{date}}."
+msgstr "This school was already inspected on {{date}}."
+
+msgid "Latest recommendations"
+msgstr "Latest recommendations"
+
+msgid "From the inspection on {{date}}."
+msgstr "From the inspection on {{date}}."
+
+msgid "Loading report..."
+msgstr "Loading report..."
+
+msgid "No saved recommendations are available for this visit."
+msgstr "No saved recommendations are available for this visit."
+
+msgid "Latest recommendations could not be loaded. You can still continue."
+msgstr "Latest recommendations could not be loaded. You can still continue."
+
+msgid "No improvements were recorded for this visit."
+msgstr "No improvements were recorded for this visit."
+
+msgid "View inspection"
+msgstr "View inspection"
+
+msgid ""
+"Please check the previous inspection to avoid entering the same information "
+"twice. You can still continue if this is a different visit."
+msgstr ""
+"Please check the previous inspection to avoid entering the same information "
+"twice. You can still continue if this is a different visit."
+
+msgid "View previous inspection"
+msgstr "View previous inspection"
+
+msgid "Inspection type"
+msgstr "Inspection type"
+
+msgid "Recommended"
+msgstr "Recommended"
+
+msgid "Check changes since the last visit."
+msgstr "Check changes since the last visit."
+
+msgid "Review the overall condition of the school."
+msgstr "Review the overall condition of the school."
+
 msgid "Type of inspection"
 msgstr "Type of inspection"
+
+msgid "The last inspection was within six months of this visit."
+msgstr "The last inspection was within six months of this visit."
+
+msgid "A routine inspection checks the whole school."
+msgstr "A routine inspection checks the whole school."
+
+msgid "There is no earlier inspection. A routine inspection is selected."
+msgstr "There is no earlier inspection. A routine inspection is selected."
+
+msgid ""
+"The last inspection was more than six months before this visit. A routine "
+"inspection is selected."
+msgstr ""
+"The last inspection was more than six months before this visit. A routine "
+"inspection is selected."
+
+msgid "Close choices"
+msgstr "Close choices"
+
+msgid "Change"
+msgstr "Change"
 
 msgid "Select school"
 msgstr "Select school"
@@ -560,15 +628,14 @@ msgstr "Routine due"
 msgid "Search inspection schools..."
 msgstr "Search inspection schools..."
 
+msgid "Choose visit date"
+msgstr "Choose visit date"
+
 msgid "Date of visit"
 msgstr "Date of visit"
 
-msgid ""
-"Select the actual date you visited the school, even if you are filling out "
-"the form later."
-msgstr ""
-"Select the actual date you visited the school, even if you are filling out "
-"the form later."
+msgid "Use the date you visited the school."
+msgstr "Use the date you visited the school."
 
 msgid "Inspection history unavailable"
 msgstr "Inspection history unavailable"
@@ -581,6 +648,9 @@ msgstr "Loading inspection history. Schools are temporarily sorted alphabeticall
 
 msgid "No schools available for inspection match your search."
 msgstr "No schools available for inspection match your search."
+
+msgid "Go to dashboard"
+msgstr "Go to dashboard"
 
 msgid "Loading inspection..."
 msgstr "Loading inspection..."
@@ -624,9 +694,6 @@ msgstr "No schools match your search."
 msgid "View inspections"
 msgstr "View inspections"
 
-msgid "Loading report..."
-msgstr "Loading report..."
-
 msgid "Report information unavailable"
 msgstr "Report information unavailable"
 
@@ -639,9 +706,6 @@ msgstr ""
 
 msgid "No saved report information is available for this visit."
 msgstr "No saved report information is available for this visit."
-
-msgid "No improvements were recorded for this visit."
-msgstr "No improvements were recorded for this visit."
 
 msgid "Approved by head teacher {{name}} on {{date}}"
 msgstr "Approved by head teacher {{name}} on {{date}}"
@@ -699,9 +763,6 @@ msgstr "Previous"
 
 msgid "Latest"
 msgstr "Latest"
-
-msgid "Change"
-msgstr "Change"
 
 msgid "Status"
 msgstr "Status"
@@ -1033,9 +1094,6 @@ msgstr "Could not load the inspection"
 
 msgid "Check that the inspection exists and you have access, then refresh the page."
 msgstr "Check that the inspection exists and you have access, then refresh the page."
-
-msgid "Go to dashboard"
-msgstr "Go to dashboard"
 
 msgid "Start inspection"
 msgstr "Start inspection"

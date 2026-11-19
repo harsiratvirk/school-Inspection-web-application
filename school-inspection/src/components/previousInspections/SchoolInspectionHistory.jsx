@@ -15,9 +15,14 @@ import classes from './PreviousInspections.module.css'
 const PAGE_SIZE = 10
 
 // Keep visit selection and its pagination together. Changing school resets both.
-const SchoolInspectionHistory = ({ school, history, onChangeSchool }) => {
-    const [page, setPage] = useState(1)
-    const [selectedEventId, setSelectedEventId] = useState('')
+const SchoolInspectionHistory = ({
+    school,
+    history,
+    onChangeSchool,
+    initialEventId = '',
+}) => {
+    const [page, setPage] = useState(null)
+    const [selectedEventId, setSelectedEventId] = useState(initialEventId)
     const inspections = history.events
         .filter(
             (event) =>
@@ -31,7 +36,13 @@ const SchoolInspectionHistory = ({ school, history, onChangeSchool }) => {
             )
         )
     const pageCount = Math.max(1, Math.ceil(inspections.length / PAGE_SIZE))
-    const currentPage = Math.min(page, pageCount)
+    // A link to a specific visit must open its page, even when it is older than the first ten.
+    const linkedIndex = inspections.findIndex(
+        ({ event }) => event === initialEventId
+    )
+    const initialPage =
+        linkedIndex < 0 ? 1 : Math.floor(linkedIndex / PAGE_SIZE) + 1
+    const currentPage = Math.min(page ?? initialPage, pageCount)
     const paginatedInspections = inspections.slice(
         (currentPage - 1) * PAGE_SIZE,
         currentPage * PAGE_SIZE

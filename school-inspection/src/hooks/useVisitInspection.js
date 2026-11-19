@@ -4,7 +4,7 @@ import {
     SCHOOL_INSPECTION_PROGRAM,
     SCHOOL_INSPECTION_STAGE,
 } from '../api/config.js'
-import { loadPreviousInspection } from '../api/loadInspectionReview.js'
+import { loadInspectionSetupHistory } from '../api/loadInspectionReview.js'
 import { getInspectionSummary } from '../utils/inspectionSetup/inspectionHistory.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
@@ -34,8 +34,8 @@ export const useVisitInspection = (school, visitDate) => {
         }
         // Finds the most recent completed inspection prior to the visit date.
         // It also searches for inspections that are older than six months.
-        loadPreviousInspection(engine, current, controller.signal)
-            .then((previous) => {
+        loadInspectionSetupHistory(engine, current, controller.signal)
+            .then(({ previous, sameDay }) => {
                 if (!controller.signal.aborted) {
                     const inspection = previous
                         ? getInspectionSummary(
@@ -43,7 +43,14 @@ export const useVisitInspection = (school, visitDate) => {
                               new Date(`${visitDate}T12:00:00`)
                           )
                         : { state: 'none' }
-                    setResult({ key, inspection })
+                    setResult({
+                        key,
+                        inspection: {
+                            ...inspection,
+                            previousEventId: previous?.event ?? null,
+                            sameDayEventId: sameDay?.event ?? null,
+                        },
+                    })
                 }
             })
             .catch(() => {

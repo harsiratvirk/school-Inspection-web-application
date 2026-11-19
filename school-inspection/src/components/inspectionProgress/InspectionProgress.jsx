@@ -6,7 +6,7 @@ import './InspectionProgress.css'
 const InspectionProgress = ({ currentStep = 1 }) => {
     const steps = [
         i18n.t('School'),
-        i18n.t('Type'),
+        i18n.t('Visit details'),
         i18n.t('Form'),
         i18n.t('Resources'),
         i18n.t('Review & Submit'),

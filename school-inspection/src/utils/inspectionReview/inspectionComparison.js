@@ -8,6 +8,25 @@ export const getVisitDay = (value) => {
         : null
 }
 
+const matchesCompletedInspection = (current, event) =>
+    event.event !== current.event &&
+    !event.deleted &&
+    event.status === 'COMPLETED' &&
+    event.orgUnit === current.orgUnit &&
+    event.program === current.program &&
+    event.programStage === current.programStage &&
+    Boolean(getVisitDay(event.occurredAt))
+
+// Latest recommendations use the school's newest visit, independent of the date being entered.
+export const selectLatestInspection = (current, events) =>
+    events
+        .filter((event) => matchesCompletedInspection(current, event))
+        .sort(
+            (a, b) =>
+                b.occurredAt.localeCompare(a.occurredAt) ||
+                b.event.localeCompare(a.event)
+        )[0] ?? null
+
 // Choose the latest completed visit before this visit, for the same school and program.
 export const selectPreviousInspection = (current, events) => {
     const day = getVisitDay(current.occurredAt)
@@ -19,13 +38,7 @@ export const selectPreviousInspection = (current, events) => {
             .filter((event) => {
                 const previousDay = getVisitDay(event.occurredAt)
                 return (
-                    event.event !== current.event &&
-                    !event.deleted &&
-                    event.status === 'COMPLETED' &&
-                    event.orgUnit === current.orgUnit &&
-                    event.program === current.program &&
-                    event.programStage === current.programStage &&
-                    previousDay &&
+                    matchesCompletedInspection(current, event) &&
                     previousDay < day
                 )
             })

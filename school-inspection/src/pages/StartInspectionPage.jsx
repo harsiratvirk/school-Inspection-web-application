@@ -3,11 +3,16 @@ import { Button, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
+import InspectionSetupContext from '../components/inspectionSetup/InspectionSetupContext.jsx'
+import InspectionTypeSummary from '../components/inspectionSetup/InspectionTypeSummary.jsx'
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.js'
+import { useLatestInspection } from '../hooks/useLatestInspection.js'
 import { useVisitInspection } from '../hooks/useVisitInspection.js'
+import { getVisitDay } from '../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import {
     getToday,
@@ -30,6 +35,15 @@ const StartInspectionPage = () => {
     const [visitDate, setVisitDate] = useState(draft?.occurredAt ?? today)
     const dateError = getVisitDateError(visitDate, today)
     const inspection = useVisitInspection(school, visitDate)
+    // Share the latest visit between the school heading and recommendations.
+    const latest = useLatestInspection(school?.id)
+    const latestSummary =
+        latest.state === 'ready'
+            ? {
+                  state: latest.event ? 'recorded' : 'none',
+                  date: getVisitDay(latest.event?.occurredAt),
+              }
+            : latest
     const { inspectionType, feedback, clearFeedback, onTypeChange } =
         useInspectionTypeSelection(
             inspection,
@@ -77,6 +91,9 @@ const StartInspectionPage = () => {
                     <SchoolInspectionSetup
                         school={school}
                         inspection={inspection}
+                        inspectionText={getInspectionText(latestSummary, {
+                            latest: true,
+                        })}
                         visitDate={visitDate}
                         today={today}
                         dateError={dateError}
@@ -87,7 +104,21 @@ const StartInspectionPage = () => {
                         inspectionType={inspectionType}
                         onTypeChange={onTypeChange}
                         feedback={feedback}
-                    />
+                        typeSelector={
+                            <InspectionTypeSummary
+                                inspection={inspection}
+                                value={inspectionType}
+                                onChange={onTypeChange}
+                            />
+                        }
+                    >
+                        <InspectionSetupContext
+                            schoolId={school.id}
+                            inspection={inspection}
+                            visitDate={visitDate}
+                            latest={latest}
+                        />
+                    </SchoolInspectionSetup>
                     <div className={classes.actions}>
                         <Button onClick={() => navigate('/schools')}>
                             {i18n.t('Back to school selection')}

@@ -3,6 +3,7 @@
 import {
     getVisitDay,
     selectPreviousInspection,
+    selectLatestInspection,
     mapInspectionValues,
 } from '../utils/inspectionReview/inspectionComparison.js'
 import { createDraftInspection } from '../utils/inspectionReview/inspectionDraft.js'
@@ -30,7 +31,7 @@ export const previousInspectionsQuery = {
             orgUnit: schoolId,
             orgUnitMode: 'SELECTED',
             status: 'COMPLETED',
-            occurredBefore: day,
+            ...(day ? { occurredBefore: day } : {}),
             fields: EVENT_FIELDS,
             order: 'occurredAt:desc',
             pageSize: PAGE_SIZE,
@@ -51,7 +52,7 @@ const schoolQuery = {
 // Read all result pages before choosing the previous visit.
 // Changed to allow both the date picker and Review to reuse the same function to
 // find the last completed inspection prior to the selected visit date.
-export const loadPreviousInspection = async (engine, current, signal) => {
+const loadInspectionEvents = async (engine, current, signal) => {
     const events = []
     let page = 1
     while (true) {
@@ -75,9 +76,47 @@ export const loadPreviousInspection = async (engine, current, signal) => {
         }
         page += 1
     }
+    return events
+}
+
+export const loadPreviousInspection = async (engine, current, signal) => {
+    const events = await loadInspectionEvents(engine, current, signal)
     const previous = selectPreviousInspection(current, events)
     mapInspectionValues(previous)
     return previous
+}
+
+// Setup also checks the selected day for duplicates. Review keeps its strict earlier-date rule.
+export const loadInspectionSetupHistory = async (engine, current, signal) => {
+    const day = getVisitDay(current.occurredAt)
+    const nextDay = new Date(`${day}T00:00:00Z`)
+    nextDay.setUTCDate(nextDay.getUTCDate() + 1)
+    const until = nextDay.toISOString().slice(0, 10)
+    const events = await loadInspectionEvents(
+        engine,
+        { ...current, occurredAt: until },
+        signal
+    )
+    const previous = selectPreviousInspection(current, events)
+    const latest = selectPreviousInspection(
+        { ...current, occurredAt: until },
+        events
+    )
+    return {
+        previous,
+        sameDay: getVisitDay(latest?.occurredAt) === day ? latest : null,
+    }
+}
+
+// No date bound: recommendations always belong to the latest completed school visit.
+export const loadLatestSchoolInspection = async (engine, schoolId, signal) => {
+    const school = {
+        orgUnit: schoolId,
+        program: SCHOOL_INSPECTION_PROGRAM,
+        programStage: SCHOOL_INSPECTION_STAGE,
+    }
+    const events = await loadInspectionEvents(engine, school, signal)
+    return selectLatestInspection(school, events)
 }
 
 // Check the saved inspection, then load its school and previous visit.

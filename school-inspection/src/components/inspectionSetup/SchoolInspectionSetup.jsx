@@ -9,6 +9,7 @@ import classes from './SchoolInspectionSetup.module.css'
 const SchoolInspectionSetup = ({
     school,
     inspection,
+    inspectionText,
     visitDate,
     today,
     dateError,
@@ -17,6 +18,8 @@ const SchoolInspectionSetup = ({
     onTypeChange,
     feedback,
     notice,
+    typeSelector,
+    children,
 }) => (
     <Card className={classes.card}>
         <h2 className={classes.schoolName}>{school.displayName}</h2>
@@ -27,13 +30,18 @@ const SchoolInspectionSetup = ({
                     {' · '}
                 </>
             )}
-            {getInspectionText(dateError ? school.inspection : inspection)}
+            {inspectionText ??
+                getInspectionText(dateError ? school.inspection : inspection)}
         </p>
         {notice && <div className={classes.notice}>{notice}</div>}
         <div className={classes.fields}>
             <InputField
-                className={classes.visitDate}
-                label={i18n.t('Date of visit')}
+                className={`${classes.visitDate} ${typeSelector ? classes.dateHeading : ''}`}
+                label={
+                    typeSelector
+                        ? i18n.t('Choose visit date')
+                        : i18n.t('Date of visit')
+                }
                 name="visitDate"
                 type="date"
                 value={visitDate}
@@ -41,18 +49,19 @@ const SchoolInspectionSetup = ({
                 required
                 error={Boolean(dateError)}
                 validationText={dateError ?? undefined}
-                helpText={i18n.t(
-                    'Select the actual date you visited the school, even if you are filling out the form later.'
-                )}
+                helpText={i18n.t('Use the date you visited the school.')}
                 onChange={({ value }) => onDateChange(value)}
                 inputWidth="240px"
             />
-            <InspectionTypeSelector
-                value={inspectionType}
-                onChange={onTypeChange}
-                inspection={inspection}
-            />
+            {typeSelector ?? (
+                <InspectionTypeSelector
+                    value={inspectionType}
+                    onChange={onTypeChange}
+                    inspection={inspection}
+                />
+            )}
             {feedback && <p role="status">{feedback}</p>}
+            {children}
         </div>
     </Card>
 )

@@ -44,9 +44,10 @@ const PreviousInspectionsPage = () => {
             <PageTitle>{i18n.t('Previous inspections')}</PageTitle>
             {!loading && !error && selectedSchool ? (
                 <SchoolInspectionHistory
-                    key={selectedSchool.id}
+                    key={`${selectedSchool.id}:${searchParams.get('eventId') ?? ''}`}
                     school={selectedSchool}
                     history={history}
+                    initialEventId={searchParams.get('eventId') ?? ''}
                     onChangeSchool={() => setSearchParams({})}
                 />
             ) : (
