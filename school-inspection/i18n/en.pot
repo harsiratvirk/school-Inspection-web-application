@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T09:58:28.401Z\n"
-"PO-Revision-Date: 2026-11-19T09:58:28.401Z\n"
+"POT-Creation-Date: 2026-11-19T10:18:47.454Z\n"
+"PO-Revision-Date: 2026-11-19T10:18:47.455Z\n"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -544,30 +544,20 @@ msgstr "Loading inspection history. Schools are temporarily sorted alphabeticall
 msgid "No schools available for inspection match your search."
 msgstr "No schools available for inspection match your search."
 
-msgid "Repair two damaged classroom doors"
-msgstr "Repair two damaged classroom doors"
+msgid "Loading inspection..."
+msgstr "Loading inspection..."
 
-msgid "Check toilet facilities weekly"
-msgstr "Check toilet facilities weekly"
-
-msgid "Ensure clean drinking water is available"
-msgstr "Ensure clean drinking water is available"
+msgid "Could not load this inspection"
+msgstr "Could not load this inspection"
 
 msgid "Visit on {{date}}"
 msgstr "Visit on {{date}}"
 
-msgid ""
-"Classrooms are generally in good condition, but two doors need repairs. "
-"Toilet facilities have improved since the last visit."
-msgstr ""
-"Classrooms are generally in good condition, but two doors need repairs. "
-"Toilet facilities have improved since the last visit."
+msgid "No comments were recorded for this visit."
+msgstr "No comments were recorded for this visit."
 
-msgid "Approved by head teacher {{name}}"
-msgstr "Approved by head teacher {{name}}"
-
-msgid "Ola Nordmann"
-msgstr "Ola Nordmann"
+msgid "No saved improvements or head teacher approval are available for this visit."
+msgstr "No saved improvements or head teacher approval are available for this visit."
 
 msgid "Hide whole report"
 msgstr "Hide whole report"
@@ -581,8 +571,46 @@ msgstr "Inspection answers"
 msgid "Answer"
 msgstr "Answer"
 
-msgid "{{resource}} condition"
-msgstr "{{resource}} condition"
+msgid "Find a school and view its previous inspections."
+msgstr "Find a school and view its previous inspections."
+
+msgid "Find a school"
+msgstr "Find a school"
+
+msgid "Choose a school"
+msgstr "Choose a school"
+
+msgid "Select a school to see its completed inspections."
+msgstr "Select a school to see its completed inspections."
+
+msgid "No schools match your search."
+msgstr "No schools match your search."
+
+msgid "View inspections"
+msgstr "View inspections"
+
+msgid "Change school"
+msgstr "Change school"
+
+msgid "Inspection history"
+msgstr "Inspection history"
+
+msgid "{{count}} completed inspections · newest first"
+msgid_plural "{{count}} completed inspections · newest first"
+msgstr[0] "{{count}} completed inspections · newest first"
+msgstr[1] "{{count}} completed inspections · newest first"
+
+msgid "Loading inspection history..."
+msgstr "Loading inspection history..."
+
+msgid "No recorded inspection"
+msgstr "No recorded inspection"
+
+msgid "Inspection details"
+msgstr "Inspection details"
+
+msgid "Select a visit to see the inspection details."
+msgstr "Select a visit to see the inspection details."
 
 msgid "Large decrease"
 msgstr "Large decrease"
@@ -762,47 +790,6 @@ msgstr "Back to inspection type"
 msgid "Continue to resource count"
 msgstr "Continue to resource count"
 
-msgid "Find a school and view its previous inspections."
-msgstr "Find a school and view its previous inspections."
-
-msgid "Find a school"
-msgstr "Find a school"
-
-msgid "Choose a school"
-msgstr "Choose a school"
-
-msgid "Select a school to see its completed inspections."
-msgstr "Select a school to see its completed inspections."
-
-msgid "No schools match your search."
-msgstr "No schools match your search."
-
-msgid "View inspections"
-msgstr "View inspections"
-
-msgid "Change school"
-msgstr "Change school"
-
-msgid "Inspection history"
-msgstr "Inspection history"
-
-msgid "{{count}} completed inspections · newest first"
-msgid_plural "{{count}} completed inspections · newest first"
-msgstr[0] "{{count}} completed inspections · newest first"
-msgstr[1] "{{count}} completed inspections · newest first"
-
-msgid "Loading inspection history..."
-msgstr "Loading inspection history..."
-
-msgid "No recorded inspection"
-msgstr "No recorded inspection"
-
-msgid "Inspection details"
-msgstr "Inspection details"
-
-msgid "Choose a school, then select an inspection to preview its report."
-msgstr "Choose a school, then select an inspection to preview its report."
-
 msgid "No change"
 msgstr "No change"
 
@@ -970,9 +957,6 @@ msgstr "Continue to review"
 
 msgid "Review inspection"
 msgstr "Review inspection"
-
-msgid "Loading inspection..."
-msgstr "Loading inspection..."
 
 msgid "No inspection selected"
 msgstr "No inspection selected"
