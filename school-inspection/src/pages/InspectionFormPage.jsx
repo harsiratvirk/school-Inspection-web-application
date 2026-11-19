@@ -170,11 +170,14 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                 </p>
             </header>
             <div className={classes.formContent}>
-                {isFollowUp && (
-                    <div className={classes.previousVisit}>
-                        <PreviousVisitNotice {...previousVisit} />
-                    </div>
-                )}
+                {isFollowUp &&
+                    (previousVisit.loading ||
+                        previousVisit.error ||
+                        !previousVisit.previous) && (
+                        <div className={classes.previousVisit}>
+                            <PreviousVisitNotice {...previousVisit} />
+                        </div>
+                    )}
                 {isFollowUp &&
                     !previousVisit.loading &&
                     !previousVisit.error &&

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T14:59:28.848Z\n"
-"PO-Revision-Date: 2026-11-19T14:59:28.849Z\n"
+"POT-Creation-Date: 2026-11-19T15:04:56.047Z\n"
+"PO-Revision-Date: 2026-11-19T15:04:56.048Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -167,12 +167,6 @@ msgstr "No previous inspection found"
 
 msgid "Go back to inspection type and choose routine inspection."
 msgstr "Go back to inspection type and choose routine inspection."
-
-msgid "The answers from that visit are shown under each question."
-msgstr "The answers from that visit are shown under each question."
-
-msgid "Recommendations from last visit"
-msgstr "Recommendations from last visit"
 
 msgid "Could not send the inspection"
 msgstr "Could not send the inspection"
