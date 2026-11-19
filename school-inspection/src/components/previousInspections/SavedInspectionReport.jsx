@@ -38,6 +38,7 @@ const SavedInspectionReport = ({ result }) => {
                             {item.responsible && (
                                 <small>
                                     {i18n.t('Responsible person: {{name}}', {
+                                        nsSeparator: false,
                                         name: item.responsible,
                                     })}
                                 </small>
@@ -45,6 +46,7 @@ const SavedInspectionReport = ({ result }) => {
                             {item.dueDate && (
                                 <small>
                                     {i18n.t('Due date: {{date}}', {
+                                        nsSeparator: false,
                                         date: item.dueDate,
                                     })}
                                 </small>

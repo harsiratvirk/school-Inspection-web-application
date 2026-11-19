@@ -24,8 +24,14 @@ export const getInspectionText = (
                 timeZone: 'UTC',
             }).format(new Date(`${inspection.date}T00:00:00Z`))
             return latest
-                ? i18n.t('Latest inspection: {{date}}', { date })
-                : i18n.t('Previous Inspection: {{date}}', { date })
+                ? i18n.t('Latest inspection: {{date}}', {
+                      nsSeparator: false,
+                      date,
+                  })
+                : i18n.t('Previous Inspection: {{date}}', {
+                      nsSeparator: false,
+                      date,
+                  })
         }
     }
 }

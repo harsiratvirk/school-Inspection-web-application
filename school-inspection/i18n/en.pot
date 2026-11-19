@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T15:33:24.589Z\n"
-"PO-Revision-Date: 2026-11-19T15:33:24.590Z\n"
+"POT-Creation-Date: 2026-11-19T15:47:51.115Z\n"
+"PO-Revision-Date: 2026-11-19T15:47:51.115Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -68,6 +68,9 @@ msgstr "Changed from {{previous}} to {{latest}} since the last visit."
 
 msgid "the cluster"
 msgstr "the cluster"
+
+msgid "Cluster: {{cluster}}"
+msgstr "Cluster: {{cluster}}"
 
 msgid "{{school}} is compared with the other inspected schools in this cluster."
 msgstr "{{school}} is compared with the other inspected schools in this cluster."
@@ -433,6 +436,15 @@ msgstr "3. Report and approval"
 msgid "Back to resource count"
 msgstr "Back to resource count"
 
+msgid ""
+"School census: “—” means this question is not linked to a census field. "
+"“Not recorded” means a field is linked, but no recorded value is available "
+"for this school."
+msgstr ""
+"School census: “—” means this question is not linked to a census field. "
+"“Not recorded” means a field is linked, but no recorded value is available "
+"for this school."
+
 msgid "Inspection report"
 msgstr "Inspection report"
 
@@ -480,6 +492,9 @@ msgstr "Refresh the page to try again."
 
 msgid "District unavailable"
 msgstr "District unavailable"
+
+msgid "Date of visit: {{date}}"
+msgstr "Date of visit: {{date}}"
 
 msgid "Routine inspection"
 msgstr "Routine inspection"
@@ -711,6 +726,12 @@ msgstr ""
 msgid "No saved report information is available for this visit."
 msgstr "No saved report information is available for this visit."
 
+msgid "Responsible person: {{name}}"
+msgstr "Responsible person: {{name}}"
+
+msgid "Due date: {{date}}"
+msgstr "Due date: {{date}}"
+
 msgid "Approved by head teacher {{name}} on {{date}}"
 msgstr "Approved by head teacher {{name}} on {{date}}"
 
@@ -771,6 +792,14 @@ msgstr "Latest"
 msgid "Status"
 msgstr "Status"
 
+msgid "Last count: none"
+msgstr "Last count: none"
+
+msgid "Last count: {{count}}"
+msgid_plural "Last count: {{count}}"
+msgstr[0] "Last count: {{count}}"
+msgstr[1] "Last count: {{count}}"
+
 msgid "Enter a whole number, 0 or more"
 msgstr "Enter a whole number, 0 or more"
 
@@ -790,11 +819,22 @@ msgstr "Count each resource by category. No earlier count was found for this sch
 msgid "(no earlier total)"
 msgstr "(no earlier total)"
 
+msgid "(last total: {{count}})"
+msgid_plural "(last total: {{count}})"
+msgstr[0] "(last total: {{count}})"
+msgstr[1] "(last total: {{count}})"
+
 msgid "No categories found for this resource in DHIS2."
 msgstr "No categories found for this resource in DHIS2."
 
 msgid "{{subject}} (check)"
 msgstr "{{subject}} (check)"
+
+msgid "Total {{subject}}: {{total}}"
+msgstr "Total {{subject}}: {{total}}"
+
+msgid "Total {{subject}}: {{total}} (last count: {{last}})"
+msgstr "Total {{subject}}: {{total}} (last count: {{last}})"
 
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
@@ -1158,6 +1198,12 @@ msgstr "Toilets"
 msgid "Missing"
 msgstr "Missing"
 
+msgid "Standard: at least {{standard}}"
+msgstr "Standard: at least {{standard}}"
+
+msgid "Standard: at most {{standard}}"
+msgstr "Standard: at most {{standard}}"
+
 msgid "Good"
 msgstr "Good"
 
@@ -1211,6 +1257,12 @@ msgstr "Could not load inspection history."
 
 msgid "Inspection recorded; date unavailable"
 msgstr "Inspection recorded; date unavailable"
+
+msgid "Latest inspection: {{date}}"
+msgstr "Latest inspection: {{date}}"
+
+msgid "Previous Inspection: {{date}}"
+msgstr "Previous Inspection: {{date}}"
 
 msgid "A routine inspection checks the school's overall condition."
 msgstr "A routine inspection checks the school's overall condition."
@@ -1301,6 +1353,12 @@ msgstr "Teachers"
 msgid "Qualified teachers"
 msgstr "Qualified teachers"
 
+msgid "Example school: large changes"
+msgstr "Example school: large changes"
+
+msgid "Example school: small changes"
+msgstr "Example school: small changes"
+
 msgid "Required"
 msgstr "Required"
 
@@ -1309,11 +1367,3 @@ msgstr "Choose a condition"
 
 msgid "Cannot be more than the number of classrooms ({{total}})"
 msgstr "Cannot be more than the number of classrooms ({{total}})"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
