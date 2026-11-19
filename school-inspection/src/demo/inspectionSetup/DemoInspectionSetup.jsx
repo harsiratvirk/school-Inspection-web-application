@@ -1,6 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
+import InspectionTypeSummary from '../../components/inspectionSetup/InspectionTypeSummary.jsx'
 import SchoolCard from '../../components/inspectionSetup/SchoolCard.jsx'
 import SchoolInspectionSetup from '../../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import { useInspectionTypeSelection } from '../../hooks/useInspectionTypeSelection.js'
@@ -15,7 +16,7 @@ import { createDemoScenarios, getDemoInspection } from './scenarios.js'
 const DemoScenario = ({ scenario, onBack }) => {
     const today = getToday()
     const [visitDate, setVisitDate] = useState(today)
-    const inspection = getDemoInspection(scenario, visitDate)
+    const inspection = getDemoInspection(visitDate)
     const { inspectionType, feedback, clearFeedback, onTypeChange } =
         useInspectionTypeSelection(inspection)
     return (
@@ -23,7 +24,7 @@ const DemoScenario = ({ scenario, onBack }) => {
             <SchoolInspectionSetup
                 school={{
                     ...scenario.school,
-                    inspection: getDemoInspection(scenario, today),
+                    inspection: getDemoInspection(today),
                 }}
                 inspection={inspection}
                 visitDate={visitDate}
@@ -33,27 +34,32 @@ const DemoScenario = ({ scenario, onBack }) => {
                     setVisitDate(value)
                     clearFeedback()
                 }}
-                inspectionType={inspectionType}
-                onTypeChange={onTypeChange}
                 feedback={feedback}
+                typeSelector={
+                    <InspectionTypeSummary
+                        inspection={inspection}
+                        value={inspectionType}
+                        onChange={onTypeChange}
+                    />
+                }
                 notice={
                     <NoticeBox title={i18n.t('Local demonstration')}>
                         {i18n.t(
-                            'Explore dates and inspection types for this fictional school. No data is loaded from or saved to DHIS2.'
+                            'This fictional school has no previous inspection. No data is loaded from or saved to DHIS2.'
                         )}
                     </NoticeBox>
                 }
             />
             <div>
                 <Button icon={<IconArrowLeft16 />} onClick={onBack}>
-                    {i18n.t('Back to demo scenarios')}
+                    {i18n.t('Back to school selection')}
                 </Button>
             </div>
         </>
     )
 }
 
-const DemoInspectionSetup = () => {
+const DemoInspectionSetup = ({ onBackToSchools }) => {
     const [scenarios] = useState(() => createDemoScenarios())
     const [selectedId, setSelectedId] = useState(null)
     const selected = scenarios.find(({ id }) => id === selectedId)
@@ -63,19 +69,19 @@ const DemoInspectionSetup = () => {
             aria-labelledby="demo-scenarios-heading"
         >
             <h3 id="demo-scenarios-heading" className={classes.heading}>
-                {i18n.t('Demo scenarios')}
+                {i18n.t('Routine scenario')}
             </h3>
             {selected ? (
                 <DemoScenario
                     key={selected.id}
                     scenario={selected}
-                    onBack={() => setSelectedId(null)}
+                    onBack={onBackToSchools}
                 />
             ) : (
                 <>
                     <p className={classes.description}>
                         {i18n.t(
-                            'Local examples for exploring inspection types. These fictional schools are separate from the DHIS2 school list. No data is loaded or saved.'
+                            'See how a first inspection is set up for a fictional school. No data is loaded from or saved to DHIS2.'
                         )}
                     </p>
                     <ul className="schools-page-list">
@@ -84,10 +90,8 @@ const DemoInspectionSetup = () => {
                                 <SchoolCard
                                     school={{
                                         ...scenario.school,
-                                        inspection: getDemoInspection(
-                                            scenario,
-                                            getToday()
-                                        ),
+                                        inspection:
+                                            getDemoInspection(getToday()),
                                     }}
                                     description={scenario.description}
                                     selectable

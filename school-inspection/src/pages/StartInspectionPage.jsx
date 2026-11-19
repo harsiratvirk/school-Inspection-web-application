@@ -126,8 +126,6 @@ const StartInspectionPage = () => {
                             setVisitDate(value)
                             clearFeedback()
                         }}
-                        inspectionType={inspectionType}
-                        onTypeChange={onTypeChange}
                         feedback={feedback}
                         typeSelector={
                             <InspectionTypeSummary

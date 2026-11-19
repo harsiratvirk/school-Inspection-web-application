@@ -42,7 +42,6 @@ const InspectionTypeSummary = ({ inspection, value, onChange }) => {
             {available && expanded ? (
                 <div id={optionsId} className={classes.sectionContent}>
                     <InspectionTypeSelector
-                        compact
                         inspection={inspection}
                         value={value}
                         onChange={(type) => {

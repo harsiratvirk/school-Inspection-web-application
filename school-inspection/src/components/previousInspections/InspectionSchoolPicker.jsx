@@ -17,8 +17,9 @@ const InspectionSchoolPicker = ({
     onPageChange,
     onSelectSchool,
 }) => {
+    const searchText = searchTerm.trim().toLowerCase()
     const visibleSchools = schools.filter(({ displayName }) =>
-        displayName.toLowerCase().includes(searchTerm.trim().toLowerCase())
+        displayName.toLowerCase().includes(searchText)
     )
     const pageCount = Math.max(1, Math.ceil(visibleSchools.length / PAGE_SIZE))
     const currentPage = Math.min(page, pageCount)

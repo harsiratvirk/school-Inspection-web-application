@@ -10,7 +10,7 @@ import './SchoolsPage.css'
 
 const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
     const [activeTab, setActiveTab] = useState('inspection')
-    // Preserve real-school filters while the offline demonstration is open.
+    // Preserve real-school filters while the local demonstration is open.
     const [searchTerm, setSearchTerm] = useState('')
     const [page, setPage] = useState(1)
     return (
@@ -39,11 +39,13 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                             selected={activeTab === 'demo'}
                             onClick={() => setActiveTab('demo')}
                         >
-                            {i18n.t('Demo scenarios')}
+                            {i18n.t('Routine scenario')}
                         </Tab>
                     </TabBar>
                     {activeTab === 'demo' ? (
-                        <DemoInspectionSetup />
+                        <DemoInspectionSetup
+                            onBackToSchools={() => setActiveTab('inspection')}
+                        />
                     ) : (
                         <InspectionSchoolList
                             searchTerm={searchTerm}

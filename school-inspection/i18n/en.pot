@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T14:38:41.352Z\n"
-"PO-Revision-Date: 2026-11-19T14:38:41.353Z\n"
+"POT-Creation-Date: 2026-11-19T14:59:28.848Z\n"
+"PO-Revision-Date: 2026-11-19T14:59:28.849Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -607,9 +607,6 @@ msgstr "Check changes since the last visit."
 msgid "Review the overall condition of the school."
 msgstr "Review the overall condition of the school."
 
-msgid "Type of inspection"
-msgstr "Type of inspection"
-
 msgid "The last inspection was within six months of this visit."
 msgstr "The last inspection was within six months of this visit."
 
@@ -646,9 +643,6 @@ msgstr "Search inspection schools..."
 
 msgid "Choose visit date"
 msgstr "Choose visit date"
-
-msgid "Date of visit"
-msgstr "Date of visit"
 
 msgid "Use the date you visited the school."
 msgstr "Use the date you visited the school."
@@ -818,39 +812,33 @@ msgid "Local demonstration"
 msgstr "Local demonstration"
 
 msgid ""
-"Explore dates and inspection types for this fictional school. No data is "
-"loaded from or saved to DHIS2."
+"This fictional school has no previous inspection. No data is loaded from or "
+"saved to DHIS2."
 msgstr ""
-"Explore dates and inspection types for this fictional school. No data is "
-"loaded from or saved to DHIS2."
+"This fictional school has no previous inspection. No data is loaded from or "
+"saved to DHIS2."
 
-msgid "Back to demo scenarios"
-msgstr "Back to demo scenarios"
+msgid "Back to school selection"
+msgstr "Back to school selection"
 
-msgid "Demo scenarios"
-msgstr "Demo scenarios"
+msgid "Routine scenario"
+msgstr "Routine scenario"
 
 msgid ""
-"Local examples for exploring inspection types. These fictional schools are "
-"separate from the DHIS2 school list. No data is loaded or saved."
+"See how a first inspection is set up for a fictional school. No data is "
+"loaded from or saved to DHIS2."
 msgstr ""
-"Local examples for exploring inspection types. These fictional schools are "
-"separate from the DHIS2 school list. No data is loaded or saved."
+"See how a first inspection is set up for a fictional school. No data is "
+"loaded from or saved to DHIS2."
 
 msgid "Explore scenario"
 msgstr "Explore scenario"
 
-msgid "Demo school — older inspection"
-msgstr "Demo school — older inspection"
+msgid "Demo school — no recorded inspection"
+msgstr "Demo school — no recorded inspection"
 
 msgid "Demo district"
 msgstr "Demo district"
-
-msgid "Fictional school with an inspection older than six months."
-msgstr "Fictional school with an inspection older than six months."
-
-msgid "Demo school — no recorded inspection"
-msgstr "Demo school — no recorded inspection"
 
 msgid "Fictional school with no previous inspection."
 msgstr "Fictional school with no previous inspection."
@@ -1119,9 +1107,6 @@ msgstr "Inspection schools"
 
 msgid "Choose inspection type"
 msgstr "Choose inspection type"
-
-msgid "Back to school selection"
-msgstr "Back to school selection"
 
 msgid "Start follow-up inspection"
 msgstr "Start follow-up inspection"

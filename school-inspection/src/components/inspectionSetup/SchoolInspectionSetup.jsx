@@ -2,10 +2,9 @@ import i18n from '@dhis2/d2-i18n'
 import { Card, InputField } from '@dhis2/ui'
 import React from 'react'
 import { getInspectionText } from '../../utils/inspectionSetup/getInspectionText.js'
-import InspectionTypeSelector from './InspectionTypeSelector.jsx'
 import classes from './SchoolInspectionSetup.module.css'
 
-// Shared presentation for real inspections and offline examples.
+// Shared presentation for real inspections and local examples.
 const SchoolInspectionSetup = ({
     school,
     inspection,
@@ -14,8 +13,6 @@ const SchoolInspectionSetup = ({
     today,
     dateError,
     onDateChange,
-    inspectionType,
-    onTypeChange,
     feedback,
     notice,
     typeSelector,
@@ -36,12 +33,8 @@ const SchoolInspectionSetup = ({
         {notice && <div className={classes.notice}>{notice}</div>}
         <div className={classes.fields}>
             <InputField
-                className={`${classes.visitDate} ${typeSelector ? classes.dateHeading : ''}`}
-                label={
-                    typeSelector
-                        ? i18n.t('Choose visit date')
-                        : i18n.t('Date of visit')
-                }
+                className={`${classes.visitDate} ${classes.dateHeading}`}
+                label={i18n.t('Choose visit date')}
                 name="visitDate"
                 type="date"
                 value={visitDate}
@@ -53,13 +46,7 @@ const SchoolInspectionSetup = ({
                 onChange={({ value }) => onDateChange(value)}
                 inputWidth="240px"
             />
-            {typeSelector ?? (
-                <InspectionTypeSelector
-                    value={inspectionType}
-                    onChange={onTypeChange}
-                    inspection={inspection}
-                />
-            )}
+            {typeSelector}
             {feedback && <p role="status">{feedback}</p>}
             {children}
         </div>

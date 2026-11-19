@@ -7,7 +7,7 @@ export const useCompletedInspection = (eventId, schoolId) => {
     const engine = useDataEngine()
     const [result, setResult] = useState({ state: 'loading', key: null })
 
-    // // Only fetch data when both IDs have a valid DHIS2 format.
+    // Only fetch data when both IDs have a valid DHIS2 format.
     const validIds = [eventId, schoolId].every((id) =>
         /^[A-Za-z][A-Za-z0-9]{10}$/.test(id ?? '')
     )
@@ -41,6 +41,6 @@ export const useCompletedInspection = (eventId, schoolId) => {
     if (!key) {
         return { state: 'error' }
     }
-    // // Prevent showing answers from a previous visit while a new one loads.
+    // Prevent showing answers from a previous visit while a new one loads.
     return result.key === key ? result : { state: 'loading' }
 }
