@@ -47,3 +47,31 @@
     margin: 0 0 var(--spacers-dp12, 12px);
     font-size: 16px;
 }
+
+.improvements {
+    list-style: none;
+    padding: 0;
+    margin: var(--spacers-dp16, 16px) 0;
+    border: 1px solid var(--colors-grey300, #e8edf2);
+    border-radius: 4px;
+}
+.improvements li {
+    padding: var(--spacers-dp16, 16px);
+}
+.improvements li + li {
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+}
+.improvements small {
+    display: block;
+    color: var(--colors-grey700, #4a5768);
+    margin-top: var(--spacers-dp4, 4px);
+}
+.approval {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp8, 8px);
+}
+.approval span {
+    display: inline-flex;
+    color: var(--colors-green700, #388e3c);
+}

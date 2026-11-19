@@ -11,7 +11,7 @@ import React from 'react'
 import classes from './ReviewReport.module.css'
 
 // Each improvement keeps its description, owner and target date together.
-const AgreedImprovements = ({ improvements, onChange }) => {
+const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
     const update = (id, field, value) =>
         onChange(
             improvements.map((item) =>
@@ -53,6 +53,7 @@ const AgreedImprovements = ({ improvements, onChange }) => {
                             })}
                         </legend>
                         <TextAreaField
+                            disabled={disabled}
                             name={`improvement-${item.id}`}
                             label={i18n.t('What will be done?')}
                             rows={2}
@@ -62,6 +63,7 @@ const AgreedImprovements = ({ improvements, onChange }) => {
                             }
                         />
                         <InputField
+                            disabled={disabled}
                             name={`responsible-${item.id}`}
                             label={i18n.t('Responsible person')}
                             value={item.responsible}
@@ -70,6 +72,7 @@ const AgreedImprovements = ({ improvements, onChange }) => {
                             }
                         />
                         <InputField
+                            disabled={disabled}
                             name={`dueDate-${item.id}`}
                             type="date"
                             label={i18n.t('Due date')}
@@ -81,6 +84,7 @@ const AgreedImprovements = ({ improvements, onChange }) => {
                         <Button
                             small
                             secondary
+                            disabled={disabled}
                             icon={<IconDelete16 />}
                             aria-label={i18n.t(
                                 'Remove improvement {{number}}',
@@ -97,7 +101,12 @@ const AgreedImprovements = ({ improvements, onChange }) => {
                     </fieldset>
                 ))}
             </div>
-            <Button secondary icon={<IconAdd16 />} onClick={add}>
+            <Button
+                secondary
+                disabled={disabled}
+                icon={<IconAdd16 />}
+                onClick={add}
+            >
                 {i18n.t('Add improvement')}
             </Button>
         </section>

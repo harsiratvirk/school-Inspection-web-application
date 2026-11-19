@@ -12,19 +12,27 @@ import {
     IconFileDocument24,
     IconList24,
     NoticeBox,
+    Tag,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { SECTIONS } from '../../api/fields.js'
 import { useCompletedInspection } from '../../hooks/useCompletedInspection.js'
+import { useInspectionReport } from '../../hooks/useInspectionReport.js'
 import { buildReviewSections } from '../../utils/inspectionReview/buildReviewSections.js'
 import { formatInspectionAnswer } from '../../utils/inspectionReview/formatInspectionAnswer.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import classes from './InspectionDetails.module.css'
+import SavedInspectionReport from './SavedInspectionReport.jsx'
 
 // Read-only view of the completed inspection chosen in the visit list.
 const InspectionDetails = ({ eventId, schoolId }) => {
     const [showReport, setShowReport] = useState(false)
     const result = useCompletedInspection(eventId, schoolId)
+    const reportResult = useInspectionReport(
+        eventId,
+        schoolId,
+        result.state === 'ready'
+    )
     if (result.state === 'loading') {
         return (
             <div role="status">
@@ -63,6 +71,13 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                     date: day ?? i18n.t('Not recorded'),
                 })}
             </h2>
+            {reportResult.state === 'ready' && (
+                <Tag neutral>
+                    {reportResult.report.inspectionType === 'follow-up'
+                        ? i18n.t('Follow-up inspection')
+                        : i18n.t('Routine inspection')}
+                </Tag>
+            )}
             <section className={classes.section}>
                 <h3>
                     <span aria-hidden="true">
@@ -88,12 +103,7 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                     </span>
                     {i18n.t('Agreed improvements')}
                 </h3>
-                {/* The current submission does not store improvements or approval in DHIS2. Will be implemented using Data Store */}
-                <p>
-                    {i18n.t(
-                        'No saved improvements or head teacher approval are available for this visit.'
-                    )}
-                </p>
+                <SavedInspectionReport result={reportResult} />
             </section>
 
             <Button

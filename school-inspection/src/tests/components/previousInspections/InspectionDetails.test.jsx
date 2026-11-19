@@ -52,10 +52,20 @@ const Harness = () => {
         </>
     )
 }
-const renderPage = async (events) =>
+const noReport = () => {
+    throw Object.assign(new Error('Missing'), {
+        details: { httpStatusCode: 404 },
+    })
+}
+const renderPage = async (events, reports = noReport) =>
     act(async () =>
         root.render(
-            <CustomDataProvider data={{ 'tracker/events': events }}>
+            <CustomDataProvider
+                data={{
+                    'tracker/events': events,
+                    'dataStore/school-inspection-reports': reports,
+                }}
+            >
                 <Harness />
             </CustomDataProvider>
         )
@@ -76,7 +86,7 @@ test('shows saved comments and all answers by data element ID with no example re
     )
     expect(container.textContent).not.toContain('Ola Nordmann')
     expect(container.textContent).toContain(
-        'No saved improvements or head teacher approval are available for this visit.'
+        'No saved report information is available for this visit.'
     )
     await act(async () => button('Show whole report').click())
     expect(answer('Number of classrooms')).toBe('0')
@@ -131,4 +141,59 @@ test('does not display saved answers belonging to another school', async () => {
     expect(container.textContent).not.toContain(
         'A real comment from the saved visit.'
     )
+})
+
+test('shows saved improvements, approval and the recorded type for the selected event', async () => {
+    await renderPage(
+        (type, { id }) => event(id),
+        (type, { id }) => {
+            if (id !== firstId) {
+                return noReport()
+            }
+            return {
+                schemaVersion: 1,
+                eventId: id,
+                schoolId,
+                inspectionType: 'follow-up',
+                improvements: [
+                    {
+                        id: 1,
+                        description: 'Repair the library roof.',
+                        responsible: 'Head teacher',
+                        dueDate: '2027-01-10',
+                    },
+                ],
+                approval: {
+                    approved: true,
+                    headTeacherName: 'A. Teacher',
+                    approvedAt: '2026-11-19T10:30:00Z',
+                },
+            }
+        }
+    )
+    expect(container.textContent).toContain('Repair the library roof.')
+    expect(container.textContent).toContain('A. Teacher')
+    expect(container.textContent).toContain('2027-01-10')
+    expect(container.textContent).toContain('Follow-up inspection')
+    await act(async () => button('Choose another visit').click())
+    expect(container.textContent).not.toContain('Repair the library roof.')
+    expect(container.textContent).not.toContain('A. Teacher')
+    expect(container.textContent).toContain(
+        'No saved report information is available'
+    )
+})
+
+test('keeps saved inspection answers available when report access fails', async () => {
+    await renderPage(
+        (type, { id }) => event(id),
+        () => {
+            throw Object.assign(new Error('Forbidden'), {
+                details: { httpStatusCode: 403 },
+            })
+        }
+    )
+    expect(container.textContent).toContain('Report information unavailable')
+    expect(container.textContent).not.toContain('No saved report information')
+    await act(async () => button('Show whole report').click())
+    expect(answer('Anti-bullying policy')).toBe('No')
 })

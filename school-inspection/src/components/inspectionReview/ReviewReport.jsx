@@ -1,7 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
 import {
     Checkbox,
-    Help,
     InputField,
     IconEdit24,
     IconCheckmarkCircle24,
@@ -10,8 +9,14 @@ import React from 'react'
 import AgreedImprovements from './AgreedImprovements.jsx'
 import classes from './ReviewReport.module.css'
 
-// Report details stay in the review draft; no approval or API save happens here.
-const ReviewReport = ({ notes = [], plan, onChange, children }) => {
+// Report details stay in the review draft; saving happens in the final submission button.
+const ReviewReport = ({
+    notes = [],
+    plan,
+    onChange,
+    children,
+    disabled = false,
+}) => {
     const comments = notes.filter((note) => note.value?.trim())
     const hasName = Boolean(plan.headTeacherName.trim())
     return (
@@ -58,8 +63,14 @@ const ReviewReport = ({ notes = [], plan, onChange, children }) => {
             </section>
             <AgreedImprovements
                 improvements={plan.improvements}
+                disabled={disabled}
                 onChange={(improvements) =>
-                    onChange({ ...plan, improvements, approved: false })
+                    onChange({
+                        ...plan,
+                        improvements,
+                        approved: false,
+                        approvedAt: null,
+                    })
                 }
             />
             <section
@@ -82,6 +93,7 @@ const ReviewReport = ({ notes = [], plan, onChange, children }) => {
                 </p>
                 <InputField
                     name="headTeacherName"
+                    disabled={disabled}
                     label={i18n.t('Head teacher’s full name')}
                     value={plan.headTeacherName}
                     onChange={({ value }) =>
@@ -89,18 +101,26 @@ const ReviewReport = ({ notes = [], plan, onChange, children }) => {
                             ...plan,
                             headTeacherName: value,
                             approved: false,
+                            approvedAt: null,
                         })
                     }
                 />
                 <Checkbox
                     name="headTeacherApproved"
                     checked={plan.approved && hasName}
-                    disabled={!hasName}
+                    disabled={disabled || !hasName}
                     label={i18n.t(
                         'I have reviewed and approve this report and the agreed improvements.'
                     )}
                     onChange={({ checked }) =>
-                        onChange({ ...plan, approved: checked && hasName })
+                        onChange({
+                            ...plan,
+                            approved: checked && hasName,
+                            approvedAt:
+                                checked && hasName
+                                    ? new Date().toISOString()
+                                    : null,
+                        })
                     }
                 />
             </section>

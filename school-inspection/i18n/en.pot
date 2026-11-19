@@ -5,8 +5,17 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T10:18:47.454Z\n"
-"PO-Revision-Date: 2026-11-19T10:18:47.455Z\n"
+"POT-Creation-Date: 2026-11-19T11:39:44.725Z\n"
+"PO-Revision-Date: 2026-11-19T11:39:44.725Z\n"
+
+msgid "Could not determine report sharing"
+msgstr "Could not determine report sharing"
+
+msgid "A different report has already been saved for this inspection"
+msgstr "A different report has already been saved for this inspection"
+
+msgid "DHIS2 did not confirm that the report was saved"
+msgstr "DHIS2 did not confirm that the report was saved"
 
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -174,6 +183,22 @@ msgid ""
 msgstr ""
 "DHIS2 did not confirm that the inspection was saved. Check DHIS2 before "
 "trying again."
+
+msgid "Inspection saved, report not saved"
+msgstr "Inspection saved, report not saved"
+
+msgid ""
+"Your inspection is saved. Retry saving the report below; the inspection "
+"will not be sent again."
+msgstr ""
+"Your inspection is saved. Retry saving the report below; the inspection "
+"will not be sent again."
+
+msgid "Saving report..."
+msgstr "Saving report..."
+
+msgid "Retry saving report"
+msgstr "Retry saving report"
 
 msgid "Inspection submitted"
 msgstr "Inspection submitted"
@@ -468,11 +493,24 @@ msgstr "Routine inspection"
 msgid "Follow-up inspection"
 msgstr "Follow-up inspection"
 
+msgid "Could not restore the pending report"
+msgstr "Could not restore the pending report"
+
+msgid ""
+"The inspection may already be saved. Check Previous inspections before "
+"sending anything again."
+msgstr ""
+"The inspection may already be saved. Check Previous inspections before "
+"sending anything again."
+
 msgid "This inspection has already been submitted."
 msgstr "This inspection has already been submitted."
 
 msgid "Back to view results"
 msgstr "Back to view results"
+
+msgid "Inspection saved. Only the report still needs to be saved."
+msgstr "Inspection saved. Only the report still needs to be saved."
 
 msgid "Ready to send the inspection."
 msgstr "Ready to send the inspection."
@@ -556,9 +594,6 @@ msgstr "Visit on {{date}}"
 msgid "No comments were recorded for this visit."
 msgstr "No comments were recorded for this visit."
 
-msgid "No saved improvements or head teacher approval are available for this visit."
-msgstr "No saved improvements or head teacher approval are available for this visit."
-
 msgid "Hide whole report"
 msgstr "Hide whole report"
 
@@ -588,6 +623,28 @@ msgstr "No schools match your search."
 
 msgid "View inspections"
 msgstr "View inspections"
+
+msgid "Loading report..."
+msgstr "Loading report..."
+
+msgid "Report information unavailable"
+msgstr "Report information unavailable"
+
+msgid ""
+"Inspection answers are still available. Refresh the page to try loading the "
+"report again."
+msgstr ""
+"Inspection answers are still available. Refresh the page to try loading the "
+"report again."
+
+msgid "No saved report information is available for this visit."
+msgstr "No saved report information is available for this visit."
+
+msgid "No improvements were recorded for this visit."
+msgstr "No improvements were recorded for this visit."
+
+msgid "Approved by head teacher {{name}} on {{date}}"
+msgstr "Approved by head teacher {{name}} on {{date}}"
 
 msgid "Change school"
 msgstr "Change school"
@@ -1076,6 +1133,19 @@ msgstr "Yes"
 
 msgid "No"
 msgstr "No"
+
+msgid ""
+"Choose an inspection type and confirm the head teacher approval before "
+"sending."
+msgstr ""
+"Choose an inspection type and confirm the head teacher approval before "
+"sending."
+
+msgid "Confirm the head teacher approval again before sending."
+msgstr "Confirm the head teacher approval again before sending."
+
+msgid "Describe each improvement and check its due date, or remove the empty row."
+msgstr "Describe each improvement and check its due date, or remove the empty row."
 
 msgid "Could not load inspection history."
 msgstr "Could not load inspection history."
