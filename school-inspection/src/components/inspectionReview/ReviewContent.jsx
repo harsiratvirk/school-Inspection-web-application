@@ -55,6 +55,8 @@ const ReviewContent = ({
         savePendingReport,
         onSubmitted,
     } = useReviewFlow({ current, school, draft, navigationState })
+    const followUpReview =
+        pendingReport?.report?.followUpReview ?? draft?.followUpReview
     return (
         <>
             <ReviewSchoolSummary
@@ -127,6 +129,7 @@ const ReviewContent = ({
                 )}
                 <div hidden={activeTab !== 'report'}>
                     <ReviewReport
+                        followUpReview={followUpReview}
                         notes={current.notes}
                         plan={reportPlan}
                         onChange={setReportPlan}
@@ -134,6 +137,7 @@ const ReviewContent = ({
                     >
                         {/* Keep submission state when switching tabs to prevent duplicate sends. */}
                         <ReviewSubmission
+                            followUpReview={followUpReview}
                             current={current}
                             school={school}
                             plan={reportPlan}

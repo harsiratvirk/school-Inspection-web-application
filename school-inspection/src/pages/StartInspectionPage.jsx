@@ -7,6 +7,7 @@ import InspectionSetupContext from '../components/inspectionSetup/InspectionSetu
 import InspectionTypeSummary from '../components/inspectionSetup/InspectionTypeSummary.jsx'
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
+import { useFollowUpImprovements } from '../hooks/useFollowUpImprovements.js'
 import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.js'
 import { useLatestInspection } from '../hooks/useLatestInspection.js'
 import { useVisitInspection } from '../hooks/useVisitInspection.js'
@@ -49,12 +50,23 @@ const StartInspectionPage = () => {
             inspection,
             state?.inspectionType ?? draft?.inspectionType ?? null
         )
-    const cannotContinue = Boolean(dateError) || inspection.state === 'loading'
+    const followUp = useFollowUpImprovements({
+        schoolId: school?.id,
+        latest,
+        visitDate,
+        inspectionType,
+        initial: draft?.followUpReview,
+    })
+    const cannotContinue =
+        Boolean(dateError) ||
+        inspection.state === 'loading' ||
+        (inspectionType === 'follow-up' && latest.state === 'loading') ||
+        (followUp.enabled && followUp.report.state === 'loading')
     const onStart = () => {
         if (
             !isInspectionSchool(school) ||
             getVisitDateError(visitDate) ||
-            inspection.state === 'loading'
+            cannotContinue
         ) {
             return
         }
@@ -73,6 +85,19 @@ const StartInspectionPage = () => {
                     school,
                     occurredAt: visitDate,
                     inspectionType,
+                    followUpReview: followUp.review,
+                    // Changed confirmations must be approved again in the new report.
+                    ...(draft?.reportPlan &&
+                    JSON.stringify(draft.followUpReview ?? null) !==
+                        JSON.stringify(followUp.review)
+                        ? {
+                              reportPlan: {
+                                  ...draft.reportPlan,
+                                  approved: false,
+                                  approvedAt: null,
+                              },
+                          }
+                        : {}),
                     values: draft?.values ?? {},
                 },
             },
@@ -117,6 +142,7 @@ const StartInspectionPage = () => {
                             inspection={inspection}
                             visitDate={visitDate}
                             latest={latest}
+                            followUp={followUp}
                         />
                     </SchoolInspectionSetup>
                     <div className={classes.actions}>

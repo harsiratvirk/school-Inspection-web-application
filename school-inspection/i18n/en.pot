@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-19T13:50:03.302Z\n"
-"PO-Revision-Date: 2026-11-19T13:50:03.303Z\n"
+"POT-Creation-Date: 2026-11-19T14:38:41.352Z\n"
+"PO-Revision-Date: 2026-11-19T14:38:41.353Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -518,6 +518,25 @@ msgstr "Ready to send the inspection."
 msgid "Confirm the review and head teacher approval to send the inspection."
 msgstr "Confirm the review and head teacher approval to send the inspection."
 
+msgid "Follow-up of previous improvements"
+msgstr "Follow-up of previous improvements"
+
+msgid "From the inspection on {{date}}."
+msgstr "From the inspection on {{date}}."
+
+msgid ""
+"Tick the improvements you have checked and confirmed are done. Your choices "
+"are saved when you send this inspection."
+msgstr ""
+"Tick the improvements you have checked and confirmed are done. Your choices "
+"are saved when you send this inspection."
+
+msgid "Confirmed done"
+msgstr "Confirmed done"
+
+msgid "Not confirmed"
+msgstr "Not confirmed"
+
 msgid "Only schools available for inspection are shown."
 msgstr "Only schools available for inspection are shown."
 
@@ -550,9 +569,6 @@ msgstr "This school was already inspected on {{date}}."
 
 msgid "Latest recommendations"
 msgstr "Latest recommendations"
-
-msgid "From the inspection on {{date}}."
-msgstr "From the inspection on {{date}}."
 
 msgid "Loading report..."
 msgstr "Loading report..."
@@ -1207,6 +1223,9 @@ msgstr "Confirm the head teacher approval again before sending."
 
 msgid "Describe each improvement and check its due date, or remove the empty row."
 msgstr "Describe each improvement and check its due date, or remove the empty row."
+
+msgid "Check the earlier improvements for the selected visit date before sending."
+msgstr "Check the earlier improvements for the selected visit date before sending."
 
 msgid "Could not load inspection history."
 msgstr "Could not load inspection history."

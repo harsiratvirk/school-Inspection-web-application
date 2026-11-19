@@ -4,6 +4,7 @@ import React, { useId } from 'react'
 import { useNavigate } from 'react-router'
 import { useInspectionReport } from '../../hooks/useInspectionReport.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import FollowUpImprovements from './FollowUpImprovements.jsx'
 import classes from './SchoolInspectionSetup.module.css'
 
 // Latest recommendations and date-based visit warnings serve different purposes.
@@ -12,13 +13,21 @@ const InspectionSetupContext = ({
     inspection,
     visitDate,
     latest,
+    followUp,
 }) => {
     const headingId = useId()
     const navigate = useNavigate()
     const previousId = inspection.previousEventId
     const latestId = latest.event?.event
     const latestDate = getVisitDay(latest.event?.occurredAt)
-    const report = useInspectionReport(latestId, schoolId, Boolean(latestId))
+    const sharedReport =
+        followUp?.enabled && followUp.sourceEventId === latestId
+    const latestReport = useInspectionReport(
+        latestId,
+        schoolId,
+        Boolean(latestId) && !sharedReport
+    )
+    const report = sharedReport ? followUp.report : latestReport
     const reportState = latest.state === 'ready' ? report.state : latest.state
     const days = inspection.date
         ? (Date.parse(`${visitDate}T00:00:00Z`) -
@@ -101,7 +110,14 @@ const InspectionSetupContext = ({
                                     )}
                                 </p>
                             )}
-                            {reportState === 'ready' &&
+                            {sharedReport && followUp.review ? (
+                                <FollowUpImprovements
+                                    compact
+                                    review={followUp.review}
+                                    onChange={followUp.onChange}
+                                />
+                            ) : (
+                                reportState === 'ready' &&
                                 (report.report.improvements.length ? (
                                     <ul className={classes.recommendations}>
                                         {report.report.improvements.map(
@@ -118,7 +134,8 @@ const InspectionSetupContext = ({
                                             'No improvements were recorded for this visit.'
                                         )}
                                     </p>
-                                ))}
+                                ))
+                            )}
                         </div>
                         {latestId && (
                             <div className={classes.previousAction}>

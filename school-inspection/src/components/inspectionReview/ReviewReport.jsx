@@ -6,6 +6,7 @@ import {
     IconCheckmarkCircle24,
 } from '@dhis2/ui'
 import React from 'react'
+import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import AgreedImprovements from './AgreedImprovements.jsx'
 import classes from './ReviewReport.module.css'
 
@@ -16,6 +17,7 @@ const ReviewReport = ({
     onChange,
     children,
     disabled = false,
+    followUpReview,
 }) => {
     const comments = notes.filter((note) => note.value?.trim())
     const hasName = Boolean(plan.headTeacherName.trim())
@@ -61,6 +63,7 @@ const ReviewReport = ({
                     </p>
                 )}
             </section>
+            <FollowUpImprovements review={followUpReview} />
             <AgreedImprovements
                 improvements={plan.improvements}
                 disabled={disabled}

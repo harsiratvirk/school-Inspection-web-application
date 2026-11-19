@@ -2,6 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { IconCheckmarkCircle16, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import classes from './InspectionDetails.module.css'
 
 const SavedInspectionReport = ({ result }) => {
@@ -63,6 +64,7 @@ const SavedInspectionReport = ({ result }) => {
                     date: getVisitDay(report.approval.approvedAt),
                 })}
             </p>
+            <FollowUpImprovements review={report.followUpReview} />
         </>
     )
 }

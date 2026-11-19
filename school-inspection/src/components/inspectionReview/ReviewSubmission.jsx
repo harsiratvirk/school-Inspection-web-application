@@ -14,6 +14,7 @@ const ReviewSubmission = ({
     onBack,
     plan,
     inspectionType,
+    followUpReview,
     pendingReport,
     onPendingReport,
     locked = false,
@@ -101,6 +102,8 @@ const ReviewSubmission = ({
                             schoolId: current.orgUnit,
                             inspectionType,
                             plan,
+                            occurredAt: current.occurredAt,
+                            followUpReview,
                         }}
                         pendingReport={pendingReport}
                         onPendingReport={onPendingReport}

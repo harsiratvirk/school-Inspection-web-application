@@ -1,11 +1,12 @@
 import i18n from '@dhis2/d2-i18n'
+import { validateFollowUpReview } from './followUpReview.js'
 import { getVisitDay } from './inspectionComparison.js'
 
 const uid = (value) => /^[A-Za-z][A-Za-z0-9]{10}$/.test(value ?? '')
 
 // Build a snapshot before submission, so later edits cannot change what was approved.
 export const createReportDetails = (
-    { schoolId, inspectionType, plan },
+    { schoolId, inspectionType, plan, followUpReview, occurredAt },
     now = new Date()
 ) => {
     if (
@@ -57,6 +58,20 @@ export const createReportDetails = (
                 dueDate: item.dueDate ?? '',
             }
         })
+    let reviewedImprovements
+    if (followUpReview != null) {
+        reviewedImprovements = validateFollowUpReview(followUpReview)
+        if (
+            inspectionType !== 'follow-up' ||
+            reviewedImprovements.visitDate !== getVisitDay(occurredAt)
+        ) {
+            throw new Error(
+                i18n.t(
+                    'Check the earlier improvements for the selected visit date before sending.'
+                )
+            )
+        }
+    }
     return {
         schemaVersion: 1,
         schoolId,
@@ -67,6 +82,9 @@ export const createReportDetails = (
             headTeacherName: plan.headTeacherName.trim(),
             approvedAt,
         },
+        ...(reviewedImprovements
+            ? { followUpReview: reviewedImprovements }
+            : {}),
     }
 }
 
@@ -108,6 +126,17 @@ export const validateInspectionReport = (report, { eventId, schoolId }) => {
             dueDate: item.dueDate,
         }
     })
+    const followUpReview =
+        report.followUpReview == null
+            ? null
+            : validateFollowUpReview(report.followUpReview)
+    if (
+        followUpReview &&
+        (report.inspectionType !== 'follow-up' ||
+            followUpReview.sourceEventId === eventId)
+    ) {
+        throw new Error('Invalid follow-up report link')
+    }
     // Keep a stable property order for safe, idempotent retries.
     return {
         schemaVersion: 1,
@@ -120,5 +149,6 @@ export const validateInspectionReport = (report, { eventId, schoolId }) => {
             headTeacherName: report.approval.headTeacherName,
             approvedAt: report.approval.approvedAt,
         },
+        ...(followUpReview ? { followUpReview } : {}),
     }
 }
