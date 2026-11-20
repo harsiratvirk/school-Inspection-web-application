@@ -54,4 +54,25 @@ test('does not invent school details when opened without navigation state', asyn
     await act(async () => root.render(<SubmittedPage />))
     expect(container.querySelector('dl')).toBeNull()
     expect(container.textContent).not.toContain('undefined')
+    expect(container.textContent).not.toContain('View this inspection')
+})
+
+// Open the event that was saved, rather than guessing which visit is newest.
+test('opens the submitted event for the selected school', async () => {
+    useLocation.mockReturnValue({
+        state: {
+            school: { id: 'Shc3qNhrPAz', displayName: 'Albion LBS' },
+            occurredAt: '2026-11-19',
+            eventId: 'vt3cE0HBNdi',
+        },
+    })
+    await act(async () => root.render(<SubmittedPage />))
+    await act(async () =>
+        [...container.querySelectorAll('button')]
+            .find((item) => item.textContent === 'View this inspection')
+            .click()
+    )
+    expect(navigate).toHaveBeenCalledWith(
+        '/previous-inspections?schoolId=Shc3qNhrPAz&eventId=vt3cE0HBNdi'
+    )
 })
