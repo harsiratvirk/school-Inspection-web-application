@@ -2,7 +2,10 @@
 import i18n from '@dhis2/d2-i18n'
 
 // Share inspection messages and visit-date formatting between the list and setup.
-export const getInspectionText = (inspection = { state: 'loading' }) => {
+export const getInspectionText = (
+    inspection = { state: 'loading' },
+    { latest = false } = {}
+) => {
     switch (inspection.state) {
         case 'loading':
             return i18n.t('Loading inspection history...')
@@ -10,17 +13,25 @@ export const getInspectionText = (inspection = { state: 'loading' }) => {
             return i18n.t('Could not load inspection history.')
         case 'none':
             return i18n.t('No recorded inspection')
-        default:
+        default: {
             if (!inspection.date) {
                 return i18n.t('Inspection recorded; date unavailable')
             }
-            return i18n.t('Previous Inspection: {{date}}', {
-                date: new Intl.DateTimeFormat(i18n.language || 'en', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                    timeZone: 'UTC',
-                }).format(new Date(`${inspection.date}T00:00:00Z`)),
-            })
+            const date = new Intl.DateTimeFormat(i18n.language || 'en', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                timeZone: 'UTC',
+            }).format(new Date(`${inspection.date}T00:00:00Z`))
+            return latest
+                ? i18n.t('Latest inspection: {{date}}', {
+                      nsSeparator: false,
+                      date,
+                  })
+                : i18n.t('Previous Inspection: {{date}}', {
+                      nsSeparator: false,
+                      date,
+                  })
+        }
     }
 }

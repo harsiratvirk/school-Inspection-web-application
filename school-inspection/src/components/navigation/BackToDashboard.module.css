@@ -1,0 +1,27 @@
+.navigation {
+    margin-bottom: var(--spacers-dp12, 12px);
+}
+
+/* Give dashboard navigation a link appearance while keeping the DHIS2 focus ring. */
+.navigation .link {
+    padding-inline: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--colors-blue800, #1565c0);
+    font-weight: 500;
+    letter-spacing: normal;
+    box-shadow: none;
+}
+
+.navigation .link:hover,
+.navigation .link:focus,
+.navigation .link:active:focus {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.navigation .link:hover {
+    color: var(--colors-blue900, #0d47a1);
+    text-decoration: underline;
+}

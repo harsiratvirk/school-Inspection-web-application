@@ -1,8 +1,14 @@
+import { useDataEngine } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { Button, NoticeBox } from '@dhis2/ui'
 import React, { useEffect, useRef, useState } from 'react'
 import { getCreatedInspectionId } from '../../api/getCreatedInspectionId.js'
+import { saveInspectionReport } from '../../api/inspectionReports.js'
 import { toEvent, useSubmitInspection } from '../../api/submitInspection.js'
+import {
+    createReportDetails,
+    validateInspectionReport,
+} from '../../utils/inspectionReview/inspectionReport.js'
 import { isInspectionSchool } from '../../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../../utils/inspectionSetup/visitDate.js'
 import { validate } from '../../utils/validate.js'
@@ -17,8 +23,8 @@ const getSubmitErrorMessage = (error) => {
     return messages?.length
         ? [...new Set(messages)].join(' ')
         : error?.details?.message ||
-              error?.message ||
-              i18n.t('Could not send the inspection')
+        error?.message ||
+        i18n.t('Could not send the inspection')
 }
 
 // Reused from InspectionFormPage (df325db) at the end of Review.
@@ -30,11 +36,21 @@ const SubmitInspectionButton = ({
     observations = '',
     onSubmitted,
     disabled = false,
+    reportDetails,
+    pendingReport,
+    onPendingReport,
+    onSubmissionLockChange,
 }) => {
+    const engine = useDataEngine()
     const [submit, { loading, error: mutationError }] = useSubmitInspection()
     const [showErrors, setShowErrors] = useState(false)
     const [submitError, setSubmitError] = useState(null)
-    const [savedEventId, setSavedEventId] = useState(null)
+    const [savedEventId, setSavedEventId] = useState(
+        pendingReport?.eventId ?? null
+    )
+    const [reportSaving, setReportSaving] = useState(false)
+    const [reportSaved, setReportSaved] = useState(false)
+    const reportSnapshot = useRef(pendingReport?.report ?? null)
     const sending = useRef(false)
     const feedbackRef = useRef(null)
     const problems = validate(values)
@@ -46,8 +62,9 @@ const SubmitInspectionButton = ({
         if (mutationError) {
             sending.current = false
             setSubmitError(getSubmitErrorMessage(mutationError))
+            onSubmissionLockChange?.(false)
         }
-    }, [mutationError])
+    }, [mutationError, onSubmissionLockChange])
 
     useEffect(() => {
         if (submitError || (showErrors && problems.length > 0)) {
@@ -56,8 +73,34 @@ const SubmitInspectionButton = ({
         }
     }, [submitError, showErrors, problems.length])
 
+    const finishReport = async (eventId) => {
+        setReportSaving(true)
+        try {
+            await saveInspectionReport(engine, reportSnapshot.current)
+            setReportSaved(true)
+            onSubmitted?.({ eventId, school })
+        } catch (error) {
+            setSubmitError(getSubmitErrorMessage(error))
+        } finally {
+            setReportSaving(false)
+            sending.current = false
+        }
+    }
+
     const onSend = async () => {
-        if (unavailable || loading || sending.current || savedEventId) {
+        if (
+            unavailable ||
+            loading ||
+            sending.current ||
+            reportSaved ||
+            (savedEventId && !reportDetails)
+        ) {
+            return
+        }
+        if (savedEventId && reportDetails) {
+            sending.current = true
+            setSubmitError(null)
+            await finishReport(savedEventId)
             return
         }
         setShowErrors(true)
@@ -71,7 +114,16 @@ const SubmitInspectionButton = ({
             return
         }
 
+        if (reportDetails) {
+            try {
+                reportSnapshot.current = createReportDetails(reportDetails)
+            } catch (error) {
+                setSubmitError(error.message)
+                return
+            }
+        }
         sending.current = true
+        onSubmissionLockChange?.(true)
         let eventId
         try {
             const report = await submit({
@@ -93,11 +145,26 @@ const SubmitInspectionButton = ({
                 )
             }
             setSavedEventId(eventId)
+            if (reportDetails) {
+                reportSnapshot.current = validateInspectionReport(
+                    { ...reportSnapshot.current, eventId },
+                    { eventId, schoolId: school.id }
+                )
+                onPendingReport?.({ eventId, report: reportSnapshot.current })
+            }
         } catch (error) {
             setSubmitError(getSubmitErrorMessage(error))
+            sending.current = false
+            onSubmissionLockChange?.(Boolean(eventId))
             return
         } finally {
-            sending.current = false
+            if (!eventId || !reportDetails) {
+                sending.current = false
+            }
+        }
+        if (reportDetails) {
+            await finishReport(eventId)
+            return
         }
         // Let the caller choose the next page; saving and navigation stay separate.
         onSubmitted?.({ eventId, school })
@@ -111,8 +178,19 @@ const SubmitInspectionButton = ({
                     {submitError && (
                         <NoticeBox
                             error
-                            title={i18n.t('Could not send the inspection')}
+                            title={
+                                savedEventId
+                                    ? i18n.t('Inspection saved, report not saved')
+                                    : i18n.t('Could not send the inspection')
+                            }
                         >
+                            {savedEventId && (
+                                <p>
+                                    {i18n.t(
+                                        'Your inspection is saved. Retry saving the report below; the inspection will not be sent again.'
+                                    )}
+                                </p>
+                            )}
                             {submitError}
                         </NoticeBox>
                     )}
@@ -120,13 +198,23 @@ const SubmitInspectionButton = ({
             )}
             <Button
                 primary
-                loading={loading}
-                disabled={unavailable || loading || Boolean(savedEventId)}
+                loading={loading || reportSaving}
+                disabled={
+                    unavailable ||
+                    loading ||
+                    reportSaving ||
+                    reportSaved ||
+                    Boolean(savedEventId && !reportDetails)
+                }
                 onClick={onSend}
             >
-                {savedEventId
-                    ? i18n.t('Inspection submitted')
-                    : i18n.t('Send inspection')}
+                {reportSaving
+                    ? i18n.t('Saving report...')
+                    : savedEventId && reportDetails && !reportSaved
+                    ? i18n.t('Retry saving report')
+                    : savedEventId
+                        ? i18n.t('Inspection submitted')
+                        : i18n.t('Send inspection')}
             </Button>
         </>
     )

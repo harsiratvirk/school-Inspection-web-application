@@ -28,7 +28,7 @@
 
 .fields {
     display: grid;
-    gap: var(--spacers-dp32, 32px);
+    gap: var(--spacers-dp24, 24px);
     margin-top: var(--spacers-dp32, 32px);
 }
 
@@ -36,8 +36,101 @@
     font-weight: 500;
 }
 
+.closeChoices {
+    margin-top: var(--spacers-dp8, 8px);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp12, 12px);
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp12, 12px);
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.dateHeading label {
+    margin-bottom: var(--spacers-dp12, 12px);
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.setupSection {
+    padding-top: var(--spacers-dp24, 24px);
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+}
+
+.sectionContent {
+    margin: var(--spacers-dp12, 12px) 0 0 36px;
+    min-width: 0;
+}
+
+.sectionIcon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.sectionHeader > button {
+    flex-shrink: 0;
+}
+
+.changeLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacers-dp8, 8px);
+}
+
+.followUpList.followUpList {
+    margin-top: var(--spacers-dp8, 8px);
+}
+
+.followUpList li:last-child {
+    border-bottom: 0;
+}
+
+.supportingText {
+    margin: var(--spacers-dp8, 8px) 0 0;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sectionContent > .supportingText:first-child {
+    margin-top: 0;
+}
+
+.recentWarning p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.recommendations {
+    margin: var(--spacers-dp12, 12px) 0 0;
+    padding-left: var(--spacers-dp24, 24px);
+    line-height: 1.6;
+}
+
 @media (max-width: 600px) {
     .card.card {
         padding: var(--spacers-dp16, 16px);
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sectionContent {
+        margin-left: 0;
     }
 }

@@ -1,17 +1,23 @@
 import { useDataEngine } from '@dhis2/app-runtime'
 import { useEffect, useState } from 'react'
+import { mapInspectionValues } from '../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionSummary } from '../utils/inspectionSetup/inspectionHistory.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
 import { loadPreviousInspection } from './loadInspectionReview.js'
 
-// Reuse Review's date-based selection, so a late entry shows the correct earlier visit.
-export const usePreviousInspection = (school, visitDate, isFollowUp) => {
+// Include completed visits from the selected day, while excluding later visit dates.
+export const usePreviousInspection = ({
+    school,
+    visitDate,
+    isFollowUp,
+    referenceEventId,
+}) => {
     const engine = useDataEngine()
     const schoolId = isInspectionSchool(school) ? school.id : null
     const enabled = isFollowUp && schoolId && !getVisitDateError(visitDate)
-    const key = `${schoolId}:${visitDate}`
+    const key = `${schoolId}:${visitDate}:${referenceEventId === undefined ? 'lookup' : (referenceEventId ?? 'none')}`
     const [result, setResult] = useState({ key: null })
     useEffect(() => {
         if (!enabled) {
@@ -25,7 +31,11 @@ export const usePreviousInspection = (school, visitDate, isFollowUp) => {
             programStage: SCHOOL_INSPECTION_STAGE,
             occurredAt: visitDate,
         }
-        loadPreviousInspection(engine, current, controller.signal)
+        loadPreviousInspection(
+            engine,
+            { ...current, referenceEventId },
+            controller.signal
+        )
             .then((event) => {
                 if (controller.signal.aborted) {
                     return
@@ -33,12 +43,7 @@ export const usePreviousInspection = (school, visitDate, isFollowUp) => {
                 const previous = event
                     ? {
                           date: event.occurredAt,
-                          values: Object.fromEntries(
-                              event.dataValues.map(({ dataElement, value }) => [
-                                  dataElement,
-                                  value,
-                              ])
-                          ),
+                          values: mapInspectionValues(event),
                           recommendations: (event.notes ?? [])
                               .map((note) => note.value)
                               .join(' '),
@@ -62,7 +67,7 @@ export const usePreviousInspection = (school, visitDate, isFollowUp) => {
                 }
             })
         return () => controller.abort()
-    }, [engine, enabled, schoolId, visitDate, key])
+    }, [engine, enabled, schoolId, visitDate, referenceEventId, key])
     if (!enabled) {
         return { previous: null, loading: false, followUpPossible: false }
     }

@@ -1,24 +1,59 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, Help, IconArrowLeft16 } from '@dhis2/ui'
+import { Button, Help, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React from 'react'
+import { validateInspectionReport } from '../../utils/inspectionReview/inspectionReport.js'
 import SubmitInspectionButton from '../form/SubmitInspectionButton.jsx'
 import classes from './ReviewReport.module.css'
 
-// Reuse the original Tracker submission; report planning is not part of its payload.
+// Save Tracker answers first, then the approved report using the returned event ID.
 const ReviewSubmission = ({
     current,
     school,
     canSubmit,
     onSubmitted,
     onBack,
+    plan,
+    inspectionType,
+    followUpReview,
+    pendingReport,
+    onPendingReport,
+    locked = false,
+    onSubmissionLockChange,
 }) => {
-    if (current.event) {
+    if (pendingReport) {
+        try {
+            validateInspectionReport(pendingReport.report, {
+                eventId: pendingReport.eventId,
+                schoolId: current.orgUnit,
+            })
+            if (current.event && current.event !== pendingReport.eventId) {
+                throw new Error('Wrong inspection')
+            }
+        } catch {
+            return (
+                <NoticeBox
+                    error
+                    title={i18n.t('Could not restore the pending report')}
+                >
+                    {i18n.t(
+                        'The inspection may already be saved. Check Previous inspections before sending anything again.'
+                    )}
+                </NoticeBox>
+            )
+        }
+    }
+    if (current.event && !pendingReport) {
         return (
             <div className={classes.submission}>
                 <Help>
                     {i18n.t('This inspection has already been submitted.')}
                 </Help>
-                <Button secondary icon={<IconArrowLeft16 />} onClick={onBack}>
+                <Button
+                    secondary
+                    icon={<IconArrowLeft16 />}
+                    onClick={onBack}
+                    disabled={locked}
+                >
                     {i18n.t('Back to view results')}
                 </Button>
             </div>
@@ -35,15 +70,24 @@ const ReviewSubmission = ({
         <div className={classes.submission}>
             <div role="status" aria-live="polite">
                 <Help>
-                    {canSubmit
-                        ? i18n.t('Ready to send the inspection.')
-                        : i18n.t(
-                              'Confirm the review and head teacher approval to send the inspection.'
-                          )}
+                    {pendingReport
+                        ? i18n.t(
+                              'Inspection saved. Only the report still needs to be saved.'
+                          )
+                        : canSubmit
+                          ? i18n.t('Ready to send the inspection.')
+                          : i18n.t(
+                                'Confirm the review and head teacher approval to send the inspection.'
+                            )}
                 </Help>
             </div>
             <div className={classes.submissionActions}>
-                <Button secondary icon={<IconArrowLeft16 />} onClick={onBack}>
+                <Button
+                    secondary
+                    icon={<IconArrowLeft16 />}
+                    onClick={onBack}
+                    disabled={locked}
+                >
                     {i18n.t('Back to view results')}
                 </Button>
                 <div className={classes.submitControl}>
@@ -54,6 +98,16 @@ const ReviewSubmission = ({
                         observations={observations}
                         disabled={!canSubmit}
                         onSubmitted={onSubmitted}
+                        reportDetails={{
+                            schoolId: current.orgUnit,
+                            inspectionType,
+                            plan,
+                            occurredAt: current.occurredAt,
+                            followUpReview,
+                        }}
+                        pendingReport={pendingReport}
+                        onPendingReport={onPendingReport}
+                        onSubmissionLockChange={onSubmissionLockChange}
                     />
                 </div>
             </div>

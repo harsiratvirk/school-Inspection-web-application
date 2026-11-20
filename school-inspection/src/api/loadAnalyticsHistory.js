@@ -1,4 +1,5 @@
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
+import { dayAfter } from './loadInspectionReview.js'
 
 const PAGE_SIZE = 100
 const schoolsQuery = {
@@ -21,8 +22,8 @@ const historyQuery = {
             orgUnit: districtId ?? schoolId,
             orgUnitMode: districtId ? 'DESCENDANTS' : 'SELECTED',
             status: 'COMPLETED',
-            occurredBefore: day,
-            fields: 'event,orgUnit,programStage,status,deleted,occurredAt,dataValues[dataElement,value]',
+            occurredBefore: dayAfter(day),
+            fields: 'event,orgUnit,program,programStage,status,deleted,occurredAt,createdAt,dataValues[dataElement,value]',
             order: 'occurredAt:desc',
             pageSize: PAGE_SIZE,
             page,
@@ -72,6 +73,7 @@ export const loadAnalyticsHistory = async (
                 (event) =>
                     !event.deleted &&
                     event.status === 'COMPLETED' &&
+                    event.program === SCHOOL_INSPECTION_PROGRAM &&
                     event.programStage === SCHOOL_INSPECTION_STAGE
             )
         )

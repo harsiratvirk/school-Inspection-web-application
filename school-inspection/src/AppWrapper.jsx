@@ -1,24 +1,20 @@
 import React from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
 import ScrollToTop from './components/navigation/ScrollToTop.jsx'
+import PreviousInspectionsPage from './pages/PreviousInspectionsPage.jsx'
 import classes from '@/App.module.css'
 import AppMenu from '@/components/AppMenu'
-// Previous start page, now reached through /schools (issue #2)
-import SchoolsPage from '@/pages/SchoolsPage'
-// New start page (issue #4)
+import AnalyticsPage from '@/pages/AnalyticsPage'
 import DashboardPage from '@/pages/DashboardPage'
-// Inspection flow, steps 1-5 (issue #2)
-import StartInspectionPage from '@/pages/StartInspectionPage'
 import FollowUpPage from '@/pages/FollowUpPage'
 import InspectionFormPage from '@/pages/InspectionFormPage'
-import ReviewPage from '@/pages/ReviewPage'
-import SubmittedPage from '@/pages/SubmittedPage'
-// Additional requirement 2 and 5 pages
-import AnalyticsPage from '@/pages/AnalyticsPage'
 import ReportPage from '@/pages/ReportPage'
 import ResourceCountPage from '@/pages/ResourceCountPage'
-// Step 3 of the inspection flow, static UI preview (resource count phase 1)
 import ResourceCountStepPage from '@/pages/ResourceCountStepPage'
+import ReviewPage from '@/pages/ReviewPage'
+import SchoolsPage from '@/pages/SchoolsPage'
+import StartInspectionPage from '@/pages/StartInspectionPage'
+import SubmittedPage from '@/pages/SubmittedPage'
 
 const AppWrapper = () => {
     return (
@@ -37,14 +33,13 @@ const AppWrapper = () => {
                         {/* Start page: DashboardPage (issue #4) */}
                         <Route path="/" element={<DashboardPage />} />
 
-                        {/* Previous start page, replaced by the dashboard (issue #4) */}
-                        {/* <Route path="/" element={<SchoolsPage />} /> */}
-
-                        {/* School list moved from / to /schools, reached from the
-                            "New inspection" card and the side menu (issue #4) */}
                         <Route path="/schools" element={<SchoolsPage />} />
+                        <Route
+                            path="/previous-inspections"
+                            element={<PreviousInspectionsPage />}
+                        />
 
-                        {/* Inspection flow lives under /inspection/... (steps 1-6) */}
+                        {/* Inspection flow lives under /inspection/... */}
                         <Route
                             path="/inspection/start"
                             element={<StartInspectionPage />}

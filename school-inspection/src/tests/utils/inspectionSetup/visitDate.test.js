@@ -1,11 +1,19 @@
 import { selectPreviousInspection } from '../../../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionSummary } from '../../../utils/inspectionSetup/inspectionHistory.js'
 import {
+    formatVisitDate,
     getToday,
     getVisitDateError,
 } from '../../../utils/inspectionSetup/visitDate.js'
 
 const today = '2026-11-17'
+
+// Display a month name while keeping the stored date unchanged.
+test('shows a readable visit date without shifting the calendar day', () => {
+    expect(formatVisitDate('2026-11-19')).toBe('19 Nov 2026')
+    expect(formatVisitDate('2026-01-01')).toBe('1 Jan 2026')
+    expect(formatVisitDate(null)).toBe('')
+})
 
 // Today must follow the user's calendar, including near midnight.
 test('formats the local day', () => {
@@ -64,7 +72,7 @@ test.each([
     }
 )
 
-test('selects the latest visit before the chosen date, excluding later and same-day entries', () => {
+test('selects the latest visit before the chosen date, including same-day entries and excluding later entries', () => {
     const current = {
         event: null,
         orgUnit: 'school',
@@ -84,7 +92,7 @@ test('selects the latest visit before the chosen date, excluding later and same-
         event('older', '2026-01-01'),
         event('previous', '2026-06-01'),
     ])
-    expect(previous.event).toBe('previous')
+    expect(previous.event).toBe('same-day')
     expect(
         selectPreviousInspection(current, [event('later', '2026-10-01')])
     ).toBeNull()

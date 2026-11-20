@@ -1,36 +1,22 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, Card, IconArrowLeft16, Tab, TabBar } from '@dhis2/ui'
+import { Card, Tab, TabBar } from '@dhis2/ui'
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionSchoolList from '../components/inspectionSetup/InspectionSchoolList.jsx'
+import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import DemoInspectionSetup from '../demo/inspectionSetup/DemoInspectionSetup.jsx'
 import './SchoolsPage.css'
 
 const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
-    const navigate = useNavigate()
     const [activeTab, setActiveTab] = useState('inspection')
-    // Preserve real-school filters while the offline demonstration is open.
+    // Preserve real-school filters while the local demonstration is open.
     const [searchTerm, setSearchTerm] = useState('')
     const [page, setPage] = useState(1)
     return (
         <main className="schools-page">
             <header className="schools-page-header">
-                <div className="schools-page-back-navigation">
-                    <Button
-                        small
-                        className="schools-page-back-link"
-                        icon={<IconArrowLeft16 />}
-                        onClick={() =>
-                            onBackToDashboard
-                                ? onBackToDashboard()
-                                : navigate('/')
-                        }
-                    >
-                        {i18n.t('Go to dashboard')}
-                    </Button>
-                </div>
+                <BackToDashboard onBack={onBackToDashboard} />
                 <InspectionProgress currentStep={1} />
                 <PageTitle>{i18n.t('Start inspection')}</PageTitle>
             </header>
@@ -53,11 +39,13 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                             selected={activeTab === 'demo'}
                             onClick={() => setActiveTab('demo')}
                         >
-                            {i18n.t('Demo scenarios')}
+                            {i18n.t('Routine scenario')}
                         </Tab>
                     </TabBar>
                     {activeTab === 'demo' ? (
-                        <DemoInspectionSetup />
+                        <DemoInspectionSetup
+                            onBackToSchools={() => setActiveTab('inspection')}
+                        />
                     ) : (
                         <InspectionSchoolList
                             searchTerm={searchTerm}

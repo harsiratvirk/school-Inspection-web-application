@@ -100,9 +100,11 @@ export const meetsStandard = (indicator, value) =>
 export const getStandardText = (indicator) =>
     indicator.higherIsBetter
         ? i18n.t('Standard: at least {{standard}}', {
+              nsSeparator: false,
               standard: indicator.standard,
           })
         : i18n.t('Standard: at most {{standard}}', {
+              nsSeparator: false,
               standard: indicator.standard,
           })
 

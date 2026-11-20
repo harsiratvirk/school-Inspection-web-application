@@ -18,3 +18,19 @@ export const getVisitDateError = (value, today = getToday()) => {
     }
     return null
 }
+
+// Show the same visit-date format in recommendations and recent-visit warnings.
+export const formatVisitDate = (day) =>
+    day
+        ? new Intl.DateTimeFormat(
+              !i18n.language || i18n.language === 'en'
+                  ? 'en-GB'
+                  : i18n.language,
+              {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+              }
+          ).format(new Date(`${day}T00:00:00Z`))
+        : ''

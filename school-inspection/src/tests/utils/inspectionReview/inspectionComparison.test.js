@@ -54,6 +54,31 @@ test('does not substitute completion dates or treat same-day visits as previous'
     expect(getVisitDay('2026-02-30')).toBeNull()
 })
 
+test('uses visit date first, then visit time and creation time instead of event ID', () => {
+    const morning = event('z', '2026-11-15', {
+        createdAt: '2026-11-19T08:00:00Z',
+    })
+    const afternoon = event('a', '2026-11-15', {
+        createdAt: '2026-11-19T12:00:00Z',
+    })
+    const olderImportedLater = event('newImport', '2026-11-14', {
+        createdAt: '2026-11-20T12:00:00Z',
+    })
+    expect(
+        selectPreviousInspection(current, [
+            morning,
+            afternoon,
+            olderImportedLater,
+        ])
+    ).toBe(afternoon)
+    const laterVisit = event('later', '2026-11-15T15:00:00Z', {
+        createdAt: '2026-11-19T09:00:00Z',
+    })
+    expect(
+        selectPreviousInspection(current, [morning, afternoon, laterVisit])
+    ).toBe(laterVisit)
+})
+
 test('joins answers by data element ID and converts counts without losing zero', () => {
     const groups = buildReviewSections(
         SECTIONS,
@@ -103,3 +128,19 @@ test.each([
         expect(needsCountCheck(now, before)).toBe(expected)
     }
 )
+
+// The same-day rule is shared by setup, the form and Review.
+test('unsaved visits include the selected day, while saved visits exclude themselves and later registrations', () => {
+    const source = event('source', '2026-11-16T00:00:00.000', {
+        createdAt: '2026-11-16T09:00:00.000',
+    })
+    const later = event('later', '2026-11-16', {
+        createdAt: '2026-11-16T12:00:00Z',
+    })
+    const saved = { ...current, createdAt: '2026-11-16T10:00:00Z' }
+    expect(selectPreviousInspection(saved, [saved, later, source])).toBe(source)
+    expect(
+        selectPreviousInspection({ ...current, event: null }, [later, source])
+    ).toBe(later)
+    expect(selectPreviousInspection(saved, [saved, later])).toBeNull()
+})

@@ -2,15 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { CircularLoader, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 
-const formatDate = (date) =>
-    new Date(date).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC',
-    })
-
-// Box at the top of a follow-up: which visit the "Last visit" answers come from (Norman: visibility)
+// Show only loading, missing-history and error feedback in the follow-up form.
 const PreviousVisitNotice = ({ previous, loading, error }) => {
     if (loading) {
         return <CircularLoader small />
@@ -34,26 +26,7 @@ const PreviousVisitNotice = ({ previous, loading, error }) => {
             </NoticeBox>
         )
     }
-    return (
-        <NoticeBox
-            title={i18n.t('Last visit: {{date}}', {
-                date: formatDate(previous.date),
-            })}
-        >
-            {i18n.t(
-                'The answers from that visit are shown under each question.'
-            )}
-            {/* Follow-up builds on what was recommended last time (task requirement) */}
-            {previous.recommendations && (
-                <p>
-                    <strong>
-                        {i18n.t('Recommendations from last visit')}:
-                    </strong>{' '}
-                    {previous.recommendations}
-                </p>
-            )}
-        </NoticeBox>
-    )
+    return null
 }
 
 export default PreviousVisitNotice

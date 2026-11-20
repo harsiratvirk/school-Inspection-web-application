@@ -178,6 +178,7 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
             <div className={classes.clusterInfo}>
                 <Tag neutral bold>
                     {i18n.t('Cluster: {{cluster}}', {
+                        nsSeparator: false,
                         cluster,
                         interpolation: { escapeValue: false },
                     })}

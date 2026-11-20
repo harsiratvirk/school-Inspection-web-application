@@ -5,8 +5,18 @@ import { CENSUS_RESOURCES } from '@/api/config'
 // One school has large changes and one has small changes, to show both cases.
 
 export const getDemoSchools = () => [
-    { id: 'demo-large', displayName: i18n.t('Example school: large changes') },
-    { id: 'demo-small', displayName: i18n.t('Example school: small changes') },
+    {
+        id: 'demo-large',
+        displayName: i18n.t('Example school: large changes', {
+            nsSeparator: false,
+        }),
+    },
+    {
+        id: 'demo-small',
+        displayName: i18n.t('Example school: small changes', {
+            nsSeparator: false,
+        }),
+    },
 ]
 
 // [resource, previous year value, latest year value]. null means no number that year (issue #13)

@@ -38,7 +38,8 @@ const ReviewInspections = ({
             ))}
             <Help className={classes.censusHelp}>
                 {i18n.t(
-                    'School census: “—” means this question is not linked to a census field. “Not recorded” means a field is linked, but no recorded value is available for this school.'
+                    'School census: “—” means this question is not linked to a census field. “Not recorded” means a field is linked, but no recorded value is available for this school.',
+                    { nsSeparator: false }
                 )}
             </Help>
         </div>

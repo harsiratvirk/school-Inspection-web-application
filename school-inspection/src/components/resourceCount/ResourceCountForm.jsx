@@ -12,8 +12,8 @@ const isValidCount = (value) =>
 // Added: text for the last counted number of one field (issue #35)
 const lastCountText = (value) =>
     value === null || value === undefined
-        ? i18n.t('Last count: none')
-        : i18n.t('Last count: {{count}}', { count: value })
+        ? i18n.t('Last count: none', { nsSeparator: false })
+        : i18n.t('Last count: {{count}}', { nsSeparator: false, count: value })
 
 // Added: combos named like "Sciences, Level 2" are split into subjects (rows)
 // and levels (columns), so they can be shown with one tab per subject.
@@ -185,6 +185,7 @@ const ResourceCountForm = ({
                                             : i18n.t(
                                                   '(last total: {{count}})',
                                                   {
+                                                      nsSeparator: false,
                                                       count: lastTotal,
                                                   }
                                               )}
@@ -246,6 +247,7 @@ const ResourceCountForm = ({
                                                 ? i18n.t(
                                                       'Total {{subject}}: {{total}}',
                                                       {
+                                                          nsSeparator: false,
                                                           subject,
                                                           total: subjectTotal,
                                                       }
@@ -253,6 +255,7 @@ const ResourceCountForm = ({
                                                 : i18n.t(
                                                       'Total {{subject}}: {{total}} (last count: {{last}})',
                                                       {
+                                                          nsSeparator: false,
                                                           subject,
                                                           total: subjectTotal,
                                                           last: subjectLastTotal,
