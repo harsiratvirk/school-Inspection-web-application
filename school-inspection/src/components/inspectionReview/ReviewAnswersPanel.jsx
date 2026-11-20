@@ -76,13 +76,12 @@ const ReviewAnswersPanel = ({
                 checked={checkedAnswers}
                 onChange={onCheckedChange}
                 hasWarnings={hasWarnings}
-            >
-                <ReviewContinueAction
-                    onContinue={onContinue}
-                    canContinue={checkedAnswers}
-                    checkedAnswers={checkedAnswers}
-                />
-            </ReviewConfirmation>
+            />
+            <ReviewContinueAction
+                onContinue={onContinue}
+                canContinue={checkedAnswers}
+                checkedAnswers={checkedAnswers}
+            />
         </div>
     )
 }
