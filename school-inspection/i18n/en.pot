@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-20T07:45:38.879Z\n"
-"PO-Revision-Date: 2026-11-20T07:45:38.879Z\n"
+"POT-Creation-Date: 2026-11-20T08:20:29.999Z\n"
+"PO-Revision-Date: 2026-11-20T08:20:30.000Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -1146,6 +1146,9 @@ msgstr "The inspection has been submitted."
 
 msgid "Visit date"
 msgstr "Visit date"
+
+msgid "View this inspection"
+msgstr "View this inspection"
 
 msgid "Back to dashboard"
 msgstr "Back to dashboard"
