@@ -1,12 +1,19 @@
 import i18n from '@dhis2/d2-i18n'
 import {
+    AlertBar,
+    AlertStack,
+    Button,
     Checkbox,
     InputField,
     IconEdit24,
     IconCheckmarkCircle24,
     IconClock24,
 } from '@dhis2/ui'
-import React from 'react'
+import React, { useState } from 'react'
+import {
+    carryForwardImprovement,
+    findCarriedImprovement,
+} from '../../utils/inspectionReview/carryForwardImprovement.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import AgreedImprovements from './AgreedImprovements.jsx'
 import classes from './ReviewReport.module.css'
@@ -20,6 +27,7 @@ const ReviewReport = ({
     disabled = false,
     followUpReview,
 }) => {
+    const [notification, setNotification] = useState(0)
     const comments = notes.filter((note) => note.value?.trim())
     const hasName = Boolean(plan.headTeacherName.trim())
     return (
@@ -87,20 +95,71 @@ const ReviewReport = ({
                         compact
                         className={classes.progressList}
                         review={followUpReview}
+                        renderAction={(item) => {
+                            if (item.confirmedDone) {
+                                return null
+                            }
+                            const added = Boolean(
+                                findCarriedImprovement(
+                                    plan.improvements,
+                                    followUpReview,
+                                    item
+                                )
+                            )
+                            if (added) {
+                                return null
+                            }
+                            return (
+                                <Button
+                                    small
+                                    secondary
+                                    disabled={disabled}
+                                    aria-label={i18n.t(
+                                        'Keep for next visit: {{description}}',
+                                        {
+                                            nsSeparator: false,
+                                            description: item.description,
+                                        }
+                                    )}
+                                    onClick={() => {
+                                        onChange(
+                                            carryForwardImprovement(
+                                                plan,
+                                                followUpReview,
+                                                item.id
+                                            )
+                                        )
+                                        setNotification((value) => value + 1)
+                                    }}
+                                >
+                                    {i18n.t('Keep for next visit')}
+                                </Button>
+                            )
+                        }}
                     />
+                    {followUpReview.items.some(
+                        (item) => !item.confirmedDone
+                    ) && (
+                        <p>
+                            {i18n.t(
+                                'Keep an unfinished improvement in the agreed improvements below to follow it up next time.'
+                            )}
+                        </p>
+                    )}
                 </section>
             )}
             <AgreedImprovements
                 improvements={plan.improvements}
                 disabled={disabled}
-                onChange={(improvements) =>
+                onChange={(improvements) => {
+                    setNotification(0)
                     onChange({
                         ...plan,
                         improvements,
                         approved: false,
                         approvedAt: null,
                     })
-                }
+                }}
             />
             <section
                 className={`${classes.section} ${classes.approval}`}
@@ -154,6 +213,20 @@ const ReviewReport = ({
                     }
                 />
             </section>
+            {notification > 0 && (
+                <AlertStack>
+                    <div role="status" aria-live="polite">
+                        <AlertBar
+                            key={notification}
+                            success
+                            duration={4000}
+                            onHidden={() => setNotification(0)}
+                        >
+                            {i18n.t('Added to agreed improvements')}
+                        </AlertBar>
+                    </div>
+                </AlertStack>
+            )}
             {children}
         </section>
     )

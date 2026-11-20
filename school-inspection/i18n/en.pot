@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-20T07:45:38.879Z\n"
-"PO-Revision-Date: 2026-11-20T07:45:38.879Z\n"
+"POT-Creation-Date: 2026-11-20T11:39:49.541Z\n"
+"PO-Revision-Date: 2026-11-20T11:39:49.541Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -457,6 +457,19 @@ msgstr "Progress since last visit"
 msgid "From the inspection on {{date}}."
 msgstr "From the inspection on {{date}}."
 
+msgid "Keep for next visit: {{description}}"
+msgstr "Keep for next visit: {{description}}"
+
+msgid "Keep for next visit"
+msgstr "Keep for next visit"
+
+msgid ""
+"Keep an unfinished improvement in the agreed improvements below to follow "
+"it up next time."
+msgstr ""
+"Keep an unfinished improvement in the agreed improvements below to follow "
+"it up next time."
+
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
 
@@ -468,6 +481,9 @@ msgstr "Head teacher’s full name"
 
 msgid "I have reviewed and approve this report and the agreed improvements."
 msgstr "I have reviewed and approve this report and the agreed improvements."
+
+msgid "Added to agreed improvements"
+msgstr "Added to agreed improvements"
 
 msgid "Library"
 msgstr "Library"
