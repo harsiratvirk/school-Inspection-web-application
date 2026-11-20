@@ -10,6 +10,7 @@ const FollowUpImprovements = ({
     onChange,
     compact = false,
     className = '',
+    renderAction,
 }) => {
     if (!review?.items?.length) {
         return null
@@ -49,6 +50,7 @@ const FollowUpImprovements = ({
                                         ? i18n.t('Confirmed done')
                                         : i18n.t('Not confirmed')}
                                 </Tag>
+                                {renderAction?.(item)}
                             </>
                         )}
                     </li>

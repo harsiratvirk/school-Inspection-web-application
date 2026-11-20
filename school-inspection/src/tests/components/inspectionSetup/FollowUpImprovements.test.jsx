@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client'
 import FollowUpImprovements from '../../../components/inspectionSetup/FollowUpImprovements.jsx'
 import SavedInspectionReport from '../../../components/previousInspections/SavedInspectionReport.jsx'
 import { useFollowUpImprovements } from '../../../hooks/useFollowUpImprovements.js'
+import { carryForwardImprovement } from '../../../utils/inspectionReview/carryForwardImprovement.js'
+import { createReportDetails } from '../../../utils/inspectionReview/inspectionReport.js'
 
 const schoolId = 'Shc3qNhrPAz'
 const sourceEventId = 'b1234567890'
@@ -82,6 +84,54 @@ const render = (props = {}, response = original) =>
             </CustomDataProvider>
         )
     })
+
+// After saving visit B, its carried action is available when starting visit C.
+test('loads a carried improvement from the new report at the next follow-up', async () => {
+    const review = {
+        sourceEventId: 'a1234567890',
+        sourceVisitDate: '2026-11-18',
+        visitDate: '2026-11-19',
+        items: [
+            { id: 1, description: 'Repair the doors', confirmedDone: false },
+        ],
+    }
+    const plan = carryForwardImprovement(
+        { improvements: [], headTeacherName: 'A. Teacher' },
+        review,
+        1
+    )
+    const savedReport = {
+        ...createReportDetails({
+            schoolId,
+            inspectionType: 'follow-up',
+            occurredAt: review.visitDate,
+            followUpReview: review,
+            plan: {
+                ...plan,
+                approved: true,
+                approvedAt: '2026-11-19T12:00:00Z',
+            },
+        }),
+        eventId: sourceEventId,
+    }
+    await render(
+        {
+            inspection: {
+                ...inspection,
+                event: { event: sourceEventId, occurredAt: '2026-11-19' },
+            },
+            visitDate: '2026-11-20',
+        },
+        savedReport
+    )
+    expect(snapshot.items).toEqual([
+        { id: 1, description: 'Repair the doors', confirmedDone: false },
+    ])
+    expect(container.querySelector('input[type="checkbox"]').checked).toBe(
+        false
+    )
+    expect(savedReport.followUpReview.items[0].confirmedDone).toBe(false)
+})
 
 test('checks improvements locally and restores them when returning to the same visit', async () => {
     const originalCopy = JSON.stringify(original)

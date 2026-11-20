@@ -13,6 +13,7 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root.unmount())
     container.remove()
+    jest.useRealTimers()
 })
 const button = (text) =>
     [...container.querySelectorAll('button')].find(
@@ -112,4 +113,47 @@ test('requires a name and resets approval when report details change', async () 
     expect(input('headTeacherApproved').checked).toBe(false)
     await change('headTeacherName', ' ')
     expect(input('headTeacherApproved').disabled).toBe(true)
+})
+
+// Only unfinished actions can be copied, and the changed plan needs approval again.
+test('keeps an unfinished improvement for the next visit with clear feedback', async () => {
+    jest.useFakeTimers()
+    await render([], {
+        sourceEventId: 'a1234567890',
+        sourceVisitDate: '2026-11-18',
+        visitDate: '2026-11-19',
+        items: [
+            { id: 1, description: 'Repair doors', confirmedDone: false },
+            { id: 2, description: 'Check toilets', confirmedDone: true },
+        ],
+    })
+    expect(
+        [...container.querySelectorAll('button')].filter(
+            (item) => item.textContent === 'Keep for next visit'
+        )
+    ).toHaveLength(1)
+    await change('headTeacherName', 'A. Teacher')
+    await act(async () => input('headTeacherApproved').click())
+    await act(async () => button('Keep for next visit').click())
+    expect(input('improvement-1').value).toBe('Repair doors')
+    expect(input('headTeacherApproved').checked).toBe(false)
+    expect(button('Keep for next visit')).toBeUndefined()
+    expect(button('Added to agreed improvements')).toBeUndefined()
+    expect(document.body.textContent).toContain('Added to agreed improvements')
+    await act(async () => jest.advanceTimersByTime(5000))
+    expect(document.body.textContent).not.toContain(
+        'Added to agreed improvements'
+    )
+    await change('improvement-1', 'Repair two doors')
+    expect(button('Keep for next visit')).toBeUndefined()
+    await act(async () =>
+        container
+            .querySelector('button[aria-label="Remove improvement 1"]')
+            .click()
+    )
+    expect(button('Keep for next visit').disabled).toBe(false)
+    await act(async () => button('Keep for next visit').click())
+    expect(input('improvement-1').value).toBe('Repair doors')
+    expect(button('Keep for next visit')).toBeUndefined()
+    expect(document.body.textContent).toContain('Added to agreed improvements')
 })
