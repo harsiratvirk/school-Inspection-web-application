@@ -5,84 +5,64 @@ import {
     Help,
     IconArrowLeft16,
     IconArrowRight16,
-    IconFileDocument24,
     IconInfo16,
-    IconCheckmarkCircle16,
 } from '@dhis2/ui'
 import React from 'react'
 import classes from '../../pages/ReviewPage.module.css'
 
 // Explain what the user still needs to check before continuing.
 const getConfirmationMessage = ({ checkedAnswers }) => {
-    if (!checkedAnswers) {
-        return i18n.t('Confirm that you have reviewed the answers to continue.')
+    if (checkedAnswers) {
+        return null
     }
-    return i18n.t('Review confirmed. You can continue.')
+    return i18n.t('Press “Confirm review” to continue.')
 }
 
-export const ReviewConfirmation = ({
-    checked,
-    onChange,
-    hasWarnings,
-    children,
-}) => (
-    <section
-        className={classes.confirmation}
-        aria-labelledby="confirm-review-heading"
-    >
-        <header className={classes.confirmationHeader}>
-            <span className={classes.confirmationIcon} aria-hidden="true">
-                <IconFileDocument24 />
-            </span>
-            <h3 id="confirm-review-heading">{i18n.t('Confirm review')}</h3>
-        </header>
-        <div className={classes.confirmationBody}>
-            <Checkbox
-                name="reviewChecked"
-                checked={checked}
-                onChange={({ checked }) => onChange(checked)}
-                label={
-                    hasWarnings
-                        ? i18n.t(
-                              'I have reviewed all inspection answers, including the highlighted changes.'
-                          )
-                        : i18n.t('I have reviewed all inspection answers.')
-                }
-            />
-            {children}
-        </div>
-    </section>
+export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
+    <div className={`${classes.confirmation} ${classes.confirmationLabel}`}>
+        <strong>{i18n.t('Confirm review')}</strong>
+        <Checkbox
+            name="reviewChecked"
+            checked={checked}
+            onChange={({ checked }) => onChange(checked)}
+            label={
+                hasWarnings
+                    ? i18n.t(
+                          'I have reviewed all inspection answers, including the highlighted changes.'
+                      )
+                    : i18n.t('I have reviewed all inspection answers.')
+            }
+        />
+    </div>
 )
 
-// Keep the next action and its feedback inside the confirmation panel.
+// Keep the existing tab navigation next to the original confirmation feedback.
 export const ReviewContinueAction = ({
     onContinue,
     canContinue,
     checkedAnswers,
 }) => {
-    const confirmationMessage = getConfirmationMessage({
-        checkedAnswers,
-    })
+    const confirmationMessage = getConfirmationMessage({ checkedAnswers })
     return (
         <div className={classes.continueAction}>
-            <div
-                className={`${classes.continueFeedback} ${canContinue ? classes.reviewComplete : ''}`}
-                role="status"
-                aria-live="polite"
-            >
-                <span className={classes.detailIcon} aria-hidden="true">
-                    {canContinue ? <IconCheckmarkCircle16 /> : <IconInfo16 />}
-                </span>
-                <Help valid={canContinue}>{confirmationMessage}</Help>
-            </div>
-            <footer className={classes.confirmationActions}>
-                <Button primary disabled={!canContinue} onClick={onContinue}>
-                    <span className={classes.continueLabel}>
-                        {i18n.t('Continue to view results')}
-                        <IconArrowRight16 />
+            {confirmationMessage && (
+                <div
+                    className={classes.continueFeedback}
+                    role="status"
+                    aria-live="polite"
+                >
+                    <span className={classes.detailIcon} aria-hidden="true">
+                        <IconInfo16 />
                     </span>
-                </Button>
-            </footer>
+                    <Help>{confirmationMessage}</Help>
+                </div>
+            )}
+            <Button primary disabled={!canContinue} onClick={onContinue}>
+                <span className={classes.continueLabel}>
+                    {i18n.t('Continue to view results')}
+                    <IconArrowRight16 />
+                </span>
+            </Button>
         </div>
     )
 }

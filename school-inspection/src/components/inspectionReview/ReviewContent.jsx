@@ -3,31 +3,24 @@ import {
     Button,
     IconArrowLeft16,
     Card,
-    NoticeBox,
     Tab,
     TabBar,
     IconCheckmark16,
     IconEdit16,
     IconVisualizationColumn16,
 } from '@dhis2/ui'
-import React, { useLayoutEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import React from 'react'
 import { useReviewComparisons } from '../../hooks/useReviewComparisons.js'
+import { useReviewFlow } from '../../hooks/useReviewFlow.js'
 import classes from '../../pages/ReviewPage.module.css'
-import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import ReviewAnalytics from './ReviewAnalytics.jsx'
-import {
-    ReviewConfirmation,
-    ReviewActions,
-    ReviewContinueAction,
-} from './ReviewCompletion.jsx'
-import ReviewInspections from './ReviewInspections.jsx'
+import ReviewAnswersPanel from './ReviewAnswersPanel.jsx'
+import { ReviewActions } from './ReviewCompletion.jsx'
 import ReviewReport from './ReviewReport.jsx'
-import { ReviewResourceCountsView } from './ReviewResourceCounts.jsx'
 import ReviewSchoolSummary from './ReviewSchoolSummary.jsx'
 import ReviewSubmission from './ReviewSubmission.jsx'
 
-// Keep the confirmations and navigation for the current inspection together.
+// Arrange the three review tabs. State and navigation live in useReviewFlow.
 const ReviewContent = ({
     current,
     previous,
@@ -36,109 +29,34 @@ const ReviewContent = ({
     draft,
     navigationState,
 }) => {
-    const tabsRef = useRef(null)
-    const scrollToTab = useRef(false)
-    const focusTab = useRef(false)
-    const [activeTab, setActiveTab] = useState('answers')
-    const [analyticsOpened, setAnalyticsOpened] = useState(false)
-    const [reportPlan, setReportPlan] = useState(() => {
-        const existingPlan = draft?.reportPlan ?? navigationState?.reportPlan
-        if (existingPlan) {
-            return existingPlan
-        }
-        // Keep any text entered with the previous report design.
-        return {
-            improvements: [
-                {
-                    id: 1,
-                    description:
-                        draft?.agreedActions ??
-                        navigationState?.agreedActions ??
-                        '',
-                    responsible: '',
-                    dueDate: '',
-                },
-            ],
-            headTeacherName: '',
-            approved: false,
-        }
+    const comparisons = useReviewComparisons({
+        current,
+        previous,
+        historyState,
+        draft,
     })
-    const [checkedAnswers, setCheckedAnswers] = useState(false)
+    const { year, resourceValues, resourceHistory } = comparisons
     const {
-        year,
-        resourceValues,
-        resourceHistory,
-        groups,
-        showPreviousInspection,
-        hasWarnings,
-        censusState,
-    } = useReviewComparisons({ current, previous, historyState, draft })
-    const canContinue = checkedAnswers
-    const navigate = useNavigate()
-    // Keep the report plan with the same draft when navigating back.
-    // This is navigation state only; no server save or approval happens here.
-    const reviewState = {
-        ...navigationState,
-        ...(draft
-            ? { inspectionDraft: { ...draft, reportPlan } }
-            : { reportPlan }),
-    }
-    // Scroll after React shows the new panel, so its height cannot move us back down.
-    useLayoutEffect(() => {
-        if (!scrollToTab.current) {
-            return
-        }
-        scrollToTab.current = false
-        tabsRef.current?.scrollIntoView?.({
-            block: 'start',
-            behavior: 'instant',
-        })
-        if (focusTab.current) {
-            focusTab.current = false
-            const index = ['answers', 'results', 'report'].indexOf(activeTab)
-            tabsRef.current
-                ?.querySelectorAll('[role="tab"]')
-                [index]?.focus({ preventScroll: true })
-        }
-    }, [activeTab])
-
-    // Use the same confirmation rule for tabs and the Continue button.
-    const selectTab = (tab) => {
-        if (tab !== 'answers' && !canContinue) {
-            return false
-        }
-        if (tab === 'results') {
-            setAnalyticsOpened(true)
-        }
-        if (tab !== activeTab) {
-            scrollToTab.current = true
-        }
-        setActiveTab(tab)
-        return true
-    }
-    const goToTab = (tab) => {
-        if (selectTab(tab)) {
-            focusTab.current = true
-        }
-    }
-    const goToResourceCount = () =>
-        navigate(
-            `/inspection/resource-count?schoolId=${encodeURIComponent(current.orgUnit)}${current.event ? `&eventId=${encodeURIComponent(current.event)}` : ''}`,
-            {
-                state: draft
-                    ? reviewState
-                    : {
-                          ...reviewState,
-                          school: {
-                              ...school,
-                              districtName: school.parent?.displayName,
-                          },
-                          eventId: current.event,
-                      },
-            }
-        )
-    const inspectionType =
-        draft?.inspectionType ?? navigationState?.inspectionType
+        tabsRef,
+        activeTab,
+        analyticsOpened,
+        submissionLocked,
+        setSubmissionLocked,
+        reportPlan,
+        setReportPlan,
+        checkedAnswers,
+        setCheckedAnswers,
+        canContinue,
+        pendingReport,
+        inspectionType,
+        selectTab,
+        goToTab,
+        goToResourceCount,
+        savePendingReport,
+        onSubmitted,
+    } = useReviewFlow({ current, school, draft, navigationState })
+    const followUpReview =
+        pendingReport?.report?.followUpReview ?? draft?.followUpReview
     return (
         <>
             <ReviewSchoolSummary
@@ -153,6 +71,7 @@ const ReviewContent = ({
                             className={classes.reviewTab}
                             icon={<IconCheckmark16 />}
                             selected={activeTab === 'answers'}
+                            disabled={submissionLocked}
                             onClick={() => selectTab('answers')}
                         >
                             {i18n.t('1. Check answers')}
@@ -161,7 +80,7 @@ const ReviewContent = ({
                             className={classes.reviewTab}
                             icon={<IconVisualizationColumn16 />}
                             selected={activeTab === 'results'}
-                            disabled={!canContinue}
+                            disabled={!canContinue || submissionLocked}
                             onClick={() => selectTab('results')}
                         >
                             {i18n.t('2. View results')}
@@ -170,7 +89,7 @@ const ReviewContent = ({
                             className={classes.reviewTab}
                             icon={<IconEdit16 />}
                             selected={activeTab === 'report'}
-                            disabled={!canContinue}
+                            disabled={!canContinue || submissionLocked}
                             onClick={() => selectTab('report')}
                         >
                             {i18n.t('3. Report and approval')}
@@ -179,69 +98,23 @@ const ReviewContent = ({
                 </div>
                 {/* Keep the answer panel mounted so confirmations survive tab changes. */}
                 <div hidden={activeTab !== 'answers'}>
-                    <div className={classes.content}>
-                        <div className={classes.sectionHeading}>
-                            <h2>{i18n.t('Check inspection answers')}</h2>
-                        </div>
-                        {historyState === 'error' && (
-                            <NoticeBox
-                                warning
-                                title={i18n.t(
-                                    'Previous inspection unavailable'
-                                )}
-                            >
-                                {i18n.t(
-                                    'The current answers are shown, but historical comparisons could not be loaded. Refresh the page to try again.'
-                                )}
-                            </NoticeBox>
-                        )}
-                        {historyState === 'date-unavailable' && (
-                            <NoticeBox
-                                warning
-                                title={i18n.t('Inspection date unavailable')}
-                            >
-                                {i18n.t(
-                                    'The inspection has no valid visit date, so a previous inspection cannot be selected reliably.'
-                                )}
-                            </NoticeBox>
-                        )}
-                        <ReviewInspections
-                            groups={groups}
-                            historyState={historyState}
-                            showPreviousInspection={showPreviousInspection}
-                            previousVisitDate={getVisitDay(
-                                previous?.occurredAt
-                            )}
-                            confirmed={checkedAnswers}
-                            censusState={censusState}
-                        />
-                        {/* Not shown when the user chose not to fill out a missing count. */}
-                        {!navigationState?.resourceSkipped && (
-                            <ReviewResourceCountsView
-                                schoolId={current.orgUnit}
-                                year={year}
-                                values={resourceValues}
-                                history={resourceHistory}
-                            />
-                        )}
-                        <ReviewConfirmation
-                            checked={checkedAnswers}
-                            onChange={setCheckedAnswers}
-                            hasWarnings={hasWarnings}
-                        >
-                            <ReviewContinueAction
-                                onContinue={() => goToTab('results')}
-                                canContinue={canContinue}
-                                checkedAnswers={checkedAnswers}
-                            />
-                        </ReviewConfirmation>
-                    </div>
+                    <ReviewAnswersPanel
+                        current={current}
+                        previous={previous}
+                        historyState={historyState}
+                        resourceSkipped={navigationState?.resourceSkipped}
+                        comparisons={comparisons}
+                        checkedAnswers={checkedAnswers}
+                        onCheckedChange={setCheckedAnswers}
+                        onContinue={() => goToTab('results')}
+                    />
                 </div>
                 {analyticsOpened && (
                     <div hidden={activeTab !== 'results'}>
                         <div className={classes.content}>
                             <ReviewAnalytics
                                 current={current}
+                                previous={previous}
                                 school={school}
                                 resourceValues={resourceValues}
                                 resourceHistory={resourceHistory}
@@ -250,21 +123,30 @@ const ReviewContent = ({
                             <ReviewActions
                                 onBack={() => goToTab('answers')}
                                 onContinue={() => goToTab('report')}
-                                disabled={!canContinue}
+                                disabled={!canContinue || submissionLocked}
                             />
                         </div>
                     </div>
                 )}
                 <div hidden={activeTab !== 'report'}>
                     <ReviewReport
+                        followUpReview={followUpReview}
                         notes={current.notes}
                         plan={reportPlan}
                         onChange={setReportPlan}
+                        disabled={submissionLocked}
                     >
                         {/* Keep submission state when switching tabs to prevent duplicate sends. */}
                         <ReviewSubmission
+                            followUpReview={followUpReview}
                             current={current}
                             school={school}
+                            plan={reportPlan}
+                            inspectionType={inspectionType}
+                            pendingReport={pendingReport}
+                            locked={submissionLocked}
+                            onSubmissionLockChange={setSubmissionLocked}
+                            onPendingReport={savePendingReport}
                             canSubmit={
                                 activeTab === 'report' &&
                                 canContinue &&
@@ -272,22 +154,7 @@ const ReviewContent = ({
                                 Boolean(reportPlan.headTeacherName.trim())
                             }
                             onBack={() => goToTab('results')}
-                            onSubmitted={({ eventId }) =>
-                                navigate(
-                                    `/inspection/submitted?eventId=${encodeURIComponent(eventId)}`,
-                                    {
-                                        state: {
-                                            ...reviewState,
-                                            school,
-                                            occurredAt: getVisitDay(
-                                                current.occurredAt
-                                            ),
-                                            eventId,
-                                        },
-                                        replace: true,
-                                    }
-                                )
-                            }
+                            onSubmitted={onSubmitted}
                         />
                     </ReviewReport>
                 </div>
@@ -298,6 +165,7 @@ const ReviewContent = ({
                     secondary
                     icon={<IconArrowLeft16 />}
                     onClick={goToResourceCount}
+                    disabled={submissionLocked}
                 >
                     {i18n.t('Back to resource count')}
                 </Button>

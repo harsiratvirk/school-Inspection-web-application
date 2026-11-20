@@ -5,70 +5,51 @@
     min-width: 0;
 }
 
-.legend {
-    margin-bottom: var(--spacers-dp12, 12px);
-    padding: 0;
-    font-size: 18px;
-    font-weight: 500;
-}
-
 .options {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacers-dp16, 16px);
+    gap: var(--spacers-dp8, 8px);
 }
 
-/* Style the radio buttons */
 .option.option {
     box-sizing: border-box;
-    min-height: 72px;
-    padding: var(--spacers-dp16, 16px) var(--spacers-dp24, 24px);
+    align-items: flex-start;
+    min-height: 0;
+    padding: var(--spacers-dp12, 12px);
     border: 1px solid var(--colors-grey400, #d5dde5);
     border-radius: 4px;
     background: var(--colors-white, #fff);
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 400;
     cursor: pointer;
 }
 
-.option:not(.selected):not(.disabled):hover {
+.option:not(.selected):hover {
     border-color: var(--colors-grey500, #a0adba);
     background: var(--colors-grey050, #fbfcfd);
 }
 
 .option.selected {
-    border-color: var(--colors-teal700, #00695c);
-    background: var(--colors-blue100, #e3f2fd);
+    border-color: var(--colors-blue300, #90caf9);
+    background: var(--colors-blue050, #f5fbff);
 }
 
-.option.disabled {
-    cursor: not-allowed;
-    background: var(--colors-grey100, #f3f5f7);
-}
-
-.description {
+.optionText {
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--spacers-dp4, 4px);
+    min-width: 0;
+}
+
+.optionTitle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: var(--spacers-dp8, 8px);
-    margin: var(--spacers-dp12, 12px) 0 0;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.optionDescription {
     color: var(--colors-grey700, #4a5768);
     line-height: 1.5;
-}
-
-.infoIcon {
-    display: flex;
-    flex-shrink: 0;
-}
-
-.message.message {
-    margin: 0;
-    color: inherit;
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-@media (max-width: 600px) {
-    .options {
-        grid-template-columns: 1fr;
-    }
 }

@@ -96,32 +96,21 @@
 }
 
 .confirmation {
-    background: var(--colors-white, #fff);
-    border: 1px solid var(--colors-blue200, #cce7ff);
-    border-radius: 6px;
-}
-
-.confirmationHeader {
-    display: flex;
-    align-items: center;
-    gap: var(--spacers-dp16, 16px);
-    padding: var(--spacers-dp16, 16px) var(--spacers-dp24, 24px);
+    padding: var(--spacers-dp16, 16px);
     background: var(--colors-blue050, #f5fbff);
-    border-radius: 6px 6px 0 0;
+    border: 1px solid var(--colors-blue200, #cce7ff);
+    border-radius: 4px;
 }
 
-.confirmationIcon {
-    display: inline-flex;
-    padding: var(--spacers-dp8, 8px);
-    border-radius: 8px;
-    background: var(--colors-blue100, #e5f2ff);
-    color: var(--colors-blue800, #0d47a1);
-}
-
-.confirmationBody {
+.confirmationLabel {
     display: grid;
-    gap: var(--spacers-dp16, 16px);
-    padding: var(--spacers-dp24, 24px);
+    gap: var(--spacers-dp4, 4px);
+    line-height: 1.5;
+}
+
+.confirmationLabel strong {
+    font-size: 16px;
+    font-weight: 500;
 }
 
 .actions {
@@ -158,23 +147,19 @@
     flex-shrink: 0;
 }
 
-.confirmation h3 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-}
-
 .continueAction {
-    display: grid;
-    gap: var(--spacers-dp24, 24px);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp16, 16px);
 }
 
 .continueFeedback {
     display: flex;
     align-items: center;
     gap: var(--spacers-dp8, 8px);
-    padding: var(--spacers-dp12, 12px);
-    border-radius: 4px;
+    max-width: 340px;
     color: var(--colors-grey700, #4a5768);
 }
 
@@ -184,31 +169,10 @@
     line-height: 1.5;
 }
 
-.reviewComplete {
-    background: var(--colors-green050, #f4fbf2);
-    color: var(--colors-green700, #277314);
-}
-
-.confirmationActions {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: var(--spacers-dp16, 16px);
-    border-top: 1px solid var(--colors-grey300, #e8edf2);
-    padding-top: var(--spacers-dp24, 24px);
-}
-
 .continueLabel {
     display: inline-flex;
     align-items: center;
     gap: var(--spacers-dp8, 8px);
-}
-
-@media (max-width: 600px) {
-    .confirmationHeader,
-    .confirmationBody {
-        padding: var(--spacers-dp16, 16px);
-    }
 }
 
 .censusDescription {

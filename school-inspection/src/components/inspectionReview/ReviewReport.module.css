@@ -1,7 +1,12 @@
 .report {
     display: grid;
-    gap: var(--spacers-dp16, 16px);
     padding: var(--spacers-dp24, 24px) 0;
+    min-width: 0;
+}
+
+.heading {
+    padding-bottom: var(--spacers-dp24, 24px);
+    border-bottom: 1px solid var(--colors-grey300, #e8edf2);
 }
 
 .heading h2 {
@@ -19,12 +24,10 @@
 
 .section {
     display: grid;
-    gap: var(--spacers-dp16, 16px);
+    gap: var(--spacers-dp12, 12px);
     min-width: 0;
-    padding: var(--spacers-dp16, 16px);
-    border: 1px solid var(--colors-grey400, #d5dde5);
-    border-radius: 4px;
-    background: var(--colors-white, #fff);
+    padding: var(--spacers-dp24, 24px) 0;
+    border-bottom: 1px solid var(--colors-grey300, #e8edf2);
 }
 
 .section h3 {
@@ -40,41 +43,72 @@
 .comments {
     display: grid;
     gap: var(--spacers-dp8, 8px);
-    padding: var(--spacers-dp12, 12px);
-    border-left: 3px solid var(--colors-grey400, #d5dde5);
-    background: var(--colors-grey100, #f3f5f7);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
+.progressList.progressList {
+    margin: 0;
+    min-width: 0;
+}
+
+.progressList ul {
+    margin-top: 0;
+}
+
+.progressList li {
+    justify-content: flex-start;
+    column-gap: var(--spacers-dp12, 12px);
+}
+
+.progressList li > span:first-child {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.progressList li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
 .improvements {
     display: grid;
-    gap: var(--spacers-dp12, 12px);
+    gap: var(--spacers-dp16, 16px);
     min-width: 0;
 }
 
 .improvement {
     display: grid;
-    grid-template-columns:
-        minmax(220px, 2fr) minmax(140px, 1fr) minmax(150px, 1fr)
-        auto;
+    grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) auto;
     gap: var(--spacers-dp16, 16px);
     align-items: start;
     min-width: 0;
     margin: 0;
-    padding: var(--spacers-dp16, 16px);
-    border: 1px solid var(--colors-grey400, #d5dde5);
-    border-radius: 4px;
+    padding: 0;
+    border: 0;
 }
 
-.improvement legend {
-    padding: 0 var(--spacers-dp4, 4px);
-    color: var(--colors-grey700, #4a5768);
-    font-size: 14px;
+.improvement + .improvement {
+    padding-top: var(--spacers-dp16, 16px);
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+}
+
+/* Keep each row named for screen readers without adding another visible heading. */
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 .improvement > button {
-    align-self: center;
+    margin-top: var(--spacers-dp24, 24px);
 }
 
 @media (max-width: 1000px) {
@@ -84,6 +118,7 @@
 
     .improvement > button {
         justify-self: start;
+        margin-top: 0;
     }
 }
 
@@ -101,16 +136,20 @@
 }
 
 .approval {
-    border-color: var(--colors-blue300, #90caf9);
-    border-top: 3px solid var(--colors-blue600, #147cd7);
+    margin: var(--spacers-dp24, 24px) 0;
+    border: 0;
+    border-radius: 4px;
     background: var(--colors-blue050, #f5fbff);
     padding: var(--spacers-dp24, 24px);
 }
 
 .approvalIcon {
-    padding: var(--spacers-dp8, 8px);
-    border-radius: 4px;
-    background: var(--colors-blue100, #e5f2ff);
+    align-items: center;
+}
+
+.approvalName {
+    width: 100%;
+    max-width: 420px;
 }
 
 .submission {

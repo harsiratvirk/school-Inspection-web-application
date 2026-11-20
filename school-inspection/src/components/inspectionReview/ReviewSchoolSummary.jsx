@@ -22,6 +22,7 @@ const ReviewSchoolSummary = ({ school, occurredAt, inspectionType }) => (
                     <IconCalendar16 />
                 </span>
                 {i18n.t('Date of visit: {{date}}', {
+                    nsSeparator: false,
                     date: getVisitDay(occurredAt) ?? i18n.t('Unavailable'),
                 })}
             </p>

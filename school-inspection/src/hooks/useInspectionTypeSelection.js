@@ -11,10 +11,9 @@ export const useInspectionTypeSelection = (inspection, initialType = null) => {
         if (inspection.state === 'loading') {
             return
         }
-        if (choice === null) {
-            setChoice(available ? 'follow-up' : 'routine')
-        } else if (choice === 'follow-up' && !available) {
-            setChoice('routine')
+        // Keep automatic selection until the user explicitly chooses another type.
+        if (choice === 'follow-up' && !available) {
+            setChoice(null)
             setFeedback(
                 i18n.t(
                     'Follow-up is no longer available for this visit date. Routine inspection has been selected.'

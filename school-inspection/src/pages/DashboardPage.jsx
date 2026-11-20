@@ -1,5 +1,10 @@
 import i18n from '@dhis2/d2-i18n'
-import { CssVariables, IconEdit24, IconList24 } from '@dhis2/ui'
+import {
+    CssVariables,
+    IconClockHistory24,
+    IconEdit24,
+    IconList24,
+} from '@dhis2/ui'
 import React from 'react'
 import { useNavigate } from 'react-router'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
@@ -32,6 +37,15 @@ const DashboardPage = () => {
                     description={i18n.t('Count and compare school resources')}
                     color="var(--colors-blue700)"
                     onClick={() => navigate('/resources')}
+                />
+                <DashboardCard
+                    icon={<IconClockHistory24 />}
+                    title={i18n.t('Previous inspections')}
+                    description={i18n.t(
+                        'View past visits and agreed improvements'
+                    )}
+                    color="var(--colors-blue700)"
+                    onClick={() => navigate('/previous-inspections')}
                 />
             </div>
 
