@@ -16,6 +16,7 @@ const SchoolInspectionSetup = ({
     feedback,
     notice,
     typeSelector,
+    visitWarning,
     children,
 }) => (
     <Card className={classes.card}>
@@ -32,6 +33,7 @@ const SchoolInspectionSetup = ({
         </p>
         {notice && <div className={classes.notice}>{notice}</div>}
         <div className={classes.fields}>
+            {visitWarning}
             <InputField
                 className={`${classes.visitDate} ${classes.dateHeading}`}
                 label={i18n.t('Choose visit date')}

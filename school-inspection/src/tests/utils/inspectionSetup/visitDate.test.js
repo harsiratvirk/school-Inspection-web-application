@@ -1,11 +1,19 @@
 import { selectPreviousInspection } from '../../../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionSummary } from '../../../utils/inspectionSetup/inspectionHistory.js'
 import {
+    formatVisitDate,
     getToday,
     getVisitDateError,
 } from '../../../utils/inspectionSetup/visitDate.js'
 
 const today = '2026-11-17'
+
+// Display a month name while keeping the stored date unchanged.
+test('shows a readable visit date without shifting the calendar day', () => {
+    expect(formatVisitDate('2026-11-19')).toBe('19 Nov 2026')
+    expect(formatVisitDate('2026-01-01')).toBe('1 Jan 2026')
+    expect(formatVisitDate(null)).toBe('')
+})
 
 // Today must follow the user's calendar, including near midnight.
 test('formats the local day', () => {

@@ -23,3 +23,8 @@
     padding: var(--spacers-dp12, 12px) 0;
     border-bottom: 1px solid var(--colors-grey300, #e8edf2);
 }
+
+.help.help {
+    margin: var(--spacers-dp8, 8px) 0 0;
+    font-size: 14px;
+}

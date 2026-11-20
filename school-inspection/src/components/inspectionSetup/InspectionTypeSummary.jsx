@@ -1,5 +1,11 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, IconCheckmark16, IconInfo24, Tag } from '@dhis2/ui'
+import {
+    Button,
+    IconCheckmark16,
+    IconFileDocument24,
+    IconChevronDown16,
+    Tag,
+} from '@dhis2/ui'
 import React, { useId, useState } from 'react'
 import { getInspectionTypeDescription } from '../../utils/inspectionSetup/getInspectionTypeDescription.js'
 import InspectionTypeSelector from './InspectionTypeSelector.jsx'
@@ -36,62 +42,67 @@ const InspectionTypeSummary = ({ inspection, value, onChange }) => {
             className={classes.setupSection}
             aria-labelledby={`${optionsId}-heading`}
         >
-            <h3 id={`${optionsId}-heading`} className={classes.sectionHeading}>
-                {i18n.t('Inspection type')}
-            </h3>
-            {available && expanded ? (
-                <div id={optionsId} className={classes.sectionContent}>
-                    <InspectionTypeSelector
-                        inspection={inspection}
-                        value={value}
-                        onChange={(type) => {
-                            onChange(type)
-                            setExpanded(false)
-                        }}
-                    />
-                    <div className={classes.closeChoices}>
-                        <Button small onClick={() => setExpanded(false)}>
-                            {i18n.t('Close choices')}
-                        </Button>
-                    </div>
-                </div>
-            ) : (
-                <div
-                    className={`${classes.sectionContent} ${classes.typePanel}`}
+            <div className={classes.sectionHeader}>
+                <h3
+                    id={`${optionsId}-heading`}
+                    className={classes.sectionHeading}
                 >
-                    <span className={classes.typeIcon} aria-hidden="true">
-                        <IconInfo24 />
+                    <span className={classes.sectionIcon} aria-hidden="true">
+                        <IconFileDocument24 />
                     </span>
-                    <div className={classes.panelContent}>
-                        <div className={classes.typeHeading}>
-                            <Tag
-                                neutral
-                                icon={
-                                    inspection.state === 'recorded' ||
-                                    inspection.state === 'none' ? (
-                                        <IconCheckmark16 />
-                                    ) : undefined
-                                }
-                            >
-                                {value === 'follow-up'
-                                    ? i18n.t('Follow-up inspection')
-                                    : i18n.t('Routine inspection')}
-                            </Tag>
-                            {available && (
-                                <Button
-                                    small
-                                    aria-expanded={false}
-                                    aria-controls={optionsId}
-                                    onClick={() => setExpanded(true)}
-                                >
-                                    {i18n.t('Change')}
-                                </Button>
-                            )}
+                    {i18n.t('Inspection type')}
+                </h3>
+                {available && !expanded && (
+                    <Button
+                        small
+                        aria-expanded={false}
+                        aria-controls={optionsId}
+                        onClick={() => setExpanded(true)}
+                    >
+                        <span className={classes.changeLabel}>
+                            {i18n.t('Change')}
+                            <IconChevronDown16 />
+                        </span>
+                    </Button>
+                )}
+            </div>
+            <div id={optionsId} className={classes.sectionContent}>
+                {available && expanded ? (
+                    <>
+                        <InspectionTypeSelector
+                            inspection={inspection}
+                            value={value}
+                            onChange={(type) => {
+                                onChange(type)
+                                setExpanded(false)
+                            }}
+                        />
+                        <div className={classes.closeChoices}>
+                            <Button small onClick={() => setExpanded(false)}>
+                                {i18n.t('Close choices')}
+                            </Button>
                         </div>
+                    </>
+                ) : (
+                    <>
+                        <Tag
+                            positive={available && value === 'follow-up'}
+                            neutral={!(available && value === 'follow-up')}
+                            icon={
+                                inspection.state === 'recorded' ||
+                                inspection.state === 'none' ? (
+                                    <IconCheckmark16 />
+                                ) : undefined
+                            }
+                        >
+                            {value === 'follow-up'
+                                ? i18n.t('Follow-up inspection')
+                                : i18n.t('Routine inspection')}
+                        </Tag>
                         <p className={classes.supportingText}>{description}</p>
-                    </div>
-                </div>
-            )}
+                    </>
+                )}
+            </div>
         </section>
     )
 }

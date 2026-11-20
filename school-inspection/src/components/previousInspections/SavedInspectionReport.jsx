@@ -2,6 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { IconCheckmarkCircle16, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import classes from './InspectionDetails.module.css'
 
@@ -47,7 +48,9 @@ const SavedInspectionReport = ({ result }) => {
                                 <small>
                                     {i18n.t('Due date: {{date}}', {
                                         nsSeparator: false,
-                                        date: item.dueDate,
+                                        date: formatVisitDate(
+                                            getVisitDay(item.dueDate)
+                                        ),
                                     })}
                                 </small>
                             )}
@@ -63,7 +66,9 @@ const SavedInspectionReport = ({ result }) => {
                 </span>
                 {i18n.t('Approved by head teacher {{name}} on {{date}}', {
                     name: report.approval.headTeacherName,
-                    date: getVisitDay(report.approval.approvedAt),
+                    date: formatVisitDate(
+                        getVisitDay(report.approval.approvedAt)
+                    ),
                 })}
             </p>
             <FollowUpImprovements review={report.followUpReview} />

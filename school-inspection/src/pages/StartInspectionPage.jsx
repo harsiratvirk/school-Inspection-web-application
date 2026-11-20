@@ -5,6 +5,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionSetupContext from '../components/inspectionSetup/InspectionSetupContext.jsx'
 import InspectionTypeSummary from '../components/inspectionSetup/InspectionTypeSummary.jsx'
+import InspectionVisitWarning from '../components/inspectionSetup/InspectionVisitWarning.jsx'
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useFollowUpImprovements } from '../hooks/useFollowUpImprovements.js'
@@ -119,6 +120,12 @@ const StartInspectionPage = () => {
                             clearFeedback()
                         }}
                         feedback={feedback}
+                        visitWarning={
+                            <InspectionVisitWarning
+                                inspection={inspection}
+                                visitDate={visitDate}
+                            />
+                        }
                         typeSelector={
                             <InspectionTypeSummary
                                 inspection={inspection}
@@ -130,7 +137,6 @@ const StartInspectionPage = () => {
                         <InspectionSetupContext
                             schoolId={school.id}
                             inspection={inspection}
-                            visitDate={visitDate}
                             followUp={followUp}
                         />
                     </SchoolInspectionSetup>

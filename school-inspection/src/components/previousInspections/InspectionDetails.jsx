@@ -21,6 +21,7 @@ import { useInspectionReport } from '../../hooks/useInspectionReport.js'
 import { buildReviewSections } from '../../utils/inspectionReview/buildReviewSections.js'
 import { formatInspectionAnswer } from '../../utils/inspectionReview/formatInspectionAnswer.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import classes from './InspectionDetails.module.css'
 import SavedInspectionReport from './SavedInspectionReport.jsx'
 
@@ -68,7 +69,7 @@ const InspectionDetails = ({ eventId, schoolId }) => {
         >
             <h2 id="inspection-details-heading">
                 {i18n.t('Visit on {{date}}', {
-                    date: day ?? i18n.t('Not recorded'),
+                    date: day ? formatVisitDate(day) : i18n.t('Not recorded'),
                 })}
             </h2>
             {reportResult.state === 'ready' && (
@@ -140,10 +141,14 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                                 <DataTableBody>
                                     {group.rows.map((row) => (
                                         <DataTableRow key={row.id}>
-                                            <DataTableCell tag="th" scope="row">
+                                            <DataTableCell
+                                                tag="th"
+                                                scope="row"
+                                                staticStyle
+                                            >
                                                 {i18n.t(row.label)}
                                             </DataTableCell>
-                                            <DataTableCell>
+                                            <DataTableCell staticStyle>
                                                 {formatInspectionAnswer(
                                                     row.current,
                                                     row.type

@@ -2,16 +2,20 @@ import i18n from '@dhis2/d2-i18n'
 import {
     Button,
     CircularLoader,
+    IconAdd16,
     IconCalendar24,
     IconChevronRight24,
     NoticeBox,
     Pagination,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router'
 import {
     getVisitDay,
     newestVisitFirst,
 } from '../../utils/inspectionReview/inspectionComparison.js'
+import { isInspectionSchool } from '../../utils/inspectionSetup/isInspectionSchool.js'
+import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import InspectionDetails from './InspectionDetails.jsx'
 import classes from './PreviousInspections.module.css'
 
@@ -24,6 +28,7 @@ const SchoolInspectionHistory = ({
     onChangeSchool,
     initialEventId = '',
 }) => {
+    const navigate = useNavigate()
     const [page, setPage] = useState(null)
     const [selectedEventId, setSelectedEventId] = useState(initialEventId)
     const inspections = history.events
@@ -51,22 +56,40 @@ const SchoolInspectionHistory = ({
         paginatedInspections[0]
 
     return (
-        <div className={classes.layout}>
+        <div className={`${classes.layout} ${classes.historyCard}`}>
+            <header className={classes.schoolHeading}>
+                <div>
+                    <h2>{school.displayName}</h2>
+                    <p>{school.districtName}</p>
+                </div>
+                <div className={classes.schoolActions}>
+                    <Button small onClick={onChangeSchool}>
+                        {i18n.t('Change school')}
+                    </Button>
+                    {isInspectionSchool(school) && (
+                        <Button
+                            small
+                            primary
+                            icon={<IconAdd16 />}
+                            onClick={() =>
+                                navigate(
+                                    `/inspection/start?schoolId=${encodeURIComponent(school.id)}`,
+                                    // Start a new visit without carrying over a previous draft.
+                                    { state: { school } }
+                                )
+                            }
+                        >
+                            {i18n.t('New inspection')}
+                        </Button>
+                    )}
+                </div>
+            </header>
             <div className={classes.leftColumn}>
                 <section
-                    className={classes.panel}
+                    className={classes.historyPanel}
                     aria-live="polite"
                     aria-labelledby="school-history-heading"
                 >
-                    <header className={classes.schoolHeading}>
-                        <div>
-                            <h2>{school.displayName}</h2>
-                            <p>{school.districtName}</p>
-                        </div>
-                        <Button small onClick={onChangeSchool}>
-                            {i18n.t('Change school')}
-                        </Button>
-                    </header>
                     <h3 id="school-history-heading">
                         {i18n.t('Inspection history')}
                     </h3>
@@ -119,7 +142,9 @@ const SchoolInspectionHistory = ({
                                                     </span>
                                                     {day ? (
                                                         <time dateTime={day}>
-                                                            {day}
+                                                            {formatVisitDate(
+                                                                day
+                                                            )}
                                                         </time>
                                                     ) : (
                                                         i18n.t('Not recorded')
@@ -151,7 +176,7 @@ const SchoolInspectionHistory = ({
                 </section>
             </div>
             <section
-                className={`${classes.panel} ${classes.detailPanel}`}
+                className={`${classes.historyPanel} ${classes.detailPanel}`}
                 aria-label={i18n.t('Inspection details')}
             >
                 {selectedInspection ? (

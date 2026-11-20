@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-20T07:07:16.691Z\n"
-"PO-Revision-Date: 2026-11-20T07:07:16.692Z\n"
+"POT-Creation-Date: 2026-11-20T07:45:38.879Z\n"
+"PO-Revision-Date: 2026-11-20T07:45:38.879Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -242,9 +242,6 @@ msgstr "What will be done?"
 msgid "Responsible person"
 msgstr "Responsible person"
 
-msgid "Due date"
-msgstr "Due date"
-
 msgid "Remove improvement {{number}}"
 msgstr "Remove improvement {{number}}"
 
@@ -454,6 +451,12 @@ msgstr "Inspector’s comments"
 msgid "No comments were entered in the inspection form."
 msgstr "No comments were entered in the inspection form."
 
+msgid "Progress since last visit"
+msgstr "Progress since last visit"
+
+msgid "From the inspection on {{date}}."
+msgstr "From the inspection on {{date}}."
+
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
 
@@ -527,21 +530,14 @@ msgstr "Confirm the review and head teacher approval to send the inspection."
 msgid "Follow-up of previous improvements"
 msgstr "Follow-up of previous improvements"
 
-msgid "From the inspection on {{date}}."
-msgstr "From the inspection on {{date}}."
-
-msgid ""
-"Tick the improvements you have checked and confirmed are done. Your choices "
-"are saved when you send this inspection."
-msgstr ""
-"Tick the improvements you have checked and confirmed are done. Your choices "
-"are saved when you send this inspection."
-
 msgid "Confirmed done"
 msgstr "Confirmed done"
 
 msgid "Not confirmed"
 msgstr "Not confirmed"
+
+msgid "Tick only improvements you have confirmed are done."
+msgstr "Tick only improvements you have confirmed are done."
 
 msgid "Only schools available for inspection are shown."
 msgstr "Only schools available for inspection are shown."
@@ -570,11 +566,14 @@ msgstr ""
 "No schools in your assigned area are currently configured for school "
 "inspections."
 
-msgid "This school was already inspected on {{date}}."
-msgstr "This school was already inspected on {{date}}."
-
 msgid "Previous recommendations"
 msgstr "Previous recommendations"
+
+msgid "View previous inspection"
+msgstr "View previous inspection"
+
+msgid "Visit on {{date}}"
+msgstr "Visit on {{date}}"
 
 msgid "Loading report..."
 msgstr "Loading report..."
@@ -587,19 +586,6 @@ msgstr "Previous recommendations could not be loaded. You can still continue."
 
 msgid "No improvements were recorded for this visit."
 msgstr "No improvements were recorded for this visit."
-
-msgid "View inspection"
-msgstr "View inspection"
-
-msgid ""
-"Please check the previous inspection to avoid entering the same information "
-"twice. You can still continue if this is a different visit."
-msgstr ""
-"Please check the previous inspection to avoid entering the same information "
-"twice. You can still continue if this is a different visit."
-
-msgid "View previous inspection"
-msgstr "View previous inspection"
 
 msgid "Inspection type"
 msgstr "Inspection type"
@@ -629,11 +615,21 @@ msgstr ""
 "The last inspection was more than six months before this visit. A routine "
 "inspection is selected."
 
+msgid "Change"
+msgstr "Change"
+
 msgid "Close choices"
 msgstr "Close choices"
 
-msgid "Change"
-msgstr "Change"
+msgid "This school was already inspected on {{date}}."
+msgstr "This school was already inspected on {{date}}."
+
+msgid ""
+"Check the previous inspection before recording another visit. You can still "
+"continue if this is a different visit."
+msgstr ""
+"Check the previous inspection before recording another visit. You can still "
+"continue if this is a different visit."
 
 msgid "Select school"
 msgstr "Select school"
@@ -673,9 +669,6 @@ msgstr "Loading inspection..."
 
 msgid "Could not load this inspection"
 msgstr "Could not load this inspection"
-
-msgid "Visit on {{date}}"
-msgstr "Visit on {{date}}"
 
 msgid "No comments were recorded for this visit."
 msgstr "No comments were recorded for this visit."

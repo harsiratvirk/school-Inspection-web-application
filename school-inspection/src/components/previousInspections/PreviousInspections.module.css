@@ -11,6 +11,21 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
+.historyCard {
+    padding: var(--spacers-dp24, 24px);
+    background: var(--colors-white, #fff);
+    border: 1px solid var(--colors-grey400, #d5dde5);
+    border-radius: 8px;
+}
+
+.historyPanel {
+    min-width: 0;
+}
+
+.historyPanel > h3 {
+    margin-top: 0;
+}
+
 .leftColumn {
     display: grid;
     gap: var(--spacers-dp24, 24px);
@@ -27,23 +42,32 @@
     max-width: none;
 }
 .schoolHeading {
+    grid-column: 1 / -1;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     flex-wrap: wrap;
     gap: var(--spacers-dp12, 12px);
     padding-bottom: var(--spacers-dp16, 16px);
-    margin-bottom: var(--spacers-dp24, 24px);
     border-bottom: 1px solid var(--colors-grey300, #e8edf2);
 }
 .schoolHeading h2 {
     font-size: 20px;
+    margin: 0;
+}
+.schoolActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp12, 12px);
 }
 .schoolHeading p {
-    margin-bottom: 0;
+    color: var(--colors-grey700, #4a5768);
+    margin: var(--spacers-dp8, 8px) 0 0;
 }
 .detailPanel {
     min-height: 360px;
+    padding-left: var(--spacers-dp24, 24px);
+    border-left: 1px solid var(--colors-grey300, #e8edf2);
 }
 .emptyDetails {
     padding-block: var(--spacers-dp24, 24px);
@@ -58,11 +82,13 @@
 }
 
 .panel h2,
+.historyPanel h2,
 .school h3 {
     margin: 0;
 }
 
-.panel p {
+.panel p,
+.historyPanel p {
     color: var(--colors-grey700, #4a5768);
     margin: var(--spacers-dp8, 8px) 0 var(--spacers-dp16, 16px);
 }
@@ -93,6 +119,12 @@
 @media (max-width: 960px) {
     .layout {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .detailPanel {
+        padding-left: 0;
+        padding-top: var(--spacers-dp24, 24px);
+        border-left: 0;
+        border-top: 1px solid var(--colors-grey300, #e8edf2);
     }
 }
 
@@ -142,7 +174,8 @@
 }
 
 @media (max-width: 600px) {
-    .panel {
+    .panel,
+    .historyCard {
         padding: var(--spacers-dp16, 16px);
     }
     .school {

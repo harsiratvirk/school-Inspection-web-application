@@ -4,6 +4,7 @@ import {
     InputField,
     IconEdit24,
     IconCheckmarkCircle24,
+    IconClock24,
 } from '@dhis2/ui'
 import React from 'react'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
@@ -63,7 +64,32 @@ const ReviewReport = ({
                     </p>
                 )}
             </section>
-            <FollowUpImprovements review={followUpReview} />
+            {followUpReview?.items?.length > 0 && (
+                <section
+                    className={classes.section}
+                    aria-labelledby="previous-improvements-heading"
+                >
+                    <h3
+                        id="previous-improvements-heading"
+                        className={classes.sectionTitle}
+                    >
+                        <span className={classes.titleIcon} aria-hidden="true">
+                            <IconClock24 />
+                        </span>
+                        {i18n.t('Progress since last visit')}
+                    </h3>
+                    <p>
+                        {i18n.t('From the inspection on {{date}}.', {
+                            date: followUpReview.sourceVisitDate,
+                        })}
+                    </p>
+                    <FollowUpImprovements
+                        compact
+                        className={classes.progressList}
+                        review={followUpReview}
+                    />
+                </section>
+            )}
             <AgreedImprovements
                 improvements={plan.improvements}
                 disabled={disabled}
@@ -95,6 +121,7 @@ const ReviewReport = ({
                     )}
                 </p>
                 <InputField
+                    className={classes.approvalName}
                     name="headTeacherName"
                     disabled={disabled}
                     label={i18n.t('Head teacher’s full name')}

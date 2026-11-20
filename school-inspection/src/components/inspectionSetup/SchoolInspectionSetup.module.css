@@ -28,7 +28,7 @@
 
 .fields {
     display: grid;
-    gap: var(--spacers-dp32, 32px);
+    gap: var(--spacers-dp24, 24px);
     margin-top: var(--spacers-dp32, 32px);
 }
 
@@ -40,7 +40,7 @@
     margin-top: var(--spacers-dp8, 8px);
 }
 
-.typeHeading {
+.sectionHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -49,6 +49,9 @@
 }
 
 .sectionHeading {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp12, 12px);
     margin: 0;
     font-size: 18px;
     font-weight: 500;
@@ -67,39 +70,32 @@
 }
 
 .sectionContent {
-    margin: var(--spacers-dp16, 16px) 0 0;
-}
-
-.typePanel,
-.recommendationPanel {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacers-dp12, 12px);
-    padding: var(--spacers-dp16, 16px);
-    border: 1px solid var(--colors-grey400, #d5dde5);
-    border-radius: 4px;
-}
-
-.typePanel {
-    border-color: var(--colors-blue200, #c5e3fc);
-    background: var(--colors-blue050, #f5fbff);
-}
-
-.panelContent {
-    flex: 1;
+    margin: var(--spacers-dp12, 12px) 0 0 36px;
     min-width: 0;
 }
 
-.typeIcon,
-.contextIcon {
-    display: flex;
+.sectionIcon {
+    display: inline-flex;
     flex-shrink: 0;
-    padding-top: 2px;
-    color: var(--colors-blue700, #147cd7);
+    color: var(--colors-grey700, #4a5768);
 }
 
-.contextIcon {
-    color: var(--colors-grey700, #4a5768);
+.sectionHeader > button {
+    flex-shrink: 0;
+}
+
+.changeLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacers-dp8, 8px);
+}
+
+.followUpList.followUpList {
+    margin-top: var(--spacers-dp8, 8px);
+}
+
+.followUpList li:last-child {
+    border-bottom: 0;
 }
 
 .supportingText {
@@ -109,16 +105,12 @@
     line-height: 1.5;
 }
 
-.previousAction {
-    flex-shrink: 0;
-}
-
-.recommendationPanel .supportingText:first-child {
+.sectionContent > .supportingText:first-child {
     margin-top: 0;
 }
 
 .recentWarning p {
-    margin: 0 0 var(--spacers-dp12, 12px);
+    margin: 0;
     line-height: 1.5;
 }
 
@@ -133,11 +125,12 @@
         padding: var(--spacers-dp16, 16px);
     }
 
-    .recommendationPanel {
-        flex-wrap: wrap;
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    .previousAction {
-        flex-basis: 100%;
+    .sectionContent {
+        margin-left: 0;
     }
 }

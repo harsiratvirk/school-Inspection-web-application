@@ -2,7 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import {
     Button,
     IconAdd16,
-    IconAddCircle24,
+    IconList24,
     IconDelete16,
     InputField,
     TextAreaField,
@@ -10,7 +10,7 @@ import {
 import React from 'react'
 import classes from './ReviewReport.module.css'
 
-// Each improvement keeps its description, owner and target date together.
+// Keep each improvement and its responsible person together.
 const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
     const update = (id, field, value) =>
         onChange(
@@ -35,7 +35,7 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                 className={classes.sectionTitle}
             >
                 <span className={classes.titleIcon} aria-hidden="true">
-                    <IconAddCircle24 />
+                    <IconList24 />
                 </span>
                 {i18n.t('Agreed improvements')}
             </h3>
@@ -47,7 +47,7 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
             <div className={classes.improvements}>
                 {improvements.map((item, index) => (
                     <fieldset key={item.id} className={classes.improvement}>
-                        <legend>
+                        <legend className={classes.visuallyHidden}>
                             {i18n.t('Improvement {{number}}', {
                                 number: index + 1,
                             })}
@@ -71,16 +71,6 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                                 update(item.id, 'responsible', value)
                             }
                         />
-                        <InputField
-                            disabled={disabled}
-                            name={`dueDate-${item.id}`}
-                            type="date"
-                            label={i18n.t('Due date')}
-                            value={item.dueDate}
-                            onChange={({ value }) =>
-                                update(item.id, 'dueDate', value)
-                            }
-                        />
                         <Button
                             small
                             secondary
@@ -102,6 +92,7 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                 ))}
             </div>
             <Button
+                small
                 secondary
                 disabled={disabled}
                 icon={<IconAdd16 />}
