@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, Card, IconCheckmark24 } from '@dhis2/ui'
+import { Button, Card, IconCheckmark24, IconFileDocument16 } from '@dhis2/ui'
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
@@ -11,6 +11,11 @@ const SubmittedPage = () => {
     const navigate = useNavigate()
     const { state } = useLocation()
     const schoolName = state?.school?.displayName
+    const schoolId = state?.school?.id
+    const eventId = state?.eventId
+    const canViewInspection = [schoolId, eventId].every((id) =>
+        /^[A-Za-z][A-Za-z0-9]{10}$/.test(id ?? '')
+    )
     return (
         <main className={classes.page}>
             <header className={classes.header}>
@@ -37,6 +42,19 @@ const SubmittedPage = () => {
                     </dl>
                 )}
                 <footer className={classes.actions}>
+                    {canViewInspection && (
+                        <Button
+                            secondary
+                            icon={<IconFileDocument16 />}
+                            onClick={() =>
+                                navigate(
+                                    `/previous-inspections?schoolId=${encodeURIComponent(schoolId)}&eventId=${encodeURIComponent(eventId)}`
+                                )
+                            }
+                        >
+                            {i18n.t('View this inspection')}
+                        </Button>
+                    )}
                     <Button primary onClick={() => navigate('/')}>
                         {i18n.t('Back to dashboard')}
                     </Button>
