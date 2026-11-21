@@ -19,7 +19,6 @@ import classes from './ReviewReport.module.css'
 
 // Report details stay in the review draft; saving happens in the final submission button.
 const ReviewReport = ({
-    notes = [],
     plan,
     onChange,
     children,
@@ -27,47 +26,9 @@ const ReviewReport = ({
     followUpReview,
 }) => {
     const [notification, setNotification] = useState(0)
-    const comments = notes.filter((note) => note.value?.trim())
     const hasName = Boolean(plan.headTeacherName.trim())
     return (
-        <section
-            className={classes.report}
-            aria-labelledby="inspection-report-heading"
-        >
-            <div className={classes.heading}>
-                <h2 id="inspection-report-heading">
-                    {i18n.t('Discuss the results with head teacher')}
-                </h2>
-                <p>
-                    {i18n.t(
-                        'Review the findings and agree on school improvements with the head teacher.'
-                    )}
-                </p>
-            </div>
-            <section
-                className={classes.section}
-                aria-labelledby="inspector-comments-heading"
-            >
-                <h3
-                    id="inspector-comments-heading"
-                    className={classes.sectionTitle}
-                >
-                    {i18n.t('Inspector’s comments')}
-                </h3>
-                {comments.length > 0 ? (
-                    <div className={classes.comments}>
-                        {comments.map((note, index) => (
-                            <p key={index}>{note.value}</p>
-                        ))}
-                    </div>
-                ) : (
-                    <p>
-                        {i18n.t(
-                            'No comments were entered in the inspection form.'
-                        )}
-                    </p>
-                )}
-            </section>
+        <div className={classes.report}>
             {followUpReview?.items?.length > 0 && (
                 <section
                     className={classes.section}
@@ -219,7 +180,7 @@ const ReviewReport = ({
                 </AlertStack>
             )}
             {children}
-        </section>
+        </div>
     )
 }
 export default ReviewReport

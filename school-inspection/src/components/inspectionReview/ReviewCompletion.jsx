@@ -1,12 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import {
-    Button,
-    Checkbox,
-    Help,
-    IconArrowLeft16,
-    IconArrowRight16,
-    IconInfo16,
-} from '@dhis2/ui'
+import { Button, Checkbox, Help, IconArrowRight16, IconInfo16 } from '@dhis2/ui'
 import React from 'react'
 import classes from '../../pages/ReviewPage.module.css'
 
@@ -66,18 +59,3 @@ export const ReviewContinueAction = ({
         </div>
     )
 }
-
-// Back and Continue move between review tabs without leaving the page.
-export const ReviewActions = ({ onBack, onContinue, disabled = false }) => (
-    <footer className={classes.actions}>
-        <Button secondary icon={<IconArrowLeft16 />} onClick={onBack}>
-            {i18n.t('Back to check answers')}
-        </Button>
-        <Button primary disabled={disabled} onClick={onContinue}>
-            <span className={classes.continueLabel}>
-                {i18n.t('Continue to report and approval')}
-                <IconArrowRight16 />
-            </span>
-        </Button>
-    </footer>
-)

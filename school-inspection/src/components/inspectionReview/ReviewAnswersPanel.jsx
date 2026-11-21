@@ -3,6 +3,7 @@ import { NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import classes from '../../pages/ReviewPage.module.css'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
+import InspectorComments from './InspectorComments.jsx'
 import {
     ReviewConfirmation,
     ReviewContinueAction,
@@ -35,6 +36,7 @@ const ReviewAnswersPanel = ({
             <div className={classes.sectionHeading}>
                 <h2>{i18n.t('Review inspection answers')}</h2>
             </div>
+            <InspectorComments notes={current.notes} />
             {historyState === 'error' && (
                 <NoticeBox
                     warning

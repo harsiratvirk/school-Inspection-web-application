@@ -6,7 +6,6 @@ import {
     Tab,
     TabBar,
     IconCheckmark16,
-    IconEdit16,
     IconVisualizationColumn16,
 } from '@dhis2/ui'
 import React from 'react'
@@ -15,12 +14,11 @@ import { useReviewFlow } from '../../hooks/useReviewFlow.js'
 import classes from '../../pages/ReviewPage.module.css'
 import ReviewAnalytics from './ReviewAnalytics.jsx'
 import ReviewAnswersPanel from './ReviewAnswersPanel.jsx'
-import { ReviewActions } from './ReviewCompletion.jsx'
 import ReviewReport from './ReviewReport.jsx'
 import ReviewSchoolSummary from './ReviewSchoolSummary.jsx'
 import ReviewSubmission from './ReviewSubmission.jsx'
 
-// Arrange the three review tabs. State and navigation live in useReviewFlow.
+// Arrange the two review tabs. State and navigation live in useReviewFlow.
 const ReviewContent = ({
     current,
     previous,
@@ -85,15 +83,6 @@ const ReviewContent = ({
                         >
                             {i18n.t('2. View results')}
                         </Tab>
-                        <Tab
-                            className={classes.reviewTab}
-                            icon={<IconEdit16 />}
-                            selected={activeTab === 'report'}
-                            disabled={!canContinue || submissionLocked}
-                            onClick={() => selectTab('report')}
-                        >
-                            {i18n.t('3. Report and approval')}
-                        </Tab>
                     </TabBar>
                 </div>
                 {/* Keep the answer panel mounted so confirmations survive tab changes. */}
@@ -120,44 +109,38 @@ const ReviewContent = ({
                                 resourceHistory={resourceHistory}
                                 year={year}
                             />
-                            <ReviewActions
-                                onBack={() => goToTab('answers')}
-                                onContinue={() => goToTab('report')}
-                                disabled={!canContinue || submissionLocked}
-                            />
+                            <ReviewReport
+                                followUpReview={followUpReview}
+                                plan={reportPlan}
+                                onChange={setReportPlan}
+                                disabled={submissionLocked}
+                            >
+                                {/* Keep submission state while this panel is hidden to prevent duplicate sends. */}
+                                <ReviewSubmission
+                                    followUpReview={followUpReview}
+                                    current={current}
+                                    school={school}
+                                    plan={reportPlan}
+                                    inspectionType={inspectionType}
+                                    pendingReport={pendingReport}
+                                    locked={submissionLocked}
+                                    onSubmissionLockChange={setSubmissionLocked}
+                                    onPendingReport={savePendingReport}
+                                    canSubmit={
+                                        activeTab === 'results' &&
+                                        canContinue &&
+                                        reportPlan.approved &&
+                                        Boolean(
+                                            reportPlan.headTeacherName.trim()
+                                        )
+                                    }
+                                    onBack={() => goToTab('answers')}
+                                    onSubmitted={onSubmitted}
+                                />
+                            </ReviewReport>
                         </div>
                     </div>
                 )}
-                <div hidden={activeTab !== 'report'}>
-                    <ReviewReport
-                        followUpReview={followUpReview}
-                        notes={current.notes}
-                        plan={reportPlan}
-                        onChange={setReportPlan}
-                        disabled={submissionLocked}
-                    >
-                        {/* Keep submission state when switching tabs to prevent duplicate sends. */}
-                        <ReviewSubmission
-                            followUpReview={followUpReview}
-                            current={current}
-                            school={school}
-                            plan={reportPlan}
-                            inspectionType={inspectionType}
-                            pendingReport={pendingReport}
-                            locked={submissionLocked}
-                            onSubmissionLockChange={setSubmissionLocked}
-                            onPendingReport={savePendingReport}
-                            canSubmit={
-                                activeTab === 'report' &&
-                                canContinue &&
-                                reportPlan.approved &&
-                                Boolean(reportPlan.headTeacherName.trim())
-                            }
-                            onBack={() => goToTab('results')}
-                            onSubmitted={onSubmitted}
-                        />
-                    </ReviewReport>
-                </div>
             </Card>
             {/* This button leaves Review, so it stays outside the tab content. */}
             <footer className={classes.actions}>

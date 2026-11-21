@@ -191,7 +191,6 @@ test.each(['routine', 'follow-up'])(
             })
             // Other tabs stay locked until the answers are confirmed.
             await act(async () => button('2. View results').click())
-            await act(async () => button('3. Report and approval').click())
             expect(
                 button('1. Check answers').getAttribute('aria-selected')
             ).toBe('true')
@@ -207,7 +206,7 @@ test.each(['routine', 'follow-up'])(
             expect(
                 container.querySelector('[name="headTeacherName"]').value
             ).toBe('A. Teacher')
-            await act(async () => button('3. Report and approval').click())
+            await act(async () => button('2. View results').click())
             await act(async () => button('Send inspection').click())
             expect(container.textContent).toContain(
                 'Inspection saved, report not saved'

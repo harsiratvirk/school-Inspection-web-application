@@ -5,17 +5,6 @@
     min-width: 0;
 }
 
-.heading {
-    padding-bottom: var(--spacers-dp8, 8px);
-}
-
-.heading h2 {
-    margin: 0 0 var(--spacers-dp8, 8px);
-    font-size: 20px;
-    font-weight: 500;
-}
-
-.heading p,
 .section p {
     margin: 0;
     line-height: 1.5;
@@ -40,13 +29,6 @@
 
 .section > button {
     justify-self: start;
-}
-
-.comments {
-    display: grid;
-    gap: var(--spacers-dp8, 8px);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
 }
 
 .progressList.progressList {

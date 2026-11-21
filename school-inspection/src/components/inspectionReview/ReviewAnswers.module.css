@@ -87,6 +87,23 @@ details[open] > .groupSummary::after {
     line-height: 1.5;
 }
 
+.commentsBody {
+    display: grid;
+    gap: var(--spacers-dp8, 8px);
+    padding: var(--spacers-dp16, 16px);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.commentsBody p {
+    margin: 0;
+}
+
+.commentsBody .noComments {
+    color: var(--colors-grey700, #4a5768);
+}
+
 .tableScroll {
     overflow-x: auto;
 }
@@ -124,11 +141,13 @@ details[open] > .groupSummary::after {
     margin: 0;
 }
 
+/* Same height as the 24px notice icon, so the icon and heading stay on one line. */
 .warningSummary {
     align-items: center;
     cursor: pointer;
     display: flex;
     gap: var(--spacers-dp8, 8px);
+    height: 24px;
     list-style: none;
 }
 
@@ -138,6 +157,7 @@ details[open] > .groupSummary::after {
 
 .warningSummary::before {
     content: '▸';
+    line-height: 1;
     transition: transform 0.15s;
 }
 

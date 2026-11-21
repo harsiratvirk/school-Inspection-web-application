@@ -55,7 +55,7 @@ const ReviewSubmission = ({
                     onClick={onBack}
                     disabled={locked}
                 >
-                    {i18n.t('Back to view results')}
+                    {i18n.t('Back to check answers')}
                 </Button>
             </div>
         )
@@ -76,7 +76,7 @@ const ReviewSubmission = ({
                     onClick={onBack}
                     disabled={locked}
                 >
-                    {i18n.t('Back to view results')}
+                    {i18n.t('Back to check answers')}
                 </Button>
                 <div className={classes.submitGroup}>
                     {(pendingReport || !canSubmit) && (

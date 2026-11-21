@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T04:18:11.112Z\n"
-"PO-Revision-Date: 2026-11-21T04:18:11.113Z\n"
+"POT-Creation-Date: 2026-11-21T04:36:06.653Z\n"
+"PO-Revision-Date: 2026-11-21T04:36:06.653Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -304,6 +304,12 @@ msgstr ""
 "{{question}} changed from {{previous}} to {{current}} since the previous "
 "inspection. Please check that the number is correct."
 
+msgid "Inspector’s comments"
+msgstr "Inspector’s comments"
+
+msgid "No comments were entered in the inspection form."
+msgstr "No comments were entered in the inspection form."
+
 msgid "New resource counts"
 msgstr "New resource counts"
 
@@ -330,6 +336,12 @@ msgstr "Visit date unavailable"
 
 msgid "Choose a valid visit date to view the results."
 msgstr "Choose a valid visit date to view the results."
+
+msgid "Discuss the results with head teacher"
+msgstr "Discuss the results with head teacher"
+
+msgid "Review the findings and agree on school improvements with the head teacher."
+msgstr "Review the findings and agree on school improvements with the head teacher."
 
 msgid "Learner numbers are example data"
 msgstr "Learner numbers are example data"
@@ -394,20 +406,11 @@ msgstr "I have reviewed all inspection answers."
 msgid "Continue to view results"
 msgstr "Continue to view results"
 
-msgid "Back to check answers"
-msgstr "Back to check answers"
-
-msgid "Continue to report and approval"
-msgstr "Continue to report and approval"
-
 msgid "1. Check answers"
 msgstr "1. Check answers"
 
 msgid "2. View results"
 msgstr "2. View results"
-
-msgid "3. Report and approval"
-msgstr "3. Report and approval"
 
 msgid "Back to resource count"
 msgstr "Back to resource count"
@@ -420,18 +423,6 @@ msgstr ""
 "School census: “—” means this question is not linked to a census field. "
 "“Not recorded” means a field is linked, but no recorded value is available "
 "for this school."
-
-msgid "Discuss the results with head teacher"
-msgstr "Discuss the results with head teacher"
-
-msgid "Review the findings and agree on school improvements with the head teacher."
-msgstr "Review the findings and agree on school improvements with the head teacher."
-
-msgid "Inspector’s comments"
-msgstr "Inspector’s comments"
-
-msgid "No comments were entered in the inspection form."
-msgstr "No comments were entered in the inspection form."
 
 msgid "Progress since last visit"
 msgstr "Progress since last visit"
@@ -510,8 +501,8 @@ msgstr ""
 msgid "This inspection has already been submitted."
 msgstr "This inspection has already been submitted."
 
-msgid "Back to view results"
-msgstr "Back to view results"
+msgid "Back to check answers"
+msgstr "Back to check answers"
 
 msgid "Inspection saved. Only the report still needs to be saved."
 msgstr "Inspection saved. Only the report still needs to be saved."

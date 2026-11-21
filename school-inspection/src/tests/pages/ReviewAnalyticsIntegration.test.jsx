@@ -26,7 +26,10 @@ jest.mock('@dhis2/app-runtime', () => ({
     useDataEngine: jest.fn(),
     useDataMutation: jest.fn(),
 }))
-jest.mock('react-router', () => ({ useNavigate: jest.fn() }))
+jest.mock('react-router', () => ({
+    useNavigate: jest.fn(),
+    useLocation: () => ({ pathname: '/inspection/review', search: '' }),
+}))
 // Only replace chart rendering, leaving the chart data and all review components real.
 jest.mock('highcharts-react-official', () => ({
     __esModule: true,
@@ -117,7 +120,7 @@ const button = (text) =>
         (b) => b.textContent === text
     )
 const render = async (
-    draft = { schoolId: school.id },
+    draft = { schoolId: school.id, inspectionType: 'routine' },
     previous = null,
     inspection = current
 ) =>
@@ -143,8 +146,9 @@ test('continues from the confirmation panel to results and preserves confirmatio
             .closest('section').textContent
     ).toContain('Repair the library.')
     expect(button('Continue to view results').disabled).toBe(true)
-    const panel = button('Continue to view results').closest('section')
-    expect(panel.querySelector('input[name="reviewChecked"]')).not.toBeNull()
+    expect(
+        container.querySelector('input[name="reviewChecked"]')
+    ).not.toBeNull()
     expect(query.mock.calls.some(([q]) => q.school)).toBe(false)
     const checkbox = container.querySelector('input[name="reviewChecked"]')
     await act(async () => checkbox.click())
@@ -262,17 +266,15 @@ test('keeps the report plan across tabs and back navigation without leaving Revi
         schoolId: school.id,
         agreedActions: 'Keep the existing plan',
     })
-    expect(button('3. Report and approval').getAttribute('aria-disabled')).toBe(
-        'true'
-    )
-    await act(async () => button('3. Report and approval').click())
-    expect(button('3. Report and approval').getAttribute('aria-selected')).toBe(
+    expect(button('2. View results').getAttribute('aria-disabled')).toBe('true')
+    await act(async () => button('2. View results').click())
+    expect(button('2. View results').getAttribute('aria-selected')).toBe(
         'false'
     )
     await act(async () =>
         container.querySelector('input[name="reviewChecked"]').click()
     )
-    await act(async () => button('3. Report and approval').click())
+    await act(async () => button('2. View results').click())
     const input = container.querySelector('textarea[name="improvement-1"]')
     expect(input.value).toBe('Keep the existing plan')
     await act(async () =>
@@ -282,11 +284,9 @@ test('keeps the report plan across tabs and back navigation without leaving Revi
     )
     expect(button('Continue to report')).toBeUndefined()
     expect(navigate).not.toHaveBeenCalled()
-    expect(query.mock.calls.some(([request]) => request.school)).toBe(false)
     await act(async () => button('1. Check answers').click())
-    await act(async () => button('3. Report and approval').click())
+    await act(async () => button('2. View results').click())
     expect(input.value).toContain('Repair the library.')
-    await act(async () => button('Back to view results').click())
     await act(async () => button('Back to check answers').click())
     await act(async () => button('Back to resource count').click())
     expect(
@@ -296,9 +296,9 @@ test('keeps the report plan across tabs and back navigation without leaving Revi
 })
 
 // Both later tabs stay locked until all required confirmations are checked.
-test('locks both tabs before confirmation, unlocks them, and locks them again when unchecked', async () => {
+test('locks the results tab before confirmation, unlocks it, and locks it again when unchecked', async () => {
     await render()
-    const laterTabs = ['2. View results', '3. Report and approval']
+    const laterTabs = ['2. View results']
     for (const name of laterTabs) {
         expect(button(name).getAttribute('aria-disabled')).toBe('true')
         await act(async () => button(name).click())
@@ -341,7 +341,7 @@ test('uses one review confirmation for collapsed large changes and all answers',
     await act(async () => checkbox.click())
     expect(details.textContent).toContain('Changes checked')
     expect(button('Continue to view results').disabled).toBe(false)
-    expect(button('3. Report and approval').getAttribute('aria-disabled')).toBe(
+    expect(button('2. View results').getAttribute('aria-disabled')).toBe(
         'false'
     )
     await act(async () => checkbox.click())
@@ -371,7 +371,7 @@ const openReport = async (inspection = completeInspection) => {
     await act(async () =>
         container.querySelector('input[name="reviewChecked"]').click()
     )
-    await act(async () => button('3. Report and approval').click())
+    await act(async () => button('2. View results').click())
 }
 const approveReport = async () => {
     await act(async () =>
@@ -458,7 +458,7 @@ test('switching tabs during submission does not send the same inspection twice',
     await approveReport()
     await act(async () => button('Send inspection').click())
     await act(async () => button('1. Check answers').click())
-    await act(async () => button('3. Report and approval').click())
+    await act(async () => button('2. View results').click())
     await act(async () => button('Send inspection').click())
     expect(submit).toHaveBeenCalledTimes(1)
     await act(async () =>
@@ -478,7 +478,7 @@ test('switching tabs during submission does not send the same inspection twice',
 })
 
 // Footer buttons follow the visible tab order and keep the existing plan.
-test('moves through all three tabs with footer buttons and returns without losing report edits', async () => {
+test('moves between the two tabs with footer buttons and returns without losing report edits', async () => {
     await render()
     await act(async () =>
         container.querySelector('input[name="reviewChecked"]').click()
@@ -487,11 +487,7 @@ test('moves through all three tabs with footer buttons and returns without losin
     expect(button('2. View results').getAttribute('aria-selected')).toBe('true')
     expect(document.activeElement).toBe(button('2. View results'))
     expect(navigate).not.toHaveBeenCalled()
-    await act(async () => button('Continue to report and approval').click())
-    expect(button('3. Report and approval').getAttribute('aria-selected')).toBe(
-        'true'
-    )
-    expect(document.activeElement).toBe(button('3. Report and approval'))
+    await act(async () => button('Add improvement').click())
     await act(async () =>
         Simulate.change(
             container.querySelector('textarea[name="improvement-1"]'),
@@ -500,8 +496,6 @@ test('moves through all three tabs with footer buttons and returns without losin
             }
         )
     )
-    await act(async () => button('Back to view results').click())
-    expect(button('2. View results').getAttribute('aria-selected')).toBe('true')
     await act(async () => button('Back to check answers').click())
     expect(button('1. Check answers').getAttribute('aria-selected')).toBe(
         'true'
@@ -511,7 +505,6 @@ test('moves through all three tabs with footer buttons and returns without losin
         true
     )
     await act(async () => button('Continue to view results').click())
-    await act(async () => button('Continue to report and approval').click())
     expect(
         container.querySelector('textarea[name="improvement-1"]').value
     ).toBe('Repair classroom doors')
@@ -534,7 +527,7 @@ test('keeps one resource-count back button outside the card and visible on every
     await act(async () =>
         container.querySelector('input[name="reviewChecked"]').click()
     )
-    for (const tab of ['2. View results', '3. Report and approval']) {
+    for (const tab of ['2. View results', '1. Check answers']) {
         await act(async () => button(tab).click())
         expect(back.closest('[hidden]')).toBeNull()
         expect(button('Back to resource count')).toBe(back)
@@ -569,13 +562,8 @@ test('scrolls to the top of each new tab after its panel is shown', async () => 
         )
         expect(selectedTabs).toEqual([])
         await act(async () => button('Continue to view results').click())
-        await act(async () => button('Continue to report and approval').click())
         await act(async () => button('1. Check answers').click())
-        expect(selectedTabs).toEqual([
-            '2. View results',
-            '3. Report and approval',
-            '1. Check answers',
-        ])
+        expect(selectedTabs).toEqual(['2. View results', '1. Check answers'])
     } finally {
         if (previousScroll) {
             Element.prototype.scrollIntoView = previousScroll

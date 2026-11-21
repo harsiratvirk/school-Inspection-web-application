@@ -13,9 +13,11 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
         Boolean(pendingReport)
     )
     const [activeTab, setActiveTab] = useState(
-        pendingReport ? 'report' : 'answers'
+        pendingReport ? 'results' : 'answers'
     )
-    const [analyticsOpened, setAnalyticsOpened] = useState(false)
+    const [analyticsOpened, setAnalyticsOpened] = useState(
+        Boolean(pendingReport)
+    )
     const [reportPlan, setReportPlan] = useState(() => {
         if (pendingReport?.report?.approval) {
             return {
@@ -26,20 +28,23 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
         }
         const existingPlan = draft?.reportPlan ?? navigationState?.reportPlan
         if (existingPlan) {
-            return existingPlan
+            // Drafts saved earlier started with an empty row. Do not show it again.
+            return {
+                ...existingPlan,
+                improvements: existingPlan.improvements.filter(
+                    ({ description, dueDate, carriedFrom }) =>
+                        description?.trim() || dueDate || carriedFrom
+                ),
+            }
         }
         // Keep any text entered with the previous report design.
+        // Otherwise start without a row; the inspector adds the first one.
+        const agreedActions =
+            draft?.agreedActions ?? navigationState?.agreedActions
         return {
-            improvements: [
-                {
-                    id: 1,
-                    description:
-                        draft?.agreedActions ??
-                        navigationState?.agreedActions ??
-                        '',
-                    dueDate: '',
-                },
-            ],
+            improvements: agreedActions
+                ? [{ id: 1, description: agreedActions, dueDate: '' }]
+                : [],
             headTeacherName: '',
             approved: false,
         }
@@ -67,7 +72,7 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
         })
         if (focusTab.current) {
             focusTab.current = false
-            const index = ['answers', 'results', 'report'].indexOf(activeTab)
+            const index = ['answers', 'results'].indexOf(activeTab)
             tabsRef.current
                 ?.querySelectorAll('[role="tab"]')
                 [index]?.focus({ preventScroll: true })
