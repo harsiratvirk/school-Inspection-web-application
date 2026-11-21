@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T06:39:53.701Z\n"
-"PO-Revision-Date: 2026-11-21T06:39:53.702Z\n"
+"POT-Creation-Date: 2026-11-21T06:44:38.967Z\n"
+"PO-Revision-Date: 2026-11-21T06:44:38.968Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -660,6 +660,12 @@ msgstr "No schools match your search."
 
 msgid "View inspections"
 msgstr "View inspections"
+
+msgid "Could not load the resource count"
+msgstr "Could not load the resource count"
+
+msgid "No resource count was recorded for {{year}}."
+msgstr "No resource count was recorded for {{year}}."
 
 msgid "Report information unavailable"
 msgstr "Report information unavailable"

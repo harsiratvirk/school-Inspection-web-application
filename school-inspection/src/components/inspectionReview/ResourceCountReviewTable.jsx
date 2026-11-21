@@ -56,12 +56,14 @@ const getChange = (row, newCounts) => {
 
 // Scenario A: show new counts next to the last recorded counts.
 // Scenario B: show the last two recorded counts. No new counts were entered.
+// latestOnly: show only the last recorded count, without comparing it.
 const ResourceCountReviewTable = ({
     rows,
     newCounts,
     historyState,
     year,
     confirmed = false,
+    latestOnly = false,
 }) => (
     <div className={classes.tableScroll}>
         <DataTable layout="fixed">
@@ -74,37 +76,41 @@ const ResourceCountReviewTable = ({
                 <DataTableRow>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width="28%"
+                        width={latestOnly ? '50%' : '28%'}
                     >
                         {i18n.t('Resource')}
                     </DataTableColumnHeader>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width="24%"
+                        width={latestOnly ? '50%' : '24%'}
                     >
                         {newCounts
                             ? i18n.t('This count')
                             : i18n.t('Last recorded count')}
                     </DataTableColumnHeader>
-                    <DataTableColumnHeader
-                        className={classes.columnHeader}
-                        width="24%"
-                    >
-                        {newCounts
-                            ? i18n.t('Previous count')
-                            : i18n.t('Earlier count')}
-                    </DataTableColumnHeader>
-                    <DataTableColumnHeader
-                        className={classes.columnHeader}
-                        width="24%"
-                    >
-                        {i18n.t('Change')}
-                    </DataTableColumnHeader>
+                    {!latestOnly && (
+                        <>
+                            <DataTableColumnHeader
+                                className={classes.columnHeader}
+                                width="24%"
+                            >
+                                {newCounts
+                                    ? i18n.t('Previous count')
+                                    : i18n.t('Earlier count')}
+                            </DataTableColumnHeader>
+                            <DataTableColumnHeader
+                                className={classes.columnHeader}
+                                width="24%"
+                            >
+                                {i18n.t('Change')}
+                            </DataTableColumnHeader>
+                        </>
+                    )}
                 </DataTableRow>
             </DataTableHead>
             <DataTableBody>
                 {rows.map((row) => {
-                    const change = getChange(row, newCounts)
+                    const change = latestOnly ? null : getChange(row, newCounts)
                     const background = change?.large
                         ? confirmed
                             ? 'var(--colors-green050, #f4fbf3)'
@@ -153,26 +159,30 @@ const ResourceCountReviewTable = ({
                                     />
                                 )}
                             </DataTableCell>
-                            {/* A uses the last recorded count. B uses the older count. */}
-                            <DataTableCell
-                                staticStyle
-                                backgroundColor={background}
-                            >
-                                <RecordedCount
-                                    record={row.previous}
-                                    state={historyState}
-                                />
-                            </DataTableCell>
-                            <DataTableCell
-                                staticStyle
-                                backgroundColor={background}
-                            >
-                                {change ? (
-                                    <strong>{change.changeText}</strong>
-                                ) : (
-                                    '\u2013'
-                                )}
-                            </DataTableCell>
+                            {!latestOnly && (
+                                <>
+                                    {/* A uses the last recorded count. B uses the older count. */}
+                                    <DataTableCell
+                                        staticStyle
+                                        backgroundColor={background}
+                                    >
+                                        <RecordedCount
+                                            record={row.previous}
+                                            state={historyState}
+                                        />
+                                    </DataTableCell>
+                                    <DataTableCell
+                                        staticStyle
+                                        backgroundColor={background}
+                                    >
+                                        {change ? (
+                                            <strong>{change.changeText}</strong>
+                                        ) : (
+                                            '\u2013'
+                                        )}
+                                    </DataTableCell>
+                                </>
+                            )}
                         </DataTableRow>
                     )
                 })}

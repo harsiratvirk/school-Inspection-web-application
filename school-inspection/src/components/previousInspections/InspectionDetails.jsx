@@ -23,6 +23,7 @@ import { formatInspectionAnswer } from '../../utils/inspectionReview/formatInspe
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import classes from './InspectionDetails.module.css'
+import ResourceCountDetails from './ResourceCountDetails.jsx'
 import SavedInspectionReport from './SavedInspectionReport.jsx'
 
 // Read-only view of the completed inspection chosen in the visit list.
@@ -160,6 +161,13 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                             </DataTable>
                         </div>
                     ))}
+                    {/* The resource count comes last, after the school policies. */}
+                    {day && (
+                        <ResourceCountDetails
+                            schoolId={schoolId}
+                            year={Number(day.slice(0, 4))}
+                        />
+                    )}
                 </section>
             )}
         </article>
