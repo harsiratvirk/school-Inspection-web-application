@@ -332,6 +332,11 @@ const ResourceCountStepPage = () => {
                 >
                     {error.message}
                 </NoticeBox>
+                <div className={classes.actions}>
+                    <Button icon={<IconArrowLeft16 />} onClick={() => goBack()}>
+                        {i18n.t('Back to inspection form')}
+                    </Button>
+                </div>
             </div>
         )
     }
@@ -440,7 +445,14 @@ const ResourceCountStepPage = () => {
                         </Button>
                     </div>
                 </>
-            ) : asking ? null : (
+            ) : asking ? (
+                // Only the question is shown, so give a way back to the inspection form.
+                <div className={classes.actions}>
+                    <Button icon={<IconArrowLeft16 />} onClick={() => goBack()}>
+                        {i18n.t('Back to inspection form')}
+                    </Button>
+                </div>
+            ) : (
                 // Changed: the form gets combos and the last count from DHIS2,
                 // and saves before continuing to review (issue #35)
                 <ResourceCountForm

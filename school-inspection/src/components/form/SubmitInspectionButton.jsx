@@ -194,14 +194,14 @@ const SubmitInspectionButton = ({
                             error
                             title={
                                 savedEventId
-                                    ? i18n.t('Inspection saved, report not saved')
+                                    ? i18n.t('Inspection saved, but not everything was saved')
                                     : i18n.t('Could not send the inspection')
                             }
                         >
                             {savedEventId && (
                                 <p>
                                     {i18n.t(
-                                        'Your inspection is saved. Retry saving the report below; the inspection will not be sent again.'
+                                        'Your inspection is saved. Retry saving the rest below; the inspection will not be sent again.'
                                     )}
                                 </p>
                             )}
@@ -223,9 +223,9 @@ const SubmitInspectionButton = ({
                 onClick={onSend}
             >
                 {reportSaving
-                    ? i18n.t('Saving report...')
+                    ? i18n.t('Saving...')
                     : savedEventId && reportDetails && !reportSaved
-                    ? i18n.t('Retry saving report')
+                    ? i18n.t('Retry saving')
                     : savedEventId
                         ? i18n.t('Inspection submitted')
                         : i18n.t('Send inspection')}

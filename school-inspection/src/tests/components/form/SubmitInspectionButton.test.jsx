@@ -193,3 +193,65 @@ test('saves the resource count after the inspection, and does not continue if th
     expect(container.textContent).toContain('The census is closed')
     expect(onSubmitted).not.toHaveBeenCalled()
 })
+
+// DHIS2 answers an import with conflicts with an HTTP error; the real reason is in its details.
+test('shows the conflict from DHIS2 instead of the generic import message', async () => {
+    const tracker = jest.fn().mockResolvedValue({
+        status: 'OK',
+        bundleReport: {
+            typeReportMap: {
+                EVENT: {
+                    stats: { created: 1 },
+                    objectReports: [{ uid: 'NewEvent123' }],
+                },
+            },
+        },
+    })
+    const conflictError = Object.assign(
+        new Error(
+            'One more conflicts encountered, please check import summary.'
+        ),
+        {
+            details: {
+                response: {
+                    conflicts: [
+                        { value: 'Period is not open for this data set' },
+                    ],
+                },
+            },
+        }
+    )
+    const dataValueSets = jest.fn().mockRejectedValue(conflictError)
+    await act(async () =>
+        root.render(
+            <CustomDataProvider data={{ tracker, dataValueSets }}>
+                <SubmitInspectionButton
+                    school={school}
+                    values={values}
+                    occurredAt="2020-03-10"
+                    onSubmitted={jest.fn()}
+                    resourceCount={{
+                        orgUnit: school.id,
+                        period: '2026',
+                        dataValues: [
+                            {
+                                dataElement: 'el1',
+                                categoryOptionCombo: 'c1',
+                                value: '4',
+                            },
+                        ],
+                    }}
+                />
+            </CustomDataProvider>
+        )
+    )
+    await act(async () =>
+        [...container.querySelectorAll('button')]
+            .find((item) => item.textContent === 'Send inspection')
+            .click()
+    )
+    expect(container.textContent).toContain(
+        'Period is not open for this data set'
+    )
+    expect(container.textContent).not.toContain('please check import summary')
+})

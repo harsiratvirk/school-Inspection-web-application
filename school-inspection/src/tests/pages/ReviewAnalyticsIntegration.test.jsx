@@ -9,6 +9,7 @@ import {
 } from '../../api/config.js'
 import { SECTIONS } from '../../api/fields.js'
 import ReviewContent from '../../components/inspectionReview/ReviewContent.jsx'
+import { getReviewFingerprint } from '../../utils/inspectionReview/reviewConfirmation.js'
 
 // Resolve the existing app alias without replacing the real configuration.
 jest.mock('@/api/config', () => jest.requireActual('../../api/config.js'), {
@@ -571,4 +572,29 @@ test('scrolls to the top of each new tab after its panel is shown', async () => 
             delete Element.prototype.scrollIntoView
         }
     }
+})
+
+// Going back to an earlier step and returning must not undo "Confirm review".
+test('remembers the review confirmation when going back, until the answers change', async () => {
+    await render()
+    await act(async () =>
+        container.querySelector('input[name="reviewChecked"]').click()
+    )
+    await act(async () => button('Back to resource count').click())
+    const { inspectionDraft } = navigate.mock.calls[0][1].state
+    expect(inspectionDraft.reviewConfirmed).toBe(
+        getReviewFingerprint(inspectionDraft)
+    )
+    act(() => root.unmount())
+    root = createRoot(container)
+    await render(inspectionDraft)
+    expect(container.querySelector('input[name="reviewChecked"]').checked).toBe(
+        true
+    )
+    act(() => root.unmount())
+    root = createRoot(container)
+    await render({ ...inspectionDraft, values: { changed: '1' } })
+    expect(container.querySelector('input[name="reviewChecked"]').checked).toBe(
+        false
+    )
 })

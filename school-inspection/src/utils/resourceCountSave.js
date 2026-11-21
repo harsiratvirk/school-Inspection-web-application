@@ -16,7 +16,10 @@ export const valuesToDataValues = (values) =>
                 .map(([comboId, value]) => ({
                     dataElement: resource.censusUid,
                     categoryOptionCombo: comboId,
-                    value: String(value),
+                    // DHIS2 rejects integers with leading zeros, like "05".
+                    value: String(value)
+                        .trim()
+                        .replace(/^0+(?=\d)/, ''),
                 }))
         )
 
@@ -39,12 +42,19 @@ export const saveResourceCount = async (
     engine,
     { orgUnit, period, dataValues }
 ) => {
-    const result = await engine.mutate({
-        resource: 'dataValueSets',
-        type: 'create',
-        data: { dataSet: CENSUS_DATA_SET, period, orgUnit, dataValues },
-    })
-    const problem = getImportProblem(result)
+    let problem
+    try {
+        const result = await engine.mutate({
+            resource: 'dataValueSets',
+            type: 'create',
+            data: { dataSet: CENSUS_DATA_SET, period, orgUnit, dataValues },
+        })
+        problem = getImportProblem(result)
+    } catch (error) {
+        // DHIS2 answers an import with conflicts with an HTTP error that only
+        // says "check the import summary". The conflicts are in the details.
+        problem = getImportProblem(error?.details) ?? error?.message
+    }
     if (problem) {
         throw new Error(
             i18n.t('The resource count could not be saved: {{problem}}', {

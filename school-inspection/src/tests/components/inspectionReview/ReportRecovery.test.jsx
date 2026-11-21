@@ -209,7 +209,7 @@ test.each(['routine', 'follow-up'])(
             await act(async () => button('2. View results').click())
             await act(async () => button('Send inspection').click())
             expect(container.textContent).toContain(
-                'Inspection saved, report not saved'
+                'Inspection saved, but not everything was saved'
             )
             expect(locationSnapshot.state.pendingReport.eventId).toBe(eventId)
             if (inspectionType === 'follow-up') {
@@ -226,9 +226,9 @@ test.each(['routine', 'follow-up'])(
             act(() => root.unmount())
             root = createRoot(container)
             await render(restored)
-            expect(button('Retry saving report')).toBeDefined()
+            expect(button('Retry saving')).toBeDefined()
             failReport = false
-            await act(async () => button('Retry saving report').click())
+            await act(async () => button('Retry saving').click())
             expect(container.textContent).toContain('Saved successfully')
             expect(tracker).toHaveBeenCalledTimes(1)
             expect(stored.approval.headTeacherName).toBe('A. Teacher')

@@ -95,7 +95,7 @@ const ReviewSubmission = ({
                             <Help>
                                 {pendingReport
                                     ? i18n.t(
-                                          'Inspection saved. Only the report still needs to be saved.'
+                                          'Inspection saved. The rest still needs to be saved.'
                                       )
                                     : i18n.t(
                                           'Head teacher approval needed to send the inspection'

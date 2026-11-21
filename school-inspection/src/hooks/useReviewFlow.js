@@ -1,6 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { getVisitDay } from '../utils/inspectionReview/inspectionComparison.js'
+import {
+    getReviewFingerprint,
+    isReviewConfirmed,
+} from '../utils/inspectionReview/reviewConfirmation.js'
 import { clearTypedCounts } from '../utils/resourceCountDraft.js'
 
 // Keep tab changes, report state and submission recovery in one place.
@@ -50,16 +54,27 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
             approved: false,
         }
     })
-    const [checkedAnswers, setCheckedAnswers] = useState(Boolean(pendingReport))
+    const [checkedAnswers, setCheckedAnswers] = useState(
+        Boolean(pendingReport) || isReviewConfirmed(draft, navigationState)
+    )
     const canContinue = checkedAnswers
     const navigate = useNavigate()
     // Keep the report plan with the same draft when navigating back.
     // This is navigation state only; no server save or approval happens here.
+    // The review confirmation is kept too, for as long as the answers stay the same.
     const reviewState = {
         ...navigationState,
         ...(draft
-            ? { inspectionDraft: { ...draft, reportPlan } }
-            : { reportPlan }),
+            ? {
+                  inspectionDraft: {
+                      ...draft,
+                      reportPlan,
+                      reviewConfirmed: checkedAnswers
+                          ? getReviewFingerprint(draft)
+                          : undefined,
+                  },
+              }
+            : { reportPlan, reviewConfirmed: checkedAnswers }),
     }
     // Scroll after React shows the new panel, so its height cannot move us back down.
     useLayoutEffect(() => {

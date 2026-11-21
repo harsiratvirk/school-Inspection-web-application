@@ -146,7 +146,7 @@ test.each([false, true])(
         expect(pending.report.inspectionType).toBe('follow-up')
         expect(pending.report.approval.headTeacherName).toBe('A. Teacher')
         expect(container.textContent).toContain(
-            'Inspection saved, report not saved'
+            'Inspection saved, but not everything was saved'
         )
         expect(onSubmitted).not.toHaveBeenCalled()
         // Reopening the review uses the pending snapshot, never another Tracker POST.
@@ -155,7 +155,7 @@ test.each([false, true])(
             root = createRoot(container)
             await render(pending)
         }
-        await act(async () => button('Retry saving report').click())
+        await act(async () => button('Retry saving').click())
         expect(tracker).toHaveBeenCalledTimes(1)
         expect(onSubmitted).toHaveBeenCalledWith({ eventId, school })
         expect(stored.improvements[0].description).toBe('Repair the doors')

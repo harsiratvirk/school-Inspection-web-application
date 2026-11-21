@@ -136,3 +136,62 @@ test('typed numbers survive leaving without the Back button', async () => {
         'qualifiedTeachers-RJib=9',
     ])
 })
+
+// While only the question is shown, there is still a way back to the inspection form.
+test('the question about a missing count has a back button to the inspection form', async () => {
+    global.IS_REACT_ACT_ENVIRONMENT = true
+    window.sessionStorage.clear()
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root = createRoot(container)
+    const data = {
+        dataValueSets: { dataValues: [] },
+        dataElements: { dataElements: [] },
+    }
+    await act(async () =>
+        root.render(
+            <CustomDataProvider data={data}>
+                <MemoryRouter
+                    initialEntries={[
+                        {
+                            pathname: '/inspection/resource-count',
+                            search: `?schoolId=${school.id}`,
+                            state: {
+                                school,
+                                inspectionDraft: {
+                                    schoolId: school.id,
+                                    school,
+                                    occurredAt: '2026-11-21',
+                                    values: {},
+                                },
+                            },
+                        },
+                    ]}
+                >
+                    <Routes>
+                        <Route
+                            path="/inspection/resource-count"
+                            element={<ResourceCountStepPage />}
+                        />
+                        <Route
+                            path="/inspection/form"
+                            element={<div>Inspection form page</div>}
+                        />
+                    </Routes>
+                </MemoryRouter>
+            </CustomDataProvider>
+        )
+    )
+    await act(async () => {
+        await new Promise((r) => setTimeout(r, 100))
+    })
+    expect(container.textContent).toContain('Resource count is missing')
+    await act(async () =>
+        [...container.querySelectorAll('button')]
+            .find((b) => b.textContent === 'Back to inspection form')
+            .click()
+    )
+    expect(container.textContent).toContain('Inspection form page')
+    act(() => root.unmount())
+    container.remove()
+})
