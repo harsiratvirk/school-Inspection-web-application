@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T03:09:59.814Z\n"
-"PO-Revision-Date: 2026-11-21T03:09:59.815Z\n"
+"POT-Creation-Date: 2026-11-21T03:45:11.887Z\n"
+"PO-Revision-Date: 2026-11-21T03:45:11.888Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -95,9 +95,6 @@ msgstr "Compare with cluster"
 
 msgid "Resources"
 msgstr "Resources"
-
-msgid "Results of this visit ({{date}})"
-msgstr "Results of this visit ({{date}})"
 
 msgid "Show"
 msgstr "Show"
@@ -340,15 +337,6 @@ msgstr "Choose a valid visit date to view the results."
 msgid "Discuss the results with the head teacher"
 msgstr "Discuss the results with the head teacher"
 
-msgid ""
-"These results use the same answers and visit date as the answer review. "
-"Comparison schools are from the same district. Reference targets are "
-"project assumptions."
-msgstr ""
-"These results use the same answers and visit date as the answer review. "
-"Comparison schools are from the same district. Reference targets are "
-"project assumptions."
-
 msgid "Learner numbers are example data"
 msgstr "Learner numbers are example data"
 
@@ -365,8 +353,8 @@ msgstr ""
 "Current answers are shown. Historical and school comparisons are "
 "unavailable. Refresh the page to try again."
 
-msgid "Check inspection answers"
-msgstr "Check inspection answers"
+msgid "Review inspection answers"
+msgstr "Review inspection answers"
 
 msgid "Previous inspection unavailable"
 msgstr "Previous inspection unavailable"
@@ -636,8 +624,8 @@ msgstr "Search inspection schools..."
 msgid "Date of visit"
 msgstr "Date of visit"
 
-msgid "Use the date you will visit the school."
-msgstr "Use the date you will visit the school."
+msgid "Select the date you will visit the school."
+msgstr "Select the date you will visit the school."
 
 msgid "Inspection history unavailable"
 msgstr "Inspection history unavailable"
@@ -909,8 +897,8 @@ msgstr "Answer all questions. If something is missing, it is shown in red."
 msgid "Could not continue"
 msgstr "Could not continue"
 
-msgid "Back to inspection type"
-msgstr "Back to inspection type"
+msgid "Back to visit details"
+msgstr "Back to visit details"
 
 msgid "Continue to resource count"
 msgstr "Continue to resource count"
@@ -1012,15 +1000,6 @@ msgstr "Go back to the inspection form and select a school."
 
 msgid "Could not load resource counts"
 msgstr "Could not load resource counts"
-
-msgid "Year {{year}}"
-msgstr "Year {{year}}"
-
-msgid "Editable form"
-msgstr "Editable form"
-
-msgid "Read-only"
-msgstr "Read-only"
 
 msgid "Editing resource count"
 msgstr "Editing resource count"

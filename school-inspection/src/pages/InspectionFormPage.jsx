@@ -214,7 +214,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
 
                 <div className={classes.actions}>
                     <Button icon={<IconArrowLeft16 />} onClick={onBack}>
-                        {i18n.t('Back to inspection type')}
+                        {i18n.t('Back to visit details')}
                     </Button>
                     <Button
                         primary

@@ -7,10 +7,10 @@ import {
     CssVariables,
     IconArrowLeft16,
     NoticeBox,
-    Tag,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Added: resource counts are stored in the yearly census data set (issue #35)
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { getToday } from '../utils/inspectionSetup/visitDate.js'
@@ -391,17 +391,8 @@ const ResourceCountStepPage = () => {
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
-                <h1 className={classes.heading}>{i18n.t('Resource count')}</h1>
                 <InspectionProgress currentStep={4} />
-                <div className={classes.meta}>
-                    <Tag>{schoolName}</Tag>
-                    <Tag>{i18n.t('Year {{year}}', { year })}</Tag>
-                    <Tag positive={!showForm} neutral={showForm}>
-                        {showForm
-                            ? i18n.t('Editable form')
-                            : i18n.t('Read-only')}
-                    </Tag>
-                </div>
+                <PageTitle>{i18n.t('Resource count')}</PageTitle>
             </header>
 
             {/* Removed: preview scenario switch, replaced by the real check above (issue #35) */}

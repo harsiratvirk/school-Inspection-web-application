@@ -33,7 +33,7 @@ const ReviewAnswersPanel = ({
     return (
         <div className={classes.content}>
             <div className={classes.sectionHeading}>
-                <h2>{i18n.t('Check inspection answers')}</h2>
+                <h2>{i18n.t('Review inspection answers')}</h2>
             </div>
             {historyState === 'error' && (
                 <NoticeBox

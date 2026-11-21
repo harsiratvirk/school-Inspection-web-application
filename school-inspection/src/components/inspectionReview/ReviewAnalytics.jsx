@@ -43,11 +43,6 @@ const ReviewAnalytics = ({
         <>
             <div className={classes.sectionHeading}>
                 <h2>{i18n.t('Discuss the results with the head teacher')}</h2>
-                <p>
-                    {i18n.t(
-                        'These results use the same answers and visit date as the answer review. Comparison schools are from the same district. Reference targets are project assumptions.'
-                    )}
-                </p>
                 {analytics.school.learners !== null && (
                     <Tag neutral>
                         {i18n.t('Learner numbers are example data')}

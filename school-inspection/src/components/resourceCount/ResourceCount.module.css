@@ -14,29 +14,19 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacers-dp24, 24px);
-}
-
-.heading {
-    margin: 0;
-}
-
-.meta {
-    margin-top: var(--spacers-dp8, 8px);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacers-dp8);
 }
 
 .content {
     display: flex;
     flex-direction: column;
     gap: var(--spacers-dp16);
+    max-width: 1000px;
 }
 
 /* Dropdown around the read-only comparison, closed by default */
 .comparisonDetails {
     min-width: 0;
+    max-width: 1000px;
 }
 
 .comparisonSummary {

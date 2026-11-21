@@ -156,9 +156,7 @@ test('continues from the confirmation panel to results and preserves confirmatio
     }
     await act(async () => button('2. View results').click())
     expect(container.querySelector('[role="img"]')).not.toBeNull()
-    expect(container.textContent).toContain(
-        'Results of this visit (2026-03-10)'
-    )
+    expect(container.textContent).not.toContain('Results of this visit')
     expect(container.textContent).not.toContain(
         'Learner numbers are example data'
     )

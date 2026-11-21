@@ -281,28 +281,6 @@ const InspectionAnalytics = ({
                 ))}
             </TabBar>
 
-            {/* School and overall result, shown on every tab */}
-            <div className={classes.school}>
-                <div>
-                    <h3 className={classes.schoolName}>{school.displayName}</h3>
-                    <p className={classes.schoolNote}>
-                        {i18n.t('Results of this visit ({{date}})', {
-                            date: visit.date,
-                        })}
-                    </p>
-                </div>
-                {/* Word and number, so the result does not depend on colour alone */}
-                <Tag
-                    positive={status.level === 'good'}
-                    neutral={status.level === 'warning'}
-                    negative={status.level === 'bad'}
-                >
-                    {score === null
-                        ? status.label
-                        : `${status.label} \u00b7 ${score}/100`}
-                </Tag>
-            </div>
-
             {tab === 'summary' && <SummaryTab school={school} visit={visit} />}
             {tab === 'resources' && (
                 <ResourceTab

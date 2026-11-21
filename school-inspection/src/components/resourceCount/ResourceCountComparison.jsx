@@ -120,28 +120,28 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                 <DataTable>
                     <DataTableHead>
                         <DataTableRow>
-                            <DataTableColumnHeader width="28%">
+                            <DataTableColumnHeader width="20%">
                                 {i18n.t('Resource')}
                             </DataTableColumnHeader>
                             <DataTableColumnHeader
-                                width="16%"
+                                width="18%"
                                 className={classes.numberHeader}
                             >
                                 {i18n.t('Previous')}
                             </DataTableColumnHeader>
                             <DataTableColumnHeader
-                                width="16%"
+                                width="18%"
                                 className={classes.numberHeader}
                             >
                                 {i18n.t('Latest')}
                             </DataTableColumnHeader>
                             <DataTableColumnHeader
-                                width="16%"
+                                width="18%"
                                 className={classes.numberHeader}
                             >
                                 {i18n.t('Change')}
                             </DataTableColumnHeader>
-                            <DataTableColumnHeader width="24%">
+                            <DataTableColumnHeader width="26%">
                                 {i18n.t('Status')}
                             </DataTableColumnHeader>
                         </DataTableRow>
