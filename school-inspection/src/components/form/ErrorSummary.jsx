@@ -11,21 +11,24 @@ const goTo = (id) =>
         ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
 // Yellow summary shown when the user tries to send with problems (Norman:feedback)
-const ErrorSummary = ({ problems }) =>
+// Each problem has a label, a message and the ID of the element to scroll to
+// (fieldId, or targetId when several problems share one element).
+// getTitle can replace the default title, e.g. for saving instead of sending.
+const defaultTitle = (count) =>
+    i18n.t('Fix {{count}} answers before you send', { count })
+
+const ErrorSummary = ({ problems, getTitle = defaultTitle }) =>
     problems.length === 0 ? null : (
-        <NoticeBox
-            warning
-            title={i18n.t('Fix {{count}} answers before you send', {
-                count: problems.length,
-            })}
-        >
+        <NoticeBox warning title={getTitle(problems.length)}>
             <ul>
                 {problems.map((problem) => (
-                    <li key={problem.fieldId}>
+                    <li key={problem.key ?? problem.fieldId}>
                         <Button
                             small
                             secondary
-                            onClick={() => goTo(problem.fieldId)}
+                            onClick={() =>
+                                goTo(problem.targetId ?? problem.fieldId)
+                            }
                         >
                             {i18n.t(problem.label)}
                         </Button>{' '}

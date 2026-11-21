@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T04:58:48.718Z\n"
-"PO-Revision-Date: 2026-11-21T04:58:48.719Z\n"
+"POT-Creation-Date: 2026-11-21T05:57:49.670Z\n"
+"PO-Revision-Date: 2026-11-21T05:57:49.671Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -23,14 +23,11 @@ msgstr "Dashboard"
 msgid "New inspection"
 msgstr "New inspection"
 
-msgid "Previous inspections"
-msgstr "Previous inspections"
-
 msgid "Resource count"
 msgstr "Resource count"
 
-msgid "Drafts"
-msgstr "Drafts"
+msgid "Previous inspections"
+msgstr "Previous inspections"
 
 msgid "Overall condition score (0-100)"
 msgstr "Overall condition score (0-100)"
@@ -651,9 +648,6 @@ msgstr "Find a school"
 msgid "Choose a school"
 msgstr "Choose a school"
 
-msgid "Select a school to see its completed inspections."
-msgstr "Select a school to see its completed inspections."
-
 msgid "No schools match your search."
 msgstr "No schools match your search."
 
@@ -747,6 +741,19 @@ msgid_plural "Last count: {{count}}"
 msgstr[0] "Last count: {{count}}"
 msgstr[1] "Last count: {{count}}"
 
+msgid ""
+"The categories add up to {{total}}, but you entered {{expected}} in the "
+"inspection form. Change the numbers so they match before saving."
+msgstr ""
+"The categories add up to {{total}}, but you entered {{expected}} in the "
+"inspection form. Change the numbers so they match before saving."
+
+msgid "You entered {{expected}} in the inspection form, so count them here too."
+msgstr "You entered {{expected}} in the inspection form, so count them here too."
+
+msgid "You answered Yes in the inspection form, so count it here too."
+msgstr "You answered Yes in the inspection form, so count it here too."
+
 msgid "Enter a whole number, 0 or more"
 msgstr "Enter a whole number, 0 or more"
 
@@ -771,6 +778,12 @@ msgid_plural "(last total: {{count}})"
 msgstr[0] "(last total: {{count}})"
 msgstr[1] "(last total: {{count}})"
 
+msgid "{{number}} in the inspection form"
+msgstr "{{number}} in the inspection form"
+
+msgid "yes in the inspection form"
+msgstr "yes in the inspection form"
+
 msgid "No categories found for this resource in DHIS2."
 msgstr "No categories found for this resource in DHIS2."
 
@@ -782,6 +795,11 @@ msgstr "Total {{subject}}: {{total}}"
 
 msgid "Total {{subject}}: {{total}} (last count: {{last}})"
 msgstr "Total {{subject}}: {{total}} (last count: {{last}})"
+
+msgid "Fix {{count}} answers before you save"
+msgid_plural "Fix {{count}} answers before you save"
+msgstr[0] "Fix {{count}} answers before you save"
+msgstr[1] "Fix {{count}} answers before you save"
 
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
@@ -833,14 +851,11 @@ msgstr "Inspection results over time, compared with the cluster."
 msgid "Routine or follow-up visit"
 msgstr "Routine or follow-up visit"
 
-msgid "Count and compare school resources"
-msgstr "Count and compare school resources"
+msgid "Compare resources"
+msgstr "Compare resources"
 
-msgid "View past visits and agreed improvements"
-msgstr "View past visits and agreed improvements"
-
-msgid "No drafts yet"
-msgstr "No drafts yet"
+msgid "View past visits"
+msgstr "View past visits"
 
 msgid "Choose an available school before continuing."
 msgstr "Choose an available school before continuing."

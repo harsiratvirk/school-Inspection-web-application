@@ -34,25 +34,18 @@ const DashboardPage = () => {
                 <DashboardCard
                     icon={<IconList24 />}
                     title={i18n.t('Resource count')}
-                    description={i18n.t('Count and compare school resources')}
+                    description={i18n.t('Compare resources')}
                     color="var(--colors-blue700)"
                     onClick={() => navigate('/resources')}
                 />
                 <DashboardCard
                     icon={<IconClockHistory24 />}
                     title={i18n.t('Previous inspections')}
-                    description={i18n.t(
-                        'View past visits and agreed improvements'
-                    )}
+                    description={i18n.t('View past visits')}
                     color="var(--colors-blue700)"
                     onClick={() => navigate('/previous-inspections')}
                 />
             </div>
-
-            <h2 className={classes.sectionHeading}>{i18n.t('Drafts')}</h2>
-
-            {/* TODO: list saved drafts when the group has decided where they are stored */}
-            <p className={classes.emptyState}>{i18n.t('No drafts yet')}</p>
         </div>
     )
 }

@@ -14,6 +14,15 @@ import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Added: resource counts are stored in the yearly census data set (issue #35)
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { getToday } from '../utils/inspectionSetup/visitDate.js'
+import {
+    readTypedCounts,
+    rememberTypedCounts,
+} from '../utils/resourceCountDraft.js'
+import {
+    getInspectionCounts,
+    getRequiredResources,
+    getUnavailableResources,
+} from '../utils/resourceCountFromInspection.js'
 import { CENSUS_DATA_SET } from '@/api/config'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
@@ -194,8 +203,14 @@ const ResourceCountStepPage = () => {
     })
     const [mutate, { loading: saving }] = useDataMutation(SAVE_MUTATION)
     const [saveError, setSaveError] = useState(null)
+    const rememberTypedValues = (typed) =>
+        rememberTypedCounts(schoolId, draft?.occurredAt, typed)
+    const typedValues =
+        draft?.resourceFormValues ??
+        readTypedCounts(schoolId, draft?.occurredAt)
     // Missing counts are optional: null until the user answers the question.
-    const [fillOut, setFillOut] = useState(null)
+    // Numbers typed before count as an answer, so the question is not asked again.
+    const [fillOut, setFillOut] = useState(typedValues ? true : null)
 
     // Added: the census data set also has learner data, so keep only resource values (issue #35)
     const resourceUids = new Set(getResources().map((r) => r.censusUid))
@@ -254,42 +269,50 @@ const ResourceCountStepPage = () => {
     // them as new instead of as already registered counts.
     // skipped: the user chose not to fill out the missing count, so Review
     // should not show resource counts at all.
-    const getNavigationState = (enteredTotals, skipped = false) => ({
+    // formValues: what is typed in the form, kept so it is still there when the
+    // inspector comes back from the inspection form or from Review.
+    const getNavigationState = (
+        enteredTotals,
+        skipped = false,
+        formValues
+    ) => ({
         ...state,
         resourceSkipped: skipped,
         inspectionDraft: draft
-            ? enteredTotals
-                ? {
-                      ...draft,
-                      resourceScenario: 'empty',
-                      resourceValues: enteredTotals,
-                  }
-                : {
-                      ...draft,
-                      resourceScenario:
-                          draft.resourceScenario === 'empty'
-                              ? 'empty'
-                              : 'filled',
-                  }
+            ? {
+                  ...(enteredTotals
+                      ? {
+                            ...draft,
+                            resourceScenario: 'empty',
+                            resourceValues: enteredTotals,
+                        }
+                      : {
+                            ...draft,
+                            resourceScenario:
+                                draft.resourceScenario === 'empty'
+                                    ? 'empty'
+                                    : 'filled',
+                        }),
+                  ...(formValues ? { resourceFormValues: formValues } : {}),
+              }
             : undefined,
     })
-    const navigationState = getNavigationState()
 
-    const goBack = () =>
+    const goBack = (formValues) =>
         navigate(
             school
                 ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}${eventId ? `&eventId=${encodeURIComponent(eventId)}` : ''}`
                 : eventId
                   ? `/inspection/form?eventId=${encodeURIComponent(eventId)}`
                   : '/inspection/form',
-            { state: navigationState }
+            { state: getNavigationState(undefined, false, formValues) }
         )
-    const goToReview = (enteredTotals, skipped) =>
+    const goToReview = (enteredTotals, skipped, formValues) =>
         navigate(
             eventId
                 ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
                 : `/inspection/review?schoolId=${encodeURIComponent(schoolId)}`,
-            { state: getNavigationState(enteredTotals, skipped) }
+            { state: getNavigationState(enteredTotals, skipped, formValues) }
         )
 
     // Added: save one value per combo, then continue to review (issue #35)
@@ -321,6 +344,7 @@ const ResourceCountStepPage = () => {
                     return
                 }
             }
+            rememberTypedValues({})
             goToReview(
                 Object.fromEntries(
                     getResources()
@@ -341,7 +365,9 @@ const ResourceCountStepPage = () => {
                             ]
                         })
                         .filter(([, total]) => total !== null)
-                )
+                ),
+                undefined,
+                values
             )
         } catch (e) {
             setSaveError(
@@ -479,7 +505,10 @@ const ResourceCountStepPage = () => {
                         />
                     </details>
                     <div className={classes.actions}>
-                        <Button icon={<IconArrowLeft16 />} onClick={goBack}>
+                        <Button
+                            icon={<IconArrowLeft16 />}
+                            onClick={() => goBack()}
+                        >
                             {i18n.t('Back to inspection form')}
                         </Button>
                         <Button primary onClick={() => goToReview()}>
@@ -498,7 +527,16 @@ const ResourceCountStepPage = () => {
                         totals: previousTotals,
                         combos: previousCombos,
                     }}
-                    initialValues={editingThisVisit ? savedValues : undefined}
+                    inspectionCounts={getInspectionCounts(draft?.values)}
+                    requiredResources={getRequiredResources(draft?.values)}
+                    unavailableResources={getUnavailableResources(
+                        draft?.values
+                    )}
+                    initialValues={
+                        typedValues ??
+                        (editingThisVisit ? savedValues : undefined)
+                    }
+                    onValuesChange={rememberTypedValues}
                     saving={saving}
                     onBack={goBack}
                     onSubmit={handleSubmit}

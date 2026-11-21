@@ -1,7 +1,15 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, IconArrowLeft16, InputField, Tab, TabBar } from '@dhis2/ui'
+import {
+    Button,
+    Help,
+    IconArrowLeft16,
+    InputField,
+    Tab,
+    TabBar,
+} from '@dhis2/ui'
 import PropTypes from 'prop-types'
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import ErrorSummary from '../form/ErrorSummary.jsx'
 import classes from './ResourceCount.module.css'
 import { getResourceGroups } from '@/utils/resourceCountConfig'
 
@@ -51,20 +59,123 @@ const ResourceCountForm = ({
     year,
     combosByResource,
     previous,
+    inspectionCounts = {},
+    unavailableResources = [],
+    requiredResources = [],
     initialValues,
     saving,
     onBack,
     onSubmit,
+    onValuesChange,
 }) => {
     // Changed: values are stored per resource and combo:
     // { [resourceId]: { [comboId]: string } } (issue #35)
     const [values, setValues] = useState(initialValues ?? {})
+    // Tell the page what is typed, so it can be kept if the inspector leaves the form
+    // in another way than the Back button (e.g. the browser's back button).
+    const valuesChange = useRef(onValuesChange)
+    valuesChange.current = onValuesChange
+    useEffect(() => {
+        valuesChange.current?.(values)
+    }, [values])
     // Added: selected subject tab per resource: { [resourceId]: subject } (issue #35)
     const [selectedSubjects, setSelectedSubjects] = useState({})
     const hasInvalid = Object.values(values)
         .flatMap((byCombo) => Object.values(byCombo))
         .some((value) => !isValidCount(value))
+    // Resources the inspection form said the school does not have are not asked about.
     const groups = getResourceGroups()
+        .map((group) => ({
+            ...group,
+            resources: group.resources.filter(
+                (resource) => !unavailableResources.includes(resource.id)
+            ),
+        }))
+        .filter((group) => group.resources.length > 0)
+
+    // The inspection form also asked about some of these resources (e.g. classrooms).
+    // A resource it says exists must be counted, and the categories must add up
+    // to the number entered there.
+    const checkResource = (resourceId) => {
+        const count = inspectionCounts[resourceId] ?? null
+        const required = requiredResources.includes(resourceId)
+        if (count === null && !required) {
+            return null
+        }
+        const entered = Object.values(values[resourceId] ?? {})
+        const total = entered.reduce(
+            (sum, value) =>
+                isValidCount(value ?? '') && value ? sum + Number(value) : sum,
+            0
+        )
+        return {
+            count,
+            required,
+            total,
+            missing: required && total === 0,
+            mismatch:
+                count !== null &&
+                entered.some((value) => value !== '') &&
+                total !== count,
+        }
+    }
+    const hasCountErrors = groups.some((group) =>
+        group.resources.some((resource) => {
+            const check = checkResource(resource.id)
+            return check?.mismatch || check?.missing
+        })
+    )
+    const hasErrors = hasInvalid || hasCountErrors
+
+    const mismatchText = (check) =>
+        i18n.t(
+            'The categories add up to {{total}}, but you entered {{expected}} in the inspection form. Change the numbers so they match before saving.',
+            { total: check.total, expected: check.count }
+        )
+    const missingText = (check) =>
+        check.count !== null
+            ? i18n.t(
+                  'You entered {{expected}} in the inspection form, so count them here too.',
+                  { expected: check.count }
+              )
+            : i18n.t(
+                  'You answered Yes in the inspection form, so count it here too.'
+              )
+    // All problems in one list, shown by the Save button after a failed save.
+    const problems = groups.flatMap((group) =>
+        group.resources.flatMap((resource) => {
+            const check = checkResource(resource.id)
+            const invalid = Object.values(values[resource.id] ?? {}).some(
+                (value) => !isValidCount(value ?? '')
+            )
+            return [
+                invalid && i18n.t('Enter a whole number, 0 or more'),
+                check?.mismatch && mismatchText(check),
+                check?.missing && !check.mismatch && missingText(check),
+            ]
+                .filter(Boolean)
+                .map((text) => ({
+                    key: `${resource.id}-${text}`,
+                    targetId: `resource-${resource.id}`,
+                    label: resource.label,
+                    message: text,
+                }))
+        })
+    )
+
+    // Save stays pressable. With errors it takes the inspector to the first one instead.
+    const formRef = useRef(null)
+    const [errorAttempt, setErrorAttempt] = useState(0)
+    useEffect(() => {
+        if (errorAttempt === 0) {
+            return
+        }
+        const error = formRef.current?.querySelector(
+            '[data-test="resource-count-error"]'
+        )
+        error?.scrollIntoView?.({ block: 'center', behavior: 'smooth' })
+        error?.querySelector('input')?.focus({ preventScroll: true })
+    }, [errorAttempt])
 
     // Added: update one combo value for one resource (issue #35)
     const setValue = (resourceId, comboId, next) =>
@@ -76,6 +187,29 @@ const ResourceCountForm = ({
     // Added: switch subject tab for one resource. Values in other tabs are kept (issue #35)
     const selectSubject = (resourceId, subject) =>
         setSelectedSubjects((prev) => ({ ...prev, [resourceId]: subject }))
+
+    // An invalid number can sit in a subject tab that is not open. Open that tab,
+    // so the error can be shown.
+    const showHiddenInvalidTabs = () => {
+        for (const group of groups) {
+            for (const resource of group.resources) {
+                const grid = toGrid(combosByResource[resource.id] ?? [])
+                if (!grid) {
+                    continue
+                }
+                const hasInvalidInTab = (row) =>
+                    combosForSubject(grid, row).some(
+                        (combo) =>
+                            !isValidCount(values[resource.id]?.[combo.id] ?? '')
+                    )
+                const open = selectedSubjects[resource.id] ?? grid.rows[0]
+                const invalidRow = grid.rows.find(hasInvalidInTab)
+                if (invalidRow && !hasInvalidInTab(open)) {
+                    selectSubject(resource.id, invalidRow)
+                }
+            }
+        }
+    }
 
     // Added: one number field for one combo, used both with and without tabs (issue #35)
     const renderField = (resource, { combo, label }, lastCombos) => {
@@ -92,6 +226,7 @@ const ResourceCountForm = ({
                 placeholder="0"
                 value={value}
                 error={invalid}
+                dataTest={invalid ? 'resource-count-error' : undefined}
                 validationText={
                     invalid
                         ? i18n.t('Enter a whole number, 0 or more')
@@ -107,13 +242,21 @@ const ResourceCountForm = ({
 
     return (
         <form
+            ref={formRef}
+            noValidate
             className={classes.content}
             onSubmit={(event) => {
                 event.preventDefault()
-                // Changed: send the values to the page, which saves them (issue #35)
-                if (!hasInvalid && !saving) {
-                    onSubmit(values)
+                if (saving) {
+                    return
                 }
+                if (hasErrors) {
+                    showHiddenInvalidTabs()
+                    setErrorAttempt((attempt) => attempt + 1)
+                    return
+                }
+                // Changed: send the values to the page, which saves them (issue #35)
+                onSubmit(values)
             }}
             aria-label={i18n.t('Resource count for {{year}}', { year })}
         >
@@ -171,10 +314,13 @@ const ResourceCountForm = ({
                                     )
                             )
 
+                        const check = checkResource(resource.id)
+
                         // Added: one block per resource with its combos (issue #35)
                         return (
                             <fieldset
                                 key={resource.id}
+                                id={`resource-${resource.id}`}
                                 className={classes.resourceBlock}
                             >
                                 <legend className={classes.resourceTitle}>
@@ -190,7 +336,35 @@ const ResourceCountForm = ({
                                                   }
                                               )}
                                     </span>
+                                    {check && (
+                                        <span className={classes.year}>
+                                            {' · '}
+                                            {check.count !== null
+                                                ? i18n.t(
+                                                      '{{number}} in the inspection form',
+                                                      { number: check.count }
+                                                  )
+                                                : i18n.t(
+                                                      'yes in the inspection form'
+                                                  )}
+                                        </span>
+                                    )}
                                 </legend>
+
+                                {check?.mismatch && (
+                                    <div data-test="resource-count-error">
+                                        <Help error>{mismatchText(check)}</Help>
+                                    </div>
+                                )}
+                                {check?.missing &&
+                                    errorAttempt > 0 &&
+                                    !check.mismatch && (
+                                        <div data-test="resource-count-error">
+                                            <Help error>
+                                                {missingText(check)}
+                                            </Help>
+                                        </div>
+                                    )}
 
                                 {combos.length === 0 && (
                                     <p className={classes.formHint}>
@@ -284,8 +458,22 @@ const ResourceCountForm = ({
                 </section>
             ))}
 
+            {errorAttempt > 0 && hasErrors && (
+                <ErrorSummary
+                    problems={problems}
+                    getTitle={(count) =>
+                        i18n.t('Fix {{count}} answers before you save', {
+                            count,
+                        })
+                    }
+                />
+            )}
+
             <div className={classes.actions}>
-                <Button icon={<IconArrowLeft16 />} onClick={onBack}>
+                <Button
+                    icon={<IconArrowLeft16 />}
+                    onClick={() => onBack(values)}
+                >
                     {i18n.t('Back to inspection form')}
                 </Button>
                 {/* Invalid numbers cannot be sent.
@@ -294,7 +482,7 @@ const ResourceCountForm = ({
                     primary
                     large
                     type="submit"
-                    disabled={hasInvalid || saving}
+                    disabled={saving}
                     loading={saving}
                 >
                     {i18n.t('Save resource count')}
@@ -317,6 +505,10 @@ ResourceCountForm.propTypes = {
             })
         )
     ).isRequired,
+    // Numbers from the inspection form, per resource ID (e.g. classrooms)
+    inspectionCounts: PropTypes.objectOf(PropTypes.number),
+    // Resource IDs the inspection form answered No for, e.g. computerLab
+    unavailableResources: PropTypes.arrayOf(PropTypes.string),
     previous: PropTypes.shape({
         combos: PropTypes.objectOf(PropTypes.objectOf(PropTypes.number))
             .isRequired,
@@ -325,6 +517,7 @@ ResourceCountForm.propTypes = {
     }).isRequired,
     year: PropTypes.number.isRequired,
     onBack: PropTypes.func.isRequired,
+    onValuesChange: PropTypes.func,
     onSubmit: PropTypes.func.isRequired,
     saving: PropTypes.bool,
 }

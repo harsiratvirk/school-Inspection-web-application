@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
 import { Button, NoticeBox } from '@dhis2/ui'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionSetupContext from '../components/inspectionSetup/InspectionSetupContext.jsx'
@@ -17,6 +17,7 @@ import {
     getToday,
     getVisitDateError,
 } from '../utils/inspectionSetup/visitDate.js'
+import { clearTypedCounts } from '../utils/resourceCountDraft.js'
 import classes from './StartInspectionPage.module.css'
 
 // This route handles only schools assigned to the real inspection program.
@@ -30,6 +31,12 @@ const StartInspectionPage = () => {
             ? state.school
             : null
     const draft = getInspectionDraft(state, school?.id)
+    // No draft means a new inspection, which must not reuse earlier resource numbers.
+    useEffect(() => {
+        if (!draft) {
+            clearTypedCounts()
+        }
+    }, [draft])
     const today = getToday()
     const [visitDate, setVisitDate] = useState(draft?.occurredAt ?? today)
     const dateError = getVisitDateError(visitDate, today)

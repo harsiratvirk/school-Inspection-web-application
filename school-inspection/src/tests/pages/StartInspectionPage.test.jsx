@@ -99,7 +99,7 @@ test('backdating still changes eligibility and preserves the draft answers', asy
     await act(async () =>
         Simulate.change(date(), { target: { value: '2026-07-15' } })
     )
-    expect(followUp().disabled).toBe(true)
+    expect(container.querySelector('input[value="routine"]').checked).toBe(true)
     expect(container.textContent).toContain('follow-up period has ended')
     expect(container.textContent).not.toContain('does not follow')
     await act(async () => start().click())
@@ -123,4 +123,31 @@ test('a fictional school cannot enter the real setup route or trigger an API req
     expect(container.textContent).toContain('Select a school before starting')
     expect(query).not.toHaveBeenCalled()
     expect(start()).toBeUndefined()
+})
+
+// A new inspection (no draft yet) must not reuse numbers typed in an earlier resource count.
+test('starting a new inspection clears the typed resource numbers, but going back does not', async () => {
+    window.sessionStorage.setItem('resource-count-draft:a:2026-11-17', '{}')
+    useLocation.mockReturnValue({
+        state: {
+            school,
+            inspectionDraft: {
+                schoolId: school.id,
+                school,
+                occurredAt: '2026-11-17',
+                values: {},
+            },
+        },
+    })
+    await render()
+    expect(
+        window.sessionStorage.getItem('resource-count-draft:a:2026-11-17')
+    ).not.toBeNull()
+    act(() => root.unmount())
+    root = createRoot(container)
+    useLocation.mockReturnValue({ state: { school } })
+    await render()
+    expect(
+        window.sessionStorage.getItem('resource-count-draft:a:2026-11-17')
+    ).toBeNull()
 })

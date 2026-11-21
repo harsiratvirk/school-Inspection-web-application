@@ -3,7 +3,6 @@ import i18n from '@dhis2/d2-i18n'
 import {
     IconClockHistory24,
     IconEdit24,
-    IconFile24,
     IconHome24,
     IconList24,
     Menu,
@@ -34,18 +33,18 @@ const AppMenu = () => {
             active:
                 pathname === '/schools' || pathname.startsWith('/inspection'),
         },
-        {
-            path: '/previous-inspections',
-            label: i18n.t('Previous inspections'),
-            icon: <IconClockHistory24 />,
-            active: pathname === '/previous-inspections',
-        },
         // Resource count is now a regular menu item (no longer "Later")
         {
             path: '/resources',
             label: i18n.t('Resource count'),
             icon: <IconList24 />,
             active: pathname === '/resources',
+        },
+        {
+            path: '/previous-inspections',
+            label: i18n.t('Previous inspections'),
+            icon: <IconClockHistory24 />,
+            active: pathname === '/previous-inspections',
         },
     ]
 
@@ -60,8 +59,6 @@ const AppMenu = () => {
                     onClick={() => navigate(path)}
                 />
             ))}
-            {/* issue #4: "Drafts" is shown as in the MVP, but has no page yet, so it is disabled */}
-            <MenuItem label={i18n.t('Drafts')} icon={<IconFile24 />} disabled />
         </Menu>
     )
 }

@@ -45,11 +45,6 @@ const InspectionSchoolPicker = ({
                     aria-label={i18n.t('Find a school')}
                 >
                     <h2>{i18n.t('Choose a school')}</h2>
-                    <p>
-                        {i18n.t(
-                            'Select a school to see its completed inspections.'
-                        )}
-                    </p>
                     {loading ? (
                         <div role="status">
                             <CircularLoader small />

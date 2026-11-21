@@ -31,5 +31,11 @@ export const INSPECTION_CENSUS_FIELDS = {
     n9KwS4rY2HC: { dataElement: 'v02n6FHpyKe', type: 'yesno' },
 }
 
+// Yes/No inspection questions that decide whether a resource is counted.
+// Answering No means the school does not have it, so there is nothing to count.
+export const INSPECTION_RESOURCE_AVAILABILITY = {
+    computerLab: 'Nvp4hIbXrzF',
+}
+
 // Show library counts in resource review, not beside Yes/No answers.
 export const CENSUS_LIBRARY = 'L1oRLuJzDXN'
