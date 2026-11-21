@@ -462,7 +462,7 @@ const ResourceCountForm = ({
                 <ErrorSummary
                     problems={problems}
                     getTitle={(count) =>
-                        i18n.t('Fix {{count}} answers before you save', {
+                        i18n.t('Fix {{count}} answers before you continue', {
                             count,
                         })
                     }
@@ -485,7 +485,7 @@ const ResourceCountForm = ({
                     disabled={saving}
                     loading={saving}
                 >
-                    {i18n.t('Save resource count')}
+                    {i18n.t('Continue to review')}
                 </Button>
                 {/* Removed: "Saving is not connected yet" note (issue #35) */}
             </div>

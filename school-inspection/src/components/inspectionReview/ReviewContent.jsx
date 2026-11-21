@@ -12,6 +12,7 @@ import React from 'react'
 import { useReviewComparisons } from '../../hooks/useReviewComparisons.js'
 import { useReviewFlow } from '../../hooks/useReviewFlow.js'
 import classes from '../../pages/ReviewPage.module.css'
+import { valuesToDataValues } from '../../utils/resourceCountSave.js'
 import ReviewAnalytics from './ReviewAnalytics.jsx'
 import ReviewAnswersPanel from './ReviewAnswersPanel.jsx'
 import ReviewReport from './ReviewReport.jsx'
@@ -55,6 +56,19 @@ const ReviewContent = ({
     } = useReviewFlow({ current, school, draft, navigationState })
     const followUpReview =
         pendingReport?.report?.followUpReview ?? draft?.followUpReview
+    // A count typed in step 4 is saved together with the inspection when it is sent.
+    const resourceDataValues =
+        draft?.resourceScenario === 'empty' && !navigationState?.resourceSkipped
+            ? valuesToDataValues(draft.resourceFormValues)
+            : []
+    const resourceCount =
+        resourceDataValues.length > 0
+            ? {
+                  orgUnit: current.orgUnit,
+                  period: String(year),
+                  dataValues: resourceDataValues,
+              }
+            : null
     return (
         <div className={classes.reviewContent}>
             <ReviewSchoolSummary
@@ -136,6 +150,7 @@ const ReviewContent = ({
                                     }
                                     onBack={() => goToTab('answers')}
                                     onSubmitted={onSubmitted}
+                                    resourceCount={resourceCount}
                                 />
                             </ReviewReport>
                         </div>

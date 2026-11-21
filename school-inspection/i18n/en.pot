@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T05:57:49.670Z\n"
-"PO-Revision-Date: 2026-11-21T05:57:49.671Z\n"
+"POT-Creation-Date: 2026-11-21T06:23:30.835Z\n"
+"PO-Revision-Date: 2026-11-21T06:23:30.836Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -328,6 +328,9 @@ msgstr "Previous count"
 msgid "Earlier count"
 msgstr "Earlier count"
 
+msgid "Change"
+msgstr "Change"
+
 msgid "Visit date unavailable"
 msgstr "Visit date unavailable"
 
@@ -458,8 +461,12 @@ msgstr "Library"
 msgid "Review resource counts"
 msgstr "Review resource counts"
 
-msgid "Counts entered during this visit. Not saved yet."
-msgstr "Counts entered during this visit. Not saved yet."
+msgid ""
+"Counts entered during this visit. They are saved when you send the "
+"inspection."
+msgstr ""
+"Counts entered during this visit. They are saved when you send the "
+"inspection."
 
 msgid "No new resource count was entered during this visit."
 msgstr "No new resource count was entered during this visit."
@@ -727,9 +734,6 @@ msgstr "Previous"
 msgid "Latest"
 msgstr "Latest"
 
-msgid "Change"
-msgstr "Change"
-
 msgid "Status"
 msgstr "Status"
 
@@ -796,16 +800,16 @@ msgstr "Total {{subject}}: {{total}}"
 msgid "Total {{subject}}: {{total}} (last count: {{last}})"
 msgstr "Total {{subject}}: {{total}} (last count: {{last}})"
 
-msgid "Fix {{count}} answers before you save"
-msgid_plural "Fix {{count}} answers before you save"
-msgstr[0] "Fix {{count}} answers before you save"
-msgstr[1] "Fix {{count}} answers before you save"
+msgid "Fix {{count}} answers before you continue"
+msgid_plural "Fix {{count}} answers before you continue"
+msgstr[0] "Fix {{count}} answers before you continue"
+msgstr[1] "Fix {{count}} answers before you continue"
 
 msgid "Back to inspection form"
 msgstr "Back to inspection form"
 
-msgid "Save resource count"
-msgstr "Save resource count"
+msgid "Continue to review"
+msgstr "Continue to review"
 
 msgid "Local demonstration"
 msgstr "Local demonstration"
@@ -966,22 +970,11 @@ msgstr ""
 "Numbers from the yearly school census. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
 
-msgid "The import failed"
-msgstr "The import failed"
-
-msgid "{{count}} values were ignored by DHIS2"
-msgid_plural "{{count}} values were ignored by DHIS2"
-msgstr[0] "{{count}} values were ignored by DHIS2"
-msgstr[1] "{{count}} values were ignored by DHIS2"
-
 msgid "Selected school"
 msgstr "Selected school"
 
-msgid "Enter at least one number before saving."
-msgstr "Enter at least one number before saving."
-
-msgid "Could not save the resource count"
-msgstr "Could not save the resource count"
+msgid "Enter at least one number before continuing."
+msgstr "Enter at least one number before continuing."
 
 msgid "No school selected"
 msgstr "No school selected"
@@ -996,11 +989,11 @@ msgid "Editing resource count"
 msgstr "Editing resource count"
 
 msgid ""
-"You can change the resource count you entered during this visit. Saving "
-"updates the values for {{year}}."
+"You can change the resource count you entered during this visit. Sending "
+"the inspection updates the values for {{year}}."
 msgstr ""
-"You can change the resource count you entered during this visit. Saving "
-"updates the values for {{year}}."
+"You can change the resource count you entered during this visit. Sending "
+"the inspection updates the values for {{year}}."
 
 msgid "Resource count already filled in"
 msgstr "Resource count already filled in"
@@ -1046,9 +1039,6 @@ msgstr "Could not save"
 
 msgid "Previously recorded data"
 msgstr "Previously recorded data"
-
-msgid "Continue to review"
-msgstr "Continue to review"
 
 msgid "Review inspection"
 msgstr "Review inspection"
@@ -1333,6 +1323,12 @@ msgstr "Example school: large changes"
 
 msgid "Example school: small changes"
 msgstr "Example school: small changes"
+
+msgid "The import failed"
+msgstr "The import failed"
+
+msgid "The resource count could not be saved: {{problem}}"
+msgstr "The resource count could not be saved: {{problem}}"
 
 msgid "Required"
 msgstr "Required"

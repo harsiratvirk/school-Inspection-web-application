@@ -11,6 +11,7 @@ import {
 } from '../../utils/inspectionReview/inspectionReport.js'
 import { isInspectionSchool } from '../../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../../utils/inspectionSetup/visitDate.js'
+import { saveResourceCount } from '../../utils/resourceCountSave.js'
 import { validate } from '../../utils/validate.js'
 import ErrorSummary from './ErrorSummary.jsx'
 
@@ -40,6 +41,7 @@ const SubmitInspectionButton = ({
     pendingReport,
     onPendingReport,
     onSubmissionLockChange,
+    resourceCount,
 }) => {
     const engine = useDataEngine()
     const [submit, { loading, error: mutationError }] = useSubmitInspection()
@@ -77,6 +79,10 @@ const SubmitInspectionButton = ({
         setReportSaving(true)
         try {
             await saveInspectionReport(engine, reportSnapshot.current)
+            // The resource count is saved with the inspection. Saving it again is safe.
+            if (resourceCount) {
+                await saveResourceCount(engine, resourceCount)
+            }
             setReportSaved(true)
             onSubmitted?.({ eventId, school })
         } catch (error) {
@@ -165,6 +171,14 @@ const SubmitInspectionButton = ({
         if (reportDetails) {
             await finishReport(eventId)
             return
+        }
+        if (resourceCount) {
+            try {
+                await saveResourceCount(engine, resourceCount)
+            } catch (error) {
+                setSubmitError(getSubmitErrorMessage(error))
+                return
+            }
         }
         // Let the caller choose the next page; saving and navigation stay separate.
         onSubmitted?.({ eventId, school })

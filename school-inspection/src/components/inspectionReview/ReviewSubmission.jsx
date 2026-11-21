@@ -20,6 +20,7 @@ const ReviewSubmission = ({
     onPendingReport,
     locked = false,
     onSubmissionLockChange,
+    resourceCount,
 }) => {
     if (pendingReport) {
         try {
@@ -122,6 +123,7 @@ const ReviewSubmission = ({
                             pendingReport={pendingReport}
                             onPendingReport={onPendingReport}
                             onSubmissionLockChange={onSubmissionLockChange}
+                            resourceCount={resourceCount}
                         />
                     </div>
                 </div>

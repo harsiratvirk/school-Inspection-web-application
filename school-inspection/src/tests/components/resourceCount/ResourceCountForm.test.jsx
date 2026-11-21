@@ -93,7 +93,7 @@ test('shows the inspection number and blocks saving until the categories add up'
         act(async () => Simulate.change(input(name), { target: { value } }))
     const save = () =>
         [...container.querySelectorAll('button')].find(
-            (button) => button.textContent === 'Save resource count'
+            (button) => button.textContent === 'Continue to review'
         )
     const legend = [...container.querySelectorAll('legend')].find((item) =>
         item.textContent.startsWith('Classrooms')
@@ -165,12 +165,12 @@ test('a resource the inspection says exists must be counted before saving', asyn
     const input = (name) => container.querySelector(`input[name="${name}"]`)
     const save = () =>
         [...container.querySelectorAll('button')].find(
-            (button) => button.textContent === 'Save resource count'
+            (button) => button.textContent === 'Continue to review'
         )
     expect(container.textContent).not.toContain('This must be counted')
     await act(async () => save().click())
     expect(onSubmit).not.toHaveBeenCalled()
-    expect(container.textContent).toContain('answers before you save')
+    expect(container.textContent).toContain('answers before you continue')
     expect(container.textContent).toContain(
         'You answered Yes in the inspection form, so count it here too.'
     )

@@ -9,7 +9,12 @@ import ResourceCountReviewTable from './ResourceCountReviewTable.jsx'
 import classes from './ReviewAnswers.module.css'
 
 // Show either new counts or recorded counts in the review table.
-export const ReviewResourceCountsView = ({ values, year, history }) => {
+export const ReviewResourceCountsView = ({
+    values,
+    year,
+    history,
+    confirmed = false,
+}) => {
     const hasNewCounts = hasEnteredResourceCounts(values)
     const resources = getResourceGroups().flatMap((group) => group.resources)
     // Library is not a form field. Show its counts only in the history view.
@@ -59,9 +64,7 @@ export const ReviewResourceCountsView = ({ values, year, history }) => {
                     </h3>
                     <span className={classes.groupDescription}>
                         {hasNewCounts
-                            ? i18n.t(
-                                  'Counts entered during this visit. Not saved yet.'
-                              )
+                            ? i18n.t('Counts entered during this visit. They are saved when you send the inspection.')
                             : i18n.t(
                                   'No new resource count was entered during this visit.'
                               )}
@@ -90,6 +93,7 @@ export const ReviewResourceCountsView = ({ values, year, history }) => {
                     newCounts={hasNewCounts}
                     historyState={history.state}
                     year={year}
+                    confirmed={confirmed}
                 />
             ) : (
                 history.state === 'ready' && (

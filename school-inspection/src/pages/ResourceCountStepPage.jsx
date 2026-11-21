@@ -1,4 +1,4 @@
-import { useDataMutation, useDataQuery } from '@dhis2/app-runtime'
+import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import {
     Button,
@@ -23,6 +23,7 @@ import {
     getRequiredResources,
     getUnavailableResources,
 } from '../utils/resourceCountFromInspection.js'
+import { valuesToDataValues } from '../utils/resourceCountSave.js'
 import { CENSUS_DATA_SET } from '@/api/config'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
@@ -62,18 +63,6 @@ const RESOURCE_COUNT_QUERY = {
             paging: false,
         }),
     },
-}
-
-// Added: save the count as yearly aggregate values, one per combo (issue #35)
-const SAVE_MUTATION = {
-    resource: 'dataValueSets',
-    type: 'create',
-    data: ({ orgUnit, period, dataValues }) => ({
-        dataSet: CENSUS_DATA_SET,
-        period,
-        orgUnit,
-        dataValues,
-    }),
 }
 
 // Added: index values as { [dataElement]: { [period]: { [comboId]: number } } } (issue #35)
@@ -145,40 +134,6 @@ const getCombosByResource = (dataElements) => {
     )
 }
 
-// Added: convert form values { [resourceId]: { [comboId]: value } } to DHIS2
-// dataValues, skipping empty fields (issue #35)
-const valuesToDataValues = (values) =>
-    getResources().flatMap((resource) =>
-        Object.entries(values[resource.id] ?? {})
-            .filter(
-                ([, value]) =>
-                    value !== '' && value !== null && value !== undefined
-            )
-            .map(([comboId, value]) => ({
-                dataElement: resource.censusUid,
-                categoryOptionCombo: comboId,
-                value: String(value),
-            }))
-    )
-
-// Added: find problems in the import summary. Newer DHIS2 versions wrap
-// the summary in "response" (issue #35)
-const getImportProblem = (result) => {
-    const summary = result?.response ?? result
-    if (summary?.conflicts?.length) {
-        return summary.conflicts.map((conflict) => conflict.value).join(' ')
-    }
-    if (summary?.status === 'ERROR') {
-        return summary.description ?? i18n.t('The import failed')
-    }
-    if (summary?.importCount?.ignored > 0) {
-        return i18n.t('{{count}} values were ignored by DHIS2', {
-            count: summary.importCount.ignored,
-        })
-    }
-    return null
-}
-
 // Step 4 of the inspection flow, shown after the inspection is sent.
 // Changed: reads and saves resource counts through the DHIS2 API (issue #35)
 const ResourceCountStepPage = () => {
@@ -201,7 +156,6 @@ const ResourceCountStepPage = () => {
         variables: { orgUnit: schoolId, year },
         lazy: !schoolId,
     })
-    const [mutate, { loading: saving }] = useDataMutation(SAVE_MUTATION)
     const [saveError, setSaveError] = useState(null)
     const rememberTypedValues = (typed) =>
         rememberTypedCounts(schoolId, draft?.occurredAt, typed)
@@ -315,67 +269,37 @@ const ResourceCountStepPage = () => {
             { state: getNavigationState(enteredTotals, skipped, formValues) }
         )
 
-    // Added: save one value per combo, then continue to review (issue #35)
-    const handleSubmit = async (values) => {
+    // The count is not saved here. It goes to Review with the other answers and is
+    // saved when the inspection is sent, so a left inspection leaves no count behind.
+    const handleSubmit = (values) => {
         setSaveError(null)
         const newDataValues = valuesToDataValues(values)
         if (newDataValues.length === 0) {
-            setSaveError(i18n.t('Enter at least one number before saving.'))
+            setSaveError(i18n.t('Enter at least one number before continuing.'))
             return
         }
-        // DHIS2 ignores values that are unchanged, which would look like a failed save.
-        const changedDataValues = newDataValues.filter(
-            (item) =>
-                index[item.dataElement]?.[String(year)]?.[
-                    item.categoryOptionCombo
-                ] !== Number(item.value)
+        goToReview(
+            Object.fromEntries(
+                getResources()
+                    .map((resource) => {
+                        const entered = newDataValues.filter(
+                            (item) => item.dataElement === resource.censusUid
+                        )
+                        return [
+                            resource.id,
+                            entered.length > 0
+                                ? entered.reduce(
+                                      (sum, item) => sum + Number(item.value),
+                                      0
+                                  )
+                                : null,
+                        ]
+                    })
+                    .filter(([, total]) => total !== null)
+            ),
+            undefined,
+            values
         )
-        try {
-            if (changedDataValues.length > 0) {
-                const result = await mutate({
-                    orgUnit: schoolId,
-                    period: String(year),
-                    dataValues: changedDataValues,
-                })
-                // A successful HTTP response can still contain conflicts
-                const problem = getImportProblem(result)
-                if (problem) {
-                    setSaveError(problem)
-                    return
-                }
-            }
-            rememberTypedValues({})
-            goToReview(
-                Object.fromEntries(
-                    getResources()
-                        .map((resource) => {
-                            const entered = newDataValues.filter(
-                                (item) =>
-                                    item.dataElement === resource.censusUid
-                            )
-                            return [
-                                resource.id,
-                                entered.length > 0
-                                    ? entered.reduce(
-                                          (sum, item) =>
-                                              sum + Number(item.value),
-                                          0
-                                      )
-                                    : null,
-                            ]
-                        })
-                        .filter(([, total]) => total !== null)
-                ),
-                undefined,
-                values
-            )
-        } catch (e) {
-            setSaveError(
-                getImportProblem(e?.details) ??
-                    e?.message ??
-                    i18n.t('Could not save the resource count')
-            )
-        }
     }
 
     // Added: the page cannot load or save data without a school (issue #35)
@@ -427,7 +351,7 @@ const ResourceCountStepPage = () => {
                 {editingThisVisit ? (
                     <NoticeBox title={i18n.t('Editing resource count')}>
                         {i18n.t(
-                            'You can change the resource count you entered during this visit. Saving updates the values for {{year}}.',
+                            'You can change the resource count you entered during this visit. Sending the inspection updates the values for {{year}}.',
                             { year }
                         )}
                     </NoticeBox>
@@ -537,7 +461,7 @@ const ResourceCountStepPage = () => {
                         (editingThisVisit ? savedValues : undefined)
                     }
                     onValuesChange={rememberTypedValues}
-                    saving={saving}
+                    saving={false}
                     onBack={goBack}
                     onSubmit={handleSubmit}
                 />

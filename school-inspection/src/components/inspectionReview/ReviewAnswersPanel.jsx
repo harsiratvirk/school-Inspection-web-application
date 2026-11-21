@@ -74,6 +74,7 @@ const ReviewAnswersPanel = ({
                     year={year}
                     values={resourceValues}
                     history={resourceHistory}
+                    confirmed={checkedAnswers}
                 />
             )}
             <ReviewConfirmation

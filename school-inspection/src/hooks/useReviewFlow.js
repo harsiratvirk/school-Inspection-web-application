@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { getVisitDay } from '../utils/inspectionReview/inspectionComparison.js'
+import { clearTypedCounts } from '../utils/resourceCountDraft.js'
 
 // Keep tab changes, report state and submission recovery in one place.
 export const useReviewFlow = ({ current, school, draft, navigationState }) => {
@@ -105,13 +106,13 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
                 state: draft
                     ? reviewState
                     : {
-                        ...reviewState,
-                        school: {
-                            ...school,
-                            districtName: school.parent?.displayName,
-                        },
-                        eventId: current.event,
-                    },
+                          ...reviewState,
+                          school: {
+                              ...school,
+                              districtName: school.parent?.displayName,
+                          },
+                          eventId: current.event,
+                      },
             }
         )
     const savePendingReport = (pending) =>
@@ -122,8 +123,10 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
                 state: { ...navigationState, pendingReport: pending },
             }
         )
-    const onSubmitted = ({ eventId }) =>
-        navigate(
+    const onSubmitted = ({ eventId }) => {
+        // The count is saved with the inspection, so the typed numbers are done.
+        clearTypedCounts()
+        return navigate(
             `/inspection/submitted?eventId=${encodeURIComponent(eventId)}`,
             {
                 state: {
@@ -136,6 +139,7 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
                 replace: true,
             }
         )
+    }
     const inspectionType =
         pendingReport?.report?.inspectionType ??
         draft?.inspectionType ??

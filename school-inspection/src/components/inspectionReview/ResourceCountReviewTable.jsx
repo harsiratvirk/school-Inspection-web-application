@@ -8,6 +8,10 @@ import {
     DataTableRow,
 } from '@dhis2/ui'
 import React from 'react'
+import {
+    COUNT_STATUS,
+    compareResourceCounts,
+} from '../../utils/compareResourceCounts.js'
 import classes from './ReviewAnswers.module.css'
 
 // Show a recorded count and its year, or explain why it is missing.
@@ -29,9 +33,36 @@ const RecordedCount = ({ record, state }) => {
     )
 }
 
+// Compare the two counts shown in the row, as a percentage and an absolute number.
+// A large change is highlighted, like the large changes in the inspection answers.
+const getChange = (row, newCounts) => {
+    const toNumber = (value) =>
+        value === null || value === undefined || value === ''
+            ? NaN
+            : Number(value)
+    const current = toNumber(newCounts ? row.entered : row.latest?.value)
+    const previous = toNumber(row.previous?.value)
+    if (!Number.isFinite(current) || !Number.isFinite(previous)) {
+        return null
+    }
+    const change = compareResourceCounts(previous, current)
+    return {
+        ...change,
+        large:
+            change.status === COUNT_STATUS.DECREASE ||
+            change.status === COUNT_STATUS.INCREASE,
+    }
+}
+
 // Scenario A: show new counts next to the last recorded counts.
 // Scenario B: show the last two recorded counts. No new counts were entered.
-const ResourceCountReviewTable = ({ rows, newCounts, historyState, year }) => (
+const ResourceCountReviewTable = ({
+    rows,
+    newCounts,
+    historyState,
+    year,
+    confirmed = false,
+}) => (
     <div className={classes.tableScroll}>
         <DataTable layout="fixed">
             <caption className={classes.visuallyHidden}>
@@ -43,13 +74,13 @@ const ResourceCountReviewTable = ({ rows, newCounts, historyState, year }) => (
                 <DataTableRow>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width="34%"
+                        width="28%"
                     >
                         {i18n.t('Resource')}
                     </DataTableColumnHeader>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width="33%"
+                        width="24%"
                     >
                         {newCounts
                             ? i18n.t('This count')
@@ -57,49 +88,94 @@ const ResourceCountReviewTable = ({ rows, newCounts, historyState, year }) => (
                     </DataTableColumnHeader>
                     <DataTableColumnHeader
                         className={classes.columnHeader}
-                        width="33%"
+                        width="24%"
                     >
                         {newCounts
                             ? i18n.t('Previous count')
                             : i18n.t('Earlier count')}
                     </DataTableColumnHeader>
+                    <DataTableColumnHeader
+                        className={classes.columnHeader}
+                        width="24%"
+                    >
+                        {i18n.t('Change')}
+                    </DataTableColumnHeader>
                 </DataTableRow>
             </DataTableHead>
             <DataTableBody>
-                {rows.map((row) => (
-                    <DataTableRow key={row.id}>
-                        <DataTableCell tag="th" scope="row" staticStyle>
-                            {row.label}
-                        </DataTableCell>
-                        <DataTableCell staticStyle>
-                            {/* A shows the new value. B shows the last recorded value and year. */}
-                            {newCounts ? (
-                                <>
-                                    <strong>
-                                        {row.entered ?? i18n.t('Not recorded')}
-                                    </strong>
-                                    {row.entered !== null && (
-                                        <span className={classes.recordYear}>
-                                            {year}
-                                        </span>
-                                    )}
-                                </>
-                            ) : (
+                {rows.map((row) => {
+                    const change = getChange(row, newCounts)
+                    const background = change?.large
+                        ? confirmed
+                            ? 'var(--colors-green050, #f4fbf3)'
+                            : 'var(--colors-yellow050, #fff8e1)'
+                        : undefined
+                    return (
+                        <DataTableRow key={row.id}>
+                            <DataTableCell
+                                tag="th"
+                                scope="row"
+                                staticStyle
+                                backgroundColor={background}
+                            >
+                                {row.label}
+                                {change?.large && (
+                                    <span className={classes.checkLabel}>
+                                        {confirmed
+                                            ? i18n.t('Checked')
+                                            : i18n.t('To double-check')}
+                                    </span>
+                                )}
+                            </DataTableCell>
+                            <DataTableCell
+                                staticStyle
+                                backgroundColor={background}
+                            >
+                                {/* A shows the new value. B shows the last recorded value and year. */}
+                                {newCounts ? (
+                                    <>
+                                        <strong>
+                                            {row.entered ??
+                                                i18n.t('Not recorded')}
+                                        </strong>
+                                        {row.entered !== null && (
+                                            <span
+                                                className={classes.recordYear}
+                                            >
+                                                {year}
+                                            </span>
+                                        )}
+                                    </>
+                                ) : (
+                                    <RecordedCount
+                                        record={row.latest}
+                                        state={historyState}
+                                    />
+                                )}
+                            </DataTableCell>
+                            {/* A uses the last recorded count. B uses the older count. */}
+                            <DataTableCell
+                                staticStyle
+                                backgroundColor={background}
+                            >
                                 <RecordedCount
-                                    record={row.latest}
+                                    record={row.previous}
                                     state={historyState}
                                 />
-                            )}
-                        </DataTableCell>
-                        {/* A uses the last recorded count. B uses the older count. */}
-                        <DataTableCell staticStyle>
-                            <RecordedCount
-                                record={row.previous}
-                                state={historyState}
-                            />
-                        </DataTableCell>
-                    </DataTableRow>
-                ))}
+                            </DataTableCell>
+                            <DataTableCell
+                                staticStyle
+                                backgroundColor={background}
+                            >
+                                {change ? (
+                                    <strong>{change.changeText}</strong>
+                                ) : (
+                                    '\u2013'
+                                )}
+                            </DataTableCell>
+                        </DataTableRow>
+                    )
+                })}
             </DataTableBody>
         </DataTable>
     </div>

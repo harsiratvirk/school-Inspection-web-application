@@ -137,3 +137,59 @@ test('shows Tracker validation details instead of a generic forbidden message', 
     )
     expect(onSubmitted).not.toHaveBeenCalled()
 })
+
+// The resource count is only saved when the inspection is sent.
+test('saves the resource count after the inspection, and does not continue if that fails', async () => {
+    const tracker = jest.fn().mockResolvedValue({
+        status: 'OK',
+        bundleReport: {
+            typeReportMap: {
+                EVENT: {
+                    stats: { created: 1 },
+                    objectReports: [{ uid: 'NewEvent123' }],
+                },
+            },
+        },
+    })
+    const dataValueSets = jest
+        .fn()
+        .mockResolvedValueOnce({
+            status: 'ERROR',
+            description: 'The census is closed',
+        })
+        .mockResolvedValueOnce({ status: 'OK', importCount: { ignored: 2 } })
+    const onSubmitted = jest.fn()
+    const resourceCount = {
+        orgUnit: school.id,
+        period: '2026',
+        dataValues: [
+            { dataElement: 'el1', categoryOptionCombo: 'c1', value: '4' },
+        ],
+    }
+    await act(async () =>
+        root.render(
+            <CustomDataProvider data={{ tracker, dataValueSets }}>
+                <SubmitInspectionButton
+                    school={school}
+                    values={values}
+                    occurredAt="2020-03-10"
+                    onSubmitted={onSubmitted}
+                    resourceCount={resourceCount}
+                />
+            </CustomDataProvider>
+        )
+    )
+    const send = () =>
+        [...container.querySelectorAll('button')].find(
+            (item) => item.textContent === 'Send inspection'
+        )
+    await act(async () => send().click())
+    expect(dataValueSets).toHaveBeenCalledTimes(1)
+    expect(dataValueSets.mock.calls[0][1].data).toMatchObject({
+        period: '2026',
+        orgUnit: school.id,
+        dataValues: resourceCount.dataValues,
+    })
+    expect(container.textContent).toContain('The census is closed')
+    expect(onSubmitted).not.toHaveBeenCalled()
+})

@@ -57,3 +57,55 @@ test('is shown when counts were entered during this visit', async () => {
     })
     expect(container.textContent).toContain('Review resource counts')
 })
+
+// A change is shown as a percentage next to the absolute number, and large changes are flagged.
+test('shows the change as a percentage and flags large changes for a new count', async () => {
+    await render({
+        values: { classrooms: '4', toilets: '10' },
+        history: {
+            state: 'ready',
+            records: {
+                [CENSUS_RESOURCES.classrooms]: {
+                    latest: { year: '2025', value: 10 },
+                },
+                [CENSUS_RESOURCES.toilets]: {
+                    latest: { year: '2025', value: 10 },
+                },
+            },
+        },
+    })
+    expect(container.textContent).toContain('−60% (−6)')
+    expect(container.textContent).toContain('No change')
+    expect(container.textContent).toContain('To double-check')
+    expect(container.textContent.match(/To double-check/g)).toHaveLength(1)
+    await render({
+        values: { classrooms: '4', toilets: '10' },
+        confirmed: true,
+        history: {
+            state: 'ready',
+            records: {
+                [CENSUS_RESOURCES.classrooms]: {
+                    latest: { year: '2025', value: 10 },
+                },
+            },
+        },
+    })
+    expect(container.textContent).toContain('Checked')
+    expect(container.textContent).not.toContain('To double-check')
+})
+
+test('compares the two last recorded counts when no new count was entered', async () => {
+    await render({
+        values: undefined,
+        history: {
+            state: 'ready',
+            records: {
+                [CENSUS_RESOURCES.classrooms]: {
+                    latest: { year: '2025', value: 10 },
+                    previous: { year: '2024', value: 5 },
+                },
+            },
+        },
+    })
+    expect(container.textContent).toContain('+100% (+5)')
+})
