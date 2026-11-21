@@ -13,7 +13,7 @@ jest.mock('react-router', () => {
 })
 
 // Keep one inspection link in recommendations, whether or not the warning is shown.
-test('updates the warning above the date field and keeps one link beside recommendations', async () => {
+test('updates the warning below the date field and keeps one link beside recommendations', async () => {
     global.IS_REACT_ACT_ENVIRONMENT = true
     const container = document.createElement('div')
     document.body.appendChild(container)
@@ -76,7 +76,7 @@ test('updates the warning above the date field and keeps one link beside recomme
         const date = container.querySelector('[name="visitDate"]')
         expect(notice.textContent).toContain('19 Nov 2026')
         expect(
-            notice.compareDocumentPosition(date) &
+            date.compareDocumentPosition(notice) &
                 Node.DOCUMENT_POSITION_FOLLOWING
         ).toBeTruthy()
         expect(notice.querySelector('button')).toBeNull()

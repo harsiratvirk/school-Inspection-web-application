@@ -121,10 +121,12 @@ const StartInspectionPage = () => {
                         }}
                         feedback={feedback}
                         visitWarning={
-                            <InspectionVisitWarning
-                                inspection={inspection}
-                                visitDate={visitDate}
-                            />
+                            inspectionType === 'routine' && (
+                                <InspectionVisitWarning
+                                    inspection={inspection}
+                                    visitDate={visitDate}
+                                />
+                            )
                         }
                         typeSelector={
                             <InspectionTypeSummary

@@ -33,7 +33,6 @@ const SchoolInspectionSetup = ({
         </p>
         {notice && <div className={classes.notice}>{notice}</div>}
         <div className={classes.fields}>
-            {visitWarning}
             <InputField
                 className={`${classes.visitDate} ${classes.dateHeading}`}
                 label={i18n.t('Choose visit date')}
@@ -49,6 +48,7 @@ const SchoolInspectionSetup = ({
                 inputWidth="240px"
             />
             {typeSelector}
+            {visitWarning}
             {feedback && <p role="status">{feedback}</p>}
             {children}
         </div>
