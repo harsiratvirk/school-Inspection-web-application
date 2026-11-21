@@ -58,7 +58,7 @@ const ReviewContent = ({
     const followUpReview =
         pendingReport?.report?.followUpReview ?? draft?.followUpReview
     return (
-        <>
+        <div className={classes.reviewContent}>
             <ReviewSchoolSummary
                 school={school}
                 occurredAt={current.occurredAt}
@@ -170,7 +170,7 @@ const ReviewContent = ({
                     {i18n.t('Back to resource count')}
                 </Button>
             </footer>
-        </>
+        </div>
     )
 }
 

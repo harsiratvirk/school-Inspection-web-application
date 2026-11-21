@@ -1,6 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, Help, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
+import { Button, Help, IconArrowLeft16, IconInfo16, NoticeBox } from '@dhis2/ui'
 import React from 'react'
+import pageClasses from '../../pages/ReviewPage.module.css'
 import { validateInspectionReport } from '../../utils/inspectionReview/inspectionReport.js'
 import SubmitInspectionButton from '../form/SubmitInspectionButton.jsx'
 import classes from './ReviewReport.module.css'
@@ -68,19 +69,6 @@ const ReviewSubmission = ({
         .join('\n\n')
     return (
         <div className={classes.submission}>
-            <div role="status" aria-live="polite">
-                <Help>
-                    {pendingReport
-                        ? i18n.t(
-                              'Inspection saved. Only the report still needs to be saved.'
-                          )
-                        : canSubmit
-                          ? i18n.t('Ready to send the inspection.')
-                          : i18n.t(
-                                'Confirm the review and head teacher approval to send the inspection.'
-                            )}
-                </Help>
-            </div>
             <div className={classes.submissionActions}>
                 <Button
                     secondary
@@ -90,25 +78,52 @@ const ReviewSubmission = ({
                 >
                     {i18n.t('Back to view results')}
                 </Button>
-                <div className={classes.submitControl}>
-                    <SubmitInspectionButton
-                        school={school?.id === current.orgUnit ? school : null}
-                        values={values}
-                        occurredAt={current.occurredAt}
-                        observations={observations}
-                        disabled={!canSubmit}
-                        onSubmitted={onSubmitted}
-                        reportDetails={{
-                            schoolId: current.orgUnit,
-                            inspectionType,
-                            plan,
-                            occurredAt: current.occurredAt,
-                            followUpReview,
-                        }}
-                        pendingReport={pendingReport}
-                        onPendingReport={onPendingReport}
-                        onSubmissionLockChange={onSubmissionLockChange}
-                    />
+                <div className={classes.submitGroup}>
+                    {(pendingReport || !canSubmit) && (
+                        <div
+                            className={`${pageClasses.continueFeedback} ${classes.submitFeedback}`}
+                            role="status"
+                            aria-live="polite"
+                        >
+                            <span
+                                className={pageClasses.detailIcon}
+                                aria-hidden="true"
+                            >
+                                <IconInfo16 />
+                            </span>
+                            <Help>
+                                {pendingReport
+                                    ? i18n.t(
+                                          'Inspection saved. Only the report still needs to be saved.'
+                                      )
+                                    : i18n.t(
+                                          'Head teacher approval needed to send the inspection'
+                                      )}
+                            </Help>
+                        </div>
+                    )}
+                    <div className={classes.submitControl}>
+                        <SubmitInspectionButton
+                            school={
+                                school?.id === current.orgUnit ? school : null
+                            }
+                            values={values}
+                            occurredAt={current.occurredAt}
+                            observations={observations}
+                            disabled={!canSubmit}
+                            onSubmitted={onSubmitted}
+                            reportDetails={{
+                                schoolId: current.orgUnit,
+                                inspectionType,
+                                plan,
+                                occurredAt: current.occurredAt,
+                                followUpReview,
+                            }}
+                            pendingReport={pendingReport}
+                            onPendingReport={onPendingReport}
+                            onSubmissionLockChange={onSubmissionLockChange}
+                        />
+                    </div>
                 </div>
             </div>
         </div>

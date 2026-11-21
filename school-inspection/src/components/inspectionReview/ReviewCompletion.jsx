@@ -15,7 +15,7 @@ const getConfirmationMessage = ({ checkedAnswers }) => {
     if (checkedAnswers) {
         return null
     }
-    return i18n.t('Press “Confirm review” to continue.')
+    return i18n.t('Press “Confirm review” to continue')
 }
 
 export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (

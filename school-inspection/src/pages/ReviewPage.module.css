@@ -11,6 +11,11 @@
     margin-bottom: var(--spacers-dp24, 24px);
 }
 
+/* School summary, tabs and footer buttons share one slightly narrower width. */
+.reviewContent {
+    max-width: 1100px;
+}
+
 .header h1 {
     margin: 0;
 }

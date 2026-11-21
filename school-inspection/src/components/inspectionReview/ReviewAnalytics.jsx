@@ -41,14 +41,13 @@ const ReviewAnalytics = ({
     })
     return (
         <>
-            <div className={classes.sectionHeading}>
-                <h2>{i18n.t('Discuss the results with the head teacher')}</h2>
-                {analytics.school.learners !== null && (
+            {analytics.school.learners !== null && (
+                <div className={classes.sectionHeading}>
                     <Tag neutral>
                         {i18n.t('Learner numbers are example data')}
                     </Tag>
-                )}
-            </div>
+                </div>
+            )}
             {history.loading && (
                 <div role="status">
                     <CircularLoader small />

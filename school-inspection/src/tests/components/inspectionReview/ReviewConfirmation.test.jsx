@@ -47,7 +47,7 @@ test.each([false, true])(
             button.click()
             expect(onContinue).not.toHaveBeenCalled()
             expect(container.textContent).toContain(
-                'Press “Confirm review” to continue.'
+                'Press “Confirm review” to continue'
             )
             await act(async () => checkbox.click())
             expect(button.disabled).toBe(false)

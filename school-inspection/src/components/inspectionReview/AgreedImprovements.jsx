@@ -5,6 +5,7 @@ import {
     IconList24,
     IconDelete16,
     TextAreaField,
+    Tooltip,
 } from '@dhis2/ui'
 import React from 'react'
 import classes from './ReviewReport.module.css'
@@ -35,48 +36,43 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                 </span>
                 {i18n.t('Agreed improvements')}
             </h3>
-            <p>
-                {i18n.t(
-                    'Add the improvements you agree on with the head teacher.'
-                )}
-            </p>
             <div className={classes.improvements}>
                 {improvements.map((item, index) => (
-                    <fieldset key={item.id} className={classes.improvement}>
-                        <legend className={classes.visuallyHidden}>
-                            {i18n.t('Improvement {{number}}', {
-                                number: index + 1,
-                            })}
-                        </legend>
+                    <div key={item.id} className={classes.improvement}>
                         <TextAreaField
                             disabled={disabled}
                             name={`improvement-${item.id}`}
-                            label={i18n.t('What will be done?')}
+                            label={i18n.t('Improvement {{number}}', {
+                                number: index + 1,
+                            })}
+                            placeholder={i18n.t('What will be done?')}
                             rows={2}
+                            inputWidth="100%"
+                            resize="none"
                             value={item.description}
                             onChange={({ value }) =>
                                 update(item.id, 'description', value)
                             }
                         />
-                        <Button
-                            small
-                            disabled={disabled}
-                            icon={<IconDelete16 />}
-                            aria-label={i18n.t(
-                                'Remove improvement {{number}}',
-                                { number: index + 1 }
-                            )}
-                            onClick={() =>
-                                onChange(
-                                    improvements.filter(
-                                        ({ id }) => id !== item.id
+                        <Tooltip content={i18n.t('Remove')}>
+                            <Button
+                                small
+                                disabled={disabled}
+                                icon={<IconDelete16 />}
+                                aria-label={i18n.t(
+                                    'Remove improvement {{number}}',
+                                    { number: index + 1 }
+                                )}
+                                onClick={() =>
+                                    onChange(
+                                        improvements.filter(
+                                            ({ id }) => id !== item.id
+                                        )
                                     )
-                                )
-                            }
-                        >
-                            {i18n.t('Remove')}
-                        </Button>
-                    </fieldset>
+                                }
+                            />
+                        </Tooltip>
+                    </div>
                 ))}
             </div>
             <Button

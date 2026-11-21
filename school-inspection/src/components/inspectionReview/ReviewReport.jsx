@@ -5,7 +5,6 @@ import {
     Button,
     Checkbox,
     InputField,
-    IconEdit24,
     IconCheckmarkCircle24,
     IconClock24,
 } from '@dhis2/ui'
@@ -37,7 +36,7 @@ const ReviewReport = ({
         >
             <div className={classes.heading}>
                 <h2 id="inspection-report-heading">
-                    {i18n.t('Inspection report')}
+                    {i18n.t('Discuss the results with head teacher')}
                 </h2>
                 <p>
                     {i18n.t(
@@ -53,9 +52,6 @@ const ReviewReport = ({
                     id="inspector-comments-heading"
                     className={classes.sectionTitle}
                 >
-                    <span className={classes.titleIcon} aria-hidden="true">
-                        <IconEdit24 />
-                    </span>
                     {i18n.t('Inspector’s comments')}
                 </h3>
                 {comments.length > 0 ? (
@@ -174,11 +170,6 @@ const ReviewReport = ({
                     </span>
                     {i18n.t('Head teacher approval')}
                 </h3>
-                <p>
-                    {i18n.t(
-                        'Review the report and agreed improvements before confirming.'
-                    )}
-                </p>
                 <InputField
                     className={classes.approvalName}
                     name="headTeacherName"

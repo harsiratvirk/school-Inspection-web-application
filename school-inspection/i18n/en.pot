@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T03:56:04.783Z\n"
-"PO-Revision-Date: 2026-11-21T03:56:04.784Z\n"
+"POT-Creation-Date: 2026-11-21T04:18:11.112Z\n"
+"PO-Revision-Date: 2026-11-21T04:18:11.113Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -227,20 +227,17 @@ msgstr "Upcoming step"
 msgid "Agreed improvements"
 msgstr "Agreed improvements"
 
-msgid "Add the improvements you agree on with the head teacher."
-msgstr "Add the improvements you agree on with the head teacher."
-
 msgid "Improvement {{number}}"
 msgstr "Improvement {{number}}"
 
 msgid "What will be done?"
 msgstr "What will be done?"
 
-msgid "Remove improvement {{number}}"
-msgstr "Remove improvement {{number}}"
-
 msgid "Remove"
 msgstr "Remove"
+
+msgid "Remove improvement {{number}}"
+msgstr "Remove improvement {{number}}"
 
 msgid "Add improvement"
 msgstr "Add improvement"
@@ -334,9 +331,6 @@ msgstr "Visit date unavailable"
 msgid "Choose a valid visit date to view the results."
 msgstr "Choose a valid visit date to view the results."
 
-msgid "Discuss the results with the head teacher"
-msgstr "Discuss the results with the head teacher"
-
 msgid "Learner numbers are example data"
 msgstr "Learner numbers are example data"
 
@@ -385,8 +379,8 @@ msgstr "Increased by {{amount}}"
 msgid "Decreased by {{amount}}"
 msgstr "Decreased by {{amount}}"
 
-msgid "Press “Confirm review” to continue."
-msgstr "Press “Confirm review” to continue."
+msgid "Press “Confirm review” to continue"
+msgstr "Press “Confirm review” to continue"
 
 msgid "Confirm review"
 msgstr "Confirm review"
@@ -427,8 +421,8 @@ msgstr ""
 "“Not recorded” means a field is linked, but no recorded value is available "
 "for this school."
 
-msgid "Inspection report"
-msgstr "Inspection report"
+msgid "Discuss the results with head teacher"
+msgstr "Discuss the results with head teacher"
 
 msgid "Review the findings and agree on school improvements with the head teacher."
 msgstr "Review the findings and agree on school improvements with the head teacher."
@@ -460,9 +454,6 @@ msgstr ""
 
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
-
-msgid "Review the report and agreed improvements before confirming."
-msgstr "Review the report and agreed improvements before confirming."
 
 msgid "Head teacher’s full name"
 msgstr "Head teacher’s full name"
@@ -525,11 +516,8 @@ msgstr "Back to view results"
 msgid "Inspection saved. Only the report still needs to be saved."
 msgstr "Inspection saved. Only the report still needs to be saved."
 
-msgid "Ready to send the inspection."
-msgstr "Ready to send the inspection."
-
-msgid "Confirm the review and head teacher approval to send the inspection."
-msgstr "Confirm the review and head teacher approval to send the inspection."
+msgid "Head teacher approval needed to send the inspection"
+msgstr "Head teacher approval needed to send the inspection"
 
 msgid "Follow-up of previous improvements"
 msgstr "Follow-up of previous improvements"
