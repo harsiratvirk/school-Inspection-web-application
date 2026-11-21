@@ -110,9 +110,12 @@ test('keeps an unfinished improvement for the next visit with clear feedback', a
             (item) => item.textContent === 'Keep for next visit'
         )
     ).toHaveLength(1)
+    const hint = 'Keep an unfinished improvement in the agreed improvements'
+    expect(container.textContent).toContain(hint)
     await change('headTeacherName', 'A. Teacher')
     await act(async () => input('headTeacherApproved').click())
     await act(async () => button('Keep for next visit').click())
+    expect(container.textContent).not.toContain(hint)
     expect(input('improvement-1').value).toBe('Repair doors')
     expect(input('headTeacherApproved').checked).toBe(false)
     expect(button('Keep for next visit')).toBeUndefined()

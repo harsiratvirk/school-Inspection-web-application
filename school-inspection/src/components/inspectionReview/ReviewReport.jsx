@@ -94,8 +94,15 @@ const ReviewReport = ({
                             )
                         }}
                     />
+                    {/* Hide the hint once every unfinished improvement is in the agreed list. */}
                     {followUpReview.items.some(
-                        (item) => !item.confirmedDone
+                        (item) =>
+                            !item.confirmedDone &&
+                            !findCarriedImprovement(
+                                plan.improvements,
+                                followUpReview,
+                                item
+                            )
                     ) && (
                         <p>
                             {i18n.t(

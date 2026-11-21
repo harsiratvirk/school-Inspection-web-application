@@ -88,9 +88,18 @@ details[open] > .groupSummary::after {
 }
 
 .comments h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacers-dp12, 12px);
     margin: 0 0 var(--spacers-dp8, 8px);
     font-size: 18px;
     font-weight: 500;
+}
+
+.commentsIcon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--colors-blue800, #0d47a1);
 }
 
 .commentsBody {

@@ -33,7 +33,9 @@ const ReviewAnswersPanel = ({
     } = comparisons
     return (
         <div className={classes.content}>
-            <div className={classes.sectionHeading}>
+            <div
+                className={`${classes.sectionHeading} ${classes.headingDivider}`}
+            >
                 <h2>{i18n.t('Review inspection answers')}</h2>
             </div>
             <InspectorComments notes={current.notes} />
