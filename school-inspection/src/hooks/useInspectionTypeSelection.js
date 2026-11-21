@@ -1,33 +1,21 @@
-import i18n from '@dhis2/d2-i18n'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { getInspectionType } from '../utils/inspectionSetup/inspectionCycle.js'
 
-// Shared selection behavior; the caller supplies history from any source.
+// Follow-up needs an earlier inspection to compare with.
+export const canChooseFollowUp = (inspection) =>
+    inspection?.state === 'recorded' && Boolean(inspection.date)
+
+// The cycle rules recommend a type, but the inspector can choose either one.
 export const useInspectionTypeSelection = (inspection, initialType = null) => {
     const [choice, setChoice] = useState(initialType)
-    const [feedback, setFeedback] = useState('')
-    const available = inspection.followUpPossible === true
-    const inspectionType = available ? (choice ?? 'follow-up') : 'routine'
-    useEffect(() => {
-        if (inspection.state === 'loading') {
-            return
-        }
-        // Keep automatic selection until the user explicitly chooses another type.
-        if (choice === 'follow-up' && !available) {
-            setChoice(null)
-            setFeedback(
-                i18n.t(
-                    'Follow-up is no longer available for this visit date. Routine inspection has been selected.'
-                )
-            )
-        }
-    }, [choice, inspection.state, available])
+    const recommended = getInspectionType(inspection)
+    const followUpUnavailable =
+        choice === 'follow-up' && !canChooseFollowUp(inspection)
     return {
-        inspectionType,
-        feedback,
-        clearFeedback: () => setFeedback(''),
-        onTypeChange: (value) => {
-            setChoice(value)
-            setFeedback('')
-        },
+        recommended,
+        inspectionType: followUpUnavailable
+            ? 'routine'
+            : (choice ?? recommended ?? 'routine'),
+        onTypeChange: setChoice,
     }
 }

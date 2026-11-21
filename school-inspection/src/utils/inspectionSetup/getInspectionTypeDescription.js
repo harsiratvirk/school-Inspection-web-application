@@ -1,46 +1,88 @@
-// Utility function to generate inspection type descriptions for a school,
-// based on its inspection state and the selected inspection type.
 import i18n from '@dhis2/d2-i18n'
+import { formatVisitDate } from './visitDate.js'
 
-export const getInspectionTypeDescription = (inspection, selectedValue) => {
-    if (
-        inspection?.state === 'recorded' &&
-        inspection.followUpPossible === true
-    ) {
-        return selectedValue === 'routine'
-            ? i18n.t(
-                  "A routine inspection checks the school's overall condition."
-              )
-            : i18n.t(
-                  ' A follow-up inspection checks what has changed since the last inspection.'
-              )
-    }
-
+// Explain which inspection type the cycle recommends for a school and why.
+export const getInspectionTypeDescription = (inspection) => {
     if (inspection?.state === 'none') {
         return i18n.t(
-            'Follow-up is unavailable because this school has no previous inspection before the selected visit date. Please choose a routine inspection instead.'
+            'There is no previous inspection, so a routine inspection is recommended. Follow-up is unavailable without an earlier inspection.'
         )
     }
 
     if (inspection?.state === 'error') {
         return i18n.t(
-            'Follow-up inspection is unavailable because the inspection history could not be loaded. You can still start a routine inspection.'
+            'The inspection history could not be loaded. You can still start a routine inspection.'
         )
     }
 
     if (inspection?.state !== 'recorded') {
         return i18n.t(
-            'Follow-up inspection is unavailable until a previous completed inspection is confirmed. You can still start a routine inspection.'
+            'The recommended inspection type is shown once the previous inspection is confirmed.'
         )
     }
 
     if (!inspection.date) {
         return i18n.t(
-            'Follow-up inspection is unavailable because the previous inspection date is unknown. You can still start a routine inspection.'
+            'The date of the previous inspection is unknown, so a routine inspection is recommended. Follow-up is unavailable.'
         )
     }
 
-    return i18n.t(
-        'Follow-up is only available if the school was inspected in the six months before the selected visit date.'
-    )
+    const date = formatVisitDate(inspection.date)
+    if (inspection.followUpPossible) {
+        return i18n.t(
+            'The last inspection was a routine inspection on {{date}}. A follow-up inspection is recommended, no later than {{deadline}}.',
+            { date, deadline: formatVisitDate(inspection.sixMonthDate) }
+        )
+    }
+    if (inspection.lastType === 'follow-up' && !inspection.routinePossible) {
+        return i18n.t(
+            'The last inspection was a follow-up on {{date}}. The next routine inspection is recommended from {{nextDate}}.',
+            { date, nextDate: formatVisitDate(inspection.sixMonthDate) }
+        )
+    }
+    if (inspection.lastType === 'follow-up') {
+        return i18n.t(
+            'The last inspection was a follow-up on {{date}}. At least six months have passed, so a routine inspection is recommended.',
+            { date }
+        )
+    }
+    if (inspection.lastType === 'routine') {
+        return i18n.t(
+            'The last routine inspection on {{date}} was more than six months before this visit, so the follow-up period has ended. A routine inspection is recommended.',
+            { date }
+        )
+    }
+    return i18n.t('A routine inspection is recommended.')
+}
+
+// Warn when the chosen type does not follow the cycle. Returns null when it does.
+export const getInspectionTypeWarning = (inspection, value) => {
+    if (inspection?.state !== 'recorded' || !inspection.date) {
+        return null
+    }
+    const date = formatVisitDate(inspection.date)
+    const sixMonthDate = formatVisitDate(inspection.sixMonthDate)
+    if (value === 'follow-up' && !inspection.followUpPossible) {
+        return inspection.lastType === 'follow-up'
+            ? i18n.t(
+                  'The last inspection on {{date}} was already a follow-up. Another follow-up does not follow the inspection cycle. A routine inspection is recommended from {{nextDate}}.',
+                  { date, nextDate: sixMonthDate }
+              )
+            : i18n.t(
+                  'The last routine inspection on {{date}} was more than six months before this visit. A follow-up should be done within six months of a routine inspection.',
+                  { date }
+              )
+    }
+    if (value === 'routine' && !inspection.routinePossible) {
+        return inspection.lastType === 'follow-up'
+            ? i18n.t(
+                  'The last inspection was a follow-up on {{date}}. The next routine inspection is recommended from {{nextDate}}.',
+                  { date, nextDate: sixMonthDate }
+              )
+            : i18n.t(
+                  'The last routine inspection on {{date}} is less than six months before this visit. A follow-up inspection is recommended, no later than {{deadline}}.',
+                  { date, deadline: sixMonthDate }
+              )
+    }
+    return null
 }

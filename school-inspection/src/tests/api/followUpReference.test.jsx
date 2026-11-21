@@ -63,7 +63,6 @@ test('reads every page and chooses the most recently registered same-day inspect
             }),
     }
     const result = await loadInspectionSetupHistory(engine, current)
-    expect(result.sameDay).toEqual(latest)
     expect(result.previous).toEqual(latest)
     expect(engine.query).toHaveBeenCalledTimes(2)
     expect(engine.query.mock.calls[0][1].variables.day).toBe('2026-11-20')
@@ -95,7 +94,7 @@ test('backdated visits exclude later visits and saved Review still excludes its 
                 ...current,
                 occurredAt: '2026-11-18',
             })
-        ).sameDay
+        ).previous
     ).toEqual(earlier)
     expect(
         await loadPreviousInspection(engine, {

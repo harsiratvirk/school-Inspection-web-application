@@ -161,5 +161,6 @@ test('a completed inspection without occurredAt stays recorded with an unavailab
         state: 'recorded',
         date: null,
         followUpPossible: false,
+        routinePossible: true,
     })
 })

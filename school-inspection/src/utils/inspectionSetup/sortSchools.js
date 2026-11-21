@@ -15,6 +15,7 @@ export const prepareSchoolsWithHistory = (
     now = new Date()
 ) => {
     const latest = new Map()
+    const history = new Map()
 
     // Find the latest completed inspection with a valid date for each school.
     for (const event of events) {
@@ -22,15 +23,28 @@ export const prepareSchoolsWithHistory = (
             continue
         }
         const summary = getInspectionSummary(event, now)
+        history.set(event.orgUnit, [
+            ...(history.get(event.orgUnit) ?? []),
+            event,
+        ])
         const previous = latest.get(event.orgUnit)
 
         // Keep the newer inspection, preferring known dates over missing dates.
         if (
             !previous ||
-            (summary.date && (!previous.date || summary.date > previous.date))
+            (summary.date &&
+                (!previous.summary.date ||
+                    summary.date > previous.summary.date))
         ) {
-            latest.set(event.orgUnit, summary)
+            latest.set(event.orgUnit, { event, summary })
         }
+    }
+    // The earlier inspections decide which type is possible, so rebuild each summary with them.
+    for (const [schoolId, { event }] of latest) {
+        latest.set(schoolId, {
+            event,
+            summary: getInspectionSummary(event, now, history.get(schoolId)),
+        })
     }
 
     // Use today's calendar date when comparing inspection dates.
@@ -46,13 +60,14 @@ export const prepareSchoolsWithHistory = (
         if (inspection.followUpPossible) {
             return 1
         }
-        // Schools with older completed inspections are prioritized first.
+        // Schools where a routine inspection is due are prioritized first.
         if (
             inspection.state === 'recorded' &&
             inspection.date &&
             inspection.date <= today
         ) {
-            return 0
+            // A school that had a follow-up less than six months ago has to wait.
+            return inspection.routinePossible === false ? 3 : 0
         }
 
         // Schools with no recorded completed inspections come next.
@@ -60,14 +75,14 @@ export const prepareSchoolsWithHistory = (
             return 2
         }
         // Schools with missing, invalid, or future dates are placed last.
-        return 3
+        return 4
     }
 
     // Add inspection information to each school and apply the sorting rules.
     return schools
         .map((school) => ({
             ...school,
-            inspection: latest.get(school.id) ?? { state: 'none' },
+            inspection: latest.get(school.id)?.summary ?? { state: 'none' },
         }))
         .sort((a, b) => {
             // Sort by inspection priority first.

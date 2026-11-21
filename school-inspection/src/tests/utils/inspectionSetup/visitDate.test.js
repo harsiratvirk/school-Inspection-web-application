@@ -54,9 +54,10 @@ test('an inspection outside today’s window can qualify for a backdated visit',
 test.each([
     ['2026-05-17', '2026-11-17', true],
     ['2026-05-16', '2026-11-17', false],
-    ['2024-02-29', '2024-08-31', true],
-    ['2025-02-28', '2025-08-31', true],
-    ['2025-02-27', '2025-08-31', false],
+    ['2024-02-29', '2024-08-29', true],
+    ['2024-02-29', '2024-08-30', false],
+    ['2025-08-31', '2026-02-28', true],
+    ['2025-08-31', '2026-03-01', false],
 ])(
     'checks six calendar months from %s to %s',
     (previous, visitDate, eligible) => {

@@ -1,4 +1,5 @@
-// Helpers for handling inspection dates and follow-up eligibility.
+// Helpers for handling inspection dates and the routine/follow-up rules.
+import { getInspectionCycle } from './inspectionCycle.js'
 
 const parseCalendarDate = (value) => {
     // Use the calendar date from the DHIS2 timestamp, ignoring the time.
@@ -16,25 +17,12 @@ const parseCalendarDate = (value) => {
     return date
 }
 
-const isWithinSixMonths = (date, now) => {
-    const year = now.getFullYear()
-    const month = now.getMonth()
-    const day = now.getDate()
-
-    // Calculate today's date and the date six calendar months ago.
-    const today = new Date(Date.UTC(year, month, day))
-    const cutoff = new Date(Date.UTC(year, month - 6, 1))
-    const lastDayOfMonth = new Date(Date.UTC(year, month - 5, 0)).getUTCDate()
-
-    // Use the last day of the month if the original day does not exist.
-    // For example, six months before 31 August is 28 or 29 February.
-    cutoff.setUTCDate(Math.min(day, lastDayOfMonth))
-
-    // Include the boundary date, but exclude inspections dated in the future.
-    return date >= cutoff && date <= today
-}
-
-export const getInspectionSummary = (event, now = new Date()) => {
+// history holds the school's completed inspections up to the visit, including the event.
+export const getInspectionSummary = (
+    event,
+    now = new Date(),
+    history = [event]
+) => {
     // Expects a completed event selected by prepareSchoolsWithHistory.
     if (
         event?.status !== 'COMPLETED' ||
@@ -49,12 +37,22 @@ export const getInspectionSummary = (event, now = new Date()) => {
 
     // A recorded inspection with an unknown date is not an empty history.
     if (!date) {
-        return { state: 'recorded', date: null, followUpPossible: false }
+        return {
+            state: 'recorded',
+            date: null,
+            followUpPossible: false,
+            routinePossible: true,
+        }
     }
 
     return {
         state: 'recorded',
         date: date.toISOString().slice(0, 10),
-        followUpPossible: isWithinSixMonths(date, now),
+        ...getInspectionCycle(
+            history,
+            new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
+                .toISOString()
+                .slice(0, 10)
+        ),
     }
 }

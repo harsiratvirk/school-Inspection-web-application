@@ -94,7 +94,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
 
     // Pass unsaved answers to the next step. Do not submit here.
     const onContinue = () => {
-        if (isFollowUp && !previousVisit.followUpPossible) {
+        if (isFollowUp && !previousVisit.previous) {
             return
         }
         if (!isInspectionSchool(school)) {
@@ -183,20 +183,6 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                             <PreviousVisitNotice {...previousVisit} />
                         </div>
                     )}
-                {isFollowUp &&
-                    !previousVisit.loading &&
-                    !previousVisit.error &&
-                    previousVisit.previous &&
-                    !previousVisit.followUpPossible && (
-                        <NoticeBox
-                            warning
-                            title={i18n.t('Follow-up is unavailable')}
-                        >
-                            {i18n.t(
-                                'Follow-up requires an inspection within six months before the selected visit date. Go back to inspection type and choose routine inspection.'
-                            )}
-                        </NoticeBox>
-                    )}
                 {SECTIONS.map((section) => (
                     <FormSection key={section.id} title={section.title}>
                         {section.fields.map((field) => (
@@ -234,7 +220,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                         primary
                         disabled={
                             !isInspectionSchool(school) ||
-                            (isFollowUp && !previousVisit.followUpPossible)
+                            (isFollowUp && !previousVisit.previous)
                         }
                         onClick={onContinue}
                     >

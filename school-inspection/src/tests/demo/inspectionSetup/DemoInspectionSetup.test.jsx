@@ -42,13 +42,16 @@ test('shows only the no-history school and reuses the compact routine setup with
         )
         expect(container.textContent).not.toContain('older inspection')
         await act(async () => button('Explore scenario').click())
-        expect(container.textContent).toContain('Choose visit date')
+        expect(container.textContent).toContain('Date of visit')
         expect(container.textContent).toContain('Routine inspection')
         expect(container.textContent).toContain(
-            'There is no earlier inspection. A routine inspection is selected.'
+            'There is no previous inspection, so a routine inspection is recommended.'
         )
         expect(button('Change')).toBeUndefined()
-        expect(container.querySelector('[type="radio"]')).toBeNull()
+        expect(container.querySelector('[value="routine"]').checked).toBe(true)
+        expect(container.querySelector('[value="follow-up"]').disabled).toBe(
+            true
+        )
         expect(container.querySelector('[type="checkbox"]')).toBeNull()
         expect(button('Send inspection')).toBeUndefined()
         const input = container.querySelector('[name="visitDate"]')
@@ -63,7 +66,7 @@ test('shows only the no-history school and reuses the compact routine setup with
         })
         expect(input.value).toBe('2020-01-01')
         expect(container.textContent).toContain(
-            'A routine inspection is selected.'
+            'a routine inspection is recommended.'
         )
         await act(async () => button('Back to school selection').click())
         expect(onBackToSchools).toHaveBeenCalledTimes(1)

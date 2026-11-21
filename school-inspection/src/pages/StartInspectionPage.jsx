@@ -5,7 +5,6 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionSetupContext from '../components/inspectionSetup/InspectionSetupContext.jsx'
 import InspectionTypeSummary from '../components/inspectionSetup/InspectionTypeSummary.jsx'
-import InspectionVisitWarning from '../components/inspectionSetup/InspectionVisitWarning.jsx'
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useFollowUpImprovements } from '../hooks/useFollowUpImprovements.js'
@@ -35,7 +34,7 @@ const StartInspectionPage = () => {
     const [visitDate, setVisitDate] = useState(draft?.occurredAt ?? today)
     const dateError = getVisitDateError(visitDate, today)
     const inspection = useVisitInspection(school, visitDate)
-    const { inspectionType, feedback, clearFeedback, onTypeChange } =
+    const { inspectionType, recommended, onTypeChange } =
         useInspectionTypeSelection(
             inspection,
             state?.inspectionType ?? draft?.inspectionType ?? null
@@ -115,23 +114,12 @@ const StartInspectionPage = () => {
                         visitDate={visitDate}
                         today={today}
                         dateError={dateError}
-                        onDateChange={(value) => {
-                            setVisitDate(value)
-                            clearFeedback()
-                        }}
-                        feedback={feedback}
-                        visitWarning={
-                            inspectionType === 'routine' && (
-                                <InspectionVisitWarning
-                                    inspection={inspection}
-                                    visitDate={visitDate}
-                                />
-                            )
-                        }
+                        onDateChange={setVisitDate}
                         typeSelector={
                             <InspectionTypeSummary
                                 inspection={inspection}
                                 value={inspectionType}
+                                recommended={recommended}
                                 onChange={onTypeChange}
                             />
                         }

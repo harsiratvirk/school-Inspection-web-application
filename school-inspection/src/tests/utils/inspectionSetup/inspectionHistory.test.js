@@ -30,7 +30,10 @@ test('older inspections retain their date without a follow-up label', () => {
     expect(summary('2026-05-05T23:59:59')).toStrictEqual({
         state: 'recorded',
         date: '2026-05-05',
+        lastType: 'routine',
+        sixMonthDate: '2026-11-05',
         followUpPossible: false,
+        routinePossible: true,
     })
 })
 
@@ -49,6 +52,7 @@ test('missing or invalid visit dates never fall back to completedAt', () => {
             state: 'recorded',
             date: null,
             followUpPossible: false,
+            routinePossible: true,
         })
     }
 })
@@ -59,20 +63,19 @@ test('future dates do not enable follow-up', () => {
 })
 
 test('handles six calendar months at month-end in ordinary and leap years', () => {
-    // The six-month calculation also works at month-end and in leap years.
+    // Six months after 31 August is the last day of February, also in a leap year.
     expect(
-        getInspectionSummary(event('2026-02-28'), new Date(2026, 7, 31, 12))
+        getInspectionSummary(event('2025-08-31'), new Date(2026, 1, 28, 12))
             .followUpPossible
     ).toBe(true)
-    // In leap year 2024, the cutoff is 29 February: the 28th is too old.
     expect(
-        getInspectionSummary(event('2024-02-28'), new Date(2024, 7, 31, 12))
+        getInspectionSummary(event('2023-08-31'), new Date(2024, 1, 29, 12))
+            .followUpPossible
+    ).toBe(true)
+    expect(
+        getInspectionSummary(event('2023-08-31'), new Date(2024, 2, 1, 12))
             .followUpPossible
     ).toBe(false)
-    expect(
-        getInspectionSummary(event('2024-02-29'), new Date(2024, 7, 31, 12))
-            .followUpPossible
-    ).toBe(true)
 })
 
 test('unexpected data, incomplete events and missing school associations are rejected', () => {

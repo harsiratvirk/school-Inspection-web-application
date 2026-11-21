@@ -100,9 +100,8 @@ test('backdating still changes eligibility and preserves the draft answers', asy
         Simulate.change(date(), { target: { value: '2026-07-15' } })
     )
     expect(followUp().disabled).toBe(true)
-    expect(container.textContent).toContain(
-        'Routine inspection has been selected'
-    )
+    expect(container.textContent).toContain('follow-up period has ended')
+    expect(container.textContent).not.toContain('does not follow')
     await act(async () => start().click())
     expect(navigate.mock.calls[0][0]).toBe(
         `/inspection/form?schoolId=${school.id}`

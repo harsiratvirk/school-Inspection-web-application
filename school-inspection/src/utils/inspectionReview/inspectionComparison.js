@@ -68,14 +68,18 @@ export const isEarlierInspection = (current, event) => {
     )
 }
 
-export const selectPreviousInspection = (current, events) =>
+// All completed inspections before the current visit, newest first.
+export const selectEarlierInspections = (current, events) =>
     events
         .filter(
             (event) =>
                 matchesCompletedInspection(current, event) &&
                 isEarlierInspection(current, event)
         )
-        .sort(newestVisitFirst)[0] ?? null
+        .sort(newestVisitFirst)
+
+export const selectPreviousInspection = (current, events) =>
+    selectEarlierInspections(current, events)[0] ?? null
 
 // Find each answer by its data element ID.
 export const mapInspectionValues = (event) => {

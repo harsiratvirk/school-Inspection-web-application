@@ -5,7 +5,7 @@ import { getInspectionSummary } from '../utils/inspectionSetup/inspectionHistory
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
-import { loadPreviousInspection } from './loadInspectionReview.js'
+import { loadInspectionSetupHistory } from './loadInspectionReview.js'
 
 // Include completed visits from the selected day, while excluding later visit dates.
 export const usePreviousInspection = ({
@@ -31,12 +31,12 @@ export const usePreviousInspection = ({
             programStage: SCHOOL_INSPECTION_STAGE,
             occurredAt: visitDate,
         }
-        loadPreviousInspection(
+        loadInspectionSetupHistory(
             engine,
             { ...current, referenceEventId },
             controller.signal
         )
-            .then((event) => {
+            .then(({ previous: event, history }) => {
                 if (controller.signal.aborted) {
                     return
                 }
@@ -52,7 +52,8 @@ export const usePreviousInspection = ({
                 const summary = event
                     ? getInspectionSummary(
                           event,
-                          new Date(`${visitDate}T12:00:00`)
+                          new Date(`${visitDate}T12:00:00`),
+                          history
                       )
                     : null
                 setResult({

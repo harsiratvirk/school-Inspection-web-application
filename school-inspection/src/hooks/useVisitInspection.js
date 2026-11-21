@@ -33,14 +33,15 @@ export const useVisitInspection = (school, visitDate) => {
             occurredAt: visitDate,
         }
         // Use the newest completed visit on or before the selected date.
-        // It also searches for inspections that are older than six months.
+        // The earlier visits decide whether this visit is routine or follow-up.
         loadInspectionSetupHistory(engine, current, controller.signal)
-            .then(({ previous, sameDay }) => {
+            .then(({ previous, history }) => {
                 if (!controller.signal.aborted) {
                     const inspection = previous
                         ? getInspectionSummary(
                               previous,
-                              new Date(`${visitDate}T12:00:00`)
+                              new Date(`${visitDate}T12:00:00`),
+                              history
                           )
                         : { state: 'none' }
                     setResult({
@@ -49,7 +50,6 @@ export const useVisitInspection = (school, visitDate) => {
                             ...inspection,
                             event: previous,
                             previousEventId: previous?.event ?? null,
-                            sameDayEventId: sameDay?.event ?? null,
                         },
                     })
                 }

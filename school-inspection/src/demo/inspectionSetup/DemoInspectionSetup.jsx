@@ -17,7 +17,7 @@ const DemoScenario = ({ scenario, onBack }) => {
     const today = getToday()
     const [visitDate, setVisitDate] = useState(today)
     const inspection = getDemoInspection(visitDate)
-    const { inspectionType, feedback, clearFeedback, onTypeChange } =
+    const { inspectionType, recommended, onTypeChange } =
         useInspectionTypeSelection(inspection)
     return (
         <>
@@ -30,15 +30,12 @@ const DemoScenario = ({ scenario, onBack }) => {
                 visitDate={visitDate}
                 today={today}
                 dateError={getVisitDateError(visitDate)}
-                onDateChange={(value) => {
-                    setVisitDate(value)
-                    clearFeedback()
-                }}
-                feedback={feedback}
+                onDateChange={setVisitDate}
                 typeSelector={
                     <InspectionTypeSummary
                         inspection={inspection}
                         value={inspectionType}
+                        recommended={recommended}
                         onChange={onTypeChange}
                     />
                 }

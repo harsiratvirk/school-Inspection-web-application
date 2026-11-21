@@ -2,6 +2,7 @@
 
 import {
     getVisitDay,
+    selectEarlierInspections,
     selectPreviousInspection,
     mapInspectionValues,
 } from '../utils/inspectionReview/inspectionComparison.js'
@@ -107,16 +108,26 @@ export const loadPreviousInspection = async (engine, current, signal) => {
     return previous
 }
 
+// The earlier inspections decide which inspection type the visit can be.
+export const loadEarlierInspections = (engine, current, signal) =>
+    loadInspectionEvents(engine, current, signal).then((events) =>
+        selectEarlierInspections(current, events)
+    )
+
+// A pinned reference event (draft) is kept as the previous visit. The earlier
+// inspections are still needed to know whether the visit is routine or follow-up.
 export const loadInspectionSetupHistory = async (engine, current, signal) => {
-    const previous = await loadPreviousInspection(engine, current, signal)
-    return {
-        previous,
-        sameDay:
-            getVisitDay(previous?.occurredAt) ===
-            getVisitDay(current.occurredAt)
-                ? previous
-                : null,
+    const { referenceEventId } = current
+    if (referenceEventId === null) {
+        return { previous: null, history: [] }
     }
+    const history = await loadEarlierInspections(engine, current, signal)
+    const previous =
+        referenceEventId === undefined
+            ? (history[0] ?? null)
+            : await loadPreviousInspection(engine, current, signal)
+    mapInspectionValues(previous)
+    return { previous, history }
 }
 
 // Check the saved inspection, then load its school and previous visit.

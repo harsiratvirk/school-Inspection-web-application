@@ -149,17 +149,22 @@ test('follow-up shows the completed visit before the selected date, including co
     expect(navigate.mock.calls[0][1].state.inspectionType).toBe('follow-up')
 })
 
-test.each([
-    ['no history', []],
-    ['older than six months', [event('old', '2025-01-01')]],
-])('follow-up cannot continue with %s', async (_label, events) => {
-    query.mockResolvedValue({ inspections: { events } })
+test('follow-up cannot continue without a previous inspection', async () => {
+    query.mockResolvedValue({ inspections: { events: [] } })
     await render(<FollowUpPage />)
     expect(button('Continue to resource count').disabled).toBe(true)
     await act(async () => button('Back to inspection type').click())
     expect(navigate.mock.calls[0][1].state.inspectionDraft.observations).toBe(
         'Existing notes'
     )
+})
+
+test('follow-up can continue with an inspection older than six months', async () => {
+    query.mockResolvedValue({
+        inspections: { events: [event('old', '2025-01-01')] },
+    })
+    await render(<FollowUpPage />)
+    expect(button('Continue to resource count').disabled).toBe(false)
 })
 
 test('a failed history request remains visible and blocks follow-up continuation', async () => {

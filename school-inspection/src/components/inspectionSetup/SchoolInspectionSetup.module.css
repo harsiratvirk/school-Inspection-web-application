@@ -36,10 +36,6 @@
     font-weight: 500;
 }
 
-.closeChoices {
-    margin-top: var(--spacers-dp8, 8px);
-}
-
 .sectionHeader {
     display: flex;
     align-items: center;
@@ -80,16 +76,6 @@
     color: var(--colors-grey700, #4a5768);
 }
 
-.sectionHeader > button {
-    flex-shrink: 0;
-}
-
-.changeLabel {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacers-dp8, 8px);
-}
-
 .followUpList.followUpList {
     margin-top: var(--spacers-dp8, 8px);
 }
@@ -109,7 +95,11 @@
     margin-top: 0;
 }
 
-.recentWarning p {
+.typeWarning {
+    margin-top: var(--spacers-dp12, 12px);
+}
+
+.typeWarning p {
     margin: 0;
     line-height: 1.5;
 }
