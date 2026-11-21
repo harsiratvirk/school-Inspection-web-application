@@ -94,6 +94,12 @@
     padding: var(--spacers-dp24, 24px) 0;
 }
 
+/* Faint line below the heading text at the top of the results tab. */
+.headingDivider {
+    padding-bottom: var(--spacers-dp16, 16px);
+    border-bottom: 1px solid var(--colors-grey300, #e8edf2);
+}
+
 .sectionHeading h2 {
     margin: 0 0 var(--spacers-dp8, 8px);
     font-size: 20px;

@@ -136,6 +136,7 @@ const ReviewReport = ({
                     name="headTeacherName"
                     disabled={disabled}
                     label={i18n.t('Head teacher’s full name')}
+                    placeholder={i18n.t('Head teacher’s full name')}
                     value={plan.headTeacherName}
                     onChange={({ value }) =>
                         onChange({

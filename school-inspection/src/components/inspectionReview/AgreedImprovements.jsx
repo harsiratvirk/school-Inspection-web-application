@@ -45,7 +45,10 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                             label={i18n.t('Improvement {{number}}', {
                                 number: index + 1,
                             })}
-                            placeholder={i18n.t('What will be done?')}
+                            placeholder={i18n.t(
+                                'For example: Fix the leaking roof in Classroom 3',
+                                { nsSeparator: false }
+                            )}
                             rows={2}
                             inputWidth="100%"
                             resize="none"

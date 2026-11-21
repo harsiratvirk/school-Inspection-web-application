@@ -41,7 +41,9 @@ const ReviewAnalytics = ({
     })
     return (
         <>
-            <div className={classes.sectionHeading}>
+            <div
+                className={`${classes.sectionHeading} ${classes.headingDivider}`}
+            >
                 <h2>{i18n.t('Discuss the results with head teacher')}</h2>
                 <p>
                     {i18n.t(
