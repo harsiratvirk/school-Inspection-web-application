@@ -18,13 +18,11 @@ const original = {
         {
             id: 1,
             description: 'Repair the doors',
-            responsible: 'Head teacher',
             dueDate: '',
         },
         {
             id: 2,
             description: 'Check the toilets',
-            responsible: '',
             dueDate: '',
         },
     ],

@@ -25,9 +25,7 @@ const change = async (name, value) =>
 const render = async (notes = [], followUpReview = null) => {
     const Report = () => {
         const [plan, setPlan] = useState({
-            improvements: [
-                { id: 1, description: '', responsible: '', dueDate: '' },
-            ],
+            improvements: [{ id: 1, description: '', dueDate: '' }],
             headTeacherName: '',
             approved: false,
         })
@@ -82,13 +80,11 @@ test('shows previous progress read-only and hides it when there are no earlier a
 })
 
 // Adding and removing a row must keep the other improvement's details.
-test('edits improvements, assigns a person, and removes only the selected row', async () => {
+test('edits improvements and removes only the selected row', async () => {
     await render()
     await change('improvement-1', 'Repair doors')
-    await change('responsible-1', 'Head teacher')
     await act(async () => button('Add improvement').click())
     await change('improvement-2', 'Check toilets weekly')
-    await change('responsible-2', 'Maintenance staff')
     await act(async () =>
         container
             .querySelector('button[aria-label="Remove improvement 1"]')
@@ -96,7 +92,6 @@ test('edits improvements, assigns a person, and removes only the selected row', 
     )
     expect(input('improvement-1')).toBeNull()
     expect(input('improvement-2').value).toBe('Check toilets weekly')
-    expect(input('responsible-2').value).toBe('Maintenance staff')
 })
 
 // Changing an approved plan means the head teacher must check it again.

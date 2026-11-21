@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-21T03:45:11.887Z\n"
-"PO-Revision-Date: 2026-11-21T03:45:11.888Z\n"
+"POT-Creation-Date: 2026-11-21T03:56:04.783Z\n"
+"PO-Revision-Date: 2026-11-21T03:56:04.784Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -236,11 +236,11 @@ msgstr "Improvement {{number}}"
 msgid "What will be done?"
 msgstr "What will be done?"
 
-msgid "Responsible person"
-msgstr "Responsible person"
-
 msgid "Remove improvement {{number}}"
 msgstr "Remove improvement {{number}}"
+
+msgid "Remove"
+msgstr "Remove"
 
 msgid "Add improvement"
 msgstr "Add improvement"
@@ -693,9 +693,6 @@ msgstr ""
 
 msgid "No saved report information is available for this visit."
 msgstr "No saved report information is available for this visit."
-
-msgid "Responsible person: {{name}}"
-msgstr "Responsible person: {{name}}"
 
 msgid "Due date: {{date}}"
 msgstr "Due date: {{date}}"
@@ -1151,15 +1148,6 @@ msgstr "Standard: at least {{standard}}"
 
 msgid "Standard: at most {{standard}}"
 msgstr "Standard: at most {{standard}}"
-
-msgid "Good"
-msgstr "Good"
-
-msgid "Needs improvement"
-msgstr "Needs improvement"
-
-msgid "Not good"
-msgstr "Not good"
 
 msgid "Facilities in good condition"
 msgstr "Facilities in good condition"

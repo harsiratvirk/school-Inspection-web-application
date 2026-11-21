@@ -4,13 +4,12 @@ import {
     IconAdd16,
     IconList24,
     IconDelete16,
-    InputField,
     TextAreaField,
 } from '@dhis2/ui'
 import React from 'react'
 import classes from './ReviewReport.module.css'
 
-// Keep each improvement and its responsible person together.
+// Each improvement has a description and an optional due date.
 const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
     const update = (id, field, value) =>
         onChange(
@@ -20,10 +19,7 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
         )
     const add = () => {
         const id = Math.max(0, ...improvements.map((item) => item.id)) + 1
-        onChange([
-            ...improvements,
-            { id, description: '', responsible: '', dueDate: '' },
-        ])
+        onChange([...improvements, { id, description: '', dueDate: '' }])
     }
     return (
         <section
@@ -62,18 +58,8 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                                 update(item.id, 'description', value)
                             }
                         />
-                        <InputField
-                            disabled={disabled}
-                            name={`responsible-${item.id}`}
-                            label={i18n.t('Responsible person')}
-                            value={item.responsible}
-                            onChange={({ value }) =>
-                                update(item.id, 'responsible', value)
-                            }
-                        />
                         <Button
                             small
-                            secondary
                             disabled={disabled}
                             icon={<IconDelete16 />}
                             aria-label={i18n.t(
@@ -87,7 +73,9 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                                     )
                                 )
                             }
-                        />
+                        >
+                            {i18n.t('Remove')}
+                        </Button>
                     </fieldset>
                 ))}
             </div>

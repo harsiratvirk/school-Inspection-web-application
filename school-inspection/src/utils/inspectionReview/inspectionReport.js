@@ -34,12 +34,7 @@ export const createReportDetails = (
         )
     }
     const improvements = plan.improvements
-        .filter(
-            (item) =>
-                item.description?.trim() ||
-                item.responsible?.trim() ||
-                item.dueDate
-        )
+        .filter((item) => item.description?.trim() || item.dueDate)
         .map((item, index) => {
             if (
                 !item.description?.trim() ||
@@ -54,7 +49,6 @@ export const createReportDetails = (
             return {
                 id: index + 1,
                 description: item.description.trim(),
-                responsible: item.responsible?.trim() ?? '',
                 dueDate: item.dueDate ?? '',
             }
         })
@@ -113,7 +107,6 @@ export const validateInspectionReport = (report, { eventId, schoolId }) => {
             item.id < 1 ||
             typeof item.description !== 'string' ||
             !item.description.trim() ||
-            typeof item.responsible !== 'string' ||
             typeof item.dueDate !== 'string' ||
             (item.dueDate && getVisitDay(item.dueDate) !== item.dueDate)
         ) {
@@ -122,7 +115,6 @@ export const validateInspectionReport = (report, { eventId, schoolId }) => {
         return {
             id: item.id,
             description: item.description,
-            responsible: item.responsible,
             dueDate: item.dueDate,
         }
     })

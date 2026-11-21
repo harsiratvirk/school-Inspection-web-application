@@ -44,7 +44,6 @@ const plan = {
         {
             id: 1,
             description: 'Repair the doors',
-            responsible: 'Head teacher',
             dueDate: '2027-01-10',
         },
     ],

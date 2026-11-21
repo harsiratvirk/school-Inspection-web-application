@@ -80,7 +80,7 @@
 
 .improvement {
     display: grid;
-    grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr) auto;
+    grid-template-columns: minmax(220px, 1fr) auto;
     gap: var(--spacers-dp16, 16px);
     align-items: start;
     min-width: 0;

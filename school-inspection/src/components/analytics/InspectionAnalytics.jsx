@@ -18,7 +18,6 @@ import {
 import {
     getIndicators,
     getKeyFindings,
-    getScoreStatus,
     getSummary,
 } from '../../utils/analytics/inspectionSummary.js'
 import Chart from '../charts/Chart.jsx'
@@ -251,8 +250,6 @@ const InspectionAnalytics = ({
 
     const indicators = getIndicators()
     const indicator = indicators.find(({ id }) => id === indicatorId)
-    const score = indicators[0].getValue({ values: visit.values })
-    const status = getScoreStatus(score)
 
     // Progress and cluster need earlier inspections, so they are hidden when
     // those could not be loaded

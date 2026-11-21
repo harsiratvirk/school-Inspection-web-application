@@ -20,18 +20,14 @@ export const carryForwardImprovement = (plan, review, itemId) => {
         return plan
     }
     const emptyRow = plan.improvements.find(
-        ({ description, responsible, dueDate, carriedFrom }) =>
-            !description.trim() &&
-            !responsible?.trim() &&
-            !dueDate &&
-            !carriedFrom
+        ({ description, dueDate, carriedFrom }) =>
+            !description.trim() && !dueDate && !carriedFrom
     )
     const copied = {
         id:
             emptyRow?.id ??
             Math.max(0, ...plan.improvements.map(({ id }) => id)) + 1,
         description: item.description,
-        responsible: '',
         dueDate: '',
         // Draft-only identity prevents duplicate copies even after editing the text.
         carriedFrom: { eventId: review.sourceEventId, improvementId: item.id },

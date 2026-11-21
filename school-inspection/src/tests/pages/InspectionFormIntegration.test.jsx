@@ -153,7 +153,7 @@ test('follow-up cannot continue without a previous inspection', async () => {
     query.mockResolvedValue({ inspections: { events: [] } })
     await render(<FollowUpPage />)
     expect(button('Continue to resource count').disabled).toBe(true)
-    await act(async () => button('Back to inspection type').click())
+    await act(async () => button('Back to visit details').click())
     expect(navigate.mock.calls[0][1].state.inspectionDraft.observations).toBe(
         'Existing notes'
     )

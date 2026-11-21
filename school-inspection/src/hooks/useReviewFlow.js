@@ -37,7 +37,6 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
                         draft?.agreedActions ??
                         navigationState?.agreedActions ??
                         '',
-                    responsible: '',
                     dueDate: '',
                 },
             ],

@@ -159,7 +159,6 @@ test('shows saved improvements, approval and the recorded type for the selected 
                     {
                         id: 1,
                         description: 'Repair the library roof.',
-                        responsible: 'Head teacher',
                         dueDate: '2027-01-10',
                     },
                 ],

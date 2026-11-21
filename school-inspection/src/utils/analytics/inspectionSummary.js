@@ -108,20 +108,6 @@ export const getStandardText = (indicator) =>
               standard: indicator.standard,
           })
 
-// One word for the whole visit, shown next to the score
-export const getScoreStatus = (score) => {
-    if (score === null) {
-        return { label: i18n.t('Not recorded'), level: 'none' }
-    }
-    if (score >= STANDARDS.goodScore) {
-        return { label: i18n.t('Good'), level: 'good' }
-    }
-    if (score >= 50) {
-        return { label: i18n.t('Needs improvement'), level: 'warning' }
-    }
-    return { label: i18n.t('Not good'), level: 'bad' }
-}
-
 // Numbers for the tiles at the top of the summary
 export const getSummary = ({ values, learners }) => {
     const items = getConditionItems(values)

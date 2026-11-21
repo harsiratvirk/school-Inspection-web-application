@@ -36,14 +36,6 @@ const SavedInspectionReport = ({ result }) => {
                     {report.improvements.map((item) => (
                         <li key={item.id}>
                             <div>{item.description}</div>
-                            {item.responsible && (
-                                <small>
-                                    {i18n.t('Responsible person: {{name}}', {
-                                        nsSeparator: false,
-                                        name: item.responsible,
-                                    })}
-                                </small>
-                            )}
                             {item.dueDate && (
                                 <small>
                                     {i18n.t('Due date: {{date}}', {

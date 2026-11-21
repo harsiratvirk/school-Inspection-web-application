@@ -14,7 +14,7 @@ const review = {
     ],
 }
 const plan = {
-    improvements: [{ id: 1, description: '', responsible: '', dueDate: '' }],
+    improvements: [{ id: 1, description: '', dueDate: '' }],
     approved: true,
     approvedAt: '2026-11-19T12:00:00Z',
     headTeacherName: 'A. Teacher',
@@ -26,7 +26,6 @@ test('copies an unfinished action without changing the earlier report and resets
     expect(next.improvements).toHaveLength(1)
     expect(next.improvements[0]).toMatchObject({
         description: 'Repair doors',
-        responsible: '',
         dueDate: '',
     })
     expect(next.approved).toBe(false)
@@ -56,7 +55,6 @@ test('prevents duplicate copies, including after editing, but allows copying aga
             {
                 id: 7,
                 description: ' Repair Doors ',
-                responsible: 'Caretaker',
                 dueDate: '',
             },
         ],
@@ -87,7 +85,7 @@ test('saves the copied action as a normal agreed improvement after renewed appro
         { eventId, schoolId }
     )
     expect(report.improvements).toEqual([
-        { id: 1, description: 'Repair doors', responsible: '', dueDate: '' },
+        { id: 1, description: 'Repair doors', dueDate: '' },
     ])
     expect(report.followUpReview.items[0].confirmedDone).toBe(false)
     expect(report.improvements[0].carriedFrom).toBeUndefined()

@@ -15,7 +15,6 @@ const plan = {
         {
             id: 1,
             description: 'Repair doors',
-            responsible: 'Head teacher',
             dueDate: '2027-01-10',
         },
     ],
@@ -140,6 +139,17 @@ test('404 means no report; 403 and network failures remain errors', async () => 
     }
 })
 
+// Reports saved earlier may still contain a responsible person; it is ignored.
+test('reads saved reports that still have a responsible person', () => {
+    const legacy = {
+        ...report,
+        improvements: [{ ...report.improvements[0], responsible: 'Caretaker' }],
+    }
+    expect(validateInspectionReport(legacy, selection)).toEqual(
+        validateInspectionReport(report, selection)
+    )
+})
+
 test('rejects reports linked to another school or visit', async () => {
     const { engine, setStored } = makeEngine()
     setStored({ ...report, schoolId: 'RVonF1pqAyH' })
@@ -157,7 +167,7 @@ test('builds an approved snapshot and ignores only fully empty improvement rows'
             headTeacherName: '  A. Teacher  ',
             improvements: [
                 ...plan.improvements,
-                { description: '', responsible: '', dueDate: '' },
+                { description: '', dueDate: '' },
             ],
         },
     }
@@ -177,9 +187,7 @@ test('builds an approved snapshot and ignores only fully empty improvement rows'
             ...input,
             plan: {
                 ...plan,
-                improvements: [
-                    { description: '', responsible: 'Head teacher' },
-                ],
+                improvements: [{ description: '', dueDate: '2026-12-01' }],
             },
         })
     ).toThrow()

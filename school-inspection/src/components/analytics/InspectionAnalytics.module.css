@@ -6,18 +6,6 @@
     line-height: 1.5;
 }
 
-/* Overall result */
-.school {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacers-dp12, 12px);
-    padding: var(--spacers-dp24, 24px);
-    background: var(--colors-white, #ffffff);
-    border: 1px solid var(--colors-grey300, #e8edf2);
-    border-radius: 6px;
-}
-
 .select {
     max-width: 340px;
 }
@@ -100,7 +88,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .school,
     .card {
         padding: var(--spacers-dp16, 16px);
     }
