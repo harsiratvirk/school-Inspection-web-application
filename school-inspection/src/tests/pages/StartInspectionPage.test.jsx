@@ -100,7 +100,10 @@ test('backdating still changes eligibility and preserves the draft answers', asy
         Simulate.change(date(), { target: { value: '2026-07-15' } })
     )
     expect(container.querySelector('input[value="routine"]').checked).toBe(true)
-    expect(container.textContent).toContain('follow-up period has ended')
+    expect(container.textContent).toContain(
+        'Follow-up requires a completed inspection within six months'
+    )
+    expect(followUp().disabled).toBe(true)
     expect(container.textContent).not.toContain('does not follow')
     await act(async () => start().click())
     expect(navigate.mock.calls[0][0]).toBe(
@@ -150,4 +153,41 @@ test('starting a new inspection clears the typed resource numbers, but going bac
     expect(
         window.sessionStorage.getItem('resource-count-draft:a:2026-11-17')
     ).toBeNull()
+})
+
+// A recent follow-up must not introduce a waiting period or force Routine.
+test('recent consecutive visits still recommend follow-up and allow Routine', async () => {
+    query.mockResolvedValue({
+        inspections: {
+            events: [
+                event('first', '2026-09-01'),
+                event('second', '2026-10-01'),
+            ],
+        },
+    })
+    await render()
+    expect(followUp().checked).toBe(true)
+    await act(async () =>
+        container.querySelector('input[value="routine"]').click()
+    )
+    expect(container.textContent).not.toContain(
+        'does not follow the inspection cycle'
+    )
+    await act(async () => start().click())
+    expect(navigate.mock.calls[0][0]).toBe(
+        `/inspection/form?schoolId=${school.id}`
+    )
+    expect(
+        navigate.mock.calls[0][1].state.inspectionDraft.referenceEventId
+    ).toBe('second')
+})
+
+test('a school without completed visits starts Routine', async () => {
+    query.mockResolvedValue({ inspections: { events: [] } })
+    await render()
+    expect(followUp().disabled).toBe(true)
+    await act(async () => start().click())
+    expect(navigate.mock.calls[0][0]).toBe(
+        `/inspection/form?schoolId=${school.id}`
+    )
 })

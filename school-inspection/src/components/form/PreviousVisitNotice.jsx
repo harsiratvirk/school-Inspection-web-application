@@ -2,8 +2,13 @@ import i18n from '@dhis2/d2-i18n'
 import { CircularLoader, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 
-// Show only loading, missing-history and error feedback in the follow-up form.
-const PreviousVisitNotice = ({ previous, loading, error }) => {
+// Explain why the follow-up form cannot continue yet.
+const PreviousVisitNotice = ({
+    previous,
+    loading,
+    error,
+    followUpPossible,
+}) => {
     if (loading) {
         return <CircularLoader small />
     }
@@ -22,6 +27,17 @@ const PreviousVisitNotice = ({ previous, loading, error }) => {
             <NoticeBox title={i18n.t('No previous inspection found')}>
                 {i18n.t(
                     'Go back to inspection type and choose routine inspection.'
+                )}
+            </NoticeBox>
+        )
+    }
+    if (followUpPossible === false) {
+        return (
+            <NoticeBox
+                title={i18n.t('Follow-up is unavailable for this visit date')}
+            >
+                {i18n.t(
+                    'Go back to visit details and choose Routine. Follow-up requires a completed inspection within six months of this visit.'
                 )}
             </NoticeBox>
         )

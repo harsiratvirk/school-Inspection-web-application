@@ -11,7 +11,6 @@ import {
 } from '@dhis2/ui'
 import React from 'react'
 import { getInspectionText } from '../../utils/inspectionSetup/getInspectionText.js'
-import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 
 const SchoolCard = ({
     school,
@@ -29,21 +28,13 @@ const SchoolCard = ({
     )
         .toISOString()
         .slice(0, 10)
-    // A routine inspection is due if no previous inspection exists, or the last
-    // cycle is finished (follow-up done six months ago, or follow-up period over).
+    // Suggest routine when there is no history or the last visit is too old.
     const routineDue =
         inspection.state === 'none' ||
         (inspection.state === 'recorded' &&
-            inspection.routinePossible === true &&
+            inspection.followUpPossible === false &&
             Boolean(inspection.date) &&
             inspection.date <= today)
-    // After a follow-up, the school has to wait six months before the next routine inspection.
-    const waiting =
-        inspection.state === 'recorded' &&
-        inspection.routinePossible === false &&
-        inspection.followUpPossible === false &&
-        Boolean(inspection.sixMonthDate)
-
     return (
         <Card className="schools-page-card">
             <div className="schools-page-card-content">
@@ -79,14 +70,6 @@ const SchoolCard = ({
                     {/* Indicate when a routine inspection is due. */}
                     {selectable && routineDue && (
                         <Tag>{i18n.t('Routine due')}</Tag>
-                    )}
-                    {/* Indicate when the next inspection cannot be done yet. */}
-                    {selectable && waiting && (
-                        <Tag neutral>
-                            {i18n.t('Next inspection from {{date}}', {
-                                date: formatVisitDate(inspection.sixMonthDate),
-                            })}
-                        </Tag>
                     )}
                     {/* Show the select school button if the school is ready for inspection */}
                     {selectable && (

@@ -1,5 +1,5 @@
 // Helpers for handling inspection dates and the routine/follow-up rules.
-import { getInspectionCycle } from './inspectionCycle.js'
+import { isFollowUpDateEligible } from './inspectionEligibility.js'
 
 const parseCalendarDate = (value) => {
     // Use the calendar date from the DHIS2 timestamp, ignoring the time.
@@ -17,12 +17,8 @@ const parseCalendarDate = (value) => {
     return date
 }
 
-// history holds the school's completed inspections up to the visit, including the event.
-export const getInspectionSummary = (
-    event,
-    now = new Date(),
-    history = [event]
-) => {
+// Compare the selected completed inspection with the new visit date.
+export const getInspectionSummary = (event, now = new Date()) => {
     // Expects a completed event selected by prepareSchoolsWithHistory.
     if (
         event?.status !== 'COMPLETED' ||
@@ -41,15 +37,14 @@ export const getInspectionSummary = (
             state: 'recorded',
             date: null,
             followUpPossible: false,
-            routinePossible: true,
         }
     }
 
     return {
         state: 'recorded',
         date: date.toISOString().slice(0, 10),
-        ...getInspectionCycle(
-            history,
+        followUpPossible: isFollowUpDateEligible(
+            date.toISOString().slice(0, 10),
             new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
                 .toISOString()
                 .slice(0, 10)

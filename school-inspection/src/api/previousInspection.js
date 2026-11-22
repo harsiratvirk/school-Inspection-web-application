@@ -36,7 +36,7 @@ export const usePreviousInspection = ({
             { ...current, referenceEventId },
             controller.signal
         )
-            .then(({ previous: event, history }) => {
+            .then(({ previous: event }) => {
                 if (controller.signal.aborted) {
                     return
                 }
@@ -52,8 +52,7 @@ export const usePreviousInspection = ({
                 const summary = event
                     ? getInspectionSummary(
                           event,
-                          new Date(`${visitDate}T12:00:00`),
-                          history
+                          new Date(`${visitDate}T12:00:00`)
                       )
                     : null
                 setResult({

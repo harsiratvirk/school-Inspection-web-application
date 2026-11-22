@@ -33,15 +33,14 @@ export const useVisitInspection = (school, visitDate) => {
             occurredAt: visitDate,
         }
         // Use the newest completed visit on or before the selected date.
-        // The earlier visits decide whether this visit is routine or follow-up.
+        // Eligibility uses this visit date, not the registration date.
         loadInspectionSetupHistory(engine, current, controller.signal)
-            .then(({ previous, history }) => {
+            .then(({ previous }) => {
                 if (!controller.signal.aborted) {
                     const inspection = previous
                         ? getInspectionSummary(
                               previous,
-                              new Date(`${visitDate}T12:00:00`),
-                              history
+                              new Date(`${visitDate}T12:00:00`)
                           )
                         : { state: 'none' }
                     setResult({

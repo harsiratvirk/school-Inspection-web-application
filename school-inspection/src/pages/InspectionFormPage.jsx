@@ -94,7 +94,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
 
     // Pass unsaved answers to the next step. Do not submit here.
     const onContinue = () => {
-        if (isFollowUp && !previousVisit.previous) {
+        if (isFollowUp && !previousVisit.followUpPossible) {
             return
         }
         if (!isInspectionSchool(school)) {
@@ -178,7 +178,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                 {isFollowUp &&
                     (previousVisit.loading ||
                         previousVisit.error ||
-                        !previousVisit.previous) && (
+                        !previousVisit.followUpPossible) && (
                         <div className={classes.previousVisit}>
                             <PreviousVisitNotice {...previousVisit} />
                         </div>
@@ -220,7 +220,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                         primary
                         disabled={
                             !isInspectionSchool(school) ||
-                            (isFollowUp && !previousVisit.previous)
+                            (isFollowUp && !previousVisit.followUpPossible)
                         }
                         onClick={onContinue}
                     >

@@ -30,10 +30,7 @@ test('older inspections retain their date without a follow-up label', () => {
     expect(summary('2026-05-05T23:59:59')).toStrictEqual({
         state: 'recorded',
         date: '2026-05-05',
-        lastType: 'routine',
-        sixMonthDate: '2026-11-05',
         followUpPossible: false,
-        routinePossible: true,
     })
 })
 
@@ -52,7 +49,6 @@ test('missing or invalid visit dates never fall back to completedAt', () => {
             state: 'recorded',
             date: null,
             followUpPossible: false,
-            routinePossible: true,
         })
     }
 })

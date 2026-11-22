@@ -133,14 +133,12 @@ test('follow-up shows the completed visit before the selected date, including co
     expect(container.querySelector('h1').textContent).toBe(
         'Follow-up inspection form'
     )
-    expect(container.textContent).toContain('Last visit: 15 Dec 2025')
-    expect(container.textContent).toContain('Repair the toilets.')
     expect(container.querySelector('[id="I13NTyLrHBm"]').textContent).toContain(
         'Last visit: 8 · Needs improvement'
     )
     expect(query.mock.calls[0][1].variables).toMatchObject({
         schoolId: school.id,
-        day: '2026-03-10',
+        day: '2026-03-11',
     })
     await act(async () => button('Continue to resource count').click())
     expect(navigate.mock.calls[0][1].state.inspectionDraft.inspectionType).toBe(
@@ -159,12 +157,15 @@ test('follow-up cannot continue without a previous inspection', async () => {
     )
 })
 
-test('follow-up can continue with an inspection older than six months', async () => {
+test('follow-up cannot continue with an inspection older than six months', async () => {
     query.mockResolvedValue({
         inspections: { events: [event('old', '2025-01-01')] },
     })
     await render(<FollowUpPage />)
-    expect(button('Continue to resource count').disabled).toBe(false)
+    expect(button('Continue to resource count').disabled).toBe(true)
+    expect(container.textContent).toContain(
+        'Follow-up is unavailable for this visit date'
+    )
 })
 
 test('a failed history request remains visible and blocks follow-up continuation', async () => {

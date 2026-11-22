@@ -189,3 +189,24 @@ test('Review shows unavailable history instead of substituting another pinned vi
     expect(result.previous).toBeNull()
     expect(engine.query).toHaveBeenCalledTimes(1)
 })
+
+// Six months limits Follow-up, not how far back Routine can compare answers.
+test('Routine Review can still compare an inspection older than six months', async () => {
+    const oldVisit = visit('z1234567890', '2025-01-10', {
+        createdAt: '2025-01-10T12:00:00Z',
+        value: '8',
+    })
+    const engine = {
+        query: jest.fn().mockResolvedValue({ inspection: oldVisit }),
+    }
+    const result = await loadDraftInspectionReview(engine, {
+        schoolId: school.id,
+        school,
+        occurredAt: '2026-11-19',
+        inspectionType: 'routine',
+        values: { I13NTyLrHBm: '10' },
+        referenceEventId: oldVisit.event,
+    })
+    expect(result.previous).toEqual(oldVisit)
+    expect(result.historyState).toBe('ready')
+})

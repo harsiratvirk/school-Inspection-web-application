@@ -95,15 +95,6 @@
     margin-top: 0;
 }
 
-.typeWarning {
-    margin-top: var(--spacers-dp12, 12px);
-}
-
-.typeWarning p {
-    margin: 0;
-    line-height: 1.5;
-}
-
 .recommendations {
     margin: var(--spacers-dp12, 12px) 0 0;
     padding-left: var(--spacers-dp24, 24px);
