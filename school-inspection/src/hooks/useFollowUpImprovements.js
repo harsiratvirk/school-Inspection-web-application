@@ -9,17 +9,15 @@ export const useFollowUpImprovements = ({
     visitDate,
     inspectionType,
     initial,
+    active = true,
 }) => {
     const sourceEventId = inspection.event?.event
     const enabled =
+        active &&
         inspectionType === 'follow-up' &&
         inspection.state === 'recorded' &&
         Boolean(sourceEventId)
-    const report = useInspectionReport(
-        sourceEventId,
-        schoolId,
-        Boolean(sourceEventId) && inspection.state === 'recorded'
-    )
+    const report = useInspectionReport(sourceEventId, schoolId, enabled)
     const [selection, setSelection] = useState(initial ?? null)
     const matchesSource = selection?.sourceEventId === sourceEventId
     const items =

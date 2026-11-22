@@ -42,6 +42,10 @@ const ReviewContent = ({
         submissionLocked,
         setSubmissionLocked,
         reportPlan,
+        followUp,
+        followUpReview,
+        onFollowUpChange,
+        viewPreviousInspection,
         setReportPlan,
         checkedAnswers,
         setCheckedAnswers,
@@ -53,9 +57,14 @@ const ReviewContent = ({
         goToResourceCount,
         savePendingReport,
         onSubmitted,
-    } = useReviewFlow({ current, school, draft, navigationState })
-    const followUpReview =
-        pendingReport?.report?.followUpReview ?? draft?.followUpReview
+    } = useReviewFlow({
+        current,
+        previous,
+        school,
+        draft,
+        navigationState,
+        historyState,
+    })
     // A count typed in step 4 is saved together with the inspection when it is sent.
     const resourceDataValues =
         draft?.resourceScenario === 'empty' && !navigationState?.resourceSkipped
@@ -124,6 +133,21 @@ const ReviewContent = ({
                                 year={year}
                             />
                             <ReviewReport
+                                followUpState={
+                                    followUp.enabled
+                                        ? followUp.report.state
+                                        : null
+                                }
+                                onFollowUpChange={
+                                    !pendingReport
+                                        ? onFollowUpChange
+                                        : undefined
+                                }
+                                onViewPrevious={
+                                    previous
+                                        ? viewPreviousInspection
+                                        : undefined
+                                }
                                 followUpReview={followUpReview}
                                 plan={reportPlan}
                                 onChange={setReportPlan}
@@ -143,6 +167,10 @@ const ReviewContent = ({
                                     canSubmit={
                                         activeTab === 'results' &&
                                         canContinue &&
+                                        !(
+                                            followUp.enabled &&
+                                            followUp.report.state === 'loading'
+                                        ) &&
                                         reportPlan.approved &&
                                         Boolean(
                                             reportPlan.headTeacherName.trim()

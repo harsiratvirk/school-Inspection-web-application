@@ -7,12 +7,14 @@ import {
     InputField,
     IconCheckmarkCircle24,
     IconClock24,
+    IconFileDocument16,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import {
     carryForwardImprovement,
     findCarriedImprovement,
 } from '../../utils/inspectionReview/carryForwardImprovement.js'
+import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import AgreedImprovements from './AgreedImprovements.jsx'
 import classes from './ReviewReport.module.css'
@@ -24,12 +26,15 @@ const ReviewReport = ({
     children,
     disabled = false,
     followUpReview,
+    followUpState,
+    onFollowUpChange,
+    onViewPrevious,
 }) => {
     const [notification, setNotification] = useState(0)
     const hasName = Boolean(plan.headTeacherName.trim())
     return (
         <div className={classes.report}>
-            {followUpReview?.items?.length > 0 && (
+            {(followUpState || followUpReview?.items?.length > 0) && (
                 <section
                     className={classes.section}
                     aria-labelledby="previous-improvements-heading"
@@ -43,15 +48,39 @@ const ReviewReport = ({
                         </span>
                         {i18n.t('Progress since last visit')}
                     </h3>
-                    <p>
-                        {i18n.t('From the inspection on {{date}}.', {
-                            date: followUpReview.sourceVisitDate,
-                        })}
-                    </p>
+                    {followUpReview && (
+                        <p>
+                            {i18n.t('From the inspection on {{date}}.', {
+                                date: formatVisitDate(
+                                    followUpReview.sourceVisitDate
+                                ),
+                            })}
+                        </p>
+                    )}
+                    {followUpState === 'loading' && (
+                        <p role="status">{i18n.t('Loading report...')}</p>
+                    )}
+                    {followUpState === 'error' && (
+                        <p role="status">
+                            {i18n.t(
+                                'Previous recommendations could not be loaded. You can still continue.'
+                            )}
+                        </p>
+                    )}
+                    {(followUpState === 'missing' ||
+                        (followUpState === 'ready' && !followUpReview)) && (
+                        <p>
+                            {i18n.t(
+                                'No saved recommendations are available for this visit.'
+                            )}
+                        </p>
+                    )}
                     <FollowUpImprovements
                         compact
                         className={classes.progressList}
                         review={followUpReview}
+                        onChange={onFollowUpChange}
+                        disabled={disabled}
                         renderAction={(item) => {
                             if (item.confirmedDone) {
                                 return null
@@ -95,7 +124,7 @@ const ReviewReport = ({
                         }}
                     />
                     {/* Hide the hint once every unfinished improvement is in the agreed list. */}
-                    {followUpReview.items.some(
+                    {followUpReview?.items?.some(
                         (item) =>
                             !item.confirmedDone &&
                             !findCarriedImprovement(
@@ -109,6 +138,16 @@ const ReviewReport = ({
                                 'Keep an unfinished improvement in the agreed improvements below to follow it up next time.'
                             )}
                         </p>
+                    )}
+                    {onViewPrevious && (
+                        <Button
+                            small
+                            icon={<IconFileDocument16 />}
+                            onClick={onViewPrevious}
+                            disabled={disabled}
+                        >
+                            {i18n.t('View previous inspection')}
+                        </Button>
                     )}
                 </section>
             )}

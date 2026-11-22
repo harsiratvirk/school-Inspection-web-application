@@ -6,9 +6,17 @@ import {
     isReviewConfirmed,
 } from '../utils/inspectionReview/reviewConfirmation.js'
 import { clearTypedCounts } from '../utils/resourceCountDraft.js'
+import { useFollowUpImprovements } from './useFollowUpImprovements.js'
 
 // Keep tab changes, report state and submission recovery in one place.
-export const useReviewFlow = ({ current, school, draft, navigationState }) => {
+export const useReviewFlow = ({
+    current,
+    previous,
+    school,
+    draft,
+    navigationState,
+    historyState,
+}) => {
     const tabsRef = useRef(null)
     const scrollToTab = useRef(false)
     const focusTab = useRef(false)
@@ -54,6 +62,41 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
             approved: false,
         }
     })
+    const inspectionType =
+        pendingReport?.report?.inspectionType ??
+        draft?.inspectionType ??
+        navigationState?.inspectionType
+    // Read the report for the same reference event used by the answer comparisons.
+    const followUp = useFollowUpImprovements({
+        schoolId: current.orgUnit,
+        inspection: {
+            state: previous
+                ? 'recorded'
+                : historyState === 'error'
+                  ? 'error'
+                  : 'none',
+            event: previous,
+        },
+        visitDate: getVisitDay(current.occurredAt),
+        inspectionType,
+        initial: draft?.followUpReview,
+        active: !pendingReport,
+    })
+    // A partially submitted report is frozen; retrying must save the same snapshot.
+    const followUpReview = pendingReport
+        ? pendingReport.report.followUpReview
+        : followUp.review
+    const onFollowUpChange = (id, checked) => {
+        if (submissionLocked) {
+            return
+        }
+        followUp.onChange(id, checked)
+        setReportPlan((plan) => ({
+            ...plan,
+            approved: false,
+            approvedAt: null,
+        }))
+    }
     const [checkedAnswers, setCheckedAnswers] = useState(
         Boolean(pendingReport) || isReviewConfirmed(draft, navigationState)
     )
@@ -69,6 +112,7 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
                   inspectionDraft: {
                       ...draft,
                       reportPlan,
+                      followUpReview,
                       reviewConfirmed: checkedAnswers
                           ? getReviewFingerprint(draft)
                           : undefined,
@@ -155,10 +199,6 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
             }
         )
     }
-    const inspectionType =
-        pendingReport?.report?.inspectionType ??
-        draft?.inspectionType ??
-        navigationState?.inspectionType
     return {
         tabsRef,
         activeTab,
@@ -167,6 +207,13 @@ export const useReviewFlow = ({ current, school, draft, navigationState }) => {
         setSubmissionLocked,
         reportPlan,
         setReportPlan,
+        followUp,
+        followUpReview,
+        onFollowUpChange,
+        viewPreviousInspection: () =>
+            navigate(
+                `/previous-inspections?schoolId=${encodeURIComponent(current.orgUnit)}&eventId=${encodeURIComponent(previous.event)}`
+            ),
         checkedAnswers,
         setCheckedAnswers,
         canContinue,

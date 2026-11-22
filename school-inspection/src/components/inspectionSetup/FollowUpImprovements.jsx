@@ -4,13 +4,14 @@ import React from 'react'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import classes from './FollowUpImprovements.module.css'
 
-// The same snapshot is editable in setup and read-only in saved reports.
+// Confirm improvements during Review; saved reports keep the same snapshot read-only.
 const FollowUpImprovements = ({
     review,
     onChange,
     compact = false,
     className = '',
     renderAction,
+    disabled = false,
 }) => {
     if (!review?.items?.length) {
         return null
@@ -38,6 +39,7 @@ const FollowUpImprovements = ({
                                 name={`improvement-${item.id}`}
                                 label={item.description}
                                 checked={item.confirmedDone}
+                                disabled={disabled}
                                 onChange={({ checked }) =>
                                     onChange(item.id, checked)
                                 }
@@ -50,9 +52,9 @@ const FollowUpImprovements = ({
                                         ? i18n.t('Confirmed done')
                                         : i18n.t('Not confirmed')}
                                 </Tag>
-                                {renderAction?.(item)}
                             </>
                         )}
+                        {renderAction?.(item)}
                     </li>
                 ))}
             </ul>

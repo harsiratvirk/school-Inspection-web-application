@@ -72,6 +72,8 @@ test('real setup still loads history and defaults to eligible follow-up', async 
     await render()
     expect(query).toHaveBeenCalled()
     expect(followUp().checked).toBe(true)
+    expect(container.textContent).not.toContain('Previous recommendations')
+    expect(query.mock.calls.every(([request]) => !request.report)).toBe(true)
     expect(date().value).toBe('2026-11-17')
     await act(async () => start().click())
     expect(navigate.mock.calls[0][0]).toBe(

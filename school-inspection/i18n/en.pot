@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-22T09:14:08.632Z\n"
-"PO-Revision-Date: 2026-11-22T09:14:08.633Z\n"
+"POT-Creation-Date: 2026-11-22T09:38:25.086Z\n"
+"PO-Revision-Date: 2026-11-22T09:38:25.087Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -440,6 +440,15 @@ msgstr "Progress since last visit"
 msgid "From the inspection on {{date}}."
 msgstr "From the inspection on {{date}}."
 
+msgid "Loading report..."
+msgstr "Loading report..."
+
+msgid "Previous recommendations could not be loaded. You can still continue."
+msgstr "Previous recommendations could not be loaded. You can still continue."
+
+msgid "No saved recommendations are available for this visit."
+msgstr "No saved recommendations are available for this visit."
+
 msgid "Keep for next visit: {{description}}"
 msgstr "Keep for next visit: {{description}}"
 
@@ -452,6 +461,9 @@ msgid ""
 msgstr ""
 "Keep an unfinished improvement in the agreed improvements below to follow "
 "it up next time."
+
+msgid "View previous inspection"
+msgstr "View previous inspection"
 
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
@@ -563,27 +575,6 @@ msgstr ""
 "No schools in your assigned area are currently configured for school "
 "inspections."
 
-msgid "Previous recommendations"
-msgstr "Previous recommendations"
-
-msgid "View previous inspection"
-msgstr "View previous inspection"
-
-msgid "Visit on {{date}}"
-msgstr "Visit on {{date}}"
-
-msgid "Loading report..."
-msgstr "Loading report..."
-
-msgid "No saved recommendations are available for this visit."
-msgstr "No saved recommendations are available for this visit."
-
-msgid "Previous recommendations could not be loaded. You can still continue."
-msgstr "Previous recommendations could not be loaded. You can still continue."
-
-msgid "No improvements were recorded for this visit."
-msgstr "No improvements were recorded for this visit."
-
 msgid "Inspection type"
 msgstr "Inspection type"
 
@@ -634,6 +625,9 @@ msgstr "Loading inspection..."
 
 msgid "Could not load this inspection"
 msgstr "Could not load this inspection"
+
+msgid "Visit on {{date}}"
+msgstr "Visit on {{date}}"
 
 msgid "No comments were recorded for this visit."
 msgstr "No comments were recorded for this visit."
@@ -686,6 +680,9 @@ msgstr "No saved report information is available for this visit."
 
 msgid "Due date: {{date}}"
 msgstr "Due date: {{date}}"
+
+msgid "No improvements were recorded for this visit."
+msgstr "No improvements were recorded for this visit."
 
 msgid "Approved by head teacher {{name}} on {{date}}"
 msgstr "Approved by head teacher {{name}} on {{date}}"
