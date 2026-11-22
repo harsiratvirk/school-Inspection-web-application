@@ -1423,3 +1423,35 @@ msgstr "school-inspection"
 msgctxt "Application description"
 msgid "__MANIFEST_APP_DESCRIPTION"
 msgstr ""
+
+msgid "Previously saved: {{saved}} → New count: {{current}}"
+msgstr "Previously saved: {{saved}} → New count: {{current}}"
+
+msgid "Large decrease: {{change}}. Check the count."
+msgstr "Large decrease: {{change}}. Check the count."
+
+msgid "Earlier counts are shown with their recorded year."
+msgstr "Earlier counts are shown with their recorded year."
+
+msgid "No earlier counts available for comparison."
+msgstr "No earlier counts available for comparison."
+
+msgid "Check before saving"
+msgstr "Check before saving"
+
+msgid ""
+"{{category}} changed from {{previous}} to {{current}} since {{year}}. Check "
+"the count."
+msgstr ""
+"{{category}} changed from {{previous}} to {{current}} since {{year}}. Check "
+"the count."
+
+msgid ""
+"Some categories are blank. The total may be incomplete. You can still save "
+"this count."
+msgstr ""
+"Some categories are blank. The total may be incomplete. You can still save "
+"this count."
+
+msgid "Go to {{resource}}"
+msgstr "Go to {{resource}}"

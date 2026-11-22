@@ -234,3 +234,27 @@ details[open] > .comparisonSummary::after {
 .increaseCell.increaseCell {
     background: var(--colors-yellow050, #fffaeb);
 }
+
+.qualitySummary {
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+    padding-top: var(--spacers-dp16, 16px);
+}
+
+.qualityFindings {
+    display: grid;
+    gap: var(--spacers-dp12, 12px);
+    list-style: none;
+    padding: 0;
+    margin: var(--spacers-dp12, 12px) 0 0;
+}
+
+.qualityFindings li > p {
+    margin: var(--spacers-dp4, 4px) 0;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+}
+
+.qualityTarget {
+    border-left: 3px solid var(--colors-blue700, #147cd7);
+    padding-left: var(--spacers-dp12, 12px);
+}

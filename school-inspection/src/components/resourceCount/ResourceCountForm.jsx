@@ -13,8 +13,10 @@ import {
     compareResourceCounts,
     COUNT_STATUS,
 } from '../../utils/compareResourceCounts.js'
+import { getResourceCountQuality } from '../../utils/resourceCountQuality.js'
 import ErrorSummary from '../form/ErrorSummary.jsx'
 import classes from './ResourceCount.module.css'
+import ResourceCountQualityNotice from './ResourceCountQualityNotice.jsx'
 import { getResourceGroups } from '@/utils/resourceCountConfig'
 
 // Check if value is empty or a number that is 0 or larger.
@@ -76,6 +78,7 @@ const ResourceCountForm = ({
     unavailableResources = [],
     requiredResources = [],
     initialValues,
+    savedValues = {},
     saving,
     onBack,
     onSubmit,
@@ -96,6 +99,8 @@ const ResourceCountForm = ({
     }, [values])
     // Added: selected subject tab per resource: { [resourceId]: subject } (issue #35)
     const [selectedSubjects, setSelectedSubjects] = useState({})
+    const [activeResourceIds, setActiveResourceIds] = useState([])
+    const [focusTarget, setFocusTarget] = useState(null)
     const hasInvalid = Object.values(values)
         .flatMap((byCombo) => Object.values(byCombo))
         .some((value) => !isValidCount(value))
@@ -181,6 +186,17 @@ const ResourceCountForm = ({
 
     // Save stays pressable. With errors it takes the inspector to the first one instead.
     const formRef = useRef(null)
+    // Quality-check links open the right subject tab before focusing its field.
+    useEffect(() => {
+        if (!focusTarget) {
+            return
+        }
+        const input = formRef.current?.querySelector(
+            `[name="${focusTarget.resourceId}-${focusTarget.comboId}"]`
+        )
+        input?.scrollIntoView?.({ block: 'center' })
+        input?.focus({ preventScroll: true })
+    }, [focusTarget])
     const [errorAttempt, setErrorAttempt] = useState(0)
     useEffect(() => {
         if (errorAttempt === 0) {
@@ -194,15 +210,45 @@ const ResourceCountForm = ({
     }, [errorAttempt])
 
     // Added: update one combo value for one resource (issue #35)
-    const setValue = (resourceId, comboId, next) =>
+    const setValue = (resourceId, comboId, next) => {
+        setActiveResourceIds((ids) =>
+            ids.includes(resourceId) ? ids : [...ids, resourceId]
+        )
         setValues((prev) => ({
             ...prev,
             [resourceId]: { ...prev[resourceId], [comboId]: next },
         }))
+    }
 
     // Added: switch subject tab for one resource. Values in other tabs are kept (issue #35)
     const selectSubject = (resourceId, subject) =>
         setSelectedSubjects((prev) => ({ ...prev, [resourceId]: subject }))
+
+    const quality = allowPartialCounts
+        ? getResourceCountQuality(values, {
+              activeResourceIds,
+              combos: combosByResource,
+              previous,
+          })
+        : []
+    const hasPrevious = groups.some((group) =>
+        group.resources.some((resource) =>
+            (combosByResource[resource.id] ?? []).some(({ id }) =>
+                Number.isFinite(previous.combos[resource.id]?.[id])
+            )
+        )
+    )
+    const openQualityField = (finding) => {
+        const comboId = finding.changes[0]?.comboId ?? finding.missingIds[0]
+        const grid = toGrid(combosByResource[finding.resourceId] ?? [])
+        const subject = grid?.rows.find((row) =>
+            combosForSubject(grid, row).some(({ id }) => id === comboId)
+        )
+        if (subject) {
+            selectSubject(finding.resourceId, subject)
+        }
+        setFocusTarget({ resourceId: finding.resourceId, comboId })
+    }
 
     // An invalid number can sit in a subject tab that is not open. Open that tab,
     // so the error can be shown.
@@ -231,8 +277,17 @@ const ResourceCountForm = ({
     const renderField = (resource, { combo, label }, lastCombos) => {
         const value = values[resource.id]?.[combo.id] ?? ''
         const invalid = !isValidCount(value)
+        // The baseline comes from DHIS2 for this year, not the last input value.
+        const saved = savedValues[resource.id]?.[combo.id]
+        const changingSavedCount =
+            allowPartialCounts &&
+            value !== '' &&
+            !invalid &&
+            /^\d+$/.test(saved ?? '') &&
+            Number(value) !== Number(saved)
         const comparison =
             allowPartialCounts &&
+            activeResourceIds.includes(resource.id) &&
             value !== '' &&
             !invalid &&
             lastCombos[combo.id] !== undefined
@@ -256,24 +311,45 @@ const ResourceCountForm = ({
                             ? i18n.t('Enter a whole number, 0 or more')
                             : undefined
                     }
-                    helpText={lastCountText(
-                        lastCombos[combo.id],
-                        previous.years?.[resource.id]
-                    )}
+                    helpText={
+                        allowPartialCounts && lastCombos[combo.id] === undefined
+                            ? undefined
+                            : lastCountText(
+                                  lastCombos[combo.id],
+                                  previous.years?.[resource.id]
+                              )
+                    }
                     onChange={({ value: next }) =>
                         setValue(resource.id, combo.id, next)
                     }
                 />
+                {changingSavedCount && (
+                    <Help>
+                        {i18n.t(
+                            'Previously saved: {{saved}} → New count: {{current}}',
+                            {
+                                nsSeparator: false,
+                                saved: Number(saved),
+                                current: Number(value),
+                            }
+                        )}
+                    </Help>
+                )}
                 {comparison && (
                     <Help
-                        error={comparison.status === COUNT_STATUS.DECREASE}
-                        warning={comparison.status === COUNT_STATUS.INCREASE}
+                        warning={
+                            comparison.status === COUNT_STATUS.INCREASE ||
+                            comparison.status === COUNT_STATUS.DECREASE
+                        }
                     >
                         {comparison.status === COUNT_STATUS.DECREASE
-                            ? i18n.t('Large decrease: {{change}}', {
-                                  nsSeparator: false,
-                                  change: comparison.changeText,
-                              })
+                            ? i18n.t(
+                                  'Large decrease: {{change}}. Check the count.',
+                                  {
+                                      nsSeparator: false,
+                                      change: comparison.changeText,
+                                  }
+                              )
                             : comparison.status === COUNT_STATUS.INCREASE
                               ? i18n.t(
                                     'Large increase: {{change}}. Check the count.',
@@ -311,18 +387,24 @@ const ResourceCountForm = ({
         >
             {/* Changed: compares with the last count year instead of the last inspection date (issue #35) */}
             <p className={classes.formHint}>
-                {previous.years
-                    ? i18n.t(
-                          'Last recorded counts and their years are shown with each resource.'
-                      )
-                    : previous.year
+                {allowPartialCounts
+                    ? hasPrevious
+                        ? i18n.t(
+                              'Earlier counts are shown with their recorded year.'
+                          )
+                        : i18n.t('No earlier counts available for comparison.')
+                    : previous.years
                       ? i18n.t(
-                            'Count each resource by category. The number from the last count ({{year}}) is shown under each field, so you can compare it with what you count today.',
-                            { year: previous.year }
+                            'Last recorded counts and their years are shown with each resource.'
                         )
-                      : i18n.t(
-                            'Count each resource by category. No earlier count was found for this school.'
-                        )}
+                      : previous.year
+                        ? i18n.t(
+                              'Count each resource by category. The number from the last count ({{year}}) is shown under each field, so you can compare it with what you count today.',
+                              { year: previous.year }
+                          )
+                        : i18n.t(
+                              'Count each resource by category. No earlier count was found for this school.'
+                          )}
             </p>
 
             {groups.map((group) => (
@@ -345,14 +427,7 @@ const ResourceCountForm = ({
                             (sum, value) => sum + Number(value),
                             0
                         )
-                        const previousIncomplete = combos.some(
-                            ({ id }) =>
-                                previous.combos[resource.id]?.[id] === undefined
-                        )
-                        const lastTotal =
-                            allowPartialCounts && previousIncomplete
-                                ? null
-                                : (previous.totals[resource.id] ?? null)
+                        const lastTotal = previous.totals[resource.id] ?? null
                         const lastCombos = previous.combos[resource.id] ?? {}
 
                         // Added: the selected subject and its numbers (issue #35)
@@ -395,31 +470,38 @@ const ResourceCountForm = ({
                             <fieldset
                                 key={resource.id}
                                 id={`resource-${resource.id}`}
-                                className={classes.resourceBlock}
+                                className={`${classes.resourceBlock} ${focusTarget?.resourceId === resource.id ? classes.qualityTarget : ''}`}
                             >
                                 <legend className={classes.resourceTitle}>
                                     {resource.label}{' '}
-                                    <span className={classes.year}>
-                                        {lastTotal === null
-                                            ? allowPartialCounts &&
-                                              previousIncomplete
-                                                ? i18n.t(
-                                                      '(no complete earlier total)'
-                                                  )
-                                                : i18n.t('(no earlier total)')
-                                            : i18n.t(
-                                                  '(last total: {{count}})',
-                                                  {
-                                                      nsSeparator: false,
-                                                      count: lastTotal,
-                                                  }
-                                              )}
-                                    </span>
-                                    {previous.years?.[resource.id] && (
-                                        <span className={classes.year}>
-                                            {' '}
-                                            ({previous.years[resource.id]})
-                                        </span>
+                                    {!allowPartialCounts && (
+                                        <>
+                                            <span className={classes.year}>
+                                                {lastTotal === null
+                                                    ? i18n.t(
+                                                          '(no earlier total)'
+                                                      )
+                                                    : i18n.t(
+                                                          '(last total: {{count}})',
+                                                          {
+                                                              nsSeparator: false,
+                                                              count: lastTotal,
+                                                          }
+                                                      )}
+                                            </span>
+                                            {previous.years?.[resource.id] && (
+                                                <span className={classes.year}>
+                                                    {' '}
+                                                    (
+                                                    {
+                                                        previous.years[
+                                                            resource.id
+                                                        ]
+                                                    }
+                                                    )
+                                                </span>
+                                            )}
+                                        </>
                                     )}
                                     {check && (
                                         <span className={classes.year}>
@@ -576,6 +658,13 @@ const ResourceCountForm = ({
                 />
             )}
 
+            {allowPartialCounts && (
+                <ResourceCountQualityNotice
+                    findings={quality}
+                    onOpen={openQualityField}
+                />
+            )}
+
             <div className={classes.actions}>
                 <Button
                     icon={<IconArrowLeft16 />}
@@ -605,6 +694,7 @@ const ResourceCountForm = ({
 ResourceCountForm.propTypes = {
     // Values to start with when a saved count is edited again
     initialValues: PropTypes.objectOf(PropTypes.objectOf(PropTypes.string)),
+    savedValues: PropTypes.objectOf(PropTypes.objectOf(PropTypes.string)),
     combosByResource: PropTypes.objectOf(
         PropTypes.arrayOf(
             PropTypes.shape({

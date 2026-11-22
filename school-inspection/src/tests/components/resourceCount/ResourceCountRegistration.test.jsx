@@ -232,7 +232,9 @@ test('missing historical counts are shown without inventing a previous value', a
     await render({ dataValues: [] })
     await act(async () => button('Register resource count').click())
     await enter('books-english', '0')
-    expect(container.textContent).toContain('Last count: none')
+    expect(container.textContent).toContain(
+        'No earlier counts available for comparison.'
+    )
     await act(async () => button('Save counts').click())
     expect(
         calls.find((call) => call.type === 'create').data.dataValues[0].value
@@ -319,7 +321,6 @@ test('an empty book category in another subject tab does not block saving', asyn
     await act(async () => button('Register resource count').click())
     await enter('books-english', '5')
     expect(input('books-maths')).toBeNull()
-    expect(container.textContent).toContain('no complete earlier total')
     expect(container.textContent).toContain(
         'Counted so far: 5 (incomplete count)'
     )
@@ -403,5 +404,190 @@ test('failed saving keeps the form open instead of opening the comparison', asyn
     expect(input('books-english').value).toBe('5')
     expect(document.activeElement.textContent).toContain(
         'Could not save resource counts'
+    )
+})
+
+test('overview never lists historical gaps or old data as quality warnings', async () => {
+    await render()
+    expect(
+        container.querySelector('[data-test="resource-count-quality"]')
+    ).toBeNull()
+    expect(container.textContent).not.toContain('Last recorded in 2023')
+    expect(button('Show missing fields for 2026')).toBeUndefined()
+    expect(button('Enter counts for 2026')).toBeUndefined()
+})
+
+test('only active counts appear in the compact summary, and optional blanks still save', async () => {
+    await render()
+    await act(async () => button('Register resource count').click())
+    expect(
+        container.querySelector('[data-test="resource-count-quality"]')
+    ).toBeNull()
+    await enter('learnerDesks-good', '3')
+    const summary = container.querySelector(
+        '[data-test="resource-count-quality"]'
+    )
+    expect(summary.textContent).toContain('Learner desks')
+    expect(summary.textContent).toContain('The total may be incomplete')
+    expect(summary.textContent).not.toContain('Books')
+    expect(
+        summary.querySelector('[data-test="dhis2-uicore-noticebox"]')
+    ).toBeNull()
+    await act(async () => button('Save counts').click())
+    expect(container.textContent).toContain('Resource counts saved')
+    expect(
+        container.querySelector('[data-test="resource-count-quality"]')
+    ).toBeNull()
+})
+
+test('summary links reveal missing fields in a hidden subject tab and update after correction', async () => {
+    const books = {
+        dataElement: {
+            id: CENSUS_RESOURCES.books,
+            categoryCombo: {
+                categoryOptionCombos: [
+                    { id: 'english', displayName: 'English, Level 1' },
+                    { id: 'maths', displayName: 'Mathematics, Level 1' },
+                ],
+            },
+        },
+    }
+    await render({ dataValues: [] }, { ...metadata, dataSetElements: [books] })
+    await act(async () => button('Register resource count').click())
+    expect(
+        container.textContent.match(
+            /No earlier counts available for comparison/g
+        )
+    ).toHaveLength(1)
+    expect(container.textContent).not.toContain('Last count: none')
+    await enter('books-english', '0')
+    expect(input('books-maths')).toBeNull()
+    await act(async () => button('Go to Books').click())
+    expect(document.activeElement).toBe(input('books-maths'))
+    expect(input('books-maths').value).toBe('')
+    expect(calls.some((call) => call.type === 'create')).toBe(false)
+    await enter('books-maths', '0')
+    expect(
+        container.querySelector('[data-test="resource-count-quality"]')
+    ).toBeNull()
+    expect(container.textContent).not.toContain('No issues found')
+    await act(async () => button('Save counts').click())
+    expect(calls.find((call) => call.type === 'create').data).toMatchObject({
+        period: '2026',
+    })
+})
+
+test('unusual values remain saveable and their link focuses the actual changed field', async () => {
+    await render()
+    await act(async () => button('Register resource count').click())
+    await enter('learnerDesks-good', '0')
+    await enter('learnerDesks-bad', '2')
+    expect(container.textContent).toContain('Large decrease')
+    expect(container.textContent).toContain('Good changed from 8 to 0')
+    await act(async () => button('Go to Learner desks').click())
+    expect(document.activeElement).toBe(input('learnerDesks-good'))
+    await act(async () => button('Save counts').click())
+    expect(
+        calls.find((call) => call.type === 'create').data.dataValues[0].value
+    ).toBe('0')
+})
+
+test.each(['-1', '1.5'])(
+    'invalid data %s is still blocked, with no false all-clear',
+    async (value) => {
+        await render()
+        await act(async () => button('Register resource count').click())
+        await enter('learnerDesks-good', value)
+        await act(async () => button('Save counts').click())
+        expect(calls.some((call) => call.type === 'create')).toBe(false)
+        expect(container.textContent).not.toContain(
+            'No issues found in the entered counts.'
+        )
+        expect(container.textContent).toContain(
+            'Enter a whole number, 0 or more'
+        )
+    }
+)
+
+test('a newly entered value without history gives no saved-change notice or false all-clear', async () => {
+    await render({ dataValues: [] })
+    await act(async () => button('Register resource count').click())
+    await enter('books-english', '20')
+    expect(container.textContent).toContain(
+        'No earlier counts available for comparison.'
+    )
+    expect(container.textContent).not.toContain("You're changing a saved count")
+    expect(container.textContent).not.toContain('No issues found')
+    expect(container.textContent).not.toContain('Previously saved:')
+    expect(
+        container.querySelector('[data-test="resource-count-quality"]')
+    ).toBeNull()
+})
+
+test.each([
+    ['0', 'Large decrease: −100% (−8). Check the count.'],
+    ['20', 'Large increase: +150% (+12). Check the count.'],
+])(
+    'large changes to %s show percentage feedback without saved-count messages',
+    async (value, message) => {
+        await render()
+        await act(async () => button('Register resource count').click())
+        await enter('learnerDesks-good', value)
+        expect(
+            input('learnerDesks-good').closest('fieldset').textContent
+        ).toContain(message)
+        expect(container.textContent).not.toContain(
+            "You're changing a saved count"
+        )
+        expect(
+            container.querySelector('[data-test="resource-count-quality"]')
+        ).not.toBeNull()
+    }
+)
+
+test('editing a saved count without history shows one compact comparison without an extra summary', async () => {
+    await render({
+        dataValues: [record([CENSUS_RESOURCES.books, '2026', 'english', '3'])],
+    })
+    await act(async () => button('Register resource count').click())
+    await enter('books-english', '100')
+    expect(container.textContent).not.toContain("You're changing a saved count")
+    expect(
+        container.querySelector('[data-test="resource-count-quality"]')
+    ).toBeNull()
+    expect(container.textContent).toContain(
+        'Previously saved: 3 → New count: 100'
+    )
+    await enter('books-english', '03')
+    expect(container.textContent).not.toContain('Previously saved:')
+    await enter('books-english', '20')
+    expect(container.textContent).toContain(
+        'Previously saved: 3 → New count: 20'
+    )
+    await enter('books-english', '100')
+    await act(async () => button('Save counts').click())
+    expect(
+        calls.find((call) => call.type === 'create').data.dataValues[0].value
+    ).toBe('100')
+})
+
+test('the compact saved-count comparison updates after server data reloads', async () => {
+    const current = (value) => ({
+        dataValues: [
+            record([CENSUS_RESOURCES.books, '2026', 'english', value]),
+        ],
+    })
+    await render(current('0'))
+    await act(async () => button('Register resource count').click())
+    await enter('books-english', '20')
+    expect(container.textContent).toContain(
+        'Previously saved: 0 → New count: 20'
+    )
+    await render(current('20'))
+    expect(input('books-english').value).toBe('20')
+    expect(container.textContent).not.toContain('Previously saved:')
+    await enter('books-english', '7')
+    expect(container.textContent).toContain(
+        'Previously saved: 20 → New count: 7'
     )
 })

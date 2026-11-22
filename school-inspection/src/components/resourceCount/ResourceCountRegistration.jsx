@@ -252,6 +252,7 @@ const ResourceCountRegistration = ({
                         combosByResource={combos}
                         previous={records.previous}
                         initialValues={values}
+                        savedValues={records.current}
                         saving={saving}
                         onValuesChange={setValues}
                         onSubmit={save}
