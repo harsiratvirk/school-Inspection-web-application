@@ -1455,3 +1455,11 @@ msgstr ""
 
 msgid "Go to {{resource}}"
 msgstr "Go to {{resource}}"
+
+#: src/pages/ResourceCountPage.jsx
+msgid "Only schools assigned to the resource count data set are shown."
+msgstr ""
+
+#: src/pages/ResourceCountPage.jsx
+msgid "No schools available for resource counts."
+msgstr ""
