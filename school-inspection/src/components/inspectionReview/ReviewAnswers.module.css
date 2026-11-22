@@ -105,6 +105,9 @@ details[open] > .groupSummary::after {
 .commentsBody {
     display: grid;
     gap: var(--spacers-dp8, 8px);
+    padding: var(--spacers-dp16, 16px);
+    border-radius: 4px;
+    background: var(--colors-grey100, #f3f5f7);
     overflow-wrap: anywhere;
     white-space: pre-wrap;
     line-height: 1.5;
