@@ -1463,3 +1463,12 @@ msgstr ""
 #: src/pages/ResourceCountPage.jsx
 msgid "No schools available for resource counts."
 msgstr ""
+
+msgid "No recorded counts available to show in a chart."
+msgstr "No recorded counts available to show in a chart."
+
+msgid "Resource development"
+msgstr "Resource development"
+
+msgid "Recorded years are shown with the counts. See the table above for changes."
+msgstr "Recorded years are shown with the counts. See the table above for changes."

@@ -6,14 +6,10 @@ import { buildResourceCompareOptions } from '../../utils/analytics/analyticsChar
 import { getResourceComparison } from '../../utils/analytics/resourceCounts.js'
 import { getResourceGroups } from '../../utils/resourceCountConfig.js'
 import Chart from '../charts/Chart.jsx'
-import classes from './InspectionAnalytics.module.css'
+import classes from './ResourceCount.module.css'
 
-// Tab "Resources": the resource count (requirement 2) as a chart, so the
-// inspector and the head teacher can see at a glance what has gone up or down.
-// The table with every number is already in "1. Check answers", so it is not
-// repeated here.
-// Counts and their recorded years come from the same data as the review table.
-const ResourceTab = ({ resourceCounts, loading, error }) => {
+// Reuses the original analytics graph with the same recorded counts as the table above.
+const ResourceCountChart = ({ resourceCounts, loading, error }) => {
     if (loading) {
         return <CircularLoader small />
     }
@@ -38,41 +34,42 @@ const ResourceTab = ({ resourceCounts, loading, error }) => {
     }
     if (rows.length === 0) {
         return (
-            <NoticeBox title={i18n.t('No resource count for this school')}>
-                {i18n.t(
-                    'The chart is shown when resources have been counted in step 4 or the school has census numbers.'
-                )}
-            </NoticeBox>
+            <p className={classes.formHint}>
+                {i18n.t('No recorded counts available to show in a chart.')}
+            </p>
         )
     }
 
     return (
-        <>
+        <section
+            className={classes.development}
+            aria-label={i18n.t('Resource development')}
+        >
             {historyNotice}
-            <div className={classes.card}>
-                <Chart
-                    options={buildResourceCompareOptions(
-                        rows,
-                        resourceCounts.hasNewCounts
-                    )}
-                />
-                <p className={classes.note}>
-                    {i18n.t(
-                        'All numbers and large changes are listed in "1. Check answers".'
-                    )}
-                </p>
-            </div>
-        </>
+            <Chart
+                options={buildResourceCompareOptions(
+                    rows,
+                    resourceCounts.hasNewCounts
+                )}
+            />
+            <p className={classes.formHint}>
+                {i18n.t(
+                    'Recorded years are shown with the counts. See the table above for changes.'
+                )}
+            </p>
+        </section>
     )
 }
 
-ResourceTab.propTypes = {
+ResourceCountChart.propTypes = {
     loading: PropTypes.bool,
     error: PropTypes.bool,
     resourceCounts: PropTypes.shape({
         counts: PropTypes.object.isRequired,
         year: PropTypes.number,
+        years: PropTypes.object,
+        hasNewCounts: PropTypes.bool,
     }),
 }
 
-export default ResourceTab
+export default ResourceCountChart

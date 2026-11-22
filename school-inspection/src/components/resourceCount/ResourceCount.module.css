@@ -258,3 +258,9 @@ details[open] > .comparisonSummary::after {
     border-left: 3px solid var(--colors-blue700, #147cd7);
     padding-left: var(--spacers-dp12, 12px);
 }
+
+.development {
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+    margin-top: var(--spacers-dp24, 24px);
+    padding-top: var(--spacers-dp24, 24px);
+}

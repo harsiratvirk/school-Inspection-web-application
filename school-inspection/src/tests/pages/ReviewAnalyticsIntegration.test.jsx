@@ -198,53 +198,8 @@ test('history failure keeps current answers visible and does not claim this is t
     )
 })
 
-// The chart must use the same unsaved resource values and history as the first tab.
-test('Resources compares this visit counts with recorded counts and shows both years', async () => {
-    const original = query.getMockImplementation()
-    query.mockImplementation((request, ...args) =>
-        request.census
-            ? Promise.resolve({
-                  census: {
-                      dataValues: [
-                          {
-                              dataElement: 'n0wlUuIV7ff',
-                              orgUnit: school.id,
-                              period: '2025',
-                              value: '8',
-                          },
-                      ],
-                  },
-              })
-            : original(request, ...args)
-    )
-    await render({
-        schoolId: school.id,
-        resourceScenario: 'empty',
-        resourceValues: { toilets: '6' },
-    })
-    if (!container.querySelector('input[name="reviewChecked"]').checked) {
-        await act(async () =>
-            container.querySelector('input[name="reviewChecked"]').click()
-        )
-    }
-    await act(async () => button('2. View results').click())
-    await act(async () => button('Resources').click())
-    const chart = container.querySelector(
-        '[role="img"][aria-label="Resource counts"]'
-    )
-    const series = JSON.parse(chart.textContent)
-    expect(series[0].data[0]).toMatchObject({ y: 8, recordedYear: '2025' })
-    expect(series[1].name).toBe('This count')
-    expect(series[1].data[0]).toMatchObject({ y: 6, recordedYear: 2026 })
-})
-
-test('Resources reports a history error separately from no recorded counts', async () => {
-    const original = query.getMockImplementation()
-    query.mockImplementation((request, ...args) =>
-        request.census
-            ? Promise.reject(new Error('Unavailable'))
-            : original(request, ...args)
-    )
+// Resource graphs now belong to the standalone Resource Count page.
+test('View results keeps inspection analytics without a Resources tab', async () => {
     await render()
     if (!container.querySelector('input[name="reviewChecked"]').checked) {
         await act(async () =>
@@ -252,13 +207,11 @@ test('Resources reports a history error separately from no recorded counts', asy
         )
     }
     await act(async () => button('2. View results').click())
-    await act(async () => button('Resources').click())
-    expect(container.textContent).toContain(
-        'Resource count history unavailable'
-    )
-    expect(container.textContent).not.toContain(
-        'No resource count for this school'
-    )
+    expect(button('Resources')).toBeUndefined()
+    expect(button('Summary')).toBeDefined()
+    expect(
+        container.querySelector('[role="img"][aria-label="Resource counts"]')
+    ).toBeNull()
 })
 
 // Report details are kept in navigation state; this does not save an approval.

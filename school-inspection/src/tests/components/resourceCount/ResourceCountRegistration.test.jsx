@@ -5,8 +5,23 @@ import { Simulate } from 'react-dom/test-utils'
 import { CENSUS_DATA_SET, CENSUS_RESOURCES } from '../../../api/config.js'
 import ResourceCountRegistration from '../../../components/resourceCount/ResourceCountRegistration.jsx'
 import ResourceCountPage from '../../../pages/ResourceCountPage.jsx'
+import { prepareCensus } from '../../../utils/prepareCensus.js'
+import { getDemoDataValues } from '../../../utils/resourceCountDemo.js'
 import useResourceCensus from '@/hooks/useResourceCensus'
 
+// Keep the chart adapter/options real; only replace browser SVG rendering.
+jest.mock('highcharts-react-official', () => ({
+    __esModule: true,
+    default: ({ options }) => (
+        <div role="img" aria-label={options.title.text}>
+            {JSON.stringify(options.series)}
+        </div>
+    ),
+}))
+jest.mock('highcharts/modules/accessibility', () => ({}))
+jest.mock('@/api/config', () => jest.requireActual('../../../api/config.js'), {
+    virtual: true,
+})
 jest.mock('react-router', () => ({
     useLocation: () => ({ state: { school: { id: 'Other123456' } } }),
     useNavigate: () => jest.fn(),
@@ -90,11 +105,11 @@ afterEach(() => {
 const render = async (props = {}, dataset = metadata, showPage = false) => {
     useResourceCensus.mockReturnValue({
         schools: [school],
-        censusByUid: {},
+        censusByUid: props.censusByUid ?? {},
         dataValues,
         refresh,
         censusLoading: false,
-        isDemo: false,
+        isDemo: Boolean(props.isDemo),
     })
     await act(async () =>
         root.render(
@@ -590,4 +605,76 @@ test('the compact saved-count comparison updates after server data reloads', asy
     expect(container.textContent).toContain(
         'Previously saved: 20 → New count: 7'
     )
+})
+
+test('the moved chart uses the same recorded counts and years as the school overview', async () => {
+    const records = {
+        [CENSUS_RESOURCES.books]: {
+            latest: { year: '2025', value: 7 },
+            previous: { year: '2023', value: 0 },
+        },
+    }
+    await render({ censusByUid: records }, metadata, true)
+    const chart = () =>
+        container.querySelector('[role="img"][aria-label="Resource counts"]')
+    const series = JSON.parse(chart().textContent)
+    expect(series[0].data[0]).toMatchObject({ y: 0, recordedYear: '2023' })
+    expect(series[1].name).toBe('Last recorded count')
+    expect(series[1].data[0]).toMatchObject({ y: 7, recordedYear: '2025' })
+    expect(container.textContent).not.toContain('The chart will appear here')
+    expect(container.textContent).not.toContain('1. Check answers')
+    const censusState =
+        useResourceCensus.mock.results[
+            useResourceCensus.mock.results.length - 1
+        ].value
+    refresh.mockImplementation(async () => {
+        useResourceCensus.mockReturnValue({
+            ...censusState,
+            censusByUid: {
+                [CENSUS_RESOURCES.books]: {
+                    latest: { year: '2026', value: 5 },
+                    previous: records[CENSUS_RESOURCES.books].latest,
+                },
+            },
+        })
+    })
+    await act(async () => button('Register resource count').click())
+    expect(chart()).toBeNull()
+    await enter('books-english', '5')
+    await act(async () => button('Save counts').click())
+    expect(JSON.parse(chart().textContent)[1].data[0]).toMatchObject({
+        y: 5,
+        recordedYear: '2026',
+    })
+    expect(refresh).toHaveBeenCalledTimes(1)
+})
+
+test('missing counts show a neutral message instead of invented graph values', async () => {
+    await render({}, metadata, true)
+    expect(
+        container.querySelector('[role="img"][aria-label="Resource counts"]')
+    ).toBeNull()
+    expect(container.textContent).toContain(
+        'No recorded counts available to show in a chart.'
+    )
+})
+
+test('demo graphs keep the original local resource counts without saving', async () => {
+    await render(
+        {
+            isDemo: true,
+            censusByUid: prepareCensus(getDemoDataValues('demo-large')),
+        },
+        metadata,
+        true
+    )
+    const series = JSON.parse(
+        container.querySelector('[role="img"][aria-label="Resource counts"]')
+            .textContent
+    )
+    expect(series[0].data[0]).toMatchObject({ y: 60, recordedYear: '2024' })
+    expect(series[1].data[0]).toMatchObject({ y: 30, recordedYear: '2025' })
+    expect(container.textContent).toContain('Example data')
+    expect(button('Register resource count')).toBeUndefined()
+    expect(calls).toEqual([])
 })

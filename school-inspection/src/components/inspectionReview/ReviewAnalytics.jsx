@@ -3,23 +3,12 @@ import { CircularLoader, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
 import useInspectionHistory from '../../hooks/useInspectionHistory.js'
 import classes from '../../pages/ReviewPage.module.css'
-import { toResourceCounts } from '../../utils/analytics/resourceCounts.js'
 import { prepareReviewAnalytics } from '../../utils/analytics/reviewAnalytics.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
-import { getResourceGroups } from '../../utils/resourceCountConfig.js'
 import InspectionAnalytics from '../analytics/InspectionAnalytics.jsx'
 
 // Adapter for the analytics from feature/school-analytics; the current visit may be unsaved.
-// resourceValues, resourceHistory and year come from ReviewContent, so the
-// Resources tab uses the same resource numbers as "1. Check answers".
-const ReviewAnalytics = ({
-    current,
-    previous,
-    school,
-    resourceValues,
-    resourceHistory,
-    year,
-}) => {
+const ReviewAnalytics = ({ current, previous, school }) => {
     const day = getVisitDay(current.occurredAt)
     const history = useInspectionHistory(school.id, day)
     if (!day) {
@@ -32,12 +21,6 @@ const ReviewAnalytics = ({
     const analytics = prepareReviewAnalytics(current, school, {
         ...history,
         reference: previous,
-    })
-    const resourceCounts = toResourceCounts({
-        records: resourceHistory?.records,
-        values: resourceValues,
-        year,
-        resources: getResourceGroups().flatMap((group) => group.resources),
     })
     return (
         <>
@@ -77,9 +60,6 @@ const ReviewAnalytics = ({
                     {...analytics}
                     historyAvailable={!history.error}
                     clusterName={history.clusterName}
-                    resourceCounts={resourceCounts}
-                    resourcesLoading={resourceHistory?.state === 'loading'}
-                    resourcesError={resourceHistory?.state === 'error'}
                 />
             )}
         </>

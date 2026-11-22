@@ -21,7 +21,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
+import ResourceCountChart from '../components/resourceCount/ResourceCountChart.jsx'
 import ResourceCountRegistration from '../components/resourceCount/ResourceCountRegistration.jsx'
+import { toResourceCounts } from '../utils/analytics/resourceCounts.js'
 // Resource list and thresholds for large changes (issue #13)
 import {
     getResourceGroups,
@@ -225,6 +227,10 @@ const ResourceCountPage = () => {
 
     // Numbers for the summary at the top of the page (issue #13)
     const allRows = groups.flatMap((group) => group.rows)
+    const resourceCounts = toResourceCounts({
+        records: censusByUid,
+        resources: allRows,
+    })
     const flaggedCount = allRows.filter((row) =>
         FLAGGED.includes(row.status)
     ).length
@@ -516,6 +522,10 @@ const ResourceCountPage = () => {
                                     </DataTableBody>
                                 </DataTable>
                             </div>
+                            <ResourceCountChart
+                                key={schoolId}
+                                resourceCounts={resourceCounts}
+                            />
                         </>
                     )}
             </Card>

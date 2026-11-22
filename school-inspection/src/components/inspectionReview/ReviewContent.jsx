@@ -34,7 +34,7 @@ const ReviewContent = ({
         historyState,
         draft,
     })
-    const { year, resourceValues, resourceHistory } = comparisons
+    const { year } = comparisons
     const {
         tabsRef,
         activeTab,
@@ -128,9 +128,6 @@ const ReviewContent = ({
                                 current={current}
                                 previous={previous}
                                 school={school}
-                                resourceValues={resourceValues}
-                                resourceHistory={resourceHistory}
-                                year={year}
                             />
                             <ReviewReport
                                 followUpState={

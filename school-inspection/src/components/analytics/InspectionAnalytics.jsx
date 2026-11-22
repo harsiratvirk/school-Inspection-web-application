@@ -23,7 +23,6 @@ import {
 import Chart from '../charts/Chart.jsx'
 import classes from './InspectionAnalytics.module.css'
 import KeyFindings from './KeyFindings.jsx'
-import ResourceTab from './ResourceTab.jsx'
 
 // Additional requirement 5: the inspector and the head teacher go through the
 // results together. Used as part 2 of the review page (step 5).
@@ -230,15 +229,11 @@ ClusterTab.propTypes = {
 // visits: [{ date, values }], oldest first. The last one is this visit.
 // clusterSchools: [{ id, displayName, learners, values }], the other schools
 // clusterName: name of the cluster from DHIS2, e.g. "Banjul"
-// resourceCounts: { counts, year } from the census, or null (see ResourceTab)
 const InspectionAnalytics = ({
     school,
     visits,
     clusterSchools,
     clusterName,
-    resourceCounts,
-    resourcesLoading,
-    resourcesError,
     historyAvailable = true,
 }) => {
     const [tab, setTab] = useState('summary')
@@ -261,7 +256,6 @@ const InspectionAnalytics = ({
                   { id: 'cluster', label: i18n.t('Compare with cluster') },
               ]
             : []),
-        { id: 'resources', label: i18n.t('Resources') },
     ]
 
     return (
@@ -279,13 +273,6 @@ const InspectionAnalytics = ({
             </TabBar>
 
             {tab === 'summary' && <SummaryTab school={school} visit={visit} />}
-            {tab === 'resources' && (
-                <ResourceTab
-                    resourceCounts={resourceCounts}
-                    loading={resourcesLoading}
-                    error={resourcesError}
-                />
-            )}
             {(tab === 'progress' || tab === 'cluster') && (
                 <>
                     {/* The same choice is used for both charts */}
@@ -330,9 +317,6 @@ InspectionAnalytics.propTypes = {
     clusterSchools: PropTypes.arrayOf(schoolShape).isRequired,
     clusterName: PropTypes.string,
     historyAvailable: PropTypes.bool,
-    resourceCounts: PropTypes.object,
-    resourcesLoading: PropTypes.bool,
-    resourcesError: PropTypes.bool,
     school: schoolShape.isRequired,
     visits: PropTypes.arrayOf(visitShape).isRequired,
 }

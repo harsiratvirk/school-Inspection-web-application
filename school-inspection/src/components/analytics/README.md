@@ -24,3 +24,8 @@ Integration changes:
   they are not official Ministry standards.
 
 The integration performs GET requests only. No submission workflow was added.
+
+Resource charts now live on the standalone Resource Count page, below its table.
+The former ResourceTab is ResourceCountChart in components/resourceCount. It reuses
+the original chart options with that page's census records and recorded years.
+The View results tabs now contain only inspection analytics.
