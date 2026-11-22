@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-22T10:52:22.060Z\n"
-"PO-Revision-Date: 2026-11-22T10:52:22.061Z\n"
+"POT-Creation-Date: 2026-11-22T11:12:46.328Z\n"
+"PO-Revision-Date: 2026-11-22T11:12:46.329Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -586,6 +586,16 @@ msgstr "Checks what has changed since the last inspection."
 
 msgid "Checks the overall condition of the school."
 msgstr "Checks the overall condition of the school."
+
+msgid "This school was already inspected on {{date}}."
+msgstr "This school was already inspected on {{date}}."
+
+msgid ""
+"Check the previous inspection to avoid recording the same visit twice. You "
+"can still continue if this is a different visit."
+msgstr ""
+"Check the previous inspection to avoid recording the same visit twice. You "
+"can still continue if this is a different visit."
 
 msgid "Select school"
 msgstr "Select school"

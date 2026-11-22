@@ -15,6 +15,10 @@
     margin-top: var(--spacers-dp16, 16px);
 }
 
+.notice:empty {
+    display: none;
+}
+
 .card.card {
     display: block;
     box-sizing: border-box;

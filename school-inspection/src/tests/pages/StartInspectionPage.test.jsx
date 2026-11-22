@@ -193,3 +193,98 @@ test('a school without completed visits starts Routine', async () => {
         `/inspection/form?schoolId=${school.id}`
     )
 })
+
+// A seven-day warning helps avoid duplicate entries without blocking a new visit.
+test.each([
+    ['2026-11-17', true],
+    ['2026-11-16', true],
+    ['2026-11-10', true],
+    ['2026-11-09', false],
+])('recent-visit warning for %s is visible: %s', async (day, visible) => {
+    query.mockResolvedValue({ inspections: { events: [event('recent', day)] } })
+    await render()
+    expect(
+        container.textContent.includes('This school was already inspected on')
+    ).toBe(visible)
+    expect(start().disabled).toBe(false)
+    if (visible) {
+        const warning = container.querySelector(
+            '[data-test="dhis2-uicore-noticebox"]'
+        )
+        expect(warning.textContent).toContain('You can still continue')
+        expect(
+            warning.compareDocumentPosition(date()) &
+                Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy()
+        const view = [...container.querySelectorAll('button')].find(
+            (button) => button.textContent === 'View previous inspection'
+        )
+        await act(async () => view.click())
+        expect(navigate).toHaveBeenCalledWith(
+            `/previous-inspections?schoolId=${school.id}&eventId=recent`
+        )
+    }
+    navigate.mockClear()
+    await act(async () => start().click())
+    expect(navigate.mock.calls[0][0]).toBe(
+        `/inspection/follow-up?schoolId=${school.id}`
+    )
+})
+
+test('the warning follows the selected visit date and is shown for Routine too', async () => {
+    query.mockResolvedValue({
+        inspections: { events: [event('recent', '2026-11-10')] },
+    })
+    await render()
+    expect(container.textContent).toContain(
+        'This school was already inspected on 10 Nov 2026.'
+    )
+    await act(async () =>
+        container.querySelector('input[value="routine"]').click()
+    )
+    expect(container.textContent).toContain(
+        'This school was already inspected on'
+    )
+    expect(start().disabled).toBe(false)
+    await act(async () =>
+        Simulate.change(date(), { target: { value: '2026-11-09' } })
+    )
+    expect(container.textContent).not.toContain(
+        'This school was already inspected on'
+    )
+    await act(async () => Simulate.change(date(), { target: { value: '' } }))
+    expect(container.textContent).not.toContain(
+        'This school was already inspected on'
+    )
+})
+
+test('the warning links to the newest matching completed inspection on the same date', async () => {
+    query.mockResolvedValue({
+        inspections: {
+            events: [
+                {
+                    ...event('older', '2026-11-17'),
+                    createdAt: '2026-11-17T08:00:00Z',
+                },
+                {
+                    ...event('newer', '2026-11-17'),
+                    createdAt: '2026-11-17T12:00:00Z',
+                },
+                { ...event('active', '2026-11-17'), status: 'ACTIVE' },
+                {
+                    ...event('other-school', '2026-11-17'),
+                    orgUnit: 'AnotherSchool',
+                },
+            ],
+        },
+    })
+    await render()
+    const view = [...container.querySelectorAll('button')].find(
+        (button) => button.textContent === 'View previous inspection'
+    )
+    await act(async () => view.click())
+    expect(navigate).toHaveBeenCalledWith(
+        `/previous-inspections?schoolId=${school.id}&eventId=newer`
+    )
+    expect(query).toHaveBeenCalledTimes(1)
+})

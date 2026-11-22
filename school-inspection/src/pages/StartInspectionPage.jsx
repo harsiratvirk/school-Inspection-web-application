@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionTypeSummary from '../components/inspectionSetup/InspectionTypeSummary.jsx'
+import InspectionVisitWarning from '../components/inspectionSetup/InspectionVisitWarning.jsx'
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.js'
@@ -116,6 +117,19 @@ const StartInspectionPage = () => {
                         today={today}
                         dateError={dateError}
                         onDateChange={setVisitDate}
+                        notice={
+                            !dateError && (
+                                <InspectionVisitWarning
+                                    inspection={inspection}
+                                    visitDate={visitDate}
+                                    onViewInspection={() =>
+                                        navigate(
+                                            `/previous-inspections?schoolId=${encodeURIComponent(school.id)}&eventId=${encodeURIComponent(inspection.previousEventId)}`
+                                        )
+                                    }
+                                />
+                            )
+                        }
                         typeSelector={
                             <InspectionTypeSummary
                                 inspection={inspection}
