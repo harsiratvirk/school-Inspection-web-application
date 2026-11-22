@@ -9,6 +9,10 @@ import {
 } from '@dhis2/ui'
 import PropTypes from 'prop-types'
 import React, { useEffect, useRef, useState } from 'react'
+import {
+    compareResourceCounts,
+    COUNT_STATUS,
+} from '../../utils/compareResourceCounts.js'
 import ErrorSummary from '../form/ErrorSummary.jsx'
 import classes from './ResourceCount.module.css'
 import { getResourceGroups } from '@/utils/resourceCountConfig'
@@ -18,10 +22,19 @@ const isValidCount = (value) =>
     value === '' || (/^\d+$/.test(value) && Number(value) >= 0)
 
 // Added: text for the last counted number of one field (issue #35)
-const lastCountText = (value) =>
+const lastCountText = (value, year) =>
     value === null || value === undefined
         ? i18n.t('Last count: none', { nsSeparator: false })
-        : i18n.t('Last count: {{count}}', { nsSeparator: false, count: value })
+        : year
+          ? i18n.t('Last count: {{count}} ({{year}})', {
+                nsSeparator: false,
+                count: value,
+                year,
+            })
+          : i18n.t('Last count: {{count}}', {
+                nsSeparator: false,
+                count: value,
+            })
 
 // Added: combos named like "Sciences, Level 2" are split into subjects (rows)
 // and levels (columns), so they can be shown with one tab per subject.
@@ -67,6 +80,9 @@ const ResourceCountForm = ({
     onBack,
     onSubmit,
     onValuesChange,
+    backLabel = i18n.t('Back to inspection form'),
+    submitLabel = i18n.t('Continue to review'),
+    allowPartialCounts = false,
 }) => {
     // Changed: values are stored per resource and combo:
     // { [resourceId]: { [comboId]: string } } (issue #35)
@@ -215,28 +231,61 @@ const ResourceCountForm = ({
     const renderField = (resource, { combo, label }, lastCombos) => {
         const value = values[resource.id]?.[combo.id] ?? ''
         const invalid = !isValidCount(value)
+        const comparison =
+            allowPartialCounts &&
+            value !== '' &&
+            !invalid &&
+            lastCombos[combo.id] !== undefined
+                ? compareResourceCounts(lastCombos[combo.id], Number(value))
+                : null
         return (
-            <InputField
-                key={combo.id}
-                name={`${resource.id}-${combo.id}`}
-                label={label}
-                type="number"
-                min="0"
-                step="1"
-                placeholder="0"
-                value={value}
-                error={invalid}
-                dataTest={invalid ? 'resource-count-error' : undefined}
-                validationText={
-                    invalid
-                        ? i18n.t('Enter a whole number, 0 or more')
-                        : undefined
-                }
-                helpText={lastCountText(lastCombos[combo.id])}
-                onChange={({ value: next }) =>
-                    setValue(resource.id, combo.id, next)
-                }
-            />
+            <div key={combo.id}>
+                <InputField
+                    name={`${resource.id}-${combo.id}`}
+                    label={label}
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder={allowPartialCounts ? '' : '0'}
+                    value={value}
+                    disabled={saving}
+                    error={invalid}
+                    dataTest={invalid ? 'resource-count-error' : undefined}
+                    validationText={
+                        invalid
+                            ? i18n.t('Enter a whole number, 0 or more')
+                            : undefined
+                    }
+                    helpText={lastCountText(
+                        lastCombos[combo.id],
+                        previous.years?.[resource.id]
+                    )}
+                    onChange={({ value: next }) =>
+                        setValue(resource.id, combo.id, next)
+                    }
+                />
+                {comparison && (
+                    <Help
+                        error={comparison.status === COUNT_STATUS.DECREASE}
+                        warning={comparison.status === COUNT_STATUS.INCREASE}
+                    >
+                        {comparison.status === COUNT_STATUS.DECREASE
+                            ? i18n.t('Large decrease: {{change}}', {
+                                  nsSeparator: false,
+                                  change: comparison.changeText,
+                              })
+                            : comparison.status === COUNT_STATUS.INCREASE
+                              ? i18n.t(
+                                    'Large increase: {{change}}. Check the count.',
+                                    {
+                                        nsSeparator: false,
+                                        change: comparison.changeText,
+                                    }
+                                )
+                              : comparison.changeText}
+                    </Help>
+                )}
+            </div>
         )
     }
 
@@ -262,14 +311,18 @@ const ResourceCountForm = ({
         >
             {/* Changed: compares with the last count year instead of the last inspection date (issue #35) */}
             <p className={classes.formHint}>
-                {previous.year
+                {previous.years
                     ? i18n.t(
-                          'Count each resource by category. The number from the last count ({{year}}) is shown under each field, so you can compare it with what you count today.',
-                          { year: previous.year }
+                          'Last recorded counts and their years are shown with each resource.'
                       )
-                    : i18n.t(
-                          'Count each resource by category. No earlier count was found for this school.'
-                      )}
+                    : previous.year
+                      ? i18n.t(
+                            'Count each resource by category. The number from the last count ({{year}}) is shown under each field, so you can compare it with what you count today.',
+                            { year: previous.year }
+                        )
+                      : i18n.t(
+                            'Count each resource by category. No earlier count was found for this school.'
+                        )}
             </p>
 
             {groups.map((group) => (
@@ -278,7 +331,28 @@ const ResourceCountForm = ({
                     {group.resources.map((resource) => {
                         const combos = combosByResource[resource.id] ?? []
                         const grid = toGrid(combos)
-                        const lastTotal = previous.totals[resource.id] ?? null
+                        // Compare individual categories when a count is incomplete.
+                        const currentValues = combos.map(
+                            ({ id }) => values[resource.id]?.[id] ?? ''
+                        )
+                        const incomplete = currentValues.some(
+                            (value) => value === ''
+                        )
+                        const knownValues = currentValues.filter(
+                            (value) => value !== '' && isValidCount(value)
+                        )
+                        const currentTotal = knownValues.reduce(
+                            (sum, value) => sum + Number(value),
+                            0
+                        )
+                        const previousIncomplete = combos.some(
+                            ({ id }) =>
+                                previous.combos[resource.id]?.[id] === undefined
+                        )
+                        const lastTotal =
+                            allowPartialCounts && previousIncomplete
+                                ? null
+                                : (previous.totals[resource.id] ?? null)
                         const lastCombos = previous.combos[resource.id] ?? {}
 
                         // Added: the selected subject and its numbers (issue #35)
@@ -327,7 +401,12 @@ const ResourceCountForm = ({
                                     {resource.label}{' '}
                                     <span className={classes.year}>
                                         {lastTotal === null
-                                            ? i18n.t('(no earlier total)')
+                                            ? allowPartialCounts &&
+                                              previousIncomplete
+                                                ? i18n.t(
+                                                      '(no complete earlier total)'
+                                                  )
+                                                : i18n.t('(no earlier total)')
                                             : i18n.t(
                                                   '(last total: {{count}})',
                                                   {
@@ -336,6 +415,12 @@ const ResourceCountForm = ({
                                                   }
                                               )}
                                     </span>
+                                    {previous.years?.[resource.id] && (
+                                        <span className={classes.year}>
+                                            {' '}
+                                            ({previous.years[resource.id]})
+                                        </span>
+                                    )}
                                     {check && (
                                         <span className={classes.year}>
                                             {' · '}
@@ -351,6 +436,26 @@ const ResourceCountForm = ({
                                     )}
                                 </legend>
 
+                                {allowPartialCounts &&
+                                    knownValues.length > 0 && (
+                                        <p className={classes.formHint}>
+                                            {incomplete
+                                                ? i18n.t(
+                                                      'Counted so far: {{total}} (incomplete count)',
+                                                      {
+                                                          nsSeparator: false,
+                                                          total: currentTotal,
+                                                      }
+                                                  )
+                                                : i18n.t(
+                                                      'Total counted: {{total}}',
+                                                      {
+                                                          nsSeparator: false,
+                                                          total: currentTotal,
+                                                      }
+                                                  )}
+                                        </p>
+                                    )}
                                 {check?.mismatch && (
                                     <div data-test="resource-count-error">
                                         <Help error>{mismatchText(check)}</Help>
@@ -416,26 +521,28 @@ const ResourceCountForm = ({
                                         </div>
 
                                         {/* Added: total for the selected subject (issue #35) */}
-                                        <p className={classes.formHint}>
-                                            {subjectLastTotal === null
-                                                ? i18n.t(
-                                                      'Total {{subject}}: {{total}}',
-                                                      {
-                                                          nsSeparator: false,
-                                                          subject,
-                                                          total: subjectTotal,
-                                                      }
-                                                  )
-                                                : i18n.t(
-                                                      'Total {{subject}}: {{total}} (last count: {{last}})',
-                                                      {
-                                                          nsSeparator: false,
-                                                          subject,
-                                                          total: subjectTotal,
-                                                          last: subjectLastTotal,
-                                                      }
-                                                  )}
-                                        </p>
+                                        {!allowPartialCounts && (
+                                            <p className={classes.formHint}>
+                                                {subjectLastTotal === null
+                                                    ? i18n.t(
+                                                          'Total {{subject}}: {{total}}',
+                                                          {
+                                                              nsSeparator: false,
+                                                              subject,
+                                                              total: subjectTotal,
+                                                          }
+                                                      )
+                                                    : i18n.t(
+                                                          'Total {{subject}}: {{total}} (last count: {{last}})',
+                                                          {
+                                                              nsSeparator: false,
+                                                              subject,
+                                                              total: subjectTotal,
+                                                              last: subjectLastTotal,
+                                                          }
+                                                      )}
+                                            </p>
+                                        )}
                                     </div>
                                 ) : (
                                     // Changed: one field per combo, e.g. Good / Fair / Poor (issue #35)
@@ -473,8 +580,9 @@ const ResourceCountForm = ({
                 <Button
                     icon={<IconArrowLeft16 />}
                     onClick={() => onBack(values)}
+                    disabled={saving}
                 >
-                    {i18n.t('Back to inspection form')}
+                    {backLabel}
                 </Button>
                 {/* Invalid numbers cannot be sent.
                     Changed: also disabled while saving (issue #35) */}
@@ -485,7 +593,7 @@ const ResourceCountForm = ({
                     disabled={saving}
                     loading={saving}
                 >
-                    {i18n.t('Continue to review')}
+                    {submitLabel}
                 </Button>
                 {/* Removed: "Saving is not connected yet" note (issue #35) */}
             </div>
@@ -514,8 +622,12 @@ ResourceCountForm.propTypes = {
             .isRequired,
         totals: PropTypes.objectOf(PropTypes.number).isRequired,
         year: PropTypes.number,
+        years: PropTypes.objectOf(PropTypes.number),
     }).isRequired,
     year: PropTypes.number.isRequired,
+    backLabel: PropTypes.string,
+    submitLabel: PropTypes.string,
+    allowPartialCounts: PropTypes.bool,
     onBack: PropTypes.func.isRequired,
     onValuesChange: PropTypes.func,
     onSubmit: PropTypes.func.isRequired,

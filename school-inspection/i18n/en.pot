@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-22T09:38:25.086Z\n"
-"PO-Revision-Date: 2026-11-22T09:38:25.087Z\n"
+"POT-Creation-Date: 2026-11-22T10:52:22.060Z\n"
+"PO-Revision-Date: 2026-11-22T10:52:22.061Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -722,6 +722,9 @@ msgstr "Nothing to compare"
 msgid "OK"
 msgstr "OK"
 
+msgid "Latest"
+msgstr "Latest"
+
 msgid "{{flagged}} of {{compared}} resources changed a lot"
 msgstr "{{flagged}} of {{compared}} resources changed a lot"
 
@@ -738,19 +741,27 @@ msgstr ""
 msgid "Previous"
 msgstr "Previous"
 
-msgid "Latest"
-msgstr "Latest"
-
 msgid "Status"
 msgstr "Status"
 
 msgid "Last count: none"
 msgstr "Last count: none"
 
+msgid "Last count: {{count}} ({{year}})"
+msgid_plural "Last count: {{count}} ({{year}})"
+msgstr[0] "Last count: {{count}} ({{year}})"
+msgstr[1] "Last count: {{count}} ({{year}})"
+
 msgid "Last count: {{count}}"
 msgid_plural "Last count: {{count}}"
 msgstr[0] "Last count: {{count}}"
 msgstr[1] "Last count: {{count}}"
+
+msgid "Back to inspection form"
+msgstr "Back to inspection form"
+
+msgid "Continue to review"
+msgstr "Continue to review"
 
 msgid ""
 "The categories add up to {{total}}, but you entered {{expected}} in the "
@@ -768,8 +779,17 @@ msgstr "You answered Yes in the inspection form, so count it here too."
 msgid "Enter a whole number, 0 or more"
 msgstr "Enter a whole number, 0 or more"
 
+msgid "Large decrease: {{change}}"
+msgstr "Large decrease: {{change}}"
+
+msgid "Large increase: {{change}}. Check the count."
+msgstr "Large increase: {{change}}. Check the count."
+
 msgid "Resource count for {{year}}"
 msgstr "Resource count for {{year}}"
+
+msgid "Last recorded counts and their years are shown with each resource."
+msgstr "Last recorded counts and their years are shown with each resource."
 
 msgid ""
 "Count each resource by category. The number from the last count ({{year}}) "
@@ -780,6 +800,9 @@ msgstr ""
 
 msgid "Count each resource by category. No earlier count was found for this school."
 msgstr "Count each resource by category. No earlier count was found for this school."
+
+msgid "(no complete earlier total)"
+msgstr "(no complete earlier total)"
 
 msgid "(no earlier total)"
 msgstr "(no earlier total)"
@@ -794,6 +817,12 @@ msgstr "{{number}} in the inspection form"
 
 msgid "yes in the inspection form"
 msgstr "yes in the inspection form"
+
+msgid "Counted so far: {{total}} (incomplete count)"
+msgstr "Counted so far: {{total}} (incomplete count)"
+
+msgid "Total counted: {{total}}"
+msgstr "Total counted: {{total}}"
 
 msgid "No categories found for this resource in DHIS2."
 msgstr "No categories found for this resource in DHIS2."
@@ -812,11 +841,74 @@ msgid_plural "Fix {{count}} answers before you continue"
 msgstr[0] "Fix {{count}} answers before you continue"
 msgstr[1] "Fix {{count}} answers before you continue"
 
-msgid "Back to inspection form"
-msgstr "Back to inspection form"
+msgid "Example schools cannot save resource counts."
+msgstr "Example schools cannot save resource counts."
 
-msgid "Continue to review"
-msgstr "Continue to review"
+msgid "These counts are already saved."
+msgstr "These counts are already saved."
+
+msgid "No counts entered."
+msgstr "No counts entered."
+
+msgid "Resource counts saved for {{school}} for {{year}}."
+msgstr "Resource counts saved for {{school}} for {{year}}."
+
+msgid ""
+"The counts were saved, but the overview could not be refreshed. Reload the "
+"page to see them."
+msgstr ""
+"The counts were saved, but the overview could not be refreshed. Reload the "
+"page to see them."
+
+msgid "Register resource counts"
+msgstr "Register resource counts"
+
+msgid "Year"
+msgstr "Year"
+
+msgid "Loading resource counts..."
+msgstr "Loading resource counts..."
+
+msgid "Could not load resource counts"
+msgstr "Could not load resource counts"
+
+msgid "Reload the page before registering counts."
+msgstr "Reload the page before registering counts."
+
+msgid "Check the entered counts"
+msgstr "Check the entered counts"
+
+msgid "Could not save resource counts"
+msgstr "Could not save resource counts"
+
+msgid "No resource fields are available for registration."
+msgstr "No resource fields are available for registration."
+
+msgid ""
+"Some counts are recorded for {{year}}. You can add missing counts or update "
+"existing numbers."
+msgstr ""
+"Some counts are recorded for {{year}}. You can add missing counts or update "
+"existing numbers."
+
+msgid "No resource counts recorded for {{year}}."
+msgstr "No resource counts recorded for {{year}}."
+
+msgid "Register resource count"
+msgstr "Register resource count"
+
+msgid ""
+"Enter the counts you know. Leave unknown counts empty. Enter 0 only when "
+"you have counted none. Blank fields do not delete saved counts."
+msgstr ""
+"Enter the counts you know. Leave unknown counts empty. Enter 0 only when "
+"you have counted none. Blank fields do not delete saved counts."
+
+msgid "Back to overview"
+msgstr "Back to overview"
+
+msgid "Save counts"
+msgstr "Save counts"
 
 msgid "Local demonstration"
 msgstr "Local demonstration"
@@ -977,6 +1069,9 @@ msgstr ""
 "Numbers from the yearly school census. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
 
+msgid "Resource count comparison"
+msgstr "Resource count comparison"
+
 msgid "Selected school"
 msgstr "Selected school"
 
@@ -988,9 +1083,6 @@ msgstr "No school selected"
 
 msgid "Go back to the inspection form and select a school."
 msgstr "Go back to the inspection form and select a school."
-
-msgid "Could not load resource counts"
-msgstr "Could not load resource counts"
 
 msgid "Editing resource count"
 msgstr "Editing resource count"
@@ -1286,6 +1378,18 @@ msgstr "Example school: large changes"
 
 msgid "Example school: small changes"
 msgstr "Example school: small changes"
+
+msgid "This school is not assigned to the resource count data set."
+msgstr "This school is not assigned to the resource count data set."
+
+msgid "You do not have permission to register resource counts for this data set."
+msgstr "You do not have permission to register resource counts for this data set."
+
+msgid "This data set does not support annual resource counts."
+msgstr "This data set does not support annual resource counts."
+
+msgid "Enter whole numbers, 0 or more, in the available resource fields."
+msgstr "Enter whole numbers, 0 or more, in the available resource fields."
 
 msgid "The import failed"
 msgstr "The import failed"

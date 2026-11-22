@@ -2,6 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 // DHIS2 components for the overview table and summary (issue #13)
 import {
     CircularLoader,
+    Card,
     CssVariables,
     DataTable,
     DataTableBody,
@@ -16,10 +17,11 @@ import {
     Tag,
 } from '@dhis2/ui'
 import PropTypes from 'prop-types'
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
+import ResourceCountRegistration from '../components/resourceCount/ResourceCountRegistration.jsx'
 // Resource list and thresholds for large changes (issue #13)
 import {
     getResourceGroups,
@@ -31,8 +33,7 @@ import classes from './ResourceCountPage.module.css'
 import useResourceCensus from '@/hooks/useResourceCensus'
 
 // Additional requirement 2: read-only overview of earlier numbers (issue #13)
-// New counts are registered in a separate form, not on this page.
-// TODO: add counts from school visits when the form stores them (issue #13)
+// The same capture form can be opened here without starting an inspection.
 
 // The possible results of a comparison (issue #13)
 const STATUS = {
@@ -142,6 +143,9 @@ const ResourceCountPage = () => {
     // A school sent from the previous page is selected automatically (issue #13)
     const schoolFromFlow = useLocation().state?.school?.id
     const [schoolId, setSchoolId] = useState(schoolFromFlow)
+    const [registering, setRegistering] = useState(false)
+    const comparisonRef = useRef(null)
+    const focusComparison = useRef(false)
 
     const {
         schools,
@@ -150,9 +154,26 @@ const ResourceCountPage = () => {
         censusByUid,
         censusLoading,
         censusError,
+        dataValues,
+        refresh,
         // True when an example school is selected (issue #13)
         isDemo,
     } = useResourceCensus(schoolId)
+
+    // Wait for refreshed counts before moving the user to the comparison table.
+    useEffect(() => {
+        if (
+            focusComparison.current &&
+            !registering &&
+            !censusLoading &&
+            !censusError &&
+            comparisonRef.current
+        ) {
+            focusComparison.current = false
+            comparisonRef.current.scrollIntoView?.({ block: 'start' })
+            comparisonRef.current.focus({ preventScroll: true })
+        }
+    }, [registering, censusLoading, censusError, schoolId])
 
     // District filter for the school list (issue #13)
     const [districtId, setDistrictId] = useState('')
@@ -243,213 +264,249 @@ const ResourceCountPage = () => {
                 </header>
             </div>
 
-            {schoolsError && (
-                <NoticeBox error title={i18n.t('Could not load the schools')}>
-                    {i18n.t('Check your connection and reload the page.')}
-                </NoticeBox>
-            )}
-
-            {/* District filter, optional (issue #13) */}
-            <div className={classes.school}>
-                <SingleSelectField
-                    label={i18n.t('District')}
-                    placeholder={i18n.t('All districts')}
-                    helpText={i18n.t(
-                        'Choose a district to only show schools within it'
-                    )}
-                    clearable
-                    loading={schoolsLoading}
-                    selected={districts.length > 0 ? districtId : undefined}
-                    onChange={({ selected }) => handleDistrictChange(selected)}
-                >
-                    {districts.map(({ id, displayName }) => (
-                        <SingleSelectOption
-                            key={id}
-                            value={id}
-                            label={displayName}
-                        />
-                    ))}
-                </SingleSelectField>
-            </div>
-
-            {/* School select, with search as the list is long (issue #13) */}
-            <div className={classes.school}>
-                <SingleSelectField
-                    label={i18n.t('School')}
-                    filterable
-                    noMatchText={i18n.t('No schools found')}
-                    placeholder={i18n.t('Search for or choose a school')}
-                    helpText={
-                        districtId
-                            ? i18n.t('Showing schools in the selected district')
-                            : i18n.t('Showing schools in all districts')
-                    }
-                    loading={schoolsLoading}
-                    // The select cannot show a school that is not in the list yet
-                    selected={
-                        visibleSchools.some(({ id }) => id === schoolId)
-                            ? schoolId
-                            : undefined
-                    }
-                    onChange={({ selected }) => setSchoolId(selected)}
-                >
-                    {visibleSchools.map(({ id, displayName }) => (
-                        <SingleSelectOption
-                            key={id}
-                            value={id}
-                            label={displayName}
-                        />
-                    ))}
-                </SingleSelectField>
-            </div>
-
-            {schoolId && censusLoading && (
-                <CircularLoader
-                    small
-                    aria-label={i18n.t('Loading resource numbers')}
-                />
-            )}
-
-            {schoolId && !censusLoading && censusError && (
-                <NoticeBox
-                    error
-                    title={i18n.t('Could not load the resource numbers')}
-                >
-                    {i18n.t('Check your connection and try again.')}
-                </NoticeBox>
-            )}
-
-            {schoolId && !censusLoading && !censusError && (
-                <>
-                    {/* Example schools are clearly marked, so made-up numbers are not taken as real (issue #13) */}
-                    {isDemo && (
-                        <NoticeBox title={i18n.t('Example data')}>
-                            {i18n.t(
-                                'These numbers are made up to show how the page works. They are not stored in DHIS2.'
-                            )}
-                        </NoticeBox>
-                    )}
-
-                    {/* Summary of the comparison (issue #13) */}
+            <Card className={classes.card}>
+                {schoolsError && (
                     <NoticeBox
-                        warning={flaggedCount > 0}
-                        valid={comparedCount > 0 && flaggedCount === 0}
-                        title={summaryTitle()}
+                        error
+                        title={i18n.t('Could not load the schools')}
                     >
-                        {/* Example schools do not say the numbers come from the census (issue #13) */}
-                        {isDemo
-                            ? i18n.t(
-                                  'A decrease of {{decrease}}% or an increase of {{increase}}% or more is marked as large.',
-                                  {
-                                      decrease: LARGE_DECREASE_PERCENT,
-                                      increase: LARGE_INCREASE_PERCENT,
-                                  }
-                              )
-                            : i18n.t(
-                                  'Numbers from the yearly school census. A decrease of {{decrease}}% or an increase of {{increase}}% or more is marked as large.',
-                                  {
-                                      decrease: LARGE_DECREASE_PERCENT,
-                                      increase: LARGE_INCREASE_PERCENT,
-                                  }
-                              )}
+                        {i18n.t('Check your connection and reload the page.')}
                     </NoticeBox>
+                )}
 
-                    {/* Comparison table in a white card, like the dashboard cards (issue #13) */}
-                    <div className={classes.tableCard}>
-                        <DataTable>
-                            <DataTableHead>
-                                <DataTableRow>
-                                    <DataTableColumnHeader width="28%">
-                                        {i18n.t('Resource')}
-                                    </DataTableColumnHeader>
-                                    {/* The align prop does not move the header text, so CSS is used (issue #13) */}
-                                    <DataTableColumnHeader
-                                        width="16%"
-                                        className={classes.numberHeader}
-                                    >
-                                        {i18n.t('Previous')}
-                                    </DataTableColumnHeader>
-                                    <DataTableColumnHeader
-                                        width="16%"
-                                        className={classes.numberHeader}
-                                    >
-                                        {i18n.t('Latest')}
-                                    </DataTableColumnHeader>
-                                    <DataTableColumnHeader
-                                        width="16%"
-                                        className={classes.numberHeader}
-                                    >
-                                        {i18n.t('Change')}
-                                    </DataTableColumnHeader>
-                                    <DataTableColumnHeader width="24%">
-                                        {i18n.t('Status')}
-                                    </DataTableColumnHeader>
-                                </DataTableRow>
-                            </DataTableHead>
-                            <DataTableBody>
-                                {groups.map((group) => (
-                                    <React.Fragment key={group.id}>
-                                        {/* Group heading, for example "Furniture" (issue #13) */}
-                                        <DataTableRow>
-                                            <DataTableCell
-                                                colSpan="5"
-                                                backgroundColor="var(--colors-grey100)"
-                                            >
-                                                <span
-                                                    className={
-                                                        classes.groupLabel
-                                                    }
+                {/* District filter, optional (issue #13) */}
+                <div className={classes.school}>
+                    <SingleSelectField
+                        label={i18n.t('District')}
+                        disabled={registering}
+                        placeholder={i18n.t('All districts')}
+                        helpText={i18n.t(
+                            'Choose a district to only show schools within it'
+                        )}
+                        clearable
+                        loading={schoolsLoading}
+                        selected={districts.length > 0 ? districtId : undefined}
+                        onChange={({ selected }) =>
+                            handleDistrictChange(selected)
+                        }
+                    >
+                        {districts.map(({ id, displayName }) => (
+                            <SingleSelectOption
+                                key={id}
+                                value={id}
+                                label={displayName}
+                            />
+                        ))}
+                    </SingleSelectField>
+                </div>
+
+                {/* School select, with search as the list is long (issue #13) */}
+                <div className={classes.school}>
+                    <SingleSelectField
+                        label={i18n.t('School')}
+                        disabled={registering}
+                        filterable
+                        noMatchText={i18n.t('No schools found')}
+                        placeholder={i18n.t('Search for or choose a school')}
+                        helpText={
+                            districtId
+                                ? i18n.t(
+                                      'Showing schools in the selected district'
+                                  )
+                                : i18n.t('Showing schools in all districts')
+                        }
+                        loading={schoolsLoading}
+                        // The select cannot show a school that is not in the list yet
+                        selected={
+                            visibleSchools.some(({ id }) => id === schoolId)
+                                ? schoolId
+                                : undefined
+                        }
+                        onChange={({ selected }) => setSchoolId(selected)}
+                    >
+                        {visibleSchools.map(({ id, displayName }) => (
+                            <SingleSelectOption
+                                key={id}
+                                value={id}
+                                label={displayName}
+                            />
+                        ))}
+                    </SingleSelectField>
+                </div>
+
+                {schools.some(({ id }) => id === schoolId) && (
+                    <ResourceCountRegistration
+                        key={schoolId}
+                        school={schools.find(({ id }) => id === schoolId)}
+                        isDemo={isDemo}
+                        dataValues={dataValues}
+                        loading={censusLoading}
+                        error={censusError}
+                        onSaved={refresh}
+                        onEditingChange={(editing) => {
+                            if (registering && !editing) {
+                                focusComparison.current = true
+                            }
+                            setRegistering(editing)
+                        }}
+                    />
+                )}
+
+                {schoolId && censusLoading && (
+                    <CircularLoader
+                        small
+                        aria-label={i18n.t('Loading resource numbers')}
+                    />
+                )}
+
+                {schoolId && !censusLoading && censusError && (
+                    <NoticeBox
+                        error
+                        title={i18n.t('Could not load the resource numbers')}
+                    >
+                        {i18n.t('Check your connection and try again.')}
+                    </NoticeBox>
+                )}
+
+                {schoolId && !censusLoading && !censusError && !registering && (
+                    <>
+                        {/* Example schools are clearly marked, so made-up numbers are not taken as real (issue #13) */}
+                        {isDemo && (
+                            <NoticeBox title={i18n.t('Example data')}>
+                                {i18n.t(
+                                    'These numbers are made up to show how the page works. They are not stored in DHIS2.'
+                                )}
+                            </NoticeBox>
+                        )}
+
+                        {/* Summary of the comparison (issue #13) */}
+                        <NoticeBox
+                            warning={flaggedCount > 0}
+                            valid={comparedCount > 0 && flaggedCount === 0}
+                            title={summaryTitle()}
+                        >
+                            {/* Example schools do not say the numbers come from the census (issue #13) */}
+                            {isDemo
+                                ? i18n.t(
+                                      'A decrease of {{decrease}}% or an increase of {{increase}}% or more is marked as large.',
+                                      {
+                                          decrease: LARGE_DECREASE_PERCENT,
+                                          increase: LARGE_INCREASE_PERCENT,
+                                      }
+                                  )
+                                : i18n.t(
+                                      'Numbers from the yearly school census. A decrease of {{decrease}}% or an increase of {{increase}}% or more is marked as large.',
+                                      {
+                                          decrease: LARGE_DECREASE_PERCENT,
+                                          increase: LARGE_INCREASE_PERCENT,
+                                      }
+                                  )}
+                        </NoticeBox>
+
+                        {/* Comparison table in a white card, like the dashboard cards (issue #13) */}
+                        <div
+                            ref={comparisonRef}
+                            tabIndex={-1}
+                            aria-label={i18n.t('Resource count comparison')}
+                            className={classes.tableCard}
+                        >
+                            <DataTable>
+                                <DataTableHead>
+                                    <DataTableRow>
+                                        <DataTableColumnHeader width="28%">
+                                            {i18n.t('Resource')}
+                                        </DataTableColumnHeader>
+                                        {/* The align prop does not move the header text, so CSS is used (issue #13) */}
+                                        <DataTableColumnHeader
+                                            width="16%"
+                                            className={classes.numberHeader}
+                                        >
+                                            {i18n.t('Previous')}
+                                        </DataTableColumnHeader>
+                                        <DataTableColumnHeader
+                                            width="16%"
+                                            className={classes.numberHeader}
+                                        >
+                                            {i18n.t('Latest')}
+                                        </DataTableColumnHeader>
+                                        <DataTableColumnHeader
+                                            width="16%"
+                                            className={classes.numberHeader}
+                                        >
+                                            {i18n.t('Change')}
+                                        </DataTableColumnHeader>
+                                        <DataTableColumnHeader width="24%">
+                                            {i18n.t('Status')}
+                                        </DataTableColumnHeader>
+                                    </DataTableRow>
+                                </DataTableHead>
+                                <DataTableBody>
+                                    {groups.map((group) => (
+                                        <React.Fragment key={group.id}>
+                                            {/* Group heading, for example "Furniture" (issue #13) */}
+                                            <DataTableRow>
+                                                <DataTableCell
+                                                    colSpan="5"
+                                                    backgroundColor="var(--colors-grey100)"
                                                 >
-                                                    {group.label}
-                                                </span>
-                                            </DataTableCell>
-                                        </DataTableRow>
-                                        {group.rows.map((row) => (
-                                            <DataTableRow key={row.id}>
-                                                <DataTableCell>
-                                                    {row.label}
-                                                </DataTableCell>
-                                                <DataTableCell align="right">
-                                                    <NumberWithYear
-                                                        record={
-                                                            row.record?.previous
-                                                        }
-                                                    />
-                                                </DataTableCell>
-                                                <DataTableCell align="right">
-                                                    <NumberWithYear
-                                                        record={
-                                                            row.record?.latest
-                                                        }
-                                                    />
-                                                </DataTableCell>
-                                                <DataTableCell align="right">
-                                                    {/* Only a decrease is highlighted, as it affects learners (issue #13) */}
                                                     <span
                                                         className={
-                                                            row.status ===
-                                                            STATUS.DECREASE
-                                                                ? classes.largeChange
-                                                                : undefined
+                                                            classes.groupLabel
                                                         }
                                                     >
-                                                        {row.changeText}
+                                                        {group.label}
                                                     </span>
                                                 </DataTableCell>
-                                                <DataTableCell>
-                                                    <StatusLabel
-                                                        status={row.status}
-                                                    />
-                                                </DataTableCell>
                                             </DataTableRow>
-                                        ))}
-                                    </React.Fragment>
-                                ))}
-                            </DataTableBody>
-                        </DataTable>
-                    </div>
-                </>
-            )}
+                                            {group.rows.map((row) => (
+                                                <DataTableRow key={row.id}>
+                                                    <DataTableCell>
+                                                        {row.label}
+                                                    </DataTableCell>
+                                                    <DataTableCell align="right">
+                                                        <NumberWithYear
+                                                            record={
+                                                                row.record
+                                                                    ?.previous
+                                                            }
+                                                        />
+                                                    </DataTableCell>
+                                                    <DataTableCell align="right">
+                                                        <NumberWithYear
+                                                            record={
+                                                                row.record
+                                                                    ?.latest
+                                                            }
+                                                        />
+                                                    </DataTableCell>
+                                                    <DataTableCell align="right">
+                                                        {/* Only a decrease is highlighted, as it affects learners (issue #13) */}
+                                                        <span
+                                                            className={
+                                                                row.status ===
+                                                                STATUS.DECREASE
+                                                                    ? classes.largeChange
+                                                                    : undefined
+                                                            }
+                                                        >
+                                                            {row.changeText}
+                                                        </span>
+                                                    </DataTableCell>
+                                                    <DataTableCell>
+                                                        <StatusLabel
+                                                            status={row.status}
+                                                        />
+                                                    </DataTableCell>
+                                                </DataTableRow>
+                                            ))}
+                                        </React.Fragment>
+                                    ))}
+                                </DataTableBody>
+                            </DataTable>
+                        </div>
+                    </>
+                )}
+            </Card>
         </div>
     )
 }

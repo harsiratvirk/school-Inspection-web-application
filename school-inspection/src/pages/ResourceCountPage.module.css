@@ -8,6 +8,20 @@
     padding: var(--spacers-dp32);
 }
 
+.card.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacers-dp24, 24px);
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--spacers-dp24, 24px);
+    border: 1px solid var(--colors-grey400, #d5dde5);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
 .header {
     display: flex;
     flex-direction: column;
@@ -64,4 +78,10 @@
 
 .ok {
     color: var(--colors-grey700);
+}
+
+@media (max-width: 600px) {
+    .card.card {
+        padding: var(--spacers-dp16, 16px);
+    }
 }

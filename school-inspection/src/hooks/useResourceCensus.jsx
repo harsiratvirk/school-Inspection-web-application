@@ -1,5 +1,5 @@
 import { useDataQuery } from '@dhis2/app-runtime'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { prepareCensus } from '../utils/prepareCensus.js'
 import { CENSUS_DATA_SET } from '@/api/config'
 // Example schools use local demo data.
@@ -35,13 +35,28 @@ const useResourceCensus = (schoolId) => {
     const schools = useDataQuery(schoolsQuery)
     const census = useDataQuery(censusQuery, { lazy: true })
     const { refetch } = census
+    const [loadedSchoolId, setLoadedSchoolId] = useState(null)
 
     // Demo schools do not use real DHIS2 data.
     const isDemo = getDemoSchools().some(({ id }) => id === schoolId)
 
     useEffect(() => {
+        let active = true
         if (schoolId && !isDemo) {
             refetch({ orgUnit: schoolId })
+                .then(() => {
+                    if (active) {
+                        setLoadedSchoolId(schoolId)
+                    }
+                })
+                .catch(() => {
+                    if (active) {
+                        setLoadedSchoolId(schoolId)
+                    }
+                })
+        }
+        return () => {
+            active = false
         }
     }, [schoolId, isDemo, refetch])
 
@@ -50,9 +65,11 @@ const useResourceCensus = (schoolId) => {
             prepareCensus(
                 isDemo
                     ? getDemoDataValues(schoolId)
-                    : census.data?.census?.dataValues
+                    : loadedSchoolId === schoolId
+                      ? census.data?.census?.dataValues
+                      : []
             ),
-        [isDemo, schoolId, census.data]
+        [isDemo, schoolId, census.data, loadedSchoolId]
     )
     // Make one school list and keep each school district.
     const apiSchools = useMemo(() => {
@@ -76,7 +93,15 @@ const useResourceCensus = (schoolId) => {
         schoolsLoading: schools.loading,
         schoolsError: schools.error,
         censusByUid,
-        censusLoading: isDemo ? false : census.loading,
+        censusLoading: isDemo
+            ? false
+            : Boolean(schoolId) &&
+              (census.loading || loadedSchoolId !== schoolId),
+        dataValues:
+            !isDemo && loadedSchoolId === schoolId
+                ? (census.data?.census?.dataValues ?? [])
+                : [],
+        refresh: () => refetch({ orgUnit: schoolId }),
         censusError: isDemo ? undefined : census.error,
         isDemo,
     }

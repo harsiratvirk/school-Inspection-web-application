@@ -209,3 +209,28 @@ details[open] > .comparisonSummary::after {
         padding: var(--spacers-dp16, 16px);
     }
 }
+
+.registration {
+    display: grid;
+    gap: var(--spacers-dp16, 16px);
+    min-width: 0;
+    padding: var(--spacers-dp24, 24px) 0;
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+}
+
+.registration p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.registration > button {
+    justify-self: start;
+}
+
+.registrationYear {
+    max-width: 400px;
+}
+
+.increaseCell.increaseCell {
+    background: var(--colors-yellow050, #fffaeb);
+}
