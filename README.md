@@ -107,6 +107,37 @@ The app runs on port 3000. The portal on port 9999 connects it to DHIS2.
 Keep both terminals running while using the app. The account must have access to
 the schools, program, dataset and Data Store records used by the app.
 
-Use `npm test` for tests, `npm run lint` for code and formatting checks, and
-`npm run build` to build the app for installation in DHIS2. See the
-[app README](school-inspection/README.md) for more development details.
+### Other commands
+
+Run these from the `school-inspection` folder:
+
+| Command          | What it does                                                                                               |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| `npm install`    | Install packages, including any added after pulling changes or switching branches.                         |
+| `npm test`       | Run the tests in `src/tests/`.                                                                             |
+| `npm run lint`   | Check the code and formatting.                                                                             |
+| `npm run build`  | Create the app package in `build/bundle/` for installation in DHIS2.                                       |
+| `npm run deploy` | Install the built app on a DHIS2 server. Run the build first. The account needs permission to manage apps. |
+
+## Code structure
+
+We use Tiwana's ideas about modularity (2013, Chapter 5). Each part has a clear
+job. We split code when this makes it easier to understand or change.
+All paths below are inside `school-inspection/`.
+
+- `src/pages/` connects each page to its data and components.
+- `src/components/` contains the parts shown on screen, such as forms and tables.
+- `src/api/` contains calls that read and save DHIS2 data.
+- `src/hooks/` handles loading, saving and state. For example,
+  `useInspectionSubmission` saves the inspection, report and counts, and handles retries.
+- `src/utils/` contains helpers for checking, sorting and comparing data.
+  Resource count helpers are grouped in `src/utils/resourceCount/`.
+- `src/tests/` contains tests for the app's logic.
+- `src/demo/inspectionSetup/` contains the local inspection demo. The resource
+  count page also has local examples. These cannot save data to DHIS2.
+
+Both resource count views use the latest available earlier year for each resource.
+The year is shown with the count. Missing categories stay empty; counts from
+different years are not combined.
+
+The app was created with [DHIS2 App Platform](https://github.com/dhis2/app-platform).
