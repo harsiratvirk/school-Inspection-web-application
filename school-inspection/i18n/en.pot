@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-23T12:07:13.119Z\n"
-"PO-Revision-Date: 2026-11-23T12:07:13.120Z\n"
+"POT-Creation-Date: 2026-11-23T13:10:32.992Z\n"
+"PO-Revision-Date: 2026-11-23T13:10:32.992Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -418,8 +418,8 @@ msgstr ""
 msgid "Progress since last visit"
 msgstr "Progress since last visit"
 
-msgid "From the inspection on {{date}}."
-msgstr "From the inspection on {{date}}."
+msgid "Previous visit: {{date}}"
+msgstr "Previous visit: {{date}}"
 
 msgid "Loading report..."
 msgstr "Loading report..."
@@ -442,9 +442,6 @@ msgid ""
 msgstr ""
 "Keep an unfinished improvement in the agreed improvements below to follow "
 "it up next time."
-
-msgid "View previous inspection"
-msgstr "View previous inspection"
 
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
@@ -517,11 +514,11 @@ msgstr "Inspection saved. The rest still needs to be saved."
 msgid "Head teacher approval needed to send the inspection"
 msgstr "Head teacher approval needed to send the inspection"
 
-msgid "Follow-up of previous improvements"
-msgstr "Follow-up of previous improvements"
-
 msgid "Confirmed done"
 msgstr "Confirmed done"
+
+msgid "Follow-up of previous improvements"
+msgstr "Follow-up of previous improvements"
 
 msgid "Not confirmed"
 msgstr "Not confirmed"
@@ -585,6 +582,9 @@ msgstr ""
 "This school was inspected recently. Check the previous inspection to avoid "
 "recording the same visit twice. You can continue for a separate visit."
 
+msgid "View previous inspection"
+msgstr "View previous inspection"
+
 msgid "Select school"
 msgstr "Select school"
 
@@ -614,6 +614,23 @@ msgstr "No schools available for inspection match your search."
 
 msgid "Go to dashboard"
 msgstr "Go to dashboard"
+
+msgid "Loading progress..."
+msgstr "Loading progress..."
+
+msgid "Progress could not be loaded."
+msgstr "Progress could not be loaded."
+
+msgid "Earlier progress is unavailable."
+msgstr "Earlier progress is unavailable."
+
+msgid "Carried forward once"
+msgstr "Carried forward once"
+
+msgid "Carried forward {{count}} times"
+msgid_plural "Carried forward {{count}} times"
+msgstr[0] "Carried forward {{count}} times"
+msgstr[1] "Carried forward {{count}} times"
 
 msgid "Loading inspection..."
 msgstr "Loading inspection..."
@@ -681,6 +698,9 @@ msgstr "No improvements were recorded for this visit."
 
 msgid "Approved by head teacher {{name}} on {{date}}"
 msgstr "Approved by head teacher {{name}} on {{date}}"
+
+msgid "Completed"
+msgstr "Completed"
 
 msgid "Change school"
 msgstr "Change school"

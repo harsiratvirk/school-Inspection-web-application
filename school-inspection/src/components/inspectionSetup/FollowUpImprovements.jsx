@@ -11,6 +11,7 @@ const FollowUpImprovements = ({
     compact = false,
     className = '',
     renderAction,
+    completedLabel = i18n.t('Confirmed done'),
     disabled = false,
 }) => {
     if (!review?.items?.length) {
@@ -24,8 +25,9 @@ const FollowUpImprovements = ({
             {!compact && (
                 <>
                     <h3>{i18n.t('Follow-up of previous improvements')}</h3>
-                    <p>
-                        {i18n.t('From the inspection on {{date}}.', {
+                    <p className={classes.previousVisit}>
+                        {i18n.t('Previous visit: {{date}}', {
+                            nsSeparator: false,
                             date: formatVisitDate(review.sourceVisitDate),
                         })}
                     </p>
@@ -45,14 +47,14 @@ const FollowUpImprovements = ({
                                 }
                             />
                         ) : (
-                            <>
+                            <div className={classes.summary}>
                                 <span>{item.description}</span>
                                 <Tag positive={item.confirmedDone}>
                                     {item.confirmedDone
-                                        ? i18n.t('Confirmed done')
+                                        ? completedLabel
                                         : i18n.t('Not confirmed')}
                                 </Tag>
-                            </>
+                            </div>
                         )}
                         {renderAction?.(item)}
                     </li>

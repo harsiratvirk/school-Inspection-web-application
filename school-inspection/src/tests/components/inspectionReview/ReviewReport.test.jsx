@@ -75,7 +75,7 @@ test('shows previous progress read-only and hides it when there are no earlier a
     })
     expect(container.textContent).toContain('Progress since last visit')
     expect(container.textContent).toContain(
-        'From the inspection on 19 Nov 2026.'
+        'Previous visit: 19 Nov 2026'
     )
     expect(container.textContent).toContain('Confirmed done')
     expect(container.textContent).toContain('Not confirmed')

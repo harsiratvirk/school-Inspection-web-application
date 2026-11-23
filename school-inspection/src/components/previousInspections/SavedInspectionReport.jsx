@@ -1,9 +1,10 @@
 import i18n from '@dhis2/d2-i18n'
-import { IconCheckmarkCircle16, NoticeBox } from '@dhis2/ui'
+import { IconCheckmarkCircle16, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
+import ImprovementHistory from './ImprovementHistory.jsx'
 import classes from './InspectionDetails.module.css'
 
 const SavedInspectionReport = ({ result }) => {
@@ -35,7 +36,10 @@ const SavedInspectionReport = ({ result }) => {
                 <ul className={classes.improvements}>
                     {report.improvements.map((item) => (
                         <li key={item.id}>
-                            <div>{item.description}</div>
+                            <div className={classes.improvementSummary}>
+                                <span>{item.description}</span>
+                                <Tag>{i18n.t('Not confirmed')}</Tag>
+                            </div>
                             {item.dueDate && (
                                 <small>
                                     {i18n.t('Due date: {{date}}', {
@@ -46,6 +50,7 @@ const SavedInspectionReport = ({ result }) => {
                                     })}
                                 </small>
                             )}
+                            <ImprovementHistory report={report} item={item} />
                         </li>
                     ))}
                 </ul>
@@ -63,7 +68,14 @@ const SavedInspectionReport = ({ result }) => {
                     ),
                 })}
             </p>
-            <FollowUpImprovements review={report.followUpReview} />
+            <FollowUpImprovements
+                review={report.followUpReview}
+                completedLabel={i18n.t('Completed')}
+                className={classes.savedFollowUp}
+                renderAction={(item) => (
+                    <ImprovementHistory report={report} item={item} reviewed />
+                )}
+            />
         </>
     )
 }

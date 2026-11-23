@@ -142,14 +142,10 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                                 <DataTableBody>
                                     {group.rows.map((row) => (
                                         <DataTableRow key={row.id}>
-                                            <DataTableCell
-                                                tag="th"
-                                                scope="row"
-                                                staticStyle
-                                            >
+                                            <DataTableCell tag="th" scope="row">
                                                 {i18n.t(row.label)}
                                             </DataTableCell>
-                                            <DataTableCell staticStyle>
+                                            <DataTableCell>
                                                 {formatInspectionAnswer(
                                                     row.current,
                                                     row.type

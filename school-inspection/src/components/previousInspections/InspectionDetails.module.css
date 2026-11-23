@@ -75,3 +75,20 @@
     display: inline-flex;
     color: var(--colors-green700, #388e3c);
 }
+
+.improvementSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp8, 8px);
+}
+.trackingMessage.trackingMessage {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--colors-grey700, #4a5768);
+    margin: var(--spacers-dp8, 8px) 0 0;
+}
+.savedFollowUp li {
+    display: block;
+}

@@ -7,7 +7,6 @@ import {
     InputField,
     IconCheckmarkCircle24,
     IconClock24,
-    IconFileDocument16,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
 import {
@@ -28,7 +27,6 @@ const ReviewReport = ({
     followUpReview,
     followUpState,
     onFollowUpChange,
-    onViewPrevious,
     inspectionType = 'follow-up',
 }) => {
     const [notification, setNotification] = useState(0)
@@ -65,8 +63,9 @@ const ReviewReport = ({
                             {i18n.t('Progress since last visit')}
                         </h3>
                         {followUpReview && (
-                            <p>
-                                {i18n.t('From the inspection on {{date}}.', {
+                            <p className={classes.previousVisit}>
+                                {i18n.t('Previous visit: {{date}}', {
+                                    nsSeparator: false,
                                     date: formatVisitDate(
                                         followUpReview.sourceVisitDate
                                     ),
@@ -150,16 +149,6 @@ const ReviewReport = ({
                                     'Keep an unfinished improvement in the agreed improvements below to follow it up next time.'
                                 )}
                             </p>
-                        )}
-                        {onViewPrevious && (
-                            <Button
-                                small
-                                icon={<IconFileDocument16 />}
-                                onClick={onViewPrevious}
-                                disabled={disabled}
-                            >
-                                {i18n.t('View previous inspection')}
-                            </Button>
                         )}
                     </section>
                 )}

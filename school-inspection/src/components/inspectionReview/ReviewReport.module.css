@@ -11,6 +11,12 @@
     color: var(--colors-grey700, #4a5768);
 }
 
+.previousVisit.previousVisit {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--colors-grey700, #4a5768);
+}
+
 .section {
     display: grid;
     gap: var(--spacers-dp12, 12px);

@@ -27,6 +27,8 @@ test('opens the completed visit chosen on each history page', async () => {
         event: `a${String(index).padStart(10, '0')}`,
         orgUnit: schoolId,
         status: 'COMPLETED',
+        program: SCHOOL_INSPECTION_PROGRAM,
+        programStage: SCHOOL_INSPECTION_STAGE,
         occurredAt: `2026-09-${String(index + 1).padStart(2, '0')}`,
     }))
     const tracker = jest.fn((type, { id }) => {

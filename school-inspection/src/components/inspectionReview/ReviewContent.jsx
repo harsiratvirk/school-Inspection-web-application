@@ -45,7 +45,6 @@ const ReviewContent = ({
         followUp,
         followUpReview,
         onFollowUpChange,
-        viewPreviousInspection,
         setReportPlan,
         checkedAnswers,
         setCheckedAnswers,
@@ -141,11 +140,6 @@ const ReviewContent = ({
                                 onFollowUpChange={
                                     !pendingReport
                                         ? onFollowUpChange
-                                        : undefined
-                                }
-                                onViewPrevious={
-                                    previous
-                                        ? viewPreviousInspection
                                         : undefined
                                 }
                                 followUpReview={followUpReview}

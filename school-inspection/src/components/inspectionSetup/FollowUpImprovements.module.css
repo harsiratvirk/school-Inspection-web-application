@@ -9,6 +9,10 @@
     color: var(--colors-grey700, #4a5768);
     line-height: 1.5;
 }
+.previousVisit.previousVisit {
+    font-size: 13px;
+    font-weight: 400;
+}
 .list {
     margin: var(--spacers-dp12, 12px) 0 0;
     padding: 0;
@@ -21,10 +25,21 @@
     flex-wrap: wrap;
     gap: var(--spacers-dp8, 8px);
     padding: var(--spacers-dp12, 12px) 0;
-    border-bottom: 1px solid var(--colors-grey300, #e8edf2);
+}
+
+.summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp8, 8px);
+    min-width: 0;
+    width: 100%;
 }
 
 .help.help {
     margin: var(--spacers-dp8, 8px) 0 0;
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+    padding-top: var(--spacers-dp12, 12px);
     font-size: 14px;
 }
