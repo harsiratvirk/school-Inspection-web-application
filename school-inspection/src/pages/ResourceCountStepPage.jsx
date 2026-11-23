@@ -19,20 +19,20 @@ import { getToday } from '../utils/inspectionSetup/visitDate.js'
 import {
     readTypedCounts,
     rememberTypedCounts,
-} from '../utils/resourceCountDraft.js'
+} from '../utils/resourceCount/resourceCountDraft.js'
 import {
     getInspectionCounts,
     getRequiredResources,
     getUnavailableResources,
-} from '../utils/resourceCountFromInspection.js'
-import { valuesToDataValues } from '../utils/resourceCountSave.js'
-import { prepareStepResourceCounts } from '../utils/resourceCountStep.js'
+} from '../utils/resourceCount/resourceCountFromInspection.js'
+import { valuesToDataValues } from '../utils/resourceCount/resourceCountSave.js'
+import { prepareStepResourceCounts } from '../utils/resourceCount/resourceCountStep.js'
 import InspectionProgress from '@/components/inspectionProgress/InspectionProgress'
 import classes from '@/components/resourceCount/ResourceCount.module.css'
 import ResourceCountComparison from '@/components/resourceCount/ResourceCountComparison'
 import ResourceCountForm from '@/components/resourceCount/ResourceCountForm'
 // Load real annual counts for this step; local demos do not mount this page.
-import { getResourceGroups } from '@/utils/resourceCountConfig'
+import { getResourceGroups } from '@/utils/resourceCount/resourceCountConfig'
 
 // Step data is queried through the API module and adapted by pure helpers.
 // Resource counting between the inspection form and Review.

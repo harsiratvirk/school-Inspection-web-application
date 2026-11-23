@@ -5,10 +5,11 @@ import {
     Button,
     Checkbox,
     InputField,
+    Help,
     IconCheckmarkCircle24,
     IconClock24,
 } from '@dhis2/ui'
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
     carryForwardImprovement,
     findCarriedImprovement,
@@ -30,6 +31,17 @@ const ReviewReport = ({
     inspectionType = 'follow-up',
 }) => {
     const [notification, setNotification] = useState(0)
+    const [approvalReset, setApprovalReset] = useState(false)
+    const wasApproved = useRef(plan.approved)
+    // Explain when editing the report removes an earlier approval.
+    useEffect(() => {
+        if (wasApproved.current && !plan.approved) {
+            setApprovalReset(true)
+        } else if (plan.approved) {
+            setApprovalReset(false)
+        }
+        wasApproved.current = plan.approved
+    }, [plan.approved])
     const hasName = Boolean(plan.headTeacherName.trim())
     const onCarryForward = (source, itemId) => {
         if (disabled) {
@@ -201,7 +213,10 @@ const ReviewReport = ({
                     label={i18n.t(
                         'I have reviewed and approve this report and the agreed improvements.'
                     )}
-                    onChange={({ checked }) =>
+                    onChange={({ checked }) => {
+                        // Unticking approval is intentional, rather than a report edit.
+                        wasApproved.current = checked && hasName
+                        setApprovalReset(false)
                         onChange({
                             ...plan,
                             approved: checked && hasName,
@@ -210,8 +225,22 @@ const ReviewReport = ({
                                     ? new Date().toISOString()
                                     : null,
                         })
-                    }
+                    }}
                 />
+                {!hasName && (
+                    <Help>
+                        {i18n.t('Enter the head teacher’s name to approve.')}
+                    </Help>
+                )}
+                {approvalReset && (
+                    <div role="status" aria-live="polite">
+                        <Help>
+                            {i18n.t(
+                                'The report changed. Please approve it again.'
+                            )}
+                        </Help>
+                    </div>
+                )}
             </section>
             {notification > 0 && (
                 <AlertStack>

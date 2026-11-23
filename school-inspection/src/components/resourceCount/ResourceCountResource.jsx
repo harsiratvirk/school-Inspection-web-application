@@ -4,7 +4,7 @@ import React from 'react'
 import {
     compareResourceCounts,
     COUNT_STATUS,
-} from '../../utils/compareResourceCounts.js'
+} from '../../utils/resourceCount/compareResourceCounts.js'
 import {
     isValidCount,
     lastCountText,
@@ -12,7 +12,7 @@ import {
     combosForSubject,
     mismatchText,
     missingText,
-} from '../../utils/resourceCountForm.js'
+} from '../../utils/resourceCount/resourceCountForm.js'
 import classes from './ResourceCount.module.css'
 
 // Render one resource and its categories. The form keeps all entered values.

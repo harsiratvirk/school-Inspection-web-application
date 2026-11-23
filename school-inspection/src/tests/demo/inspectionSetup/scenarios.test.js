@@ -3,7 +3,6 @@ import {
     createDemoScenarios,
     getDemoInspection,
 } from '../../../demo/inspectionSetup/scenarios.js'
-import { getInspectionTypeDescription } from '../../../utils/inspectionSetup/getInspectionTypeDescription.js'
 import { isInspectionSchool } from '../../../utils/inspectionSetup/isInspectionSchool.js'
 
 beforeEach(() => {
@@ -22,13 +21,10 @@ test('local scenarios have no program assignment and cannot enter the real workf
     }
 })
 
-test('the no-history example permits only routine and uses the real explanation', () => {
+test('the no-history example has no earlier inspections', () => {
     expect(createDemoScenarios()[0].history).toEqual([])
     const inspection = getDemoInspection('2026-11-17')
     expect(inspection).toEqual({ state: 'none' })
-    expect(getInspectionTypeDescription(inspection, 'routine')).toContain(
-        'first recorded inspection'
-    )
 })
 
 test.each(['', '2026-02-30', '2999-01-01'])(

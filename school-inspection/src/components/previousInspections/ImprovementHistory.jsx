@@ -64,10 +64,10 @@ const ImprovementHistory = ({ report, item, reviewed = false }) => {
     return (
         <p className={classes.trackingMessage}>
             {result.carriedCount === 1
-                ? i18n.t('Kept for another visit once')
-                : i18n.t('Kept for another visit {{count}} times', {
-                      count: result.carriedCount,
-                  })}
+                ? i18n.t('Carried forward once')
+                : i18n.t('Carried forward {{count}} times', {
+                    count: result.carriedCount,
+                    })}
         </p>
     )
 }

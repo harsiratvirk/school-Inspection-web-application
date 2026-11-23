@@ -58,9 +58,11 @@ are only useful when they make the code easier to understand or change.
 
 - `src/api/` defines DHIS2 queries and persistence operations. The existing
   authenticated App Runtime remains the connection to DHIS2.
-- `src/utils/` adapts data and applies rules without React state. Resource
-  comparisons share `compareResourceCounts`; category metadata shares
-  `getResourceCombosFromElements`.
+- `src/utils/` adapts data and applies rules without React state.
+  `src/utils/resourceCount/` groups resource count preparation, comparisons,
+  history, chart helpers and saving. Comparisons share `compareResourceCounts`;
+  category metadata shares `getResourceCombosFromElements`.
+  Resource count tests are grouped in `src/tests/utils/resourceCount/`.
 - `src/hooks/` coordinates state and side effects. `useInspectionSubmission`
   owns event/report/resource saving and retry state; its button handles rendering
   and error focus.

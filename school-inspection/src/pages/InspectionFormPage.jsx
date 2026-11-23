@@ -49,6 +49,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
     const [values, setValues] = useState(draft?.values ?? {})
     // Show missing required answers only after Continue is pressed.
     const [showErrors, setShowErrors] = useState(false)
+    const [errorAttempt, setErrorAttempt] = useState(0)
     const [navigationError, setNavigationError] = useState(null)
     const updatedDraft = {
         ...draft,
@@ -113,6 +114,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
         }
         setShowErrors(true)
         if (problems.length > 0) {
+            setErrorAttempt((attempt) => attempt + 1)
             return
         }
         // Pass the same visit date and answers to Resource Count and later Review.
@@ -219,7 +221,12 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                     value={observations}
                     onChange={setObservations}
                 />
-                {showErrors && <ErrorSummary problems={problems} />}
+                {showErrors && (
+                    <ErrorSummary
+                        problems={problems}
+                        focusRequest={errorAttempt}
+                    />
+                )}
                 {navigationError && (
                     <NoticeBox error title={i18n.t('Could not continue')}>
                         {navigationError}

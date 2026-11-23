@@ -1,5 +1,5 @@
 // Load resource counts and category IDs for the inspection step.
-import { getResourceGroups } from '../utils/resourceCountConfig.js'
+import { getResourceGroups } from '../utils/resourceCount/resourceCountConfig.js'
 import { CENSUS_DATA_SET } from './config.js'
 
 // Read the visit year and up to five earlier years. There may be gaps.

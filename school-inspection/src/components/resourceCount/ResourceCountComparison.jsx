@@ -16,12 +16,12 @@ import classes from './ResourceCount.module.css'
 import {
     COUNT_STATUS,
     compareResourceCounts,
-} from '@/utils/compareResourceCounts'
+} from '@/utils/resourceCount/compareResourceCounts'
 import {
     getResourceGroups,
     LARGE_DECREASE_PERCENT,
     LARGE_INCREASE_PERCENT,
-} from '@/utils/resourceCountConfig'
+} from '@/utils/resourceCount/resourceCountConfig'
 
 // Text and an icon are used, so status does not depend on colour alone
 const StatusLabel = ({ status }) => {

@@ -2,11 +2,11 @@
 import { useDataQuery } from '@dhis2/app-runtime'
 import { useEffect, useMemo, useState } from 'react'
 import { resourceCountSchoolsQuery } from '../api/resourceCountRegistration.js'
-import { prepareCensus } from '../utils/prepareCensus.js'
+import { prepareCensus } from '../utils/resourceCount/prepareCensus.js'
 import {
     getDemoDataValues,
     getDemoSchools,
-} from '../utils/resourceCountDemo.js'
+} from '../utils/resourceCount/resourceCountDemo.js'
 import { CENSUS_DATA_SET } from '@/api/config'
 // Resources may have different last recorded years.
 const censusQuery = {
@@ -22,7 +22,7 @@ const censusQuery = {
 }
 
 // Keep this export so existing imports still work.
-export { prepareCensus } from '../utils/prepareCensus.js'
+export { prepareCensus } from '../utils/resourceCount/prepareCensus.js'
 
 // Load the school list and the selected school counts.
 const useResourceCensus = (schoolId) => {

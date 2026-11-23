@@ -8,13 +8,13 @@ import {
     combosForSubject,
     mismatchText,
     missingText,
-} from '../../utils/resourceCountForm.js'
-import { getResourceCountQuality } from '../../utils/resourceCountQuality.js'
+} from '../../utils/resourceCount/resourceCountForm.js'
+import { getResourceCountQuality } from '../../utils/resourceCount/resourceCountQuality.js'
 import ErrorSummary from '../form/ErrorSummary.jsx'
 import classes from './ResourceCount.module.css'
 import ResourceCountQualityNotice from './ResourceCountQualityNotice.jsx'
 import ResourceCountResource from './ResourceCountResource.jsx'
-import { getResourceGroups } from '@/utils/resourceCountConfig'
+import { getResourceGroups } from '@/utils/resourceCount/resourceCountConfig'
 
 // Keep entered counts, field checks and navigation together.
 // Each resource has category fields. The parent handles saving or moving to Review.

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-23T13:58:48.044Z\n"
-"PO-Revision-Date: 2026-11-23T13:58:48.045Z\n"
+"POT-Creation-Date: 2026-11-23T15:15:03.888Z\n"
+"PO-Revision-Date: 2026-11-23T15:15:03.888Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -16,18 +16,6 @@ msgstr "A different report has already been saved for this inspection"
 
 msgid "DHIS2 did not confirm that the report was saved"
 msgstr "DHIS2 did not confirm that the report was saved"
-
-msgid "Dashboard"
-msgstr "Dashboard"
-
-msgid "New inspection"
-msgstr "New inspection"
-
-msgid "Resource count"
-msgstr "Resource count"
-
-msgid "Previous inspections"
-msgstr "Previous inspections"
 
 msgid "Overall condition (out of 100)"
 msgstr "Overall condition (out of 100)"
@@ -110,6 +98,18 @@ msgstr "Needs attention"
 
 msgid "Positive findings"
 msgstr "Positive findings"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "New inspection"
+msgstr "New inspection"
+
+msgid "Resource count"
+msgstr "Resource count"
+
+msgid "Previous inspections"
+msgstr "Previous inspections"
 
 msgid "What is the condition?"
 msgstr "What is the condition?"
@@ -223,6 +223,12 @@ msgstr "Remove improvement {{number}}"
 
 msgid "Add improvement"
 msgstr "Add improvement"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Improvement removed."
+msgstr "Improvement removed."
 
 msgid "No matching census field"
 msgstr "No matching census field"
@@ -439,6 +445,12 @@ msgstr "Head teacher’s full name"
 msgid "I have reviewed and approve this report and the agreed improvements."
 msgstr "I have reviewed and approve this report and the agreed improvements."
 
+msgid "Enter the head teacher’s name to approve."
+msgstr "Enter the head teacher’s name to approve."
+
+msgid "The report changed. Please approve it again."
+msgstr "The report changed. Please approve it again."
+
 msgid "Added to this visit’s improvements"
 msgstr "Added to this visit’s improvements"
 
@@ -597,13 +609,13 @@ msgstr "Progress could not be loaded."
 msgid "Earlier follow-up information could not be found."
 msgstr "Earlier follow-up information could not be found."
 
-msgid "Kept for another visit once"
-msgstr "Kept for another visit once"
+msgid "Carried forward once"
+msgstr "Carried forward once"
 
-msgid "Kept for another visit {{count}} times"
-msgid_plural "Kept for another visit {{count}} times"
-msgstr[0] "Kept for another visit {{count}} times"
-msgstr[1] "Kept for another visit {{count}} times"
+msgid "Carried forward {{count}} times"
+msgid_plural "Carried forward {{count}} times"
+msgstr[0] "Carried forward {{count}} times"
+msgstr[1] "Carried forward {{count}} times"
 
 msgid "Loading inspection..."
 msgstr "Loading inspection..."
@@ -1251,12 +1263,6 @@ msgstr "Anti-bullying policy"
 msgid "In place"
 msgstr "In place"
 
-msgid "Year"
-msgstr "Year"
-
-msgid "No change"
-msgstr "No change"
-
 msgid "Yes"
 msgstr "Yes"
 
@@ -1319,6 +1325,9 @@ msgstr "Enter a valid date of visit."
 
 msgid "The date of visit cannot be in the future."
 msgstr "The date of visit cannot be in the future."
+
+msgid "No change"
+msgstr "No change"
 
 msgid "Furniture"
 msgstr "Furniture"
@@ -1412,6 +1421,9 @@ msgstr "The import failed"
 msgid "The resource count could not be saved: {{problem}}"
 msgstr "The resource count could not be saved: {{problem}}"
 
+msgid "Year"
+msgstr "Year"
+
 msgid "Enter an answer."
 msgstr "Enter an answer."
 
@@ -1420,11 +1432,3 @@ msgstr "Select a condition."
 
 msgid "Enter {{total}} or fewer."
 msgstr "Enter {{total}} or fewer."
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""

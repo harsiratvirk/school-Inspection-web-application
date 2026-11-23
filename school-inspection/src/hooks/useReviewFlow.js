@@ -5,7 +5,7 @@ import {
     getReviewFingerprint,
     isReviewConfirmed,
 } from '../utils/inspectionReview/reviewConfirmation.js'
-import { clearTypedCounts } from '../utils/resourceCountDraft.js'
+import { clearTypedCounts } from '../utils/resourceCount/resourceCountDraft.js'
 import { useFollowUpImprovements } from './useFollowUpImprovements.js'
 
 // Keep tab changes, report state and submission recovery in one place.

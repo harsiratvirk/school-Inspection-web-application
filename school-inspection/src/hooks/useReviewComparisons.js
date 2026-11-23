@@ -5,7 +5,7 @@ import { getVisitDay } from '../utils/inspectionReview/inspectionComparison.js'
 import {
     getResourceCountHistory,
     hasEnteredResourceCounts,
-} from '../utils/inspectionReview/resourceCountHistory.js'
+} from '../utils/resourceCount/resourceCountHistory.js'
 import { useResourceCountReview } from './useResourceCountReview.js'
 
 // Load census once and prepare the two review tables.
@@ -24,13 +24,13 @@ export const useReviewComparisons = ({
     const resourceHistory =
         census.state === 'ready'
             ? {
-                ...census,
-                records: getResourceCountHistory(census.response, {
-                    schoolId: current.orgUnit,
-                    year,
-                    hasDraftCounts: hasEnteredResourceCounts(resourceValues),
-                }),
-            }
+                  ...census,
+                  records: getResourceCountHistory(census.response, {
+                      schoolId: current.orgUnit,
+                      year,
+                      hasDraftCounts: hasEnteredResourceCounts(resourceValues),
+                  }),
+              }
             : census
     const groups = addCensusToReviewSections(
         buildReviewSections(SECTIONS, current, previous),

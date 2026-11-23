@@ -10,7 +10,7 @@ import {
 } from '../utils/inspectionReview/inspectionReport.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
-import { saveResourceCount } from '../utils/resourceCountSave.js'
+import { saveResourceCount } from '../utils/resourceCount/resourceCountSave.js'
 import { validate } from '../utils/validate.js'
 
 // Prefer the Tracker validation message over a generic HTTP error.

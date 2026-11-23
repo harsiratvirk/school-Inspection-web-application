@@ -8,8 +8,8 @@ import {
     getResourceCombos,
     getRegistrationCounts,
     prepareRegistration,
-} from '../../utils/resourceCountRegistration.js'
-import { saveResourceCount } from '../../utils/resourceCountSave.js'
+} from '../../utils/resourceCount/resourceCountRegistration.js'
+import { saveResourceCount } from '../../utils/resourceCount/resourceCountSave.js'
 import classes from './ResourceCount.module.css'
 import ResourceCountForm from './ResourceCountForm.jsx'
 

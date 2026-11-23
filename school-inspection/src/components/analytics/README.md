@@ -3,8 +3,7 @@
 Imported from `origin/feature/school-analytics`, commit `f4836a5`.
 
 The chart component, analytics tabs, chart options and summary calculations come
-from that branch. `scripts/seedExampleInspections.mjs` is also preserved unchanged.
-It is a standalone script, is not called by the app, and was not run for this integration.
+from that branch. The unused example-inspection seed script has been removed.
 
 Integration changes:
 

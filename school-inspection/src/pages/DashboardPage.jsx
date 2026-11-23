@@ -10,7 +10,7 @@ import React from 'react'
 import { useNavigate } from 'react-router'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import classes from './DashboardPage.module.css'
-import DashboardCard from '@/components/DashboardCard'
+import DashboardCard from '@/components/appLayout/DashboardCard'
 
 const DashboardPage = () => {
     const navigate = useNavigate()

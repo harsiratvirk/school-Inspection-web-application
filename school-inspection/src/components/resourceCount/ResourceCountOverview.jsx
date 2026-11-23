@@ -16,11 +16,11 @@ import React from 'react'
 import {
     LARGE_DECREASE_PERCENT,
     LARGE_INCREASE_PERCENT,
-} from '../../utils/resourceCountConfig.js'
+} from '../../utils/resourceCount/resourceCountConfig.js'
 import {
     getResourceOverview,
     RESOURCE_OVERVIEW_STATUS as STATUS,
-} from '../../utils/resourceCountOverview.js'
+} from '../../utils/resourceCount/resourceCountOverview.js'
 import ResourceCountChart from './ResourceCountChart.jsx'
 import classes from './ResourceCountOverview.module.css'
 

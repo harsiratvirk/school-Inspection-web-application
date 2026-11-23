@@ -184,3 +184,19 @@
         flex-direction: column;
     }
 }
+
+/* Keep the return action beside the title, separate from dashboard navigation. */
+.pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp16, 16px);
+}
+
+@media (max-width: 600px) {
+    .pageHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

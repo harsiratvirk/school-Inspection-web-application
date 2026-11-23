@@ -11,7 +11,7 @@ import React from 'react'
 import {
     COUNT_STATUS,
     compareResourceCounts,
-} from '../../utils/compareResourceCounts.js'
+} from '../../utils/resourceCount/compareResourceCounts.js'
 import classes from './ReviewAnswers.module.css'
 
 // Show a recorded count and its year, or explain why it is missing.

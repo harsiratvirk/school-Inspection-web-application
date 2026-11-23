@@ -10,12 +10,12 @@ import {
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import { buildResourceCompareOptions } from '../../utils/analytics/analyticsCharts.js'
-import { getResourceComparison } from '../../utils/analytics/resourceCounts.js'
+import { getResourceGroups } from '../../utils/resourceCount/resourceCountConfig.js'
+import { getResourceComparison } from '../../utils/resourceCount/resourceCounts.js'
 import {
     getResourceTrends,
     buildResourceTrendOptions,
-} from '../../utils/analytics/resourceTrends.js'
-import { getResourceGroups } from '../../utils/resourceCountConfig.js'
+} from '../../utils/resourceCount/resourceTrends.js'
 import Chart from '../charts/Chart.jsx'
 import classes from './ResourceCount.module.css'
 
