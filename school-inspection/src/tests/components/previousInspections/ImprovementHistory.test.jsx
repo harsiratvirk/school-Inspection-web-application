@@ -1,3 +1,4 @@
+// Check actual carry-forward counts. Completing an action is not another carry-forward.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -103,8 +104,8 @@ test.each([2, 3, 11])(
         const query = await renderProgress(reportsFor(count))
         expect(container.textContent).toBe(
             count === 2
-                ? 'Carried forward once'
-                : `Carried forward ${count - 1} times`
+                ? 'Kept for another visit once'
+                : `Kept for another visit ${count - 1} times`
         )
         expect(container.querySelector('button, a, dl, ol, ul')).toBeNull()
         expect(query).toHaveBeenCalledTimes(count - 1)
@@ -113,7 +114,7 @@ test.each([2, 3, 11])(
 
 test('completion does not add another carry-forward step', async () => {
     await renderProgress(reportsFor(3), { done: true })
-    expect(container.textContent).toBe('Carried forward once')
+    expect(container.textContent).toBe('Kept for another visit once')
 })
 
 test('confirmation without previous carry-forward adds no history text', async () => {
@@ -123,8 +124,10 @@ test('confirmation without previous carry-forward adds no history text', async (
 
 test('incomplete history does not claim a total', async () => {
     await renderProgress(reportsFor(3), { missing: true })
-    expect(container.textContent).toContain('Earlier progress is unavailable.')
-    expect(container.textContent).not.toContain('Carried forward')
+    expect(container.textContent).toContain(
+        'Earlier follow-up information could not be found.'
+    )
+    expect(container.textContent).not.toContain('Kept for next visit')
     expect(container.querySelector('button, dl')).toBeNull()
 })
 
@@ -168,13 +171,13 @@ test('shows earlier progress before new actions and marks only explicitly carrie
     const previous = container.querySelector(
         '[aria-label="Progress on previous improvements"]'
     )
-    expect(previous.textContent).toContain('Repair doorsCarried forward')
+    expect(previous.textContent).toContain('Repair doorsKept for next visit')
     expect(previous.textContent).toContain('Check windowsCompleted')
     expect(previous.textContent).toContain('Paint wallsNot confirmed')
     const current = container.querySelector(
         '[aria-label="Agreed improvements for this visit"]'
     )
-    expect(current.textContent).toContain('Repair doorsCarried forward')
+    expect(current.textContent).toContain('Repair doorsKept for next visit')
     expect(current.textContent).toContain('Paint wallsNot confirmed')
     expect(container.querySelector('button, a, dl')).toBeNull()
 })

@@ -64,9 +64,7 @@ const SchoolResults = ({
         ) : (
             // If no schools match the search criteria, inform the user that no matching schools were found.
             <div className="schools-page-empty" role="status">
-                {i18n.t(
-                    'No schools available for inspection match your search.'
-                )}
+                {i18n.t('No schools match your search.')}
             </div>
         )}
     </div>

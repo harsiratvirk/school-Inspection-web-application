@@ -1,3 +1,4 @@
+// Check visit dates, type selection and preserving the draft when returning.
 import { useDataEngine } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -103,7 +104,7 @@ test('backdating still changes eligibility and preserves the draft answers', asy
     )
     expect(container.querySelector('input[value="routine"]').checked).toBe(true)
     expect(container.textContent).toContain(
-        'Follow-up requires a completed inspection within six months'
+        'No completed inspection was found within six months'
     )
     expect(followUp().disabled).toBe(true)
     expect(container.textContent).not.toContain('does not follow')
@@ -214,8 +215,8 @@ test.each([
         expect(warning.textContent).toMatch(/You can (still )?continue/)
         expect(warning.textContent).toContain(
             day === '2026-11-17'
-                ? 'An inspection is already recorded for this date.'
-                : 'This school was inspected recently.'
+                ? 'Check whether this visit has already been recorded.'
+                : 'Check whether this visit has already been recorded.'
         )
         expect(
             warning.compareDocumentPosition(date()) &

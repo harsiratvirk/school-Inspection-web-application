@@ -1,3 +1,4 @@
+// Check that analytics loads real inspection history for the selected school group.
 import {
     SCHOOL_INSPECTION_PROGRAM,
     SCHOOL_INSPECTION_STAGE,

@@ -34,10 +34,10 @@ const InspectionVisitWarning = ({
             <p>
                 {days === 0
                     ? i18n.t(
-                          'An inspection is already recorded for this date. Check it to avoid recording the same visit twice. You can still continue.'
+                          'Check whether this visit has already been recorded. You can continue if it is a different visit.'
                       )
                     : i18n.t(
-                          'This school was inspected recently. Check the previous inspection to avoid recording the same visit twice. You can continue for a separate visit.'
+                          'Check whether this visit has already been recorded. You can continue if it is a different visit.'
                       )}
             </p>
             {inspection.previousEventId && onViewInspection && (

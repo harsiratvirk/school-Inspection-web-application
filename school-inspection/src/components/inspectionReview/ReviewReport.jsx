@@ -60,11 +60,11 @@ const ReviewReport = ({
                             >
                                 <IconClock24 />
                             </span>
-                            {i18n.t('Progress since last visit')}
+                            {i18n.t('Progress on previous improvements')}
                         </h3>
                         {followUpReview && (
                             <p className={classes.previousVisit}>
-                                {i18n.t('Previous visit: {{date}}', {
+                                {i18n.t('From the inspection on {{date}}', {
                                     nsSeparator: false,
                                     date: formatVisitDate(
                                         followUpReview.sourceVisitDate
@@ -78,7 +78,7 @@ const ReviewReport = ({
                         {followUpState === 'error' && (
                             <p role="status">
                                 {i18n.t(
-                                    'Previous recommendations could not be loaded. You can still continue.'
+                                    'Could not load previous improvements. You can still continue.'
                                 )}
                             </p>
                         )}
@@ -86,7 +86,7 @@ const ReviewReport = ({
                             (followUpState === 'ready' && !followUpReview)) && (
                             <p>
                                 {i18n.t(
-                                    'No saved recommendations are available for this visit.'
+                                    'No saved improvements were found for this inspection.'
                                 )}
                             </p>
                         )}
@@ -146,7 +146,7 @@ const ReviewReport = ({
                         ) && (
                             <p>
                                 {i18n.t(
-                                    'Keep an unfinished improvement in the agreed improvements below to follow it up next time.'
+                                    'Select “Keep for next visit” to add an unfinished improvement below.'
                                 )}
                             </p>
                         )}
@@ -222,7 +222,7 @@ const ReviewReport = ({
                             duration={4000}
                             onHidden={() => setNotification(0)}
                         >
-                            {i18n.t('Added to agreed improvements')}
+                            {i18n.t('Added to this visit’s improvements')}
                         </AlertBar>
                     </div>
                 </AlertStack>

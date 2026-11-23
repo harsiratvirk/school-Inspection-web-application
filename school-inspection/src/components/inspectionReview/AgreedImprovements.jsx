@@ -10,7 +10,7 @@ import {
 import React from 'react'
 import classes from './ReviewReport.module.css'
 
-// Each improvement has a description and an optional due date.
+// Edit the improvements agreed for this visit. The parent keeps them in the draft.
 const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
     const update = (id, field, value) =>
         onChange(
@@ -42,9 +42,12 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                         <TextAreaField
                             disabled={disabled}
                             name={`improvement-${item.id}`}
-                            label={i18n.t('Improvement {{number}}', {
-                                number: index + 1,
-                            })}
+                            label={i18n.t(
+                                'What should be improved? ({{number}})',
+                                {
+                                    number: index + 1,
+                                }
+                            )}
                             placeholder={i18n.t(
                                 'For example: Fix the leaking roof in Classroom 3',
                                 { nsSeparator: false }

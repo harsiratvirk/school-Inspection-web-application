@@ -19,7 +19,7 @@ import ReviewReport from './ReviewReport.jsx'
 import ReviewSchoolSummary from './ReviewSchoolSummary.jsx'
 import ReviewSubmission from './ReviewSubmission.jsx'
 
-// Arrange the two review tabs. State and navigation live in useReviewFlow.
+// Arrange the review tabs. useReviewFlow keeps their state and handles navigation.
 const ReviewContent = ({
     current,
     previous,

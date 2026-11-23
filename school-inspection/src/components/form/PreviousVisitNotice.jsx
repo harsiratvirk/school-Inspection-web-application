@@ -17,7 +17,7 @@ const PreviousVisitNotice = ({
         return (
             <NoticeBox warning title={i18n.t('Could not load the last visit')}>
                 {i18n.t(
-                    'You can fill in the answers, but go back to inspection type before continuing if the last visit cannot be loaded.'
+                    'You can enter answers. If the previous inspection still cannot be loaded, go back to Visit details before continuing.'
                 )}
             </NoticeBox>
         )
@@ -25,9 +25,7 @@ const PreviousVisitNotice = ({
     if (!previous) {
         return (
             <NoticeBox title={i18n.t('No previous inspection found')}>
-                {i18n.t(
-                    'Go back to inspection type and choose routine inspection.'
-                )}
+                {i18n.t('Go back to Visit details and choose Routine.')}
             </NoticeBox>
         )
     }

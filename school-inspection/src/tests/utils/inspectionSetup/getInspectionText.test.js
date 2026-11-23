@@ -1,3 +1,4 @@
+// Check school history messages and date formatting without shifting the visit day.
 // Tests for shared inspection messages and date formatting
 // Uses Jest, in line with d2-app-scripts test.
 
@@ -14,11 +15,8 @@ test.each([
     [undefined, 'Loading inspection history...'],
     [{ state: 'loading' }, 'Loading inspection history...'],
     [{ state: 'error' }, 'Could not load inspection history.'],
-    [{ state: 'none' }, 'No recorded inspection'],
-    [
-        { state: 'recorded', date: null },
-        'Inspection recorded; date unavailable',
-    ],
+    [{ state: 'none' }, 'No completed inspections found.'],
+    [{ state: 'recorded', date: null }, 'Previous inspection date unavailable'],
 ])(
     'formats inspection state %p without confusing errors with no history',
     (inspection, expected) => {
@@ -28,6 +26,6 @@ test.each([
 
 test('formats the visit date in the current language without shifting the UTC day', () => {
     expect(getInspectionText({ state: 'recorded', date: '2026-11-06' })).toBe(
-        'Previous Inspection: 6 Nov 2026'
+        'Previous inspection: 6 Nov 2026'
     )
 })

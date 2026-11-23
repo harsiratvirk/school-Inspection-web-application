@@ -1,3 +1,4 @@
+// Check submission feedback and retry behavior with mocked DHIS2 requests.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'

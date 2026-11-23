@@ -1,3 +1,4 @@
+// Check shared form navigation, draft values and the follow-up reference visit.
 import { useDataEngine } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -136,7 +137,7 @@ test('follow-up shows the completed visit before the selected date, including co
         'Follow-up inspection form'
     )
     expect(container.querySelector('[id="I13NTyLrHBm"]').textContent).toContain(
-        'Last visit: 8 · Needs improvement'
+        'Previous inspection: 8 · Needs improvement'
     )
     expect(query.mock.calls[0][1].variables).toMatchObject({
         schoolId: school.id,

@@ -1,3 +1,4 @@
+// Check saved answers, comments and missing values without example report data.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -86,9 +87,9 @@ test('shows saved comments and all answers by data element ID with no example re
     )
     expect(container.textContent).not.toContain('Ola Nordmann')
     expect(container.textContent).toContain(
-        'No saved report information is available for this visit.'
+        'No saved improvements or approval were found for this inspection.'
     )
-    await act(async () => button('Show whole report').click())
+    await act(async () => button('View full report').click())
     expect(answer('Number of classrooms')).toBe('0')
     expect(answer('Anti-bullying policy')).toBe('No')
     expect(answer('Toilet condition')).toBe('Needs improvement')
@@ -103,7 +104,7 @@ test('shows missing comments and missing answers honestly', async () => {
     expect(container.textContent).toContain(
         'No comments were recorded for this visit.'
     )
-    await act(async () => button('Show whole report').click())
+    await act(async () => button('View full report').click())
     expect(answer('Number of classrooms')).toBe('Not recorded')
 })
 
@@ -111,7 +112,7 @@ test('shows an error rather than empty answers when the detail request fails', a
     await renderPage(() => Promise.reject(new Error('offline')))
     expect(container.textContent).toContain('Could not load this inspection')
     expect(container.textContent).not.toContain('No comments were recorded')
-    expect(button('Show whole report')).toBeUndefined()
+    expect(button('View full report')).toBeUndefined()
 })
 
 test('keeps late responses from a previous selection out of the new visit', async () => {
@@ -193,6 +194,6 @@ test('keeps saved inspection answers available when report access fails', async 
     )
     expect(container.textContent).toContain('Report information unavailable')
     expect(container.textContent).not.toContain('No saved report information')
-    await act(async () => button('Show whole report').click())
+    await act(async () => button('View full report').click())
     expect(answer('Anti-bullying policy')).toBe('No')
 })

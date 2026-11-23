@@ -1,3 +1,4 @@
+// Check readable labels for stored numbers, conditions and Yes/No answers.
 // Check numbers, Yes/No answers and condition labels.
 import { formatInspectionAnswer } from '../../../utils/inspectionReview/formatInspectionAnswer.js'
 

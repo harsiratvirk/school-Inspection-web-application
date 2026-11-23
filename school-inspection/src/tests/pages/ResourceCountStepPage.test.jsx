@@ -1,3 +1,4 @@
+// Check annual count entry, existing counts and navigation with preserved values.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -115,7 +116,7 @@ test('typed numbers survive leaving without the Back button', async () => {
     await wait()
     await act(async () =>
         [...container.querySelectorAll('button')]
-            .find((b) => b.textContent === 'Yes, fill it out')
+            .find((b) => b.textContent === 'Enter counts')
             ?.click()
     )
     const inputs = [...container.querySelectorAll('input[type="number"]')]
@@ -185,7 +186,9 @@ test('the question about a missing count has a back button to the inspection for
     await act(async () => {
         await new Promise((r) => setTimeout(r, 100))
     })
-    expect(container.textContent).toContain('Resource count is missing')
+    expect(container.textContent).toContain(
+        `No resource count for ${new Date().getFullYear()}`
+    )
     await act(async () =>
         [...container.querySelectorAll('button')]
             .find((b) => b.textContent === 'Back to inspection form')

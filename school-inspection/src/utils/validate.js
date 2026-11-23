@@ -2,8 +2,7 @@ import i18n from '@dhis2/d2-i18n'
 import { SECTIONS } from '@/api/fields'
 import { toNumber } from '@/utils/toNumber'
 
-//this is the validation for classroom counts and conditions
-//as required in the compulsary app requirments
+// Check required answers, whole-number counts and conditions for facilities that exist.
 const CLASSROOMS = 'ya5SyA5hej4'
 const CLEAN_CLASSROOMS = 'XIgpDhDC4Ol'
 
@@ -22,7 +21,7 @@ export const validate = (values) => {
                 problems.push({
                     fieldId: field.id,
                     label: field.label,
-                    message: i18n.t('Required'),
+                    message: i18n.t('Enter an answer.'),
                 })
             }
             // Counts must be whole numbers, 0 or more
@@ -47,7 +46,7 @@ export const validate = (values) => {
                 problems.push({
                     fieldId: field.conditionId,
                     label: `${field.label}: condition`,
-                    message: i18n.t('Choose a condition'),
+                    message: i18n.t('Select a condition.'),
                 })
             }
         })
@@ -59,10 +58,7 @@ export const validate = (values) => {
         problems.push({
             fieldId: CLEAN_CLASSROOMS,
             label: 'Clean and secure classrooms',
-            message: i18n.t(
-                'Cannot be more than the number of classrooms ({{total}})',
-                { total }
-            ),
+            message: i18n.t('Enter {{total}} or fewer.', { total }),
         })
     }
     return problems

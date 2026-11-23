@@ -48,9 +48,9 @@ const DemoScenario = ({ scenario, onBack }) => {
         useInspectionTypeSelection(inspection)
     return (
         <div ref={topRef} className={classes.section}>
-            <NoticeBox title={i18n.t('Local demonstration')}>
+            <NoticeBox title={i18n.t('Demo inspection')}>
                 {i18n.t(
-                    'Demo — nothing is saved to DHIS2. Answers stay on this page and are lost when you leave or reload.'
+                    'Demo only. Nothing is saved. Your answers disappear when you leave or reload.'
                 )}
             </NoticeBox>
             {step === 'form' ? (
@@ -131,7 +131,7 @@ const DemoInspectionSetup = ({ onBackToSchools }) => {
             aria-labelledby="demo-scenarios-heading"
         >
             <h3 id="demo-scenarios-heading" className={classes.heading}>
-                {i18n.t('Routine scenario')}
+                {i18n.t('Try a first inspection')}
             </h3>
             {selected ? (
                 <DemoScenario
@@ -157,7 +157,7 @@ const DemoInspectionSetup = ({ onBackToSchools }) => {
                                     }}
                                     description={scenario.description}
                                     selectable
-                                    actionLabel={i18n.t('Explore scenario')}
+                                    actionLabel={i18n.t('Try demo')}
                                     onStartInspection={() =>
                                         setSelectedId(scenario.id)
                                     }

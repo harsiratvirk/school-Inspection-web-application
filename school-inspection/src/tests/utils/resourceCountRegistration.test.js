@@ -1,3 +1,4 @@
+// Check assignment, category matching and saved counts for the selected school and year.
 import { CENSUS_RESOURCES } from '../../api/config.js'
 import {
     getRegistrationProblem,
@@ -42,7 +43,7 @@ test('registration depends on the resource dataset, not the inspection program',
         { id: 'books', name: 'English' },
     ])
     expect(getRegistrationProblem(dataSet, 'AnotherSchool')).toContain(
-        'not assigned'
+        'Resource counting is not available'
     )
     expect(
         getRegistrationProblem(

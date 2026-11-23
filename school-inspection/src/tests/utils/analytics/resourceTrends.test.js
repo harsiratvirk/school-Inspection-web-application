@@ -1,3 +1,4 @@
+// Check yearly totals while keeping recorded zero separate from missing data.
 import {
     buildResourceTrendOptions,
     getResourceTrends,

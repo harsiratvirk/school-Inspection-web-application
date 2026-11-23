@@ -13,7 +13,7 @@ const ReviewAnalytics = ({ current, previous, school }) => {
     const history = useInspectionHistory(school.id, day)
     if (!day) {
         return (
-            <NoticeBox title={i18n.t('Visit date unavailable')}>
+            <NoticeBox title={i18n.t('Date of visit unavailable')}>
                 {i18n.t('Choose a valid visit date to view the results.')}
             </NoticeBox>
         )
@@ -27,7 +27,7 @@ const ReviewAnalytics = ({ current, previous, school }) => {
             <div
                 className={`${classes.sectionHeading} ${classes.headingDivider}`}
             >
-                <h2>{i18n.t('Discuss the results with head teacher')}</h2>
+                <h2>{i18n.t('Discuss the results with the head teacher')}</h2>
                 <p>
                     {i18n.t(
                         'Review the findings and agree on school improvements with the head teacher.'

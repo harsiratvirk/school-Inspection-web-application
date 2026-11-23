@@ -50,11 +50,11 @@ const SummaryTab = ({ visit }) => {
             <div className={classes.tiles}>
                 <StatTile
                     value={show(summary.score)}
-                    label={i18n.t('Overall condition score (0-100)')}
+                    label={i18n.t('Overall condition (out of 100)')}
                 />
                 <StatTile
                     value={`${summary.goodItems}/${summary.ratedItems}`}
-                    label={i18n.t('Items rated Good or better')}
+                    label={i18n.t('Conditions rated Good or Very good')}
                 />
                 <StatTile
                     value={`${summary.facilitiesAvailable}/${summary.facilitiesTotal}`}
@@ -102,7 +102,7 @@ const ProgressTab = ({ visits, indicator }) => {
                           'This is the first inspection. Future visits can be compared with these results.'
                       )
                     : i18n.t(
-                          'There are no earlier visit dates to compare with.'
+                          'No earlier visit dates are available for comparison.'
                       )}
             </NoticeBox>
         )
@@ -119,13 +119,13 @@ const ProgressTab = ({ visits, indicator }) => {
                 <p className={classes.note}>
                     {previous === latest
                         ? i18n.t(
-                              'No change since the last visit ({{value}}).',
+                              'No change since the previous inspection ({{value}}).',
                               {
                                   value: latest,
                               }
                           )
                         : i18n.t(
-                              'Changed from {{previous}} to {{latest}} since the last visit.',
+                              'Score changed from {{previous}} to {{latest}} since the previous inspection.',
                               { previous, latest }
                           )}
                 </p>
@@ -150,7 +150,7 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
     const comparable = getClusterRows(indicator, schools)
     if (!comparable.some(({ id }) => id === school.id)) {
         return (
-            <NoticeBox title={i18n.t('Compare with cluster')}>
+            <NoticeBox title={i18n.t('Compare schools')}>
                 {i18n.t(
                     'The current inspection has no condition ratings to compare.'
                 )}
@@ -160,7 +160,7 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
     // A chart containing only this school would not be a school comparison.
     if (!comparable.some(({ id }) => id !== school.id)) {
         return (
-            <NoticeBox title={i18n.t('Compare with cluster')}>
+            <NoticeBox title={i18n.t('Compare schools')}>
                 {i18n.t(
                     'No other schools with comparable inspection results are available.'
                 )}
@@ -169,14 +169,14 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
     }
     const position = getClusterPosition(indicator, schools, school.id)
     // Fallback while the name is loading or if it could not be read
-    const cluster = clusterName ?? i18n.t('the cluster')
+    const cluster = clusterName ?? i18n.t('this school group')
 
     return (
         <div className={classes.card}>
             {/* Shows which cluster the school is compared with */}
             <div className={classes.clusterInfo}>
                 <Tag neutral bold>
-                    {i18n.t('Cluster: {{cluster}}', {
+                    {i18n.t('School group: {{cluster}}', {
                         nsSeparator: false,
                         cluster,
                         interpolation: { escapeValue: false },
@@ -184,7 +184,7 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
                 </Tag>
                 <span>
                     {i18n.t(
-                        '{{school}} is compared with the other inspected schools in this cluster.',
+                        '{{school}} is compared with the latest available inspection for each other school in this group.',
                         {
                             school: school.displayName,
                             interpolation: { escapeValue: false },
@@ -211,8 +211,10 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
                         }
                     )}{' '}
                     {position.meetsStandard
-                        ? i18n.t('The school meets the standard.')
-                        : i18n.t('The school does not meet the standard.')}
+                        ? i18n.t('The score meets the comparison threshold.')
+                        : i18n.t(
+                              'The score does not meet the comparison threshold.'
+                          )}
                 </p>
             )}
         </div>
@@ -252,7 +254,7 @@ const InspectionAnalytics = ({
         ...(historyAvailable
             ? [
                   { id: 'progress', label: i18n.t('Progress over time') },
-                  { id: 'cluster', label: i18n.t('Compare with cluster') },
+                  { id: 'cluster', label: i18n.t('Compare schools') },
               ]
             : []),
     ]

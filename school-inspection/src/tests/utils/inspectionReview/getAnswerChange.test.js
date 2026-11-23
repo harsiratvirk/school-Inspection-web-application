@@ -1,3 +1,4 @@
+// Check change labels for numeric and other answers, including missing history.
 import { getAnswerChange } from '../../../utils/inspectionReview/getAnswerChange.js'
 
 // Direction describes the count, not whether the school has improved.

@@ -1,3 +1,4 @@
+// Check that analytics includes the exact visit being reviewed.
 import { groupVisitsBySchool } from '../../../utils/analytics/inspectionHistory.js'
 import { prepareReviewAnalytics } from '../../../utils/analytics/reviewAnalytics.js'
 

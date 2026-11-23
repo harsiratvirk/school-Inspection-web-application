@@ -1,3 +1,4 @@
+// Check report storage, sharing and safe retries after the inspection is saved.
 import {
     loadInspectionReport,
     saveInspectionReport,

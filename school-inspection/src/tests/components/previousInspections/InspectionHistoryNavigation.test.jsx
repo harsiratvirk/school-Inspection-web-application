@@ -1,3 +1,4 @@
+// Check that a new inspection starts with the selected school and a fresh draft.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useNavigate } from 'react-router'

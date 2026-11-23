@@ -37,7 +37,7 @@ const ResourceCountQualityNotice = ({ findings, onOpen }) => {
                         {finding.missingIds.length > 0 && (
                             <p>
                                 {i18n.t(
-                                    'Some categories are blank. The total may be incomplete. You can still save this count.'
+                                    'Some categories are empty, so the total may be incomplete. You can still save.'
                                 )}
                             </p>
                         )}

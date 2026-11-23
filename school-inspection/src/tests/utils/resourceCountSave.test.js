@@ -1,3 +1,4 @@
+// Check the values sent to DHIS2 and how import errors are handled.
 import { valuesToDataValues } from '../../utils/resourceCountSave.js'
 
 test('skips empty fields and removes leading zeros, which DHIS2 rejects', () => {

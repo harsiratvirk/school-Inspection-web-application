@@ -1,3 +1,4 @@
+// Check when new resource counts need review and when existing counts stay hidden.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CENSUS_RESOURCES } from '../../../api/config.js'
@@ -76,8 +77,8 @@ test('shows the change as a percentage and flags large changes for a new count',
     })
     expect(container.textContent).toContain('−60% (−6)')
     expect(container.textContent).toContain('No change')
-    expect(container.textContent).toContain('To double-check')
-    expect(container.textContent.match(/To double-check/g)).toHaveLength(1)
+    expect(container.textContent).toContain('Check this answer')
+    expect(container.textContent.match(/Check this answer/g)).toHaveLength(1)
     await render({
         values: { classrooms: '4', toilets: '10' },
         confirmed: true,
@@ -91,7 +92,7 @@ test('shows the change as a percentage and flags large changes for a new count',
         },
     })
     expect(container.textContent).toContain('Checked')
-    expect(container.textContent).not.toContain('To double-check')
+    expect(container.textContent).not.toContain('Check this answer')
 })
 
 test('compares the two last recorded counts when no new count was entered', async () => {

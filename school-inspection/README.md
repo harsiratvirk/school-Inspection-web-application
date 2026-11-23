@@ -49,3 +49,31 @@ You can learn more about the platform in the [DHIS2 Application Platform Documen
 You can learn more about the runtime in the [DHIS2 Application Runtime Documentation](https://runtime.dhis2.nu/).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
+
+## Code structure and module boundaries
+
+The app follows the separation discussed by Tiwana (2013, Chapter 5, sections
+5.3, 5.4.1 and 5.7): modules have clear responsibilities, but extra boundaries
+are only useful when they make the code easier to understand or change.
+
+- `src/api/` defines DHIS2 queries and persistence operations. The existing
+  authenticated App Runtime remains the connection to DHIS2.
+- `src/utils/` adapts data and applies rules without React state. Resource
+  comparisons share `compareResourceCounts`; category metadata shares
+  `getResourceCombosFromElements`.
+- `src/hooks/` coordinates state and side effects. `useInspectionSubmission`
+  owns event/report/resource saving and retry state; its button handles rendering
+  and error focus.
+- `src/pages/` connects routes, data and feature components. Resource Count's
+  read-only overview and per-resource inputs live in `src/components/resourceCount/`.
+  Form values and subject selection stay in the form so validation and navigation
+  can still open the correct field without losing input.
+- Local inspection demonstrations remain isolated in `src/demo/inspectionSetup/`.
+  The active resource examples are also preserved. An unused earlier resource
+  preview fixture has been removed.
+
+The inspection resource step and standalone registration intentionally retain
+separate baseline policies: the step uses a shared earlier year, while standalone
+registration finds the earlier year per resource. Combining these just to reduce
+file count would change behavior. Routes, API payloads, thresholds and save order
+are preserved; no general-purpose controller or global state layer is added.

@@ -1,3 +1,4 @@
+// Check current results, first visits and comparisons with recorded inspections.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SECTIONS } from '../../../api/fields.js'
@@ -58,7 +59,7 @@ const progress = async () => {
 
 test('summary focuses on inspection answers even if learner figures are supplied', async () => {
     await render([visit('2026-11-19', 3)])
-    expect(container.textContent).toContain('Overall condition score')
+    expect(container.textContent).toContain('Overall condition')
     expect(container.textContent).not.toContain('Learners per')
     await progress()
     expect(container.querySelector('[role="combobox"]')).toBeNull()
@@ -80,7 +81,7 @@ test('chart and explanation use the same daily visits, including duplicates on b
         expect.objectContaining({ y: 100 }),
     ])
     expect(container.textContent).toContain(
-        'Changed from 75 to 100 since the last visit.'
+        'Score changed from 75 to 100 since the previous inspection.'
     )
     expect(options.xAxis.categories).toHaveLength(2)
 })
@@ -89,7 +90,7 @@ test('several entries on one day do not claim a comparison with an earlier visit
     await render([visit('2026-11-19', 1), visit('2026-11-19', 4)])
     await progress()
     expect(container.textContent).toContain(
-        'There are no earlier visit dates to compare with.'
+        'No earlier visit dates are available for comparison.'
     )
     expect(container.textContent).not.toContain('Changed from')
 })
@@ -98,7 +99,7 @@ test('unchanged daily values have the same explanation as the chart', async () =
     await render([visit('2026-11-18', 3), visit('2026-11-19', 3)])
     await progress()
     expect(container.textContent).toContain(
-        'No change since the last visit (75).'
+        'No change since the previous inspection (75).'
     )
 })
 
@@ -115,7 +116,7 @@ test('missing earlier answers do not become a zero or a misleading change', asyn
 const cluster = async () => {
     await act(async () =>
         [...container.querySelectorAll('button')]
-            .find(({ textContent }) => textContent === 'Compare with cluster')
+            .find(({ textContent }) => textContent === 'Compare schools')
             .click()
     )
 }

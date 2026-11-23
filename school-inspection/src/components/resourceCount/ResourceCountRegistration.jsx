@@ -174,7 +174,7 @@ const ResourceCountRegistration = ({
             {ready && !problem && !hasFields && (
                 <p>
                     {i18n.t(
-                        'No resource fields are available for registration.'
+                        'No resources are available to count for this school.'
                     )}
                 </p>
             )}
@@ -201,7 +201,7 @@ const ResourceCountRegistration = ({
                             onEditingChange(true)
                         }}
                     >
-                        {i18n.t('Register resource count')}
+                        {i18n.t('Enter or update counts')}
                     </Button>
                 </>
             )}
@@ -209,7 +209,7 @@ const ResourceCountRegistration = ({
                 <>
                     <p>
                         {i18n.t(
-                            'Enter the counts you know. Leave unknown counts empty. Enter 0 only when you have counted none. Blank fields do not delete saved counts.'
+                            'Enter the counts you know. Leave unknown counts empty and enter 0 when there are none. Empty fields will not remove saved counts.'
                         )}
                     </p>
                     <ResourceCountForm

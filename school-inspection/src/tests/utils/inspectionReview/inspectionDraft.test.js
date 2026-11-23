@@ -1,3 +1,4 @@
+// Check that unsaved answers are restored only for the matching school.
 // Check that unsaved answers stay with the correct school.
 import {
     createDraftInspection,

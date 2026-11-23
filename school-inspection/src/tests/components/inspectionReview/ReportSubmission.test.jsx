@@ -1,3 +1,4 @@
+// Check final submission and the report details sent with it.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -146,7 +147,7 @@ test.each([false, true])(
         expect(pending.report.inspectionType).toBe('follow-up')
         expect(pending.report.approval.headTeacherName).toBe('A. Teacher')
         expect(container.textContent).toContain(
-            'Inspection saved, but not everything was saved'
+            'Inspection saved. Some details still need saving.'
         )
         expect(onSubmitted).not.toHaveBeenCalled()
         // Reopening the review uses the pending snapshot, never another Tracker POST.

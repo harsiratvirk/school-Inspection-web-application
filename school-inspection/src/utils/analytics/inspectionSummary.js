@@ -3,8 +3,7 @@ import { CONDITION_OPTIONS, SECTIONS } from '../../api/fields.js'
 import { toNumber } from '../toNumber.js'
 
 // Calculations for the analytics page (requirement 5).
-// "values" is one inspection: { [dataElementId]: value }, the same shape the
-// inspection form uses and DHIS2 returns, so real events can be passed in later.
+// Use the same answer IDs for draft values and saved inspections.
 
 // Our own assumptions, not rules from the Ministry
 export const STANDARDS = {
@@ -61,7 +60,7 @@ export const getOverallScore = (values) => {
 export const getIndicators = () => [
     {
         id: 'score',
-        label: i18n.t('Overall condition score (0-100)'),
+        label: i18n.t('Overall condition (out of 100)'),
         standard: STANDARDS.goodScore,
         higherIsBetter: true,
         getValue: ({ values }) => getOverallScore(values),
@@ -75,11 +74,11 @@ export const meetsStandard = (indicator, value) =>
 
 export const getStandardText = (indicator) =>
     indicator.higherIsBetter
-        ? i18n.t('Standard: at least {{standard}}', {
+        ? i18n.t('Comparison threshold: at least {{standard}}', {
               nsSeparator: false,
               standard: indicator.standard,
           })
-        : i18n.t('Standard: at most {{standard}}', {
+        : i18n.t('Comparison threshold: at most {{standard}}', {
               nsSeparator: false,
               standard: indicator.standard,
           })

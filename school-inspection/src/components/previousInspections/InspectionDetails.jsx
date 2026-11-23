@@ -68,7 +68,7 @@ const InspectionDetails = ({ eventId, schoolId }) => {
             aria-labelledby="inspection-details-heading"
         >
             <h2 id="inspection-details-heading">
-                {i18n.t('Visit on {{date}}', {
+                {i18n.t('Inspection on {{date}}', {
                     date: day ? formatVisitDate(day) : i18n.t('Not recorded'),
                 })}
             </h2>
@@ -108,8 +108,8 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                 onClick={() => setShowReport(!showReport)}
             >
                 {showReport
-                    ? i18n.t('Hide whole report')
-                    : i18n.t('Show whole report')}
+                    ? i18n.t('Hide full report')
+                    : i18n.t('View full report')}
             </Button>
             {showReport && (
                 <section

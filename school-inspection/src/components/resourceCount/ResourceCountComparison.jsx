@@ -39,7 +39,7 @@ const StatusLabel = ({ status }) => {
                 </Tag>
             )
         case COUNT_STATUS.NO_PREVIOUS:
-            return <Tag neutral>{i18n.t('Nothing to compare')}</Tag>
+            return <Tag neutral>{i18n.t('No earlier count')}</Tag>
         default:
             return <span className={classes.ok}>{i18n.t('OK')}</span>
     }
@@ -69,14 +69,14 @@ const CHANGE_CLASS = {
 
 // Scenario B: read-only comparison of this year's count with the previous year.
 // counts: { [resourceId]: [previousYearValue, currentYearValue] }
-// Changed: previousYear is the year of the last count, not always year - 1 (issue #35)
+// Show the actual earlier recorded year. It may not be last year.
 const ResourceCountComparison = ({
     counts,
     year,
     previousYear,
     previousYears,
     resourceIds,
-    latestLabel = i18n.t('Latest'),
+    latestLabel = i18n.t('Last recorded count'),
     missingLabel,
 }) => {
     const groups = getResourceGroups().map((group) => ({
@@ -103,9 +103,6 @@ const ResourceCountComparison = ({
             row.status === COUNT_STATUS.DECREASE ||
             row.status === COUNT_STATUS.INCREASE
     ).length
-    const compared = rows.filter(
-        (row) => row.status !== COUNT_STATUS.NO_PREVIOUS
-    ).length
 
     return (
         <div className={classes.content}>
@@ -114,11 +111,10 @@ const ResourceCountComparison = ({
                 valid={flagged === 0}
                 title={
                     flagged > 0
-                        ? i18n.t(
-                              '{{flagged}} of {{compared}} resources changed a lot',
-                              { flagged, compared }
-                          )
-                        : i18n.t('No large changes')
+                        ? i18n.t('{{flagged}} resources have large changes', {
+                              flagged,
+                          })
+                        : i18n.t('No large changes in the comparable counts')
                 }
             >
                 {i18n.t(
@@ -141,7 +137,7 @@ const ResourceCountComparison = ({
                                 width="18%"
                                 className={classes.numberHeader}
                             >
-                                {i18n.t('Previous')}
+                                {i18n.t('Earlier count')}
                             </DataTableColumnHeader>
                             <DataTableColumnHeader
                                 width="18%"
@@ -199,7 +195,7 @@ const ResourceCountComparison = ({
                                                         : undefined
                                                 }
                                             >
-                                                {/* Changed: show the year of the last count (issue #35) */}
+                                                {/* Keep the recorded year beside the value. */}
                                                 <NumberWithYear
                                                     value={row.previous}
                                                     missingLabel={missingLabel}
@@ -270,7 +266,7 @@ const ResourceCountComparison = ({
 ResourceCountComparison.propTypes = {
     counts: PropTypes.objectOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
     year: PropTypes.number.isRequired,
-    // Added: year of the last count, null when there is none (issue #35)
+    // No earlier recorded year is represented by null.
     previousYear: PropTypes.number,
     previousYears: PropTypes.objectOf(PropTypes.number),
     resourceIds: PropTypes.arrayOf(PropTypes.string),

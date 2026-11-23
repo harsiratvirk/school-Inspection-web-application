@@ -1,3 +1,4 @@
+// Check earlier resource counts and their years for new and existing counts.
 // Check recorded years, missing values and new counts.
 import {
     getResourceCountHistory,

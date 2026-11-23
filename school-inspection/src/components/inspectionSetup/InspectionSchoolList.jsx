@@ -108,9 +108,7 @@ const InspectionSchoolList = ({
                 <span className="schools-page-info-icon" aria-hidden="true">
                     <IconInfo16 />
                 </span>
-                <span>
-                    {i18n.t('Only schools available for inspection are shown.')}
-                </span>
+                <span>{i18n.t('Choose a school to start an inspection.')}</span>
             </p>
 
             {districtLoading ? (
@@ -146,7 +144,7 @@ const InspectionSchoolList = ({
                             )}
                         >
                             {i18n.t(
-                                'No schools in your assigned area are currently configured for school inspections.'
+                                'No schools in your area are available for inspection.'
                             )}
                         </NoticeBox>
                     ) : (

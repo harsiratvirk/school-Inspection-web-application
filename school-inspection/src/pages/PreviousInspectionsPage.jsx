@@ -1,3 +1,4 @@
+// Choose a school, then open its completed visits. The URL can point to one visit.
 import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import React, { useState } from 'react'

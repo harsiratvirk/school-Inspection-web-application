@@ -1,3 +1,4 @@
+// Check improvement confirmations while navigating through Review.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -148,6 +149,6 @@ test('missing report details show a short explanation without inventing improvem
     })
     expect(checkbox()).toBeNull()
     expect(container.textContent).toContain(
-        'Previous recommendations could not be loaded'
+        'Could not load previous improvements'
     )
 })

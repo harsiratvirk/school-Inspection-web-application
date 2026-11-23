@@ -1,3 +1,4 @@
+// Check only entered counts, keeping missing history separate from possible entry problems.
 import { getResourceCountQuality } from '../../utils/resourceCountQuality.js'
 
 const options = {

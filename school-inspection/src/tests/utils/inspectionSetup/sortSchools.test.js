@@ -1,3 +1,4 @@
+// Check school priority and alphabetical ordering for each history state.
 // Test cases for sortSchools.js, which sorts schools by inspection history and name.
 // Uses Jest in line with d2-app-scripts test.
 

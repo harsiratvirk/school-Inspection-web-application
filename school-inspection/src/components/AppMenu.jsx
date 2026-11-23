@@ -1,5 +1,5 @@
+// Keep the current page highlighted in the sidebar.
 import i18n from '@dhis2/d2-i18n'
-// issue #4: added icons to the import
 import {
     IconClockHistory24,
     IconEdit24,
@@ -11,20 +11,18 @@ import {
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
-// Side menu: only the starting points. Inspection steps are reached through the flow (issue #2)
+// Show starting pages here. Individual inspection steps are reached through the flow.
 const AppMenu = () => {
     const navigate = useNavigate()
     const { pathname } = useLocation()
 
     const menuItems = [
-        // issue #4: Dashboard is the new start page
         {
             path: '/',
             label: i18n.t('Dashboard'),
             icon: <IconHome24 />,
             active: pathname === '/',
         },
-        // issue #4: "New inspection" goes to the start of the inspection flow
         {
             path: '/schools',
             label: i18n.t('New inspection'),
@@ -33,7 +31,6 @@ const AppMenu = () => {
             active:
                 pathname === '/schools' || pathname.startsWith('/inspection'),
         },
-        // Resource count is now a regular menu item (no longer "Later")
         {
             path: '/resources',
             label: i18n.t('Resource count'),

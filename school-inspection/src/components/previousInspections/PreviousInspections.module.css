@@ -1,3 +1,4 @@
+/* School selection and the history list beside the selected inspection. */
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);

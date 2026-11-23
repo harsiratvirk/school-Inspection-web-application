@@ -1,3 +1,4 @@
+// Check the follow-up deadline shown on each school card.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import SchoolCard from '../../../components/inspectionSetup/SchoolCard.jsx'

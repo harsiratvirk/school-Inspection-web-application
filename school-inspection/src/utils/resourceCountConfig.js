@@ -27,12 +27,12 @@ export const getResourceGroups = () => [
             },
             {
                 id: 'bookShelves',
-                label: i18n.t('Book shelves'),
+                label: i18n.t('Bookshelves'),
                 censusUid: CENSUS_RESOURCES.bookShelves,
             },
             {
                 id: 'whiteBoards',
-                label: i18n.t('White boards'),
+                label: i18n.t('Whiteboards'),
                 censusUid: CENSUS_RESOURCES.whiteBoards,
             },
         ],

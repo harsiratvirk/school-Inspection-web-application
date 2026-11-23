@@ -104,7 +104,7 @@ const StartInspectionPage = () => {
             <header className={classes.header}>
                 <InspectionProgress currentStep={2} />
                 <PageTitle className={classes.title}>
-                    {i18n.t('Choose inspection type')}
+                    {i18n.t('Visit details')}
                 </PageTitle>
             </header>
             {school ? (

@@ -1,3 +1,4 @@
+// Check improvement entry, approval and the difference between routine and follow-up.
 import React, { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Simulate } from 'react-dom/test-utils'
@@ -51,7 +52,9 @@ test('routine offers new improvements without earlier actions or carry-forward c
         },
         'routine'
     )
-    expect(container.textContent).not.toContain('Progress since last visit')
+    expect(container.textContent).not.toContain(
+        'Progress on previous improvements'
+    )
     expect(container.textContent).not.toContain('Old action')
     expect(button('Keep for next visit')).toBeUndefined()
     expect(container.querySelector('details')).toBeNull()
@@ -64,7 +67,9 @@ test('routine offers new improvements without earlier actions or carry-forward c
 // Show progress only when the visit includes earlier actions, without adding editable checkboxes.
 test('shows previous progress read-only and hides it when there are no earlier actions', async () => {
     await render()
-    expect(container.textContent).not.toContain('Progress since last visit')
+    expect(container.textContent).not.toContain(
+        'Progress on previous improvements'
+    )
     await render({
         sourceEventId: 'previous',
         sourceVisitDate: '2026-11-19',
@@ -73,9 +78,9 @@ test('shows previous progress read-only and hides it when there are no earlier a
             { id: 2, description: 'Check the toilets', confirmedDone: false },
         ],
     })
-    expect(container.textContent).toContain('Progress since last visit')
+    expect(container.textContent).toContain('Progress on previous improvements')
     expect(container.textContent).toContain(
-        'Previous visit: 19 Nov 2026'
+        'From the inspection on 19 Nov 2026'
     )
     expect(container.textContent).toContain('Confirmed done')
     expect(container.textContent).toContain('Not confirmed')
@@ -131,7 +136,7 @@ test('keeps an unfinished improvement for the next visit with clear feedback', a
             (item) => item.textContent === 'Keep for next visit'
         )
     ).toHaveLength(1)
-    const hint = 'Keep an unfinished improvement in the agreed improvements'
+    const hint = 'Select “Keep for next visit”'
     expect(container.textContent).toContain(hint)
     await change('headTeacherName', 'A. Teacher')
     await act(async () => input('headTeacherApproved').click())
@@ -140,11 +145,13 @@ test('keeps an unfinished improvement for the next visit with clear feedback', a
     expect(input('improvement-1').value).toBe('Repair doors')
     expect(input('headTeacherApproved').checked).toBe(false)
     expect(button('Keep for next visit')).toBeUndefined()
-    expect(button('Added to agreed improvements')).toBeUndefined()
-    expect(document.body.textContent).toContain('Added to agreed improvements')
+    expect(button('Added to this visit’s improvements')).toBeUndefined()
+    expect(document.body.textContent).toContain(
+        'Added to this visit’s improvements'
+    )
     await act(async () => jest.advanceTimersByTime(5000))
     expect(document.body.textContent).not.toContain(
-        'Added to agreed improvements'
+        'Added to this visit’s improvements'
     )
     await change('improvement-1', 'Repair two doors')
     expect(button('Keep for next visit')).toBeUndefined()
@@ -157,5 +164,7 @@ test('keeps an unfinished improvement for the next visit with clear feedback', a
     await act(async () => button('Keep for next visit').click())
     expect(input('improvement-1').value).toBe('Repair doors')
     expect(button('Keep for next visit')).toBeUndefined()
-    expect(document.body.textContent).toContain('Added to agreed improvements')
+    expect(document.body.textContent).toContain(
+        'Added to this visit’s improvements'
+    )
 })

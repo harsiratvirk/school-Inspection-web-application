@@ -1,3 +1,4 @@
+// Open a new inspection, resource counts or previous inspections from one place.
 import i18n from '@dhis2/d2-i18n'
 import {
     CssVariables,
@@ -34,7 +35,7 @@ const DashboardPage = () => {
                 <DashboardCard
                     icon={<IconList24 />}
                     title={i18n.t('Resource count')}
-                    description={i18n.t('Compare resources')}
+                    description={i18n.t('Record and compare school resources')}
                     color="var(--colors-blue700)"
                     onClick={() => navigate('/resources')}
                 />

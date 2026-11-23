@@ -1,3 +1,4 @@
+// Check which inspection answers can be compared with resource counts.
 import {
     getInspectionCounts,
     getRequiredResources,

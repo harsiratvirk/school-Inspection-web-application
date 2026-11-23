@@ -1,3 +1,4 @@
+// Check matching annual resource fields, their years and missing values.
 // Check that census values match the right inspection questions.
 import { CENSUS_RESOURCES } from '../../../api/config.js'
 import { addCensusToReviewSections } from '../../../utils/inspectionReview/addCensusToReviewSections.js'

@@ -1,3 +1,4 @@
+// Check standalone count saving and recovery from failed imports.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -160,7 +161,7 @@ const input = (name) => container.querySelector(`input[name="${name}"]`)
 const enter = (name, value) =>
     act(async () => Simulate.change(input(name), { target: { value } }))
 const fillCounts = async () => {
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     expect(input('learnerDesks-good').value).toBe('1')
     await enter('learnerDesks-good', '3')
     await enter('learnerDesks-bad', '1')
@@ -230,14 +231,17 @@ test('failed imports keep the counts and can be retried, without treating confli
 })
 
 test.each([
-    [{ ...metadata, organisationUnits: [] }, 'not assigned'],
+    [
+        { ...metadata, organisationUnits: [] },
+        'Resource counting is not available',
+    ],
     [{ ...metadata, access: { data: { write: false } } }, 'permission'],
 ])(
     'schools without assignment or capture permission cannot register',
     async (dataset, message) => {
         await render({}, dataset)
         expect(container.textContent).toContain(message)
-        expect(button('Register resource count')).toBeUndefined()
+        expect(button('Enter or update counts')).toBeUndefined()
         expect(calls.some((call) => call.type === 'create')).toBe(false)
     }
 )
@@ -250,7 +254,7 @@ test('example schools never fetch registration metadata or save counts', async (
 
 test('missing historical counts are shown without inventing a previous value', async () => {
     await render({ dataValues: [] })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '0')
     expect(container.textContent).toContain(
         'No earlier counts available for comparison.'
@@ -270,7 +274,7 @@ test.each([2026, 2027])(
             `Resource count for ${year}`
         )
         expect(container.querySelector('[role="combobox"]')).toBeNull()
-        await act(async () => button('Register resource count').click())
+        await act(async () => button('Enter or update counts').click())
         // Earlier years are comparison data, never copied into the new count.
         expect(input('learnerDesks-good').value).toBe(year === 2026 ? '1' : '')
         expect(input('books-english').value).toBe('')
@@ -296,7 +300,7 @@ test('refresh failure after saving is not reported as a failed import', async ()
 
 test('partial counts can be saved without turning empty categories into zeroes', async () => {
     await render()
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('learnerDesks-good', '3')
     expect(input('learnerDesks-bad').value).toBe('')
     expect(container.textContent).toContain(
@@ -317,7 +321,7 @@ test('partial counts can be saved without turning empty categories into zeroes',
 
 test('unchanged counts show feedback without an import or an error', async () => {
     await render()
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await act(async () => button('Save counts').click())
     expect(container.textContent).toContain('These counts are already saved.')
     expect(container.querySelector('[role="alert"]')).toBeNull()
@@ -342,7 +346,7 @@ test('an empty book category in another subject tab does not block saving', asyn
         },
     }
     await render({}, { ...metadata, dataSetElements: [books] })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '5')
     expect(input('books-maths')).toBeNull()
     expect(container.textContent).toContain(
@@ -362,7 +366,7 @@ test('an empty book category in another subject tab does not block saving', asyn
 
 test('a completely empty form gives neutral feedback without saving', async () => {
     await render({ dataValues: [] })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await act(async () => button('Save counts').click())
     expect(container.textContent).toContain('No counts entered.')
     expect(container.querySelector('[role="alert"]')).toBeNull()
@@ -376,7 +380,7 @@ test('counts equal to an earlier year still save as a new annual count', async (
     await render({
         dataValues: dataValues.filter((item) => item.period !== '2026'),
     })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '7')
     await act(async () => button('Save counts').click())
     expect(calls.find((call) => call.type === 'create').data).toMatchObject({
@@ -396,7 +400,7 @@ test.each([false, true])(
     'save opens and focuses the comparison, with changes: %s',
     async (changed) => {
         await render({}, metadata, true)
-        await act(async () => button('Register resource count').click())
+        await act(async () => button('Enter or update counts').click())
         if (changed) {
             await enter('books-english', '5')
         }
@@ -419,7 +423,7 @@ test.each([false, true])(
 test('failed saving keeps the form open instead of opening the comparison', async () => {
     result = { status: 'ERROR', conflicts: [{ value: 'The period is locked' }] }
     await render({}, metadata, true)
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '5')
     await act(async () => button('Save counts').click())
     expect(
@@ -443,7 +447,7 @@ test('overview never lists historical gaps or old data as quality warnings', asy
 
 test('only active counts appear in the compact summary, and optional blanks still save', async () => {
     await render()
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     expect(
         container.querySelector('[data-test="resource-count-quality"]')
     ).toBeNull()
@@ -452,7 +456,7 @@ test('only active counts appear in the compact summary, and optional blanks stil
         '[data-test="resource-count-quality"]'
     )
     expect(summary.textContent).toContain('Learner desks')
-    expect(summary.textContent).toContain('The total may be incomplete')
+    expect(summary.textContent).toContain('the total may be incomplete')
     expect(summary.textContent).not.toContain('Books')
     expect(
         summary.querySelector('[data-test="dhis2-uicore-noticebox"]')
@@ -477,7 +481,7 @@ test('summary links reveal missing fields in a hidden subject tab and update aft
         },
     }
     await render({ dataValues: [] }, { ...metadata, dataSetElements: [books] })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     expect(
         container.textContent.match(
             /No earlier counts available for comparison/g
@@ -503,7 +507,7 @@ test('summary links reveal missing fields in a hidden subject tab and update aft
 
 test('unusual values remain saveable and their link focuses the actual changed field', async () => {
     await render()
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('learnerDesks-good', '0')
     await enter('learnerDesks-bad', '2')
     expect(container.textContent).toContain('Large decrease')
@@ -520,7 +524,7 @@ test.each(['-1', '1.5'])(
     'invalid data %s is still blocked, with no false all-clear',
     async (value) => {
         await render()
-        await act(async () => button('Register resource count').click())
+        await act(async () => button('Enter or update counts').click())
         await enter('learnerDesks-good', value)
         await act(async () => button('Save counts').click())
         expect(calls.some((call) => call.type === 'create')).toBe(false)
@@ -535,7 +539,7 @@ test.each(['-1', '1.5'])(
 
 test('a newly entered value without history gives no saved-change notice or false all-clear', async () => {
     await render({ dataValues: [] })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '20')
     expect(container.textContent).toContain(
         'No earlier counts available for comparison.'
@@ -555,7 +559,7 @@ test.each([
     'large changes to %s show percentage feedback without saved-count messages',
     async (value, message) => {
         await render()
-        await act(async () => button('Register resource count').click())
+        await act(async () => button('Enter or update counts').click())
         await enter('learnerDesks-good', value)
         expect(
             input('learnerDesks-good').closest('fieldset').textContent
@@ -573,21 +577,17 @@ test('editing a saved count without history shows one compact comparison without
     await render({
         dataValues: [record([CENSUS_RESOURCES.books, '2026', 'english', '3'])],
     })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '100')
     expect(container.textContent).not.toContain("You're changing a saved count")
     expect(
         container.querySelector('[data-test="resource-count-quality"]')
     ).toBeNull()
-    expect(container.textContent).toContain(
-        'Previously saved: 3 → New count: 100'
-    )
+    expect(container.textContent).toContain('Saved: 3 → Entered: 100')
     await enter('books-english', '03')
     expect(container.textContent).not.toContain('Previously saved:')
     await enter('books-english', '20')
-    expect(container.textContent).toContain(
-        'Previously saved: 3 → New count: 20'
-    )
+    expect(container.textContent).toContain('Saved: 3 → Entered: 20')
     await enter('books-english', '100')
     await act(async () => button('Save counts').click())
     expect(
@@ -602,18 +602,14 @@ test('the compact saved-count comparison updates after server data reloads', asy
         ],
     })
     await render(current('0'))
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     await enter('books-english', '20')
-    expect(container.textContent).toContain(
-        'Previously saved: 0 → New count: 20'
-    )
+    expect(container.textContent).toContain('Saved: 0 → Entered: 20')
     await render(current('20'))
     expect(input('books-english').value).toBe('20')
     expect(container.textContent).not.toContain('Previously saved:')
     await enter('books-english', '7')
-    expect(container.textContent).toContain(
-        'Previously saved: 20 → New count: 7'
-    )
+    expect(container.textContent).toContain('Saved: 20 → Entered: 7')
 })
 
 test('the moved chart uses the same recorded counts and years as the school overview', async () => {
@@ -649,7 +645,7 @@ test('the moved chart uses the same recorded counts and years as the school over
             },
         })
     })
-    await act(async () => button('Register resource count').click())
+    await act(async () => button('Enter or update counts').click())
     expect(chart()).toBeNull()
     await enter('books-english', '5')
     await act(async () => button('Save counts').click())
@@ -689,6 +685,6 @@ test('demo graphs keep the original local resource counts without saving', async
     expect(series[0].data[0]).toMatchObject({ y: 60, recordedYear: '2024' })
     expect(series[1].data[0]).toMatchObject({ y: 30, recordedYear: '2025' })
     expect(container.textContent).toContain('Example data')
-    expect(button('Register resource count')).toBeUndefined()
+    expect(button('Enter or update counts')).toBeUndefined()
     expect(calls).toEqual([])
 })

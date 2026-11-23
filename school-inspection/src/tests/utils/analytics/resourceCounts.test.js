@@ -1,3 +1,4 @@
+// Check the count values and recorded years used by resource charts.
 // resourceCountConfig imports through the '@/' alias, which jest does not resolve
 jest.mock('../../../utils/resourceCountConfig', () => ({
     LARGE_DECREASE_PERCENT: 20,

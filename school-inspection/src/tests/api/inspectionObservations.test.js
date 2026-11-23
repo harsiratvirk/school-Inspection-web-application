@@ -1,3 +1,4 @@
+// Check that comments stay with the draft and are included when submitting.
 import { toEvent } from '../../api/submitInspection.js'
 import { createDraftInspection } from '../../utils/inspectionReview/inspectionDraft.js'
 

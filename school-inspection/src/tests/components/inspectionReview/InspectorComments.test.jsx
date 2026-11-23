@@ -1,3 +1,4 @@
+// Check the read-only comments and the message shown when comments are missing.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import InspectorComments from '../../../components/inspectionReview/InspectorComments.jsx'

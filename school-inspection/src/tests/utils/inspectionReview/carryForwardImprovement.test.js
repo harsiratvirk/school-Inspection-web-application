@@ -1,3 +1,4 @@
+// Check copying an improvement without changing the source report or adding duplicates.
 import { carryForwardImprovement } from '../../../utils/inspectionReview/carryForwardImprovement.js'
 import {
     createReportDetails,

@@ -1,3 +1,4 @@
+// Check that demo schools stay local and cannot enter the real submission flow.
 import {
     createDemoScenarios,
     getDemoInspection,
@@ -26,7 +27,7 @@ test('the no-history example permits only routine and uses the real explanation'
     const inspection = getDemoInspection('2026-11-17')
     expect(inspection).toEqual({ state: 'none' })
     expect(getInspectionTypeDescription(inspection, 'routine')).toContain(
-        'no previous inspection'
+        'first recorded inspection'
     )
 })
 

@@ -1,3 +1,4 @@
+// Check visit-date validation, formatting and selection of earlier inspections.
 import { selectPreviousInspection } from '../../../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionSummary } from '../../../utils/inspectionSetup/inspectionHistory.js'
 import {

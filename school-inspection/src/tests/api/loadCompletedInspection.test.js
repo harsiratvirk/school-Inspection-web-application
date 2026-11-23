@@ -1,3 +1,4 @@
+// Check exact event loading and the difference between missing data and a failed request.
 import {
     SCHOOL_INSPECTION_PROGRAM,
     SCHOOL_INSPECTION_STAGE,

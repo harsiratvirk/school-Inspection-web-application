@@ -1,3 +1,4 @@
+// Check comparison and yearly trend charts without inventing missing counts.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CENSUS_RESOURCES } from '../../../api/config.js'
@@ -83,7 +84,7 @@ test('switches between comparisons and a selected resource using every recorded 
     await act(async () => leaf('Books').click())
     expect(series()[0].data).toEqual([[2023, 15]])
     expect(container.textContent).toContain(
-        'Only one year is recorded for this resource.'
+        'Only one year is available for this resource.'
     )
     await act(async () => button('Compare counts').click())
     expect(series()[0].data[0]).toMatchObject({ y: 6, recordedYear: '2022' })

@@ -1,3 +1,4 @@
+// Check category entry, field checks and keeping values when switching subjects.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Simulate } from 'react-dom/test-utils'
@@ -170,7 +171,7 @@ test('a resource the inspection says exists must be counted before saving', asyn
     expect(container.textContent).not.toContain('This must be counted')
     await act(async () => save().click())
     expect(onSubmit).not.toHaveBeenCalled()
-    expect(container.textContent).toContain('answers before you continue')
+    expect(container.textContent).toContain('answers before continuing')
     expect(container.textContent).toContain(
         'You answered Yes in the inspection form, so count it here too.'
     )

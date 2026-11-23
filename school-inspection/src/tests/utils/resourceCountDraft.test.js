@@ -1,3 +1,4 @@
+// Check temporary count storage for the matching school and visit date.
 import {
     clearTypedCounts,
     readTypedCounts,

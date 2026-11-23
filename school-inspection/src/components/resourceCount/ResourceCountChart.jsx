@@ -75,7 +75,7 @@ const ResourceCountChart = ({
     return (
         <section
             className={classes.development}
-            aria-label={i18n.t('Resource development')}
+            aria-label={i18n.t('Resource counts over time')}
         >
             {historyNotice}
             <h2 className={classes.chartHeading}>
@@ -96,9 +96,7 @@ const ResourceCountChart = ({
                 <>
                     <Chart options={comparisonOptions} />
                     <p className={classes.formHint}>
-                        {i18n.t(
-                            'Recorded years are shown with the counts. See the table above for changes.'
-                        )}
+                        {i18n.t('Each count shows its recorded year.')}
                     </p>
                 </>
             ) : resource ? (
@@ -120,7 +118,7 @@ const ResourceCountChart = ({
                     {records.length === 1 && (
                         <p className={classes.formHint}>
                             {i18n.t(
-                                'Only one year is recorded for this resource.'
+                                'Only one year is available for this resource.'
                             )}
                         </p>
                     )}
@@ -129,7 +127,7 @@ const ResourceCountChart = ({
                     />
                     <p className={classes.formHint}>
                         {i18n.t(
-                            'Missing years are shown as gaps. Totals include recorded categories only.'
+                            'Gaps mean no count was recorded. Totals include only categories with recorded values.'
                         )}
                     </p>
                 </>

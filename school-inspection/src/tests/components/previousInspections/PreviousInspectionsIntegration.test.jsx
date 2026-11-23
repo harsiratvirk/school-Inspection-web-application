@@ -1,3 +1,4 @@
+// Check school selection, visit selection and history pagination together.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -99,7 +100,7 @@ test('opens the completed visit chosen on each history page', async () => {
         expect(container.textContent).not.toContain(
             'Saved comment for a0000000010'
         )
-        await act(async () => button('Show whole report').click())
+        await act(async () => button('View full report').click())
         expect(
             container.querySelector('#whole-inspection-report').textContent
         ).toContain('6')

@@ -15,7 +15,7 @@ const goTo = (id) =>
 // (fieldId, or targetId when several problems share one element).
 // getTitle can replace the default title, e.g. for saving instead of sending.
 const defaultTitle = (count) =>
-    i18n.t('Fix {{count}} answers before you send', { count })
+    i18n.t('Check {{count}} answers before continuing.', { count })
 
 const ErrorSummary = ({ problems, getTitle = defaultTitle }) =>
     problems.length === 0 ? null : (

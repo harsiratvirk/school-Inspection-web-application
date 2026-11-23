@@ -8,12 +8,12 @@ import classes from './ReviewAnswers.module.css'
 const getCountLabel = (count, confirmed) => {
     if (count === 1) {
         return confirmed
-            ? i18n.t('1 change checked')
-            : i18n.t('1 change to check')
+            ? i18n.t('1 answer checked')
+            : i18n.t('1 answer to check')
     }
     return confirmed
-        ? i18n.t('{{count}} changes checked', { count })
-        : i18n.t('{{count}} changes to check', { count })
+        ? i18n.t('{{count}} answers checked', { count })
+        : i18n.t('{{count}} answers to check', { count })
 }
 
 // Keep the whole sentence translatable and render values safely as React text.
@@ -52,8 +52,8 @@ const InspectionReviewWarnings = ({ rows, confirmed }) => {
                 <summary className={classes.warningSummary}>
                     <strong>
                         {confirmed
-                            ? i18n.t('Changes checked')
-                            : i18n.t('Check large changes')}
+                            ? i18n.t('Answers checked')
+                            : i18n.t('Answers to double-check')}
                     </strong>
                     <Tag>{getCountLabel(rows.length, confirmed)}</Tag>
                 </summary>

@@ -1,3 +1,4 @@
+// Check history states and follow-up eligibility using the visit date.
 // Test cases for inspectionHistory.js, which summarises a single inspection event for display in the school list.
 // Uses Jest in line with d2-app-scripts test.
 

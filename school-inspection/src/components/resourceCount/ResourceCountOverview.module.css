@@ -1,0 +1,51 @@
+/* Recorded resource counts, status labels and chart spacing. */
+.comparison {
+    display: grid;
+    gap: var(--spacers-dp24, 24px);
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+    padding-top: var(--spacers-dp24, 24px);
+    min-width: 0;
+}
+
+.sectionHeading {
+    margin: 0;
+    color: var(--colors-grey900, #212934);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* White card around the table, like the dashboard cards (issue #13) */
+.tableCard {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--colors-white);
+    border: 1px solid var(--colors-grey300);
+    border-radius: 6px;
+}
+
+/* Right-aligns the header text above the numbers (issue #13) */
+.numberHeader span {
+    justify-content: flex-end;
+}
+
+/* Group heading in the table (issue #13) */
+.groupLabel {
+    color: var(--colors-grey800);
+    font-weight: 500;
+}
+
+/* Year next to the number (issue #13) */
+.year {
+    color: var(--colors-grey700);
+    font-size: 12px;
+}
+
+/* Large changes stand out in the table (issue #13) */
+.largeChange {
+    color: var(--colors-red700);
+    font-weight: 500;
+}
+
+.ok {
+    color: var(--colors-grey700);
+}

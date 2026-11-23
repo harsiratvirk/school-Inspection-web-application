@@ -1,188 +1,30 @@
-import { useDataEngine } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { Button, NoticeBox } from '@dhis2/ui'
-import React, { useEffect, useRef, useState } from 'react'
-import { getCreatedInspectionId } from '../../api/getCreatedInspectionId.js'
-import { saveInspectionReport } from '../../api/inspectionReports.js'
-import { toEvent, useSubmitInspection } from '../../api/submitInspection.js'
-import {
-    createReportDetails,
-    validateInspectionReport,
-} from '../../utils/inspectionReview/inspectionReport.js'
-import { isInspectionSchool } from '../../utils/inspectionSetup/isInspectionSchool.js'
-import { getVisitDateError } from '../../utils/inspectionSetup/visitDate.js'
-import { saveResourceCount } from '../../utils/resourceCountSave.js'
-import { validate } from '../../utils/validate.js'
+import React, { useEffect, useRef } from 'react'
+import { useInspectionSubmission } from '../../hooks/useInspectionSubmission.js'
 import ErrorSummary from './ErrorSummary.jsx'
 
-// Prefer the Tracker validation message over a generic HTTP error.
-const getSubmitErrorMessage = (error) => {
-    const report = error?.details?.response ?? error?.details
-    const messages = report?.validationReport?.errorReports
-        ?.map(({ message }) => message)
-        .filter(Boolean)
-    return messages?.length
-        ? [...new Set(messages)].join(' ')
-        : error?.details?.message ||
-        error?.message ||
-        i18n.t('Could not send the inspection')
-}
-
-// Reused from InspectionFormPage (df325db) at the end of Review.
-// Validate the chosen visit date and only navigate after a confirmed save.
-const SubmitInspectionButton = ({
-    school,
-    values,
-    occurredAt,
-    observations = '',
-    onSubmitted,
-    disabled = false,
-    reportDetails,
-    pendingReport,
-    onPendingReport,
-    onSubmissionLockChange,
-    resourceCount,
-}) => {
-    const engine = useDataEngine()
-    const [submit, { loading, error: mutationError }] = useSubmitInspection()
-    const [showErrors, setShowErrors] = useState(false)
-    const [submitError, setSubmitError] = useState(null)
-    const [savedEventId, setSavedEventId] = useState(
-        pendingReport?.eventId ?? null
-    )
-    const [reportSaving, setReportSaving] = useState(false)
-    const [reportSaved, setReportSaved] = useState(false)
-    const reportSnapshot = useRef(pendingReport?.report ?? null)
-    const sending = useRef(false)
+// Render submission feedback and keep error focus in the presentation layer.
+const SubmitInspectionButton = (props) => {
+    const { reportDetails } = props
+    const {
+        problems,
+        showErrors,
+        submitError,
+        savedEventId,
+        reportSaving,
+        reportSaved,
+        unavailable,
+        loading,
+        onSend,
+    } = useInspectionSubmission(props)
     const feedbackRef = useRef(null)
-    const problems = validate(values)
-    const unavailable = disabled || !isInspectionSchool(school)
-
-    // This App Runtime version stores rejected mutations in error state;
-    // its Promise stays pending, so catch/finally alone cannot handle failures.
-    useEffect(() => {
-        if (mutationError) {
-            sending.current = false
-            setSubmitError(getSubmitErrorMessage(mutationError))
-            onSubmissionLockChange?.(false)
-        }
-    }, [mutationError, onSubmissionLockChange])
-
     useEffect(() => {
         if (submitError || (showErrors && problems.length > 0)) {
             feedbackRef.current?.focus({ preventScroll: true })
             feedbackRef.current?.scrollIntoView?.({ block: 'nearest' })
         }
     }, [submitError, showErrors, problems.length])
-
-    const finishReport = async (eventId) => {
-        setReportSaving(true)
-        try {
-            await saveInspectionReport(engine, reportSnapshot.current)
-            // The resource count is saved with the inspection. Saving it again is safe.
-            if (resourceCount) {
-                await saveResourceCount(engine, resourceCount)
-            }
-            setReportSaved(true)
-            onSubmitted?.({ eventId, school })
-        } catch (error) {
-            setSubmitError(getSubmitErrorMessage(error))
-        } finally {
-            setReportSaving(false)
-            sending.current = false
-        }
-    }
-
-    const onSend = async () => {
-        if (
-            unavailable ||
-            loading ||
-            sending.current ||
-            reportSaved ||
-            (savedEventId && !reportDetails)
-        ) {
-            return
-        }
-        if (savedEventId && reportDetails) {
-            sending.current = true
-            setSubmitError(null)
-            await finishReport(savedEventId)
-            return
-        }
-        setShowErrors(true)
-        setSubmitError(null)
-        const dateError = getVisitDateError(occurredAt)
-        if (dateError) {
-            setSubmitError(dateError)
-            return
-        }
-        if (problems.length > 0) {
-            return
-        }
-
-        if (reportDetails) {
-            try {
-                reportSnapshot.current = createReportDetails(reportDetails)
-            } catch (error) {
-                setSubmitError(error.message)
-                return
-            }
-        }
-        sending.current = true
-        onSubmissionLockChange?.(true)
-        let eventId
-        try {
-            const report = await submit({
-                events: [
-                    toEvent({
-                        orgUnit: school.id,
-                        values,
-                        occurredAt,
-                        observations,
-                    }),
-                ],
-            })
-            eventId = getCreatedInspectionId(report)
-            if (!eventId) {
-                throw new Error(
-                    i18n.t(
-                        'DHIS2 did not confirm that the inspection was saved. Check DHIS2 before trying again.'
-                    )
-                )
-            }
-            setSavedEventId(eventId)
-            if (reportDetails) {
-                reportSnapshot.current = validateInspectionReport(
-                    { ...reportSnapshot.current, eventId },
-                    { eventId, schoolId: school.id }
-                )
-                onPendingReport?.({ eventId, report: reportSnapshot.current })
-            }
-        } catch (error) {
-            setSubmitError(getSubmitErrorMessage(error))
-            sending.current = false
-            onSubmissionLockChange?.(Boolean(eventId))
-            return
-        } finally {
-            if (!eventId || !reportDetails) {
-                sending.current = false
-            }
-        }
-        if (reportDetails) {
-            await finishReport(eventId)
-            return
-        }
-        if (resourceCount) {
-            try {
-                await saveResourceCount(engine, resourceCount)
-            } catch (error) {
-                setSubmitError(getSubmitErrorMessage(error))
-                return
-            }
-        }
-        // Let the caller choose the next page; saving and navigation stay separate.
-        onSubmitted?.({ eventId, school })
-    }
 
     return (
         <>
@@ -194,14 +36,16 @@ const SubmitInspectionButton = ({
                             error
                             title={
                                 savedEventId
-                                    ? i18n.t('Inspection saved, but not everything was saved')
+                                    ? i18n.t(
+                                          'Inspection saved. Some details still need saving.'
+                                      )
                                     : i18n.t('Could not send the inspection')
                             }
                         >
                             {savedEventId && (
                                 <p>
                                     {i18n.t(
-                                        'Your inspection is saved. Retry saving the rest below; the inspection will not be sent again.'
+                                        'Your inspection is saved. Select “Retry saving” to save the remaining details without sending it again.'
                                     )}
                                 </p>
                             )}
@@ -225,8 +69,8 @@ const SubmitInspectionButton = ({
                 {reportSaving
                     ? i18n.t('Saving...')
                     : savedEventId && reportDetails && !reportSaved
-                    ? i18n.t('Retry saving')
-                    : savedEventId
+                      ? i18n.t('Retry saving')
+                      : savedEventId
                         ? i18n.t('Inspection submitted')
                         : i18n.t('Send inspection')}
             </Button>

@@ -1,3 +1,4 @@
+// Check the recommended type and the six-month limit for follow-up.
 import React, { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import InspectionTypeSummary from '../../../components/inspectionSetup/InspectionTypeSummary.jsx'

@@ -129,7 +129,7 @@ const ResourceCountReviewTable = ({
                                     <span className={classes.checkLabel}>
                                         {confirmed
                                             ? i18n.t('Checked')
-                                            : i18n.t('To double-check')}
+                                            : i18n.t('Check this answer')}
                                     </span>
                                 )}
                             </DataTableCell>

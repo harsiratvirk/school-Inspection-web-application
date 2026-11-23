@@ -35,10 +35,10 @@ const ReviewSubmission = ({
             return (
                 <NoticeBox
                     error
-                    title={i18n.t('Could not restore the pending report')}
+                    title={i18n.t('Could not reopen the unfinished report')}
                 >
                     {i18n.t(
-                        'The inspection may already be saved. Check Previous inspections before sending anything again.'
+                        'Check Previous inspections before trying again. The inspection may already be saved.'
                     )}
                 </NoticeBox>
             )
@@ -95,10 +95,10 @@ const ReviewSubmission = ({
                             <Help>
                                 {pendingReport
                                     ? i18n.t(
-                                          'Inspection saved. The rest still needs to be saved.'
+                                          'Inspection saved. Some details still need saving.'
                                       )
                                     : i18n.t(
-                                          'Head teacher approval needed to send the inspection'
+                                          'Enter the head teacher’s name and confirm approval before sending.'
                                       )}
                             </Help>
                         </div>

@@ -1,3 +1,4 @@
+// Show saved improvements and head teacher approval without editing the report.
 import i18n from '@dhis2/d2-i18n'
 import { IconCheckmarkCircle16, IconList24, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
@@ -24,7 +25,7 @@ const SavedInspectionReport = ({ result }) => {
         return (
             <p>
                 {i18n.t(
-                    'No saved report information is available for this visit.'
+                    'No saved improvements or approval were found for this inspection.'
                 )}
             </p>
         )
@@ -44,7 +45,7 @@ const SavedInspectionReport = ({ result }) => {
                     </h3>
                     <p className={classes.reportCaption}>
                         {i18n.t(
-                            'Actions agreed during the previous inspection.'
+                            'Improvements agreed at the previous inspection.'
                         )}
                     </p>
                     <FollowUpImprovements
@@ -61,7 +62,7 @@ const SavedInspectionReport = ({ result }) => {
                                     carriedFrom.improvementId === item.id
                             )
                             return carried
-                                ? i18n.t('Carried forward')
+                                ? i18n.t('Kept for next visit')
                                 : i18n.t('Not confirmed')
                         }}
                         renderAction={(item) => (
@@ -89,7 +90,7 @@ const SavedInspectionReport = ({ result }) => {
                     {i18n.t('Agreed improvements for this visit')}
                 </h3>
                 <p className={classes.reportCaption}>
-                    {i18n.t('Actions to be addressed after this inspection.')}
+                    {i18n.t('Improvements agreed during this inspection.')}
                 </p>
                 {report.improvements.length ? (
                     <ul className={classes.improvements}>
@@ -99,7 +100,7 @@ const SavedInspectionReport = ({ result }) => {
                                     <span>{item.description}</span>
                                     <Tag>
                                         {item.carriedFrom
-                                            ? i18n.t('Carried forward')
+                                            ? i18n.t('Kept for next visit')
                                             : i18n.t('Not confirmed')}
                                     </Tag>
                                 </div>

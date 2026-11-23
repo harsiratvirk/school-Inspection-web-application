@@ -1,3 +1,4 @@
+/* Layout for the local example as it moves from setup to form and review. */
 .section {
     display: grid;
     gap: var(--spacers-dp16, 16px);

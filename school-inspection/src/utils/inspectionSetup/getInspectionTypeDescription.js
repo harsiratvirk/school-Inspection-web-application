@@ -3,7 +3,9 @@ import i18n from '@dhis2/d2-i18n'
 // Explain why follow-up is available for the selected visit date.
 export const getInspectionTypeDescription = (inspection) => {
     if (inspection?.state === 'none') {
-        return i18n.t('No previous inspection was found. Start with Routine.')
+        return i18n.t(
+            'This is the school’s first recorded inspection. Routine is selected.'
+        )
     }
 
     if (inspection?.state === 'error') {
@@ -18,16 +20,16 @@ export const getInspectionTypeDescription = (inspection) => {
 
     if (!inspection.date) {
         return i18n.t(
-            'The previous visit date is unknown. Choose Routine; Follow-up cannot be checked.'
+            'The previous inspection date is missing. Follow-up is unavailable.'
         )
     }
 
     if (inspection.followUpPossible) {
         return i18n.t(
-            'The previous inspection was within six months of this visit. Follow-up is recommended; Routine is also available.'
+            'The previous inspection was within six months. Follow-up is recommended.'
         )
     }
     return i18n.t(
-        'Follow-up requires a completed inspection within six months of this visit. Choose Routine. You can still compare earlier answers in Review.'
+        'No completed inspection was found within six months of this visit. Routine is selected. Earlier answers are available in Review.'
     )
 }

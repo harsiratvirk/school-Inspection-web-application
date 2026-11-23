@@ -62,7 +62,7 @@ const ReviewAnswersPanel = ({
                     >
                         {showHistory
                             ? i18n.t('Hide previous answers')
-                            : i18n.t('Compare with previous inspection')}
+                            : i18n.t('Show previous answers')}
                     </Button>
                 </div>
             )}

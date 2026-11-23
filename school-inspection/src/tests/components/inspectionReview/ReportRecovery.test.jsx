@@ -1,3 +1,4 @@
+// Check that a failed report save can be retried without creating another inspection.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -209,7 +210,7 @@ test.each(['routine', 'follow-up'])(
             await act(async () => button('2. View results').click())
             await act(async () => button('Send inspection').click())
             expect(container.textContent).toContain(
-                'Inspection saved, but not everything was saved'
+                'Inspection saved. Some details still need saving.'
             )
             expect(locationSnapshot.state.pendingReport.eventId).toBe(eventId)
             if (inspectionType === 'follow-up') {

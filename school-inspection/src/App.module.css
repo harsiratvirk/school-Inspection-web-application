@@ -1,3 +1,4 @@
+/* Main app layout, with the sidebar beside the scrolling page area. */
 .appWrapper {
     display: grid;
     grid-template-areas: 'sidebar' 'main' 'footer';

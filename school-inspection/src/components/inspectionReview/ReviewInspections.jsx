@@ -39,7 +39,7 @@ const ReviewInspections = ({
             ))}
             <Help className={classes.censusHelp}>
                 {i18n.t(
-                    'Latest annual counts saved in DHIS2, with the year beside each value. “—” means no matching resource field. “Not recorded” means no saved value for this school.',
+                    'Last recorded annual counts in DHIS2. Each value shows its year. “—” means no matching resource field. “Not recorded” means no value was found for this school.',
                     { nsSeparator: false }
                 )}
             </Help>

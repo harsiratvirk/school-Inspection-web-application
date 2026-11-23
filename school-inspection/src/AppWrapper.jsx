@@ -1,3 +1,4 @@
+// Connect the sidebar and pages. Reset scrolling when the route changes.
 import React from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
 import ScrollToTop from './components/navigation/ScrollToTop.jsx'

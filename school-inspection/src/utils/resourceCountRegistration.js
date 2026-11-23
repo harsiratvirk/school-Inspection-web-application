@@ -1,3 +1,4 @@
+// Prepare category values for the selected school and year without deleting empty fields.
 import i18n from '@dhis2/d2-i18n'
 import { getResourceGroups } from './resourceCountConfig.js'
 
@@ -6,13 +7,11 @@ const resources = () =>
 
 export const getRegistrationProblem = (dataSet, schoolId) => {
     if (!dataSet?.organisationUnits?.some(({ id }) => id === schoolId)) {
-        return i18n.t(
-            'This school is not assigned to the resource count data set.'
-        )
+        return i18n.t('Resource counting is not available for this school.')
     }
     if (dataSet.access?.data?.write !== true) {
         return i18n.t(
-            'You do not have permission to register resource counts for this data set.'
+            'You do not have permission to save resource counts for this school.'
         )
     }
     if (dataSet.periodType !== 'Yearly') {
@@ -21,12 +20,9 @@ export const getRegistrationProblem = (dataSet, schoolId) => {
     return null
 }
 
-export const getResourceCombos = (dataSet) => {
+export const getResourceCombosFromElements = (dataElements) => {
     const elements = new Map(
-        (dataSet?.dataSetElements ?? []).map(({ dataElement }) => [
-            dataElement.id,
-            dataElement,
-        ])
+        dataElements.map((element) => [element.id, element])
     )
     return Object.fromEntries(
         resources().map(({ id, censusUid }) => [
@@ -38,6 +34,11 @@ export const getResourceCombos = (dataSet) => {
         ])
     )
 }
+
+export const getResourceCombos = (dataSet) =>
+    getResourceCombosFromElements(
+        (dataSet?.dataSetElements ?? []).map(({ dataElement }) => dataElement)
+    )
 
 // Keep categories separate, including recorded zeroes. Missing categories stay empty.
 export const getRegistrationCounts = (

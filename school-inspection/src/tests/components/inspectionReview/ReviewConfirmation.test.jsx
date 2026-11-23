@@ -1,3 +1,4 @@
+// Check when review confirmation is kept and when changed answers reset it.
 import React, { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -40,15 +41,13 @@ test.each([false, true])(
             ).toHaveLength(1)
             expect(container.textContent).toContain(
                 hasWarnings
-                    ? 'I have reviewed all inspection answers, including the highlighted changes.'
-                    : 'I have reviewed all inspection answers.'
+                    ? 'I have checked all answers, including the highlighted changes.'
+                    : 'I have checked all answers.'
             )
             expect(button.disabled).toBe(true)
             button.click()
             expect(onContinue).not.toHaveBeenCalled()
-            expect(container.textContent).toContain(
-                'Press “Confirm review” to continue'
-            )
+            expect(container.textContent).toContain('Tick the box to continue.')
             await act(async () => checkbox.click())
             expect(button.disabled).toBe(false)
             expect(container.querySelector('[role="status"]')).toBeNull()

@@ -1,3 +1,4 @@
+// Keep answers in the draft until the final submission. Both inspection types use this form.
 import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
@@ -171,7 +172,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                 </PageTitle>
                 <p className={classes.description}>
                     {i18n.t(
-                        'Answer all questions. Missing answers are shown in red.'
+                        'Answer every question. Missing answers are marked in red.'
                     )}
                 </p>
             </header>

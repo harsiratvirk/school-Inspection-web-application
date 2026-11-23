@@ -1,3 +1,4 @@
+// Show how often an improvement was kept for another visit, using saved links only.
 import { useDataEngine } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import React, { useEffect, useState } from 'react'
@@ -53,7 +54,7 @@ const ImprovementHistory = ({ report, item, reviewed = false }) => {
     if (result.incomplete) {
         return (
             <p className={classes.trackingMessage}>
-                {i18n.t('Earlier progress is unavailable.')}
+                {i18n.t('Earlier follow-up information could not be found.')}
             </p>
         )
     }
@@ -63,8 +64,8 @@ const ImprovementHistory = ({ report, item, reviewed = false }) => {
     return (
         <p className={classes.trackingMessage}>
             {result.carriedCount === 1
-                ? i18n.t('Carried forward once')
-                : i18n.t('Carried forward {{count}} times', {
+                ? i18n.t('Kept for another visit once')
+                : i18n.t('Kept for another visit {{count}} times', {
                       count: result.carriedCount,
                   })}
         </p>

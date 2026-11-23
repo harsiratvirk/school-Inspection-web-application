@@ -27,7 +27,7 @@ const FollowUpImprovements = ({
                 <>
                     <h3>{i18n.t('Follow-up of previous improvements')}</h3>
                     <p className={classes.previousVisit}>
-                        {i18n.t('Previous visit: {{date}}', {
+                        {i18n.t('From the inspection on {{date}}', {
                             nsSeparator: false,
                             date: formatVisitDate(review.sourceVisitDate),
                         })}
@@ -65,7 +65,7 @@ const FollowUpImprovements = ({
             {onChange && (
                 <p className={classes.help}>
                     {i18n.t(
-                        'Tick only improvements you have confirmed are done.'
+                        'Tick the improvements you have checked and confirmed are complete.'
                     )}
                 </p>
             )}

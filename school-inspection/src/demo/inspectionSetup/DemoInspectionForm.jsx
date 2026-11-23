@@ -37,7 +37,7 @@ const DemoInspectionForm = ({
             </h3>
             <p>
                 {i18n.t(
-                    'Answer all questions. Missing answers are shown in red.'
+                    'Answer every question. Missing answers are marked in red.'
                 )}
             </p>
             {SECTIONS.map((section) => (

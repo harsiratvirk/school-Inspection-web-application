@@ -1,3 +1,4 @@
+// Compare counts with our chosen percentage limits. Missing values are not zero.
 import i18n from '@dhis2/d2-i18n'
 import {
     LARGE_DECREASE_PERCENT,

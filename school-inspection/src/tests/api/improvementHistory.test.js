@@ -1,3 +1,4 @@
+// Check saved links between improvements without guessing from similar wording.
 import { loadImprovementHistory } from '../../api/improvementHistory.js'
 import { validateInspectionReport } from '../../utils/inspectionReview/inspectionReport.js'
 

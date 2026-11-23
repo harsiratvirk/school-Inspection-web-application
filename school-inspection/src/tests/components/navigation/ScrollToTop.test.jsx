@@ -1,3 +1,4 @@
+// Check that navigation starts at the top without resetting ordinary re-renders.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter, useNavigate } from 'react-router'

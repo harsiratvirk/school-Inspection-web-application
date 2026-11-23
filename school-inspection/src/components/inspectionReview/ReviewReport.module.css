@@ -1,3 +1,4 @@
+/* Report sections, improvement fields and head teacher approval. */
 .report {
     display: grid;
     gap: var(--spacers-dp16, 16px);

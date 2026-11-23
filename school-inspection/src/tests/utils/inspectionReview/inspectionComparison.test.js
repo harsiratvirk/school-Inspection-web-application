@@ -1,3 +1,4 @@
+// Check previous-visit selection, answer matching and review warning rules.
 // Check visit dates, answer matching and large-change rules.
 import { SECTIONS } from '../../../api/fields.js'
 import { buildReviewSections } from '../../../utils/inspectionReview/buildReviewSections.js'

@@ -1,3 +1,4 @@
+// Check six calendar months, month ends and the option to choose routine.
 import {
     addSixMonths,
     isFollowUpDateEligible,

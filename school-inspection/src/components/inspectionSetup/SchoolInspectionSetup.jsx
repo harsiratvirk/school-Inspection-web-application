@@ -40,7 +40,9 @@ const SchoolInspectionSetup = ({
                 max={today}
                 error={Boolean(dateError)}
                 validationText={dateError ?? undefined}
-                helpText={i18n.t('Use the date you visited the school.')}
+                helpText={i18n.t(
+                    'Enter the date you visited the school, even if you are recording it later.'
+                )}
                 onChange={({ value }) => onDateChange(value)}
                 inputWidth="240px"
             />

@@ -1,3 +1,4 @@
+// Check chart updates and the description available to screen readers.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import Chart from '../../../components/charts/Chart.jsx'

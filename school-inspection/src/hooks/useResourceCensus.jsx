@@ -1,3 +1,4 @@
+// Load counts for the selected school. Local examples use their own data instead.
 import { useDataQuery } from '@dhis2/app-runtime'
 import { useEffect, useMemo, useState } from 'react'
 import { resourceCountSchoolsQuery } from '../api/resourceCountRegistration.js'

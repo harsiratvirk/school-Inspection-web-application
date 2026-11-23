@@ -7,13 +7,13 @@ import { CENSUS_RESOURCES } from '@/api/config'
 export const getDemoSchools = () => [
     {
         id: 'demo-large',
-        displayName: i18n.t('Example school: large changes', {
+        displayName: i18n.t('Demo school – large changes', {
             nsSeparator: false,
         }),
     },
     {
         id: 'demo-small',
-        displayName: i18n.t('Example school: small changes', {
+        displayName: i18n.t('Demo school – small changes', {
             nsSeparator: false,
         }),
     },

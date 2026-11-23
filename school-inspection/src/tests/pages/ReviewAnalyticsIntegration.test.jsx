@@ -1,3 +1,4 @@
+// Check review tabs, analytics and submission as one connected flow.
 import { useDataEngine, useDataMutation } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -146,14 +147,14 @@ test('continues from the confirmation panel to results and preserves confirmatio
             .querySelector('#inspector-comments-heading')
             .closest('section').textContent
     ).toContain('Repair the library.')
-    expect(button('Continue to view results').disabled).toBe(true)
+    expect(button('Continue to results').disabled).toBe(true)
     expect(
         container.querySelector('input[name="reviewChecked"]')
     ).not.toBeNull()
     expect(query.mock.calls.some(([q]) => q.school)).toBe(false)
     const checkbox = container.querySelector('input[name="reviewChecked"]')
     await act(async () => checkbox.click())
-    expect(button('Continue to view results').disabled).toBe(false)
+    expect(button('Continue to results').disabled).toBe(false)
     if (!container.querySelector('input[name="reviewChecked"]').checked) {
         await act(async () =>
             container.querySelector('input[name="reviewChecked"]').click()
@@ -167,7 +168,7 @@ test('continues from the confirmation panel to results and preserves confirmatio
     )
     await act(async () => button('1. Check answers').click())
     expect(checkbox.checked).toBe(true)
-    await act(async () => button('Continue to view results').click())
+    await act(async () => button('Continue to results').click())
     expect(button('2. View results').getAttribute('aria-selected')).toBe('true')
     expect(navigate).not.toHaveBeenCalled()
 })
@@ -191,7 +192,7 @@ test('history failure keeps current answers visible and does not claim this is t
     )
     expect(container.querySelector('[role="img"]')).not.toBeNull()
     expect(button('Progress over time')).toBeUndefined()
-    expect(button('Continue to view results').disabled).toBe(false)
+    expect(button('Continue to results').disabled).toBe(false)
     await act(async () => button('1. Check answers').click())
     expect(button('1. Check answers').getAttribute('aria-selected')).toBe(
         'true'
@@ -281,7 +282,7 @@ test('uses one review confirmation for collapsed large changes and all answers',
     const details = [...container.querySelectorAll('details')].find((item) =>
         item
             .querySelector('summary')
-            ?.textContent.includes('Check large changes')
+            ?.textContent.includes('Answers to double-check')
     )
     expect(details).toBeDefined()
     expect(details.open).toBe(false)
@@ -293,13 +294,13 @@ test('uses one review confirmation for collapsed large changes and all answers',
     expect(details.open).toBe(true)
     const checkbox = container.querySelector('input[name="reviewChecked"]')
     await act(async () => checkbox.click())
-    expect(details.textContent).toContain('Changes checked')
-    expect(button('Continue to view results').disabled).toBe(false)
+    expect(details.textContent).toContain('Answers checked')
+    expect(button('Continue to results').disabled).toBe(false)
     expect(button('2. View results').getAttribute('aria-disabled')).toBe(
         'false'
     )
     await act(async () => checkbox.click())
-    expect(details.textContent).toContain('Check large changes')
+    expect(details.textContent).toContain('Answers to double-check')
     expect(button('2. View results').getAttribute('aria-disabled')).toBe('true')
     await act(async () => checkbox.click())
     await act(async () => button('2. View results').click())
@@ -437,7 +438,7 @@ test('moves between the two tabs with footer buttons and returns without losing 
     await act(async () =>
         container.querySelector('input[name="reviewChecked"]').click()
     )
-    await act(async () => button('Continue to view results').click())
+    await act(async () => button('Continue to results').click())
     expect(button('2. View results').getAttribute('aria-selected')).toBe('true')
     expect(document.activeElement).toBe(button('2. View results'))
     expect(navigate).not.toHaveBeenCalled()
@@ -458,7 +459,7 @@ test('moves between the two tabs with footer buttons and returns without losing 
     expect(container.querySelector('input[name="reviewChecked"]').checked).toBe(
         true
     )
-    await act(async () => button('Continue to view results').click())
+    await act(async () => button('Continue to results').click())
     expect(
         container.querySelector('textarea[name="improvement-1"]').value
     ).toBe('Repair classroom doors')
@@ -515,7 +516,7 @@ test('scrolls to the top of each new tab after its panel is shown', async () => 
             container.querySelector('input[name="reviewChecked"]').click()
         )
         expect(selectedTabs).toEqual([])
-        await act(async () => button('Continue to view results').click())
+        await act(async () => button('Continue to results').click())
         await act(async () => button('1. Check answers').click())
         expect(selectedTabs).toEqual(['2. View results', '1. Check answers'])
     } finally {

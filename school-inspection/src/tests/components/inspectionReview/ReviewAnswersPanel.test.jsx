@@ -1,3 +1,4 @@
+// Check how routine and follow-up display earlier answers and review warnings.
 import React, { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import ReviewAnswersPanel from '../../../components/inspectionReview/ReviewAnswersPanel.jsx'
@@ -71,9 +72,9 @@ test('routine starts with current answers but keeps quality warnings and optiona
     expect(container.textContent).not.toContain(
         'Previous inspection (2025-01-01)'
     )
-    expect(container.textContent).toContain('Check large changes')
-    expect(container.textContent).toContain('To double-check')
-    await act(async () => button('Compare with previous inspection').click())
+    expect(container.textContent).toContain('Answers to double-check')
+    expect(container.textContent).toContain('Check this answer')
+    await act(async () => button('Show previous answers').click())
     expect(container.textContent).toContain('Previous inspection (2025-01-01)')
     expect(button('Hide previous answers').getAttribute('aria-expanded')).toBe(
         'true'
@@ -83,19 +84,19 @@ test('routine starts with current answers but keeps quality warnings and optiona
     )
     await act(async () => button('Hide previous answers').click())
     expect(container.querySelector('[name="reviewChecked"]').checked).toBe(true)
-    expect(container.textContent).toContain('Changes checked')
+    expect(container.textContent).toContain('Answers checked')
 })
 
 test('follow-up always shows the comparison without a hide control', async () => {
     await render('follow-up')
     expect(container.textContent).toContain('Previous inspection (2025-01-01)')
     expect(button('Hide previous answers')).toBeUndefined()
-    expect(button('Compare with previous inspection')).toBeUndefined()
+    expect(button('Show previous answers')).toBeUndefined()
 })
 
 test('a first routine has no empty history control or column', async () => {
     await render('routine', false)
-    expect(button('Compare with previous inspection')).toBeUndefined()
+    expect(button('Show previous answers')).toBeUndefined()
     expect(container.textContent).not.toContain('Previous inspection')
 })
 
@@ -133,7 +134,7 @@ test('availability and condition warnings use readable labels and the existing c
     expect(container.textContent).toContain(
         'Toilet condition changed from Good to Not good'
     )
-    expect(container.textContent).toContain('2 changes to check')
+    expect(container.textContent).toContain('2 answers to check')
     expect(container.textContent).toContain(
         'Please check that the following answers are correct:'
     )
@@ -147,6 +148,6 @@ test('availability and condition warnings use readable labels and the existing c
     await act(async () =>
         container.querySelector('[name="reviewChecked"]').click()
     )
-    expect(container.textContent).toContain('2 changes checked')
-    expect(container.textContent).toContain('Changes checked')
+    expect(container.textContent).toContain('2 answers checked')
+    expect(container.textContent).toContain('Answers checked')
 })

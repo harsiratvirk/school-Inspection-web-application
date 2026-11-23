@@ -1,3 +1,4 @@
+/* Layout for analytics tabs, summary tiles and charts. */
 .analytics {
     display: flex;
     flex-direction: column;

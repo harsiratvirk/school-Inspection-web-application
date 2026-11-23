@@ -1,3 +1,4 @@
+// Check school assignment and prevent counts from one school appearing for another.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'

@@ -1,3 +1,4 @@
+// Check the resource counts for the visit year, including missing counts.
 import { CustomDataProvider } from '@dhis2/app-runtime'
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
