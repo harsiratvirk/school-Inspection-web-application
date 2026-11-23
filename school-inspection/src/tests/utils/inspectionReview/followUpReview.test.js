@@ -1,3 +1,4 @@
+// Check the saved follow-up snapshot and support for reports without one.
 import { validateFollowUpReview } from '../../../utils/inspectionReview/followUpReview.js'
 import {
     createReportDetails,

@@ -1,12 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import {
-    NoticeBox,
-    SingleSelectField,
-    SingleSelectOption,
-    Tab,
-    TabBar,
-    Tag,
-} from '@dhis2/ui'
+import { NoticeBox, Tab, TabBar, Tag } from '@dhis2/ui'
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import {
@@ -14,6 +7,8 @@ import {
     buildConditionOptions,
     buildProgressOptions,
     getClusterPosition,
+    getClusterRows,
+    getVisitsForChart,
 } from '../../utils/analytics/analyticsCharts.js'
 import {
     getIndicators,
@@ -23,7 +18,6 @@ import {
 import Chart from '../charts/Chart.jsx'
 import classes from './InspectionAnalytics.module.css'
 import KeyFindings from './KeyFindings.jsx'
-import ResourceTab from './ResourceTab.jsx'
 
 // Additional requirement 5: the inspector and the head teacher go through the
 // results together. Used as part 2 of the review page (step 5).
@@ -46,8 +40,8 @@ StatTile.propTypes = {
 }
 
 // Tab 1: the result of this visit
-const SummaryTab = ({ school, visit }) => {
-    const data = { values: visit.values, learners: school.learners }
+const SummaryTab = ({ visit }) => {
+    const data = { values: visit.values }
     const summary = getSummary(data)
     const findings = getKeyFindings(data)
 
@@ -56,11 +50,11 @@ const SummaryTab = ({ school, visit }) => {
             <div className={classes.tiles}>
                 <StatTile
                     value={show(summary.score)}
-                    label={i18n.t('Overall condition score (0-100)')}
+                    label={i18n.t('Overall condition (out of 100)')}
                 />
                 <StatTile
                     value={`${summary.goodItems}/${summary.ratedItems}`}
-                    label={i18n.t('Items rated Good or better')}
+                    label={i18n.t('Conditions rated Good or Very good')}
                 />
                 <StatTile
                     value={`${summary.facilitiesAvailable}/${summary.facilitiesTotal}`}
@@ -69,14 +63,6 @@ const SummaryTab = ({ school, visit }) => {
                 <StatTile
                     value={`${show(summary.cleanClassrooms)}/${show(summary.classrooms)}`}
                     label={i18n.t('Clean and secure classrooms')}
-                />
-                <StatTile
-                    value={show(summary.learnersPerClassroom)}
-                    label={i18n.t('Learners per classroom')}
-                />
-                <StatTile
-                    value={show(summary.learnersPerToilet)}
-                    label={i18n.t('Learners per toilet')}
                 />
             </div>
 
@@ -95,7 +81,6 @@ const SummaryTab = ({ school, visit }) => {
 const schoolShape = PropTypes.shape({
     id: PropTypes.string.isRequired,
     displayName: PropTypes.string.isRequired,
-    learners: PropTypes.number,
 })
 const visitShape = PropTypes.shape({
     date: PropTypes.string.isRequired,
@@ -103,48 +88,44 @@ const visitShape = PropTypes.shape({
 })
 
 SummaryTab.propTypes = {
-    school: schoolShape.isRequired,
     visit: visitShape.isRequired,
 }
 
 // Tab 2: how the school has developed between visits
-const ProgressTab = ({ school, visits, indicator }) => {
-    if (visits.length < 2) {
+const ProgressTab = ({ visits, indicator }) => {
+    const shownVisits = getVisitsForChart(visits)
+    if (shownVisits.length < 2) {
         return (
-            <NoticeBox title={i18n.t('First inspection of this school')}>
-                {i18n.t(
-                    'There are no earlier visits to compare with. This visit is the starting point for the next one.'
-                )}
+            <NoticeBox title={i18n.t('Progress over time')}>
+                {visits.length === 1
+                    ? i18n.t(
+                          'This is the first inspection. Future visits can be compared with these results.'
+                      )
+                    : i18n.t(
+                          'No earlier visit dates are available for comparison.'
+                      )}
             </NoticeBox>
         )
     }
 
-    const [previous, latest] = visits
+    const [previous, latest] = shownVisits
         .slice(-2)
-        .map(({ values }) =>
-            indicator.getValue({ values, learners: school.learners })
-        )
+        .map(({ values }) => indicator.getValue({ values }))
 
     return (
         <div className={classes.card}>
-            <Chart
-                options={buildProgressOptions(
-                    indicator,
-                    visits,
-                    school.learners
-                )}
-            />
+            <Chart options={buildProgressOptions(indicator, shownVisits)} />
             {previous !== null && latest !== null && (
                 <p className={classes.note}>
                     {previous === latest
                         ? i18n.t(
-                              'No change since the last visit ({{value}}).',
+                              'No change since the previous inspection ({{value}}).',
                               {
                                   value: latest,
                               }
                           )
                         : i18n.t(
-                              'Changed from {{previous}} to {{latest}} since the last visit.',
+                              'Score changed from {{previous}} to {{latest}} since the previous inspection.',
                               { previous, latest }
                           )}
                 </p>
@@ -161,22 +142,41 @@ const indicatorShape = PropTypes.shape({
 
 ProgressTab.propTypes = {
     indicator: indicatorShape.isRequired,
-    school: schoolShape.isRequired,
     visits: PropTypes.arrayOf(visitShape).isRequired,
 }
 
 // Tab 3: this school next to the other schools in the cluster
 const ClusterTab = ({ school, schools, indicator, clusterName }) => {
+    const comparable = getClusterRows(indicator, schools)
+    if (!comparable.some(({ id }) => id === school.id)) {
+        return (
+            <NoticeBox title={i18n.t('Compare schools')}>
+                {i18n.t(
+                    'The current inspection has no condition ratings to compare.'
+                )}
+            </NoticeBox>
+        )
+    }
+    // A chart containing only this school would not be a school comparison.
+    if (!comparable.some(({ id }) => id !== school.id)) {
+        return (
+            <NoticeBox title={i18n.t('Compare schools')}>
+                {i18n.t(
+                    'No other schools with comparable inspection results are available.'
+                )}
+            </NoticeBox>
+        )
+    }
     const position = getClusterPosition(indicator, schools, school.id)
     // Fallback while the name is loading or if it could not be read
-    const cluster = clusterName ?? i18n.t('the cluster')
+    const cluster = clusterName ?? i18n.t('this school group')
 
     return (
         <div className={classes.card}>
             {/* Shows which cluster the school is compared with */}
             <div className={classes.clusterInfo}>
                 <Tag neutral bold>
-                    {i18n.t('Cluster: {{cluster}}', {
+                    {i18n.t('School group: {{cluster}}', {
                         nsSeparator: false,
                         cluster,
                         interpolation: { escapeValue: false },
@@ -184,7 +184,7 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
                 </Tag>
                 <span>
                     {i18n.t(
-                        '{{school}} is compared with the other inspected schools in this cluster.',
+                        '{{school}} is compared with the latest available inspection for each other school in this group.',
                         {
                             school: school.displayName,
                             interpolation: { escapeValue: false },
@@ -211,8 +211,10 @@ const ClusterTab = ({ school, schools, indicator, clusterName }) => {
                         }
                     )}{' '}
                     {position.meetsStandard
-                        ? i18n.t('The school meets the standard.')
-                        : i18n.t('The school does not meet the standard.')}
+                        ? i18n.t('The score meets the comparison threshold.')
+                        : i18n.t(
+                              'The score does not meet the comparison threshold.'
+                          )}
                 </p>
             )}
         </div>
@@ -226,30 +228,24 @@ ClusterTab.propTypes = {
     schools: PropTypes.arrayOf(schoolShape).isRequired,
 }
 
-// school: { id, displayName, learners }
+// school: { id, displayName }
 // visits: [{ date, values }], oldest first. The last one is this visit.
-// clusterSchools: [{ id, displayName, learners, values }], the other schools
+// clusterSchools: [{ id, displayName, values }], the other schools
 // clusterName: name of the cluster from DHIS2, e.g. "Banjul"
-// resourceCounts: { counts, year } from the census, or null (see ResourceTab)
 const InspectionAnalytics = ({
     school,
     visits,
     clusterSchools,
     clusterName,
-    resourceCounts,
-    resourcesLoading,
-    resourcesError,
     historyAvailable = true,
 }) => {
     const [tab, setTab] = useState('summary')
-    const [indicatorId, setIndicatorId] = useState('score')
 
     const visit = visits[visits.length - 1]
     // This school with today's answers, next to the latest visit of the others
     const schools = [{ ...school, values: visit.values }, ...clusterSchools]
 
-    const indicators = getIndicators()
-    const indicator = indicators.find(({ id }) => id === indicatorId)
+    const [indicator] = getIndicators()
 
     // Progress and cluster need earlier inspections, so they are hidden when
     // those could not be loaded
@@ -258,10 +254,9 @@ const InspectionAnalytics = ({
         ...(historyAvailable
             ? [
                   { id: 'progress', label: i18n.t('Progress over time') },
-                  { id: 'cluster', label: i18n.t('Compare with cluster') },
+                  { id: 'cluster', label: i18n.t('Compare schools') },
               ]
             : []),
-        { id: 'resources', label: i18n.t('Resources') },
     ]
 
     return (
@@ -278,40 +273,11 @@ const InspectionAnalytics = ({
                 ))}
             </TabBar>
 
-            {tab === 'summary' && <SummaryTab school={school} visit={visit} />}
-            {tab === 'resources' && (
-                <ResourceTab
-                    resourceCounts={resourceCounts}
-                    loading={resourcesLoading}
-                    error={resourcesError}
-                />
-            )}
+            {tab === 'summary' && <SummaryTab visit={visit} />}
             {(tab === 'progress' || tab === 'cluster') && (
                 <>
-                    {/* The same choice is used for both charts */}
-                    <div className={classes.select}>
-                        <SingleSelectField
-                            label={i18n.t('Show')}
-                            selected={indicatorId}
-                            onChange={({ selected }) =>
-                                setIndicatorId(selected)
-                            }
-                        >
-                            {indicators.map(({ id, label }) => (
-                                <SingleSelectOption
-                                    key={id}
-                                    value={id}
-                                    label={label}
-                                />
-                            ))}
-                        </SingleSelectField>
-                    </div>
                     {tab === 'progress' ? (
-                        <ProgressTab
-                            school={school}
-                            visits={visits}
-                            indicator={indicator}
-                        />
+                        <ProgressTab visits={visits} indicator={indicator} />
                     ) : (
                         <ClusterTab
                             school={school}
@@ -330,9 +296,6 @@ InspectionAnalytics.propTypes = {
     clusterSchools: PropTypes.arrayOf(schoolShape).isRequired,
     clusterName: PropTypes.string,
     historyAvailable: PropTypes.bool,
-    resourceCounts: PropTypes.object,
-    resourcesLoading: PropTypes.bool,
-    resourcesError: PropTypes.bool,
     school: schoolShape.isRequired,
     visits: PropTypes.arrayOf(visitShape).isRequired,
 }

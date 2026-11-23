@@ -8,7 +8,7 @@ const getConfirmationMessage = ({ checkedAnswers }) => {
     if (checkedAnswers) {
         return null
     }
-    return i18n.t('Press “Confirm review” to continue')
+    return i18n.t('Tick the box to continue.')
 }
 
 export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
@@ -21,9 +21,9 @@ export const ReviewConfirmation = ({ checked, onChange, hasWarnings }) => (
             label={
                 hasWarnings
                     ? i18n.t(
-                          'I have reviewed all inspection answers, including the highlighted changes.'
+                          'I have checked all answers, including the highlighted changes.'
                       )
-                    : i18n.t('I have reviewed all inspection answers.')
+                    : i18n.t('I have checked all answers.')
             }
         />
     </div>
@@ -52,7 +52,7 @@ export const ReviewContinueAction = ({
             )}
             <Button primary disabled={!canContinue} onClick={onContinue}>
                 <span className={classes.continueLabel}>
-                    {i18n.t('Continue to view results')}
+                    {i18n.t('Continue to results')}
                     <IconArrowRight16 />
                 </span>
             </Button>

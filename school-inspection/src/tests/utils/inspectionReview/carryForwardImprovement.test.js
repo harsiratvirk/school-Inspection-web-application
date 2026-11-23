@@ -1,3 +1,4 @@
+// Check copying an improvement without changing the source report or adding duplicates.
 import { carryForwardImprovement } from '../../../utils/inspectionReview/carryForwardImprovement.js'
 import {
     createReportDetails,
@@ -62,8 +63,8 @@ test('prevents duplicate copies, including after editing, but allows copying aga
     expect(carryForwardImprovement(manual, review, 1)).toBe(manual)
 })
 
-// The existing saved-report format makes this action available at the next visit.
-test('saves the copied action as a normal agreed improvement after renewed approval', () => {
+// Keep the source link after approval, even when draft IDs are renumbered for saving.
+test('saves the copied action and its source after renewed approval', () => {
     const next = carryForwardImprovement(plan, review, 1)
     const eventId = 'b1234567890'
     const schoolId = 'Shc3qNhrPAz'
@@ -85,8 +86,15 @@ test('saves the copied action as a normal agreed improvement after renewed appro
         { eventId, schoolId }
     )
     expect(report.improvements).toEqual([
-        { id: 1, description: 'Repair doors', dueDate: '' },
+        {
+            id: 1,
+            description: 'Repair doors',
+            dueDate: '',
+            carriedFrom: { eventId: review.sourceEventId, improvementId: 1 },
+        },
     ])
     expect(report.followUpReview.items[0].confirmedDone).toBe(false)
-    expect(report.improvements[0].carriedFrom).toBeUndefined()
+    expect(report.improvements[0].carriedFrom.eventId).toBe(
+        review.sourceEventId
+    )
 })

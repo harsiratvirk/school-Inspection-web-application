@@ -3,8 +3,8 @@ import { CircularLoader, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { CENSUS_LIBRARY } from '../../api/config.js'
 import { useResourceCountReview } from '../../hooks/useResourceCountReview.js'
-import { hasEnteredResourceCounts } from '../../utils/inspectionReview/resourceCountHistory.js'
-import { getResourceGroups } from '../../utils/resourceCountConfig.js'
+import { getResourceGroups } from '../../utils/resourceCount/resourceCountConfig.js'
+import { hasEnteredResourceCounts } from '../../utils/resourceCount/resourceCountHistory.js'
 import ResourceCountReviewTable from './ResourceCountReviewTable.jsx'
 import classes from './ReviewAnswers.module.css'
 
@@ -64,7 +64,9 @@ export const ReviewResourceCountsView = ({
                     </h3>
                     <span className={classes.groupDescription}>
                         {hasNewCounts
-                            ? i18n.t('Counts entered during this visit. They are saved when you send the inspection.')
+                            ? i18n.t(
+                                  'Counts entered during this visit. They are saved when you send the inspection.'
+                              )
                             : i18n.t(
                                   'No new resource count was entered during this visit.'
                               )}

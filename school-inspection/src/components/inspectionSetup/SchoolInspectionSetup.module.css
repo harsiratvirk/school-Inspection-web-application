@@ -1,3 +1,4 @@
+/* School details, visit date and inspection type in the shared setup view. */
 .schoolName {
     margin: 0;
     font-size: 28px;
@@ -13,6 +14,10 @@
 
 .notice {
     margin-top: var(--spacers-dp16, 16px);
+}
+
+.notice:empty {
+    display: none;
 }
 
 .card.card {
@@ -93,15 +98,6 @@
 
 .sectionContent > .supportingText:first-child {
     margin-top: 0;
-}
-
-.typeWarning {
-    margin-top: var(--spacers-dp12, 12px);
-}
-
-.typeWarning p {
-    margin: 0;
-    line-height: 1.5;
 }
 
 .recommendations {

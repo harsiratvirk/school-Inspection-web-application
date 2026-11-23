@@ -1,3 +1,4 @@
+// Show progress through the inspection. A checkmark does not mean data is saved yet.
 import i18n from '@dhis2/d2-i18n'
 import { IconCheckmark16 } from '@dhis2/ui'
 import React from 'react'

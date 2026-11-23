@@ -1,3 +1,4 @@
+/* A small dashboard link that keeps the DHIS2 keyboard focus ring. */
 .navigation {
     margin-bottom: var(--spacers-dp12, 12px);
 }

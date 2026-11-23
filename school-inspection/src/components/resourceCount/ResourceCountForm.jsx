@@ -1,60 +1,23 @@
 import i18n from '@dhis2/d2-i18n'
-import {
-    Button,
-    Help,
-    IconArrowLeft16,
-    InputField,
-    Tab,
-    TabBar,
-} from '@dhis2/ui'
+import { Button, IconArrowLeft16 } from '@dhis2/ui'
 import PropTypes from 'prop-types'
 import React, { useEffect, useRef, useState } from 'react'
+import {
+    isValidCount,
+    toGrid,
+    combosForSubject,
+    mismatchText,
+    missingText,
+} from '../../utils/resourceCount/resourceCountForm.js'
+import { getResourceCountQuality } from '../../utils/resourceCount/resourceCountQuality.js'
 import ErrorSummary from '../form/ErrorSummary.jsx'
 import classes from './ResourceCount.module.css'
-import { getResourceGroups } from '@/utils/resourceCountConfig'
+import ResourceCountQualityNotice from './ResourceCountQualityNotice.jsx'
+import ResourceCountResource from './ResourceCountResource.jsx'
+import { getResourceGroups } from '@/utils/resourceCount/resourceCountConfig'
 
-// Check if value is empty or a number that is 0 or larger.
-const isValidCount = (value) =>
-    value === '' || (/^\d+$/.test(value) && Number(value) >= 0)
-
-// Added: text for the last counted number of one field (issue #35)
-const lastCountText = (value) =>
-    value === null || value === undefined
-        ? i18n.t('Last count: none', { nsSeparator: false })
-        : i18n.t('Last count: {{count}}', { nsSeparator: false, count: value })
-
-// Added: combos named like "Sciences, Level 2" are split into subjects (rows)
-// and levels (columns), so they can be shown with one tab per subject.
-// Returns null for other combos (issue #35)
-const toGrid = (combos) => {
-    if (combos.length === 0 || !combos.every((c) => c.name.includes(', '))) {
-        return null
-    }
-    const parts = combos.map((combo) => {
-        const [row, column] = combo.name.split(', ')
-        return { ...combo, row, column }
-    })
-    const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true })
-    return {
-        rows: [...new Set(parts.map((p) => p.row))].sort(byName),
-        columns: [...new Set(parts.map((p) => p.column))].sort(byName),
-        cells: Object.fromEntries(
-            parts.map((p) => [`${p.row}|${p.column}`, p])
-        ),
-    }
-}
-
-// Added: the combos of one subject, in level order (issue #35)
-const combosForSubject = (grid, subject) =>
-    grid.columns
-        .map((column) => grid.cells[`${subject}|${column}`])
-        .filter(Boolean)
-
-// Scenario A: editable form for this year's resource count.
-// Changed: one input per category option combo, because the census data
-// elements are disaggregated. Values are saved by the parent page (issue #35)
-// combosByResource: { [resourceId]: [{ id, name }] }
-// previous: { year, totals: { [resourceId]: number | null }, combos: { [resourceId]: { [comboId]: number } } }
+// Keep entered counts, field checks and navigation together.
+// Each resource has category fields. The parent handles saving or moving to Review.
 const ResourceCountForm = ({
     year,
     combosByResource,
@@ -63,23 +26,27 @@ const ResourceCountForm = ({
     unavailableResources = [],
     requiredResources = [],
     initialValues,
+    savedValues = {},
     saving,
     onBack,
     onSubmit,
     onValuesChange,
+    backLabel = i18n.t('Back to inspection form'),
+    submitLabel = i18n.t('Continue to review'),
+    allowPartialCounts = false,
 }) => {
-    // Changed: values are stored per resource and combo:
-    // { [resourceId]: { [comboId]: string } } (issue #35)
+    // Keep typed values under their resource and category IDs.
     const [values, setValues] = useState(initialValues ?? {})
-    // Tell the page what is typed, so it can be kept if the inspector leaves the form
-    // in another way than the Back button (e.g. the browser's back button).
+    // Keep the parent draft up to date, including when the browser Back button is used.
     const valuesChange = useRef(onValuesChange)
     valuesChange.current = onValuesChange
     useEffect(() => {
         valuesChange.current?.(values)
     }, [values])
-    // Added: selected subject tab per resource: { [resourceId]: subject } (issue #35)
+    // Each resource remembers its selected subject tab.
     const [selectedSubjects, setSelectedSubjects] = useState({})
+    const [activeResourceIds, setActiveResourceIds] = useState([])
+    const [focusTarget, setFocusTarget] = useState(null)
     const hasInvalid = Object.values(values)
         .flatMap((byCombo) => Object.values(byCombo))
         .some((value) => !isValidCount(value))
@@ -127,20 +94,6 @@ const ResourceCountForm = ({
     )
     const hasErrors = hasInvalid || hasCountErrors
 
-    const mismatchText = (check) =>
-        i18n.t(
-            'The categories add up to {{total}}, but you entered {{expected}} in the inspection form. Change the numbers so they match before saving.',
-            { total: check.total, expected: check.count }
-        )
-    const missingText = (check) =>
-        check.count !== null
-            ? i18n.t(
-                  'You entered {{expected}} in the inspection form, so count them here too.',
-                  { expected: check.count }
-              )
-            : i18n.t(
-                  'You answered Yes in the inspection form, so count it here too.'
-              )
     // All problems in one list, shown by the Save button after a failed save.
     const problems = groups.flatMap((group) =>
         group.resources.flatMap((resource) => {
@@ -165,6 +118,17 @@ const ResourceCountForm = ({
 
     // Save stays pressable. With errors it takes the inspector to the first one instead.
     const formRef = useRef(null)
+    // Quality-check links open the right subject tab before focusing its field.
+    useEffect(() => {
+        if (!focusTarget) {
+            return
+        }
+        const input = formRef.current?.querySelector(
+            `[name="${focusTarget.resourceId}-${focusTarget.comboId}"]`
+        )
+        input?.scrollIntoView?.({ block: 'center' })
+        input?.focus({ preventScroll: true })
+    }, [focusTarget])
     const [errorAttempt, setErrorAttempt] = useState(0)
     useEffect(() => {
         if (errorAttempt === 0) {
@@ -177,16 +141,46 @@ const ResourceCountForm = ({
         error?.querySelector('input')?.focus({ preventScroll: true })
     }, [errorAttempt])
 
-    // Added: update one combo value for one resource (issue #35)
-    const setValue = (resourceId, comboId, next) =>
+    // Change one category without losing other entered values.
+    const setValue = (resourceId, comboId, next) => {
+        setActiveResourceIds((ids) =>
+            ids.includes(resourceId) ? ids : [...ids, resourceId]
+        )
         setValues((prev) => ({
             ...prev,
             [resourceId]: { ...prev[resourceId], [comboId]: next },
         }))
+    }
 
-    // Added: switch subject tab for one resource. Values in other tabs are kept (issue #35)
+    // Switching subjects keeps the numbers entered in other tabs.
     const selectSubject = (resourceId, subject) =>
         setSelectedSubjects((prev) => ({ ...prev, [resourceId]: subject }))
+
+    const quality = allowPartialCounts
+        ? getResourceCountQuality(values, {
+              activeResourceIds,
+              combos: combosByResource,
+              previous,
+          })
+        : []
+    const hasPrevious = groups.some((group) =>
+        group.resources.some((resource) =>
+            (combosByResource[resource.id] ?? []).some(({ id }) =>
+                Number.isFinite(previous.combos[resource.id]?.[id])
+            )
+        )
+    )
+    const openQualityField = (finding) => {
+        const comboId = finding.changes[0]?.comboId ?? finding.missingIds[0]
+        const grid = toGrid(combosByResource[finding.resourceId] ?? [])
+        const subject = grid?.rows.find((row) =>
+            combosForSubject(grid, row).some(({ id }) => id === comboId)
+        )
+        if (subject) {
+            selectSubject(finding.resourceId, subject)
+        }
+        setFocusTarget({ resourceId: finding.resourceId, comboId })
+    }
 
     // An invalid number can sit in a subject tab that is not open. Open that tab,
     // so the error can be shown.
@@ -211,35 +205,6 @@ const ResourceCountForm = ({
         }
     }
 
-    // Added: one number field for one combo, used both with and without tabs (issue #35)
-    const renderField = (resource, { combo, label }, lastCombos) => {
-        const value = values[resource.id]?.[combo.id] ?? ''
-        const invalid = !isValidCount(value)
-        return (
-            <InputField
-                key={combo.id}
-                name={`${resource.id}-${combo.id}`}
-                label={label}
-                type="number"
-                min="0"
-                step="1"
-                placeholder="0"
-                value={value}
-                error={invalid}
-                dataTest={invalid ? 'resource-count-error' : undefined}
-                validationText={
-                    invalid
-                        ? i18n.t('Enter a whole number, 0 or more')
-                        : undefined
-                }
-                helpText={lastCountText(lastCombos[combo.id])}
-                onChange={({ value: next }) =>
-                    setValue(resource.id, combo.id, next)
-                }
-            />
-        )
-    }
-
     return (
         <form
             ref={formRef}
@@ -255,206 +220,65 @@ const ResourceCountForm = ({
                     setErrorAttempt((attempt) => attempt + 1)
                     return
                 }
-                // Changed: send the values to the page, which saves them (issue #35)
+                // Let the parent decide whether to save now or continue the inspection.
                 onSubmit(values)
             }}
             aria-label={i18n.t('Resource count for {{year}}', { year })}
         >
-            {/* Changed: compares with the last count year instead of the last inspection date (issue #35) */}
+            {/* Compare annual resource counts, rather than inspection dates. */}
             <p className={classes.formHint}>
-                {previous.year
-                    ? i18n.t(
-                          'Count each resource by category. The number from the last count ({{year}}) is shown under each field, so you can compare it with what you count today.',
-                          { year: previous.year }
-                      )
-                    : i18n.t(
-                          'Count each resource by category. No earlier count was found for this school.'
-                      )}
+                {allowPartialCounts
+                    ? hasPrevious
+                        ? i18n.t(
+                              'Earlier counts are shown with their recorded year.'
+                          )
+                        : i18n.t('No earlier counts available for comparison.')
+                    : previous.years
+                      ? i18n.t(
+                            'Last recorded counts and their years are shown with each resource.'
+                        )
+                      : previous.year
+                        ? i18n.t(
+                              'Count each resource by category. The number from the last count ({{year}}) is shown under each field, so you can compare it with what you count today.',
+                              { year: previous.year }
+                          )
+                        : i18n.t(
+                              'Count each resource by category. No earlier count was found for this school.'
+                          )}
             </p>
 
             {groups.map((group) => (
                 <section key={group.id} className={classes.groupCard}>
                     <h2 className={classes.groupTitle}>{group.label}</h2>
-                    {group.resources.map((resource) => {
-                        const combos = combosByResource[resource.id] ?? []
-                        const grid = toGrid(combos)
-                        const lastTotal = previous.totals[resource.id] ?? null
-                        const lastCombos = previous.combos[resource.id] ?? {}
-
-                        // Added: the selected subject and its numbers (issue #35)
-                        const subject = grid
-                            ? (selectedSubjects[resource.id] ?? grid.rows[0])
-                            : null
-                        const subjectCombos = grid
-                            ? combosForSubject(grid, subject)
-                            : []
-                        const subjectTotal = subjectCombos.reduce(
-                            (sum, combo) => {
-                                const value = values[resource.id]?.[combo.id]
-                                return isValidCount(value ?? '') && value
-                                    ? sum + Number(value)
-                                    : sum
-                            },
-                            0
-                        )
-                        const subjectLastValues = subjectCombos
-                            .map((combo) => lastCombos[combo.id])
-                            .filter((value) => value !== undefined)
-                        const subjectLastTotal =
-                            subjectLastValues.length > 0
-                                ? subjectLastValues.reduce((a, b) => a + b, 0)
-                                : null
-                        // Added: mark a tab when one of its fields is invalid,
-                        // since the field is hidden in the other tabs (issue #35)
-                        const subjectHasInvalid = (row) =>
-                            combosForSubject(grid, row).some(
-                                (combo) =>
-                                    !isValidCount(
-                                        values[resource.id]?.[combo.id] ?? ''
-                                    )
-                            )
-
-                        const check = checkResource(resource.id)
-
-                        // Added: one block per resource with its combos (issue #35)
-                        return (
-                            <fieldset
-                                key={resource.id}
-                                id={`resource-${resource.id}`}
-                                className={classes.resourceBlock}
-                            >
-                                <legend className={classes.resourceTitle}>
-                                    {resource.label}{' '}
-                                    <span className={classes.year}>
-                                        {lastTotal === null
-                                            ? i18n.t('(no earlier total)')
-                                            : i18n.t(
-                                                  '(last total: {{count}})',
-                                                  {
-                                                      nsSeparator: false,
-                                                      count: lastTotal,
-                                                  }
-                                              )}
-                                    </span>
-                                    {check && (
-                                        <span className={classes.year}>
-                                            {' · '}
-                                            {check.count !== null
-                                                ? i18n.t(
-                                                      '{{number}} in the inspection form',
-                                                      { number: check.count }
-                                                  )
-                                                : i18n.t(
-                                                      'yes in the inspection form'
-                                                  )}
-                                        </span>
-                                    )}
-                                </legend>
-
-                                {check?.mismatch && (
-                                    <div data-test="resource-count-error">
-                                        <Help error>{mismatchText(check)}</Help>
-                                    </div>
-                                )}
-                                {check?.missing &&
-                                    errorAttempt > 0 &&
-                                    !check.mismatch && (
-                                        <div data-test="resource-count-error">
-                                            <Help error>
-                                                {missingText(check)}
-                                            </Help>
-                                        </div>
-                                    )}
-
-                                {combos.length === 0 && (
-                                    <p className={classes.formHint}>
-                                        {i18n.t(
-                                            'No categories found for this resource in DHIS2.'
-                                        )}
-                                    </p>
-                                )}
-
-                                {grid ? (
-                                    // Changed: one tab per subject with one field per level,
-                                    // instead of a 4 x 7 grid (issue #35)
-                                    <div className={classes.subjectPanel}>
-                                        <TabBar>
-                                            {grid.rows.map((row) => (
-                                                <Tab
-                                                    key={row}
-                                                    selected={row === subject}
-                                                    onClick={(_, event) => {
-                                                        // A tab is a button in the form, and must not submit it.
-                                                        event?.preventDefault()
-                                                        selectSubject(
-                                                            resource.id,
-                                                            row
-                                                        )
-                                                    }}
-                                                >
-                                                    {subjectHasInvalid(row)
-                                                        ? i18n.t(
-                                                              '{{subject}} (check)',
-                                                              { subject: row }
-                                                          )
-                                                        : row}
-                                                </Tab>
-                                            ))}
-                                        </TabBar>
-
-                                        <div className={classes.fieldsCompact}>
-                                            {subjectCombos.map((combo) =>
-                                                renderField(
-                                                    resource,
-                                                    {
-                                                        combo,
-                                                        label: combo.column,
-                                                    },
-                                                    lastCombos
-                                                )
-                                            )}
-                                        </div>
-
-                                        {/* Added: total for the selected subject (issue #35) */}
-                                        <p className={classes.formHint}>
-                                            {subjectLastTotal === null
-                                                ? i18n.t(
-                                                      'Total {{subject}}: {{total}}',
-                                                      {
-                                                          nsSeparator: false,
-                                                          subject,
-                                                          total: subjectTotal,
-                                                      }
-                                                  )
-                                                : i18n.t(
-                                                      'Total {{subject}}: {{total}} (last count: {{last}})',
-                                                      {
-                                                          nsSeparator: false,
-                                                          subject,
-                                                          total: subjectTotal,
-                                                          last: subjectLastTotal,
-                                                      }
-                                                  )}
-                                        </p>
-                                    </div>
-                                ) : (
-                                    // Changed: one field per combo, e.g. Good / Fair / Poor (issue #35)
-                                    <div className={classes.fields}>
-                                        {combos.map((combo) =>
-                                            renderField(
-                                                resource,
-                                                {
-                                                    combo,
-                                                    label: combo.name,
-                                                },
-                                                lastCombos
-                                            )
-                                        )}
-                                    </div>
-                                )}
-                            </fieldset>
-                        )
-                    })}
+                    {group.resources.map((resource) => (
+                        <ResourceCountResource
+                            key={resource.id}
+                            resource={resource}
+                            combos={combosByResource[resource.id] ?? []}
+                            values={values[resource.id] ?? {}}
+                            savedValues={savedValues[resource.id] ?? {}}
+                            previous={{
+                                total: previous.totals[resource.id],
+                                combos: previous.combos[resource.id] ?? {},
+                                year: previous.years?.[resource.id],
+                            }}
+                            selectedSubject={selectedSubjects[resource.id]}
+                            onSubjectChange={(subject) =>
+                                selectSubject(resource.id, subject)
+                            }
+                            onValueChange={(comboId, next) =>
+                                setValue(resource.id, comboId, next)
+                            }
+                            saving={saving}
+                            allowPartialCounts={allowPartialCounts}
+                            active={activeResourceIds.includes(resource.id)}
+                            check={checkResource(resource.id)}
+                            showMissing={errorAttempt > 0}
+                            highlighted={
+                                focusTarget?.resourceId === resource.id
+                            }
+                        />
+                    ))}
                 </section>
             ))}
 
@@ -462,22 +286,31 @@ const ResourceCountForm = ({
                 <ErrorSummary
                     problems={problems}
                     getTitle={(count) =>
-                        i18n.t('Fix {{count}} answers before you continue', {
+                        i18n.t('Check {{count}} answers before continuing.', {
                             count,
                         })
                     }
                 />
             )}
 
+            {allowPartialCounts && (
+                <ResourceCountQualityNotice
+                    findings={quality}
+                    onOpen={openQualityField}
+                />
+            )}
+
             <div className={classes.actions}>
-                <Button
-                    icon={<IconArrowLeft16 />}
-                    onClick={() => onBack(values)}
-                >
-                    {i18n.t('Back to inspection form')}
-                </Button>
-                {/* Invalid numbers cannot be sent.
-                    Changed: also disabled while saving (issue #35) */}
+                {onBack && (
+                    <Button
+                        icon={<IconArrowLeft16 />}
+                        onClick={() => onBack(values)}
+                        disabled={saving}
+                    >
+                        {backLabel}
+                    </Button>
+                )}
+                {/* Prevent another submission while saving, or when numbers are invalid. */}
                 <Button
                     primary
                     large
@@ -485,7 +318,7 @@ const ResourceCountForm = ({
                     disabled={saving}
                     loading={saving}
                 >
-                    {i18n.t('Continue to review')}
+                    {submitLabel}
                 </Button>
                 {/* Removed: "Saving is not connected yet" note (issue #35) */}
             </div>
@@ -493,10 +326,11 @@ const ResourceCountForm = ({
     )
 }
 
-// Changed: new props for combos, the last count and saving state (issue #35)
+// Document the values and callbacks needed by the shared form.
 ResourceCountForm.propTypes = {
     // Values to start with when a saved count is edited again
     initialValues: PropTypes.objectOf(PropTypes.objectOf(PropTypes.string)),
+    savedValues: PropTypes.objectOf(PropTypes.objectOf(PropTypes.string)),
     combosByResource: PropTypes.objectOf(
         PropTypes.arrayOf(
             PropTypes.shape({
@@ -514,9 +348,13 @@ ResourceCountForm.propTypes = {
             .isRequired,
         totals: PropTypes.objectOf(PropTypes.number).isRequired,
         year: PropTypes.number,
+        years: PropTypes.objectOf(PropTypes.number),
     }).isRequired,
     year: PropTypes.number.isRequired,
-    onBack: PropTypes.func.isRequired,
+    backLabel: PropTypes.string,
+    submitLabel: PropTypes.string,
+    allowPartialCounts: PropTypes.bool,
+    onBack: PropTypes.func,
     onValuesChange: PropTypes.func,
     onSubmit: PropTypes.func.isRequired,
     saving: PropTypes.bool,

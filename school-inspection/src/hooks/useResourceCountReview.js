@@ -1,7 +1,7 @@
 import { useDataEngine } from '@dhis2/app-runtime'
 import { useEffect, useState } from 'react'
 import { resourceCountReviewQuery } from '../api/resourceCountReview.js'
-import { getResourceCountHistory } from '../utils/inspectionReview/resourceCountHistory.js'
+import { getResourceCountHistory } from '../utils/resourceCount/resourceCountHistory.js'
 
 // Load recorded counts for the selected school and year.
 export const useResourceCountReview = (schoolId, year, hasDraftCounts) => {

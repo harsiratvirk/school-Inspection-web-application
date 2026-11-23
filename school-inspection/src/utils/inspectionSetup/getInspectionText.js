@@ -1,7 +1,7 @@
-// Utility function to generate inspection text for a school, based on its inspection state and date.
+// Use the same school history messages in selection and visit details.
 import i18n from '@dhis2/d2-i18n'
 
-// Share inspection messages and visit-date formatting between the list and setup.
+// Format the visit day in the current language without shifting it across time zones.
 export const getInspectionText = (
     inspection = { state: 'loading' },
     { latest = false } = {}
@@ -12,10 +12,10 @@ export const getInspectionText = (
         case 'error':
             return i18n.t('Could not load inspection history.')
         case 'none':
-            return i18n.t('No recorded inspection')
+            return i18n.t('No completed inspections found.')
         default: {
             if (!inspection.date) {
-                return i18n.t('Inspection recorded; date unavailable')
+                return i18n.t('Previous inspection date unavailable')
             }
             const date = new Intl.DateTimeFormat(i18n.language || 'en', {
                 day: 'numeric',
@@ -28,7 +28,7 @@ export const getInspectionText = (
                       nsSeparator: false,
                       date,
                   })
-                : i18n.t('Previous Inspection: {{date}}', {
+                : i18n.t('Previous inspection: {{date}}', {
                       nsSeparator: false,
                       date,
                   })

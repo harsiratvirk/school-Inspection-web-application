@@ -3,11 +3,10 @@ import { Button, NoticeBox } from '@dhis2/ui'
 import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
-import InspectionSetupContext from '../components/inspectionSetup/InspectionSetupContext.jsx'
 import InspectionTypeSummary from '../components/inspectionSetup/InspectionTypeSummary.jsx'
+import InspectionVisitWarning from '../components/inspectionSetup/InspectionVisitWarning.jsx'
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
-import { useFollowUpImprovements } from '../hooks/useFollowUpImprovements.js'
 import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.js'
 import { useVisitInspection } from '../hooks/useVisitInspection.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
@@ -17,7 +16,7 @@ import {
     getToday,
     getVisitDateError,
 } from '../utils/inspectionSetup/visitDate.js'
-import { clearTypedCounts } from '../utils/resourceCountDraft.js'
+import { clearTypedCounts } from '../utils/resourceCount/resourceCountDraft.js'
 import classes from './StartInspectionPage.module.css'
 
 // This route handles only schools assigned to the real inspection program.
@@ -46,17 +45,45 @@ const StartInspectionPage = () => {
             inspection,
             state?.inspectionType ?? draft?.inspectionType ?? null
         )
-    const followUp = useFollowUpImprovements({
-        schoolId: school?.id,
-        inspection,
-        visitDate,
+    const cannotContinue = Boolean(dateError) || inspection.state === 'loading'
+    // Keep the same reference visit and draft when starting the form or opening history.
+    const referenceEventId =
+        inspection.state === 'error'
+            ? undefined
+            : (inspection.previousEventId ?? null)
+    const navigationState = {
+        ...state,
+        school,
         inspectionType,
-        initial: draft?.followUpReview,
-    })
-    const cannotContinue =
-        Boolean(dateError) ||
-        inspection.state === 'loading' ||
-        (followUp.enabled && followUp.report.state === 'loading')
+        inspectionDraft: {
+            ...draft,
+            schoolId: school?.id,
+            school,
+            occurredAt: visitDate,
+            inspectionType,
+            referenceEventId,
+            // Confirm earlier improvements in Review, after inspecting the school.
+            followUpReview:
+                inspectionType === 'follow-up' &&
+                draft?.referenceEventId === referenceEventId
+                    ? draft?.followUpReview
+                    : null,
+            // Changed confirmations must be approved again in the new report.
+            ...(draft?.reportPlan &&
+            (draft.occurredAt !== visitDate ||
+                draft.inspectionType !== inspectionType ||
+                draft.referenceEventId !== referenceEventId)
+                ? {
+                      reportPlan: {
+                          ...draft.reportPlan,
+                          approved: false,
+                          approvedAt: null,
+                      },
+                  }
+                : {}),
+            values: draft?.values ?? {},
+        },
+    }
     const onStart = () => {
         if (
             !isInspectionSchool(school) ||
@@ -69,47 +96,32 @@ const StartInspectionPage = () => {
             inspectionType === 'follow-up'
                 ? '/inspection/follow-up'
                 : '/inspection/form'
-        // Reuse this exact source throughout the inspection flow.
-        const referenceEventId =
-            inspection.state === 'error'
-                ? undefined
-                : (inspection.previousEventId ?? null)
         navigate(`${path}?schoolId=${encodeURIComponent(school.id)}`, {
-            state: {
-                ...state,
-                school,
-                inspectionType,
-                inspectionDraft: {
-                    ...draft,
-                    schoolId: school.id,
-                    school,
-                    occurredAt: visitDate,
-                    inspectionType,
-                    referenceEventId,
-                    followUpReview: followUp.review,
-                    // Changed confirmations must be approved again in the new report.
-                    ...(draft?.reportPlan &&
-                    JSON.stringify(draft.followUpReview ?? null) !==
-                        JSON.stringify(followUp.review)
-                        ? {
-                              reportPlan: {
-                                  ...draft.reportPlan,
-                                  approved: false,
-                                  approvedAt: null,
-                              },
-                          }
-                        : {}),
-                    values: draft?.values ?? {},
-                },
-            },
+            state: navigationState,
         })
+    }
+    const onViewInspection = () => {
+        const setupPath = `/inspection/start?schoolId=${encodeURIComponent(school.id)}`
+        // Browser Back must restore the current choices, not the original entry state.
+        navigate(setupPath, { replace: true, state: navigationState })
+        navigate(
+            `/previous-inspections?schoolId=${encodeURIComponent(school.id)}&eventId=${encodeURIComponent(inspection.previousEventId)}`,
+            {
+                state: {
+                    inspectionReturn: {
+                        path: setupPath,
+                        state: navigationState,
+                    },
+                },
+            }
+        )
     }
     return (
         <main className={classes.page}>
             <header className={classes.header}>
                 <InspectionProgress currentStep={2} />
                 <PageTitle className={classes.title}>
-                    {i18n.t('Choose inspection type')}
+                    {i18n.t('Visit details')}
                 </PageTitle>
             </header>
             {school ? (
@@ -122,6 +134,15 @@ const StartInspectionPage = () => {
                         today={today}
                         dateError={dateError}
                         onDateChange={setVisitDate}
+                        notice={
+                            !dateError && (
+                                <InspectionVisitWarning
+                                    inspection={inspection}
+                                    visitDate={visitDate}
+                                    onViewInspection={onViewInspection}
+                                />
+                            )
+                        }
                         typeSelector={
                             <InspectionTypeSummary
                                 inspection={inspection}
@@ -130,13 +151,7 @@ const StartInspectionPage = () => {
                                 onChange={onTypeChange}
                             />
                         }
-                    >
-                        <InspectionSetupContext
-                            schoolId={school.id}
-                            inspection={inspection}
-                            followUp={followUp}
-                        />
-                    </SchoolInspectionSetup>
+                    />
                     <div className={classes.actions}>
                         <Button onClick={() => navigate('/schools')}>
                             {i18n.t('Back to school selection')}

@@ -1,3 +1,4 @@
+// Keep real school selection separate from the local first-inspection example.
 import i18n from '@dhis2/d2-i18n'
 import { Card, Tab, TabBar } from '@dhis2/ui'
 import React, { useState } from 'react'
@@ -39,7 +40,7 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                             selected={activeTab === 'demo'}
                             onClick={() => setActiveTab('demo')}
                         >
-                            {i18n.t('Routine scenario')}
+                            {i18n.t('Try a first inspection')}
                         </Tab>
                     </TabBar>
                     {activeTab === 'demo' ? (

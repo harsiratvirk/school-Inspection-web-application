@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { getInspectionType } from '../utils/inspectionSetup/inspectionCycle.js'
+import {
+    canChooseFollowUp,
+    getInspectionType,
+} from '../utils/inspectionSetup/inspectionEligibility.js'
 
-// Follow-up needs an earlier inspection to compare with.
-export const canChooseFollowUp = (inspection) =>
-    inspection?.state === 'recorded' && Boolean(inspection.date)
-
-// The cycle rules recommend a type, but the inspector can choose either one.
+// Recommend follow-up when eligible. The inspector can always choose routine.
 export const useInspectionTypeSelection = (inspection, initialType = null) => {
     const [choice, setChoice] = useState(initialType)
     const recommended = getInspectionType(inspection)

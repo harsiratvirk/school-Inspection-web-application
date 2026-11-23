@@ -15,7 +15,6 @@ export const prepareSchoolsWithHistory = (
     now = new Date()
 ) => {
     const latest = new Map()
-    const history = new Map()
 
     // Find the latest completed inspection with a valid date for each school.
     for (const event of events) {
@@ -23,10 +22,6 @@ export const prepareSchoolsWithHistory = (
             continue
         }
         const summary = getInspectionSummary(event, now)
-        history.set(event.orgUnit, [
-            ...(history.get(event.orgUnit) ?? []),
-            event,
-        ])
         const previous = latest.get(event.orgUnit)
 
         // Keep the newer inspection, preferring known dates over missing dates.
@@ -39,14 +34,6 @@ export const prepareSchoolsWithHistory = (
             latest.set(event.orgUnit, { event, summary })
         }
     }
-    // The earlier inspections decide which type is possible, so rebuild each summary with them.
-    for (const [schoolId, { event }] of latest) {
-        latest.set(schoolId, {
-            event,
-            summary: getInspectionSummary(event, now, history.get(schoolId)),
-        })
-    }
-
     // Use today's calendar date when comparing inspection dates.
     const today = new Date(
         Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
@@ -66,8 +53,7 @@ export const prepareSchoolsWithHistory = (
             inspection.date &&
             inspection.date <= today
         ) {
-            // A school that had a follow-up less than six months ago has to wait.
-            return inspection.routinePossible === false ? 3 : 0
+            return 0
         }
 
         // Schools with no recorded completed inspections come next.

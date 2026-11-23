@@ -1,17 +1,51 @@
 import i18n from '@dhis2/d2-i18n'
 import {
     Button,
+    AlertBar,
+    AlertStack,
     IconAdd16,
     IconList24,
     IconDelete16,
     TextAreaField,
     Tooltip,
 } from '@dhis2/ui'
-import React from 'react'
+import React, { useState } from 'react'
 import classes from './ReviewReport.module.css'
 
-// Each improvement has a description and an optional due date.
+// Edit the improvements agreed for this visit. The parent keeps them in the draft.
 const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
+    const [removed, setRemoved] = useState(null)
+    const remove = (item, index) => {
+        setRemoved({ item, index })
+        onChange(improvements.filter(({ id }) => id !== item.id))
+    }
+    // Restore the removed row without replacing edits made to the other rows.
+    const undoRemove = () => {
+        if (disabled || !removed) {
+            return
+        }
+        const restored = { ...removed.item }
+        // The user may already have kept the same earlier action again.
+        if (
+            restored.carriedFrom &&
+            improvements.some(
+                ({ carriedFrom }) =>
+                    carriedFrom?.eventId === restored.carriedFrom.eventId &&
+                    carriedFrom?.improvementId ===
+                        restored.carriedFrom.improvementId
+            )
+        ) {
+            setRemoved(null)
+            return
+        }
+        if (improvements.some(({ id }) => id === restored.id)) {
+            restored.id = Math.max(0, ...improvements.map(({ id }) => id)) + 1
+        }
+        const next = [...improvements]
+        next.splice(removed.index, 0, restored)
+        onChange(next)
+        setRemoved(null)
+    }
     const update = (id, field, value) =>
         onChange(
             improvements.map((item) =>
@@ -42,9 +76,12 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                         <TextAreaField
                             disabled={disabled}
                             name={`improvement-${item.id}`}
-                            label={i18n.t('Improvement {{number}}', {
-                                number: index + 1,
-                            })}
+                            label={i18n.t(
+                                'What should be improved? ({{number}})',
+                                {
+                                    number: index + 1,
+                                }
+                            )}
                             placeholder={i18n.t(
                                 'For example: Fix the leaking roof in Classroom 3',
                                 { nsSeparator: false }
@@ -66,13 +103,7 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
                                     'Remove improvement {{number}}',
                                     { number: index + 1 }
                                 )}
-                                onClick={() =>
-                                    onChange(
-                                        improvements.filter(
-                                            ({ id }) => id !== item.id
-                                        )
-                                    )
-                                }
+                                onClick={() => remove(item, index)}
                             />
                         </Tooltip>
                     </div>
@@ -87,6 +118,22 @@ const AgreedImprovements = ({ improvements, onChange, disabled = false }) => {
             >
                 {i18n.t('Add improvement')}
             </Button>
+            {removed && !disabled && (
+                <AlertStack>
+                    <div role="status" aria-live="polite">
+                        <AlertBar
+                            key={removed.item.id}
+                            duration={8000}
+                            actions={[
+                                { label: i18n.t('Undo'), onClick: undoRemove },
+                            ]}
+                            onHidden={() => setRemoved(null)}
+                        >
+                            {i18n.t('Improvement removed.')}
+                        </AlertBar>
+                    </div>
+                </AlertStack>
+            )}
         </section>
     )
 }

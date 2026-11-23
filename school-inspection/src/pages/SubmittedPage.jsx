@@ -37,7 +37,7 @@ const SubmittedPage = () => {
                     <dl className={classes.summary}>
                         <dt>{i18n.t('School')}</dt>
                         <dd>{schoolName}</dd>
-                        <dt>{i18n.t('Visit date')}</dt>
+                        <dt>{i18n.t('Date of visit')}</dt>
                         <dd>{state.occurredAt}</dd>
                     </dl>
                 )}

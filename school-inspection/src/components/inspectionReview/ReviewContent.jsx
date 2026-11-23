@@ -12,14 +12,14 @@ import React from 'react'
 import { useReviewComparisons } from '../../hooks/useReviewComparisons.js'
 import { useReviewFlow } from '../../hooks/useReviewFlow.js'
 import classes from '../../pages/ReviewPage.module.css'
-import { valuesToDataValues } from '../../utils/resourceCountSave.js'
+import { valuesToDataValues } from '../../utils/resourceCount/resourceCountSave.js'
 import ReviewAnalytics from './ReviewAnalytics.jsx'
 import ReviewAnswersPanel from './ReviewAnswersPanel.jsx'
 import ReviewReport from './ReviewReport.jsx'
 import ReviewSchoolSummary from './ReviewSchoolSummary.jsx'
 import ReviewSubmission from './ReviewSubmission.jsx'
 
-// Arrange the two review tabs. State and navigation live in useReviewFlow.
+// Arrange the review tabs. useReviewFlow keeps their state and handles navigation.
 const ReviewContent = ({
     current,
     previous,
@@ -34,7 +34,7 @@ const ReviewContent = ({
         historyState,
         draft,
     })
-    const { year, resourceValues, resourceHistory } = comparisons
+    const { year } = comparisons
     const {
         tabsRef,
         activeTab,
@@ -42,6 +42,9 @@ const ReviewContent = ({
         submissionLocked,
         setSubmissionLocked,
         reportPlan,
+        followUp,
+        followUpReview,
+        onFollowUpChange,
         setReportPlan,
         checkedAnswers,
         setCheckedAnswers,
@@ -53,9 +56,14 @@ const ReviewContent = ({
         goToResourceCount,
         savePendingReport,
         onSubmitted,
-    } = useReviewFlow({ current, school, draft, navigationState })
-    const followUpReview =
-        pendingReport?.report?.followUpReview ?? draft?.followUpReview
+    } = useReviewFlow({
+        current,
+        previous,
+        school,
+        draft,
+        navigationState,
+        historyState,
+    })
     // A count typed in step 4 is saved together with the inspection when it is sent.
     const resourceDataValues =
         draft?.resourceScenario === 'empty' && !navigationState?.resourceSkipped
@@ -107,6 +115,7 @@ const ReviewContent = ({
                         historyState={historyState}
                         resourceSkipped={navigationState?.resourceSkipped}
                         comparisons={comparisons}
+                        inspectionType={inspectionType}
                         checkedAnswers={checkedAnswers}
                         onCheckedChange={setCheckedAnswers}
                         onContinue={() => goToTab('results')}
@@ -119,11 +128,20 @@ const ReviewContent = ({
                                 current={current}
                                 previous={previous}
                                 school={school}
-                                resourceValues={resourceValues}
-                                resourceHistory={resourceHistory}
-                                year={year}
                             />
                             <ReviewReport
+                                key={`${current.orgUnit}:${current.occurredAt}:${inspectionType}`}
+                                inspectionType={inspectionType ?? 'routine'}
+                                followUpState={
+                                    followUp.enabled
+                                        ? followUp.report.state
+                                        : null
+                                }
+                                onFollowUpChange={
+                                    !pendingReport
+                                        ? onFollowUpChange
+                                        : undefined
+                                }
                                 followUpReview={followUpReview}
                                 plan={reportPlan}
                                 onChange={setReportPlan}
@@ -143,6 +161,10 @@ const ReviewContent = ({
                                     canSubmit={
                                         activeTab === 'results' &&
                                         canContinue &&
+                                        !(
+                                            followUp.enabled &&
+                                            followUp.report.state === 'loading'
+                                        ) &&
                                         reportPlan.approved &&
                                         Boolean(
                                             reportPlan.headTeacherName.trim()

@@ -4,13 +4,16 @@ import React from 'react'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import classes from './FollowUpImprovements.module.css'
 
-// The same snapshot is editable in setup and read-only in saved reports.
+// Confirm improvements during Review; saved reports keep the same snapshot read-only.
 const FollowUpImprovements = ({
     review,
     onChange,
     compact = false,
     className = '',
     renderAction,
+    completedLabel = i18n.t('Confirmed done'),
+    getUnconfirmedLabel,
+    disabled = false,
 }) => {
     if (!review?.items?.length) {
         return null
@@ -23,8 +26,9 @@ const FollowUpImprovements = ({
             {!compact && (
                 <>
                     <h3>{i18n.t('Follow-up of previous improvements')}</h3>
-                    <p>
-                        {i18n.t('From the inspection on {{date}}.', {
+                    <p className={classes.previousVisit}>
+                        {i18n.t('From the inspection on {{date}}', {
+                            nsSeparator: false,
                             date: formatVisitDate(review.sourceVisitDate),
                         })}
                     </p>
@@ -38,28 +42,30 @@ const FollowUpImprovements = ({
                                 name={`improvement-${item.id}`}
                                 label={item.description}
                                 checked={item.confirmedDone}
+                                disabled={disabled}
                                 onChange={({ checked }) =>
                                     onChange(item.id, checked)
                                 }
                             />
                         ) : (
-                            <>
+                            <div className={classes.summary}>
                                 <span>{item.description}</span>
                                 <Tag positive={item.confirmedDone}>
                                     {item.confirmedDone
-                                        ? i18n.t('Confirmed done')
-                                        : i18n.t('Not confirmed')}
+                                        ? completedLabel
+                                        : (getUnconfirmedLabel?.(item) ??
+                                          i18n.t('Not confirmed'))}
                                 </Tag>
-                                {renderAction?.(item)}
-                            </>
+                            </div>
                         )}
+                        {renderAction?.(item)}
                     </li>
                 ))}
             </ul>
             {onChange && (
                 <p className={classes.help}>
                     {i18n.t(
-                        'Tick only improvements you have confirmed are done.'
+                        'Tick the improvements you have checked and confirmed are complete.'
                     )}
                 </p>
             )}

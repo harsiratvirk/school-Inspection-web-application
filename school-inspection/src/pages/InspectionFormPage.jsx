@@ -1,3 +1,4 @@
+// Keep answers in the draft until the final submission. Both inspection types use this form.
 import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
@@ -14,6 +15,7 @@ import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import {
+    formatVisitDate,
     getToday,
     getVisitDateError,
 } from '../utils/inspectionSetup/visitDate.js'
@@ -39,7 +41,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
     const previousVisit = usePreviousInspection({
         school,
         visitDate,
-        isFollowUp,
+        isFollowUp: isFollowUp && !savedEventId,
         referenceEventId: draft?.referenceEventId,
     })
     const [observations, setObservations] = useState(draft?.observations ?? '')
@@ -47,6 +49,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
     const [values, setValues] = useState(draft?.values ?? {})
     // Show missing required answers only after Continue is pressed.
     const [showErrors, setShowErrors] = useState(false)
+    const [errorAttempt, setErrorAttempt] = useState(0)
     const [navigationError, setNavigationError] = useState(null)
     const updatedDraft = {
         ...draft,
@@ -94,7 +97,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
 
     // Pass unsaved answers to the next step. Do not submit here.
     const onContinue = () => {
-        if (isFollowUp && !previousVisit.previous) {
+        if (isFollowUp && !previousVisit.followUpPossible) {
             return
         }
         if (!isInspectionSchool(school)) {
@@ -111,6 +114,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
         }
         setShowErrors(true)
         if (problems.length > 0) {
+            setErrorAttempt((attempt) => attempt + 1)
             return
         }
         // Pass the same visit date and answers to Resource Count and later Review.
@@ -170,42 +174,59 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                 </PageTitle>
                 <p className={classes.description}>
                     {i18n.t(
-                        'Answer all questions. If something is missing, it is shown in red.'
+                        'Answer every question. Missing answers are marked in red.'
                     )}
                 </p>
             </header>
             <div className={classes.formContent}>
+                {isFollowUp && previousVisit.previous && (
+                    <p className={classes.historyReference}>
+                        {i18n.t('Previous inspection: {{date}}', {
+                            nsSeparator: false,
+                            date: formatVisitDate(
+                                previousVisit.previous.date.slice(0, 10)
+                            ),
+                        })}
+                    </p>
+                )}
                 {isFollowUp &&
                     (previousVisit.loading ||
                         previousVisit.error ||
-                        !previousVisit.previous) && (
+                        !previousVisit.followUpPossible) && (
                         <div className={classes.previousVisit}>
                             <PreviousVisitNotice {...previousVisit} />
                         </div>
                     )}
-                {SECTIONS.map((section) => (
-                    <FormSection key={section.id} title={section.title}>
-                        {section.fields.map((field) => (
-                            <FieldRow
-                                key={field.id}
-                                field={field}
-                                values={values}
-                                errors={errors}
-                                onChange={onChange}
-                                previousValues={
-                                    isFollowUp
-                                        ? previousVisit.previous?.values
-                                        : null
-                                }
-                            />
-                        ))}
-                    </FormSection>
-                ))}
+                <div id="inspection-questions">
+                    {SECTIONS.map((section) => (
+                        <FormSection key={section.id} title={section.title}>
+                            {section.fields.map((field) => (
+                                <FieldRow
+                                    key={field.id}
+                                    field={field}
+                                    values={values}
+                                    errors={errors}
+                                    onChange={onChange}
+                                    previousValues={
+                                        isFollowUp
+                                            ? previousVisit.previous?.values
+                                            : null
+                                    }
+                                />
+                            ))}
+                        </FormSection>
+                    ))}
+                </div>
                 <ObservationsField
                     value={observations}
                     onChange={setObservations}
                 />
-                {showErrors && <ErrorSummary problems={problems} />}
+                {showErrors && (
+                    <ErrorSummary
+                        problems={problems}
+                        focusRequest={errorAttempt}
+                    />
+                )}
                 {navigationError && (
                     <NoticeBox error title={i18n.t('Could not continue')}>
                         {navigationError}
@@ -220,7 +241,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                         primary
                         disabled={
                             !isInspectionSchool(school) ||
-                            (isFollowUp && !previousVisit.previous)
+                            (isFollowUp && !previousVisit.followUpPossible)
                         }
                         onClick={onContinue}
                     >

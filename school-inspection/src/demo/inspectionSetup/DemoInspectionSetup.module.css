@@ -1,3 +1,4 @@
+/* Layout for the local example as it moves from setup to form and review. */
 .section {
     display: grid;
     gap: var(--spacers-dp16, 16px);
@@ -12,4 +13,20 @@
 .description {
     margin: 0;
     color: var(--colors-grey700, #4a5768);
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp16, 16px);
+}
+
+.review {
+    padding: var(--spacers-dp16, 16px);
+    min-width: 0;
+}
+
+.backButton {
+    justify-self: start;
 }

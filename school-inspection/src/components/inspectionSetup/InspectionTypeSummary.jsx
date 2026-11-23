@@ -1,14 +1,11 @@
 import i18n from '@dhis2/d2-i18n'
-import { IconFileDocument24, NoticeBox } from '@dhis2/ui'
+import { IconFileDocument24 } from '@dhis2/ui'
 import React, { useId } from 'react'
-import {
-    getInspectionTypeDescription,
-    getInspectionTypeWarning,
-} from '../../utils/inspectionSetup/getInspectionTypeDescription.js'
+import { getInspectionTypeDescription } from '../../utils/inspectionSetup/getInspectionTypeDescription.js'
 import InspectionTypeSelector from './InspectionTypeSelector.jsx'
 import classes from './SchoolInspectionSetup.module.css'
 
-// The inspector can choose either type. A warning explains when the choice breaks the cycle.
+// Explain the date rule without warning against a valid Routine choice.
 const InspectionTypeSummary = ({
     inspection,
     value,
@@ -16,7 +13,6 @@ const InspectionTypeSummary = ({
     onChange,
 }) => {
     const headingId = useId()
-    const warning = getInspectionTypeWarning(inspection, value)
     return (
         <section className={classes.setupSection} aria-labelledby={headingId}>
             <div className={classes.sectionHeader}>
@@ -34,21 +30,9 @@ const InspectionTypeSummary = ({
                     recommended={recommended}
                     onChange={onChange}
                 />
-                {warning ? (
-                    <NoticeBox
-                        className={classes.typeWarning}
-                        warning
-                        title={i18n.t(
-                            'This does not follow the inspection cycle'
-                        )}
-                    >
-                        <p>{warning}</p>
-                    </NoticeBox>
-                ) : (
-                    <p className={classes.supportingText}>
-                        {getInspectionTypeDescription(inspection)}
-                    </p>
-                )}
+                <p className={classes.supportingText}>
+                    {getInspectionTypeDescription(inspection)}
+                </p>
             </div>
         </section>
     )

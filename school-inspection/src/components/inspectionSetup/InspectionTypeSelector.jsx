@@ -1,10 +1,10 @@
 import i18n from '@dhis2/d2-i18n'
 import { Radio, Tag } from '@dhis2/ui'
 import React from 'react'
-import { canChooseFollowUp } from '../../hooks/useInspectionTypeSelection.js'
+import { canChooseFollowUp } from '../../utils/inspectionSetup/inspectionEligibility.js'
 import classes from './InspectionTypeSelector.module.css'
 
-// Both types can be chosen. The recommended one follows the inspection cycle.
+// Routine stays available; follow-up requires a recent completed visit.
 const InspectionTypeSelector = ({
     value,
     onChange,

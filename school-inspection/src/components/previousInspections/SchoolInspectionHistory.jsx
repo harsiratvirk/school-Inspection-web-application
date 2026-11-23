@@ -95,7 +95,7 @@ const SchoolInspectionHistory = ({
                     </h3>
                     <p>
                         {i18n.t(
-                            '{{count}} completed inspections · newest first',
+                            '{{count}} completed inspections · latest visit first',
                             { count: inspections.length }
                         )}
                     </p>
@@ -112,7 +112,7 @@ const SchoolInspectionHistory = ({
                             {i18n.t('Refresh the page to try again.')}
                         </NoticeBox>
                     ) : inspections.length === 0 ? (
-                        <p>{i18n.t('No recorded inspection')}</p>
+                        <p>{i18n.t('No completed inspections found.')}</p>
                     ) : (
                         <>
                             <ul className={classes.inspections}>

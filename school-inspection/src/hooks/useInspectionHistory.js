@@ -14,13 +14,12 @@ const useInspectionHistory = (schoolId, day) => {
         }
         const controller = new AbortController()
         loadAnalyticsHistory(engine, { schoolId, day }, controller.signal)
-            .then(({ events, schools, learners, clusterName }) => {
+            .then(({ events, schools, clusterName }) => {
                 if (!controller.signal.aborted) {
                     setResult({
                         key,
                         visitsBySchool: groupVisitsBySchool(events),
                         schools,
-                        learners,
                         clusterName,
                     })
                 }
@@ -38,7 +37,6 @@ const useInspectionHistory = (schoolId, day) => {
         error: ready ? result.error : null,
         visitsBySchool: ready ? (result.visitsBySchool ?? {}) : {},
         schools: ready ? (result.schools ?? []) : [],
-        learners: ready ? (result.learners ?? {}) : {},
         // e.g. "Banjul", null while loading or when it could not be read
         clusterName: ready ? (result.clusterName ?? null) : null,
     }

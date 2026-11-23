@@ -3,7 +3,7 @@ import { CircularLoader, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { CENSUS_LIBRARY } from '../../api/config.js'
 import { useResourceCountReview } from '../../hooks/useResourceCountReview.js'
-import { getResourceGroups } from '../../utils/resourceCountConfig.js'
+import { getResourceGroups } from '../../utils/resourceCount/resourceCountConfig.js'
 import ResourceCountReviewTable from '../inspectionReview/ResourceCountReviewTable.jsx'
 import classes from './InspectionDetails.module.css'
 

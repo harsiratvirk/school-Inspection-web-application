@@ -12,6 +12,7 @@ const ReviewInspections = ({
     confirmed,
     censusState = 'ready',
     showPreviousInspection = true,
+    showPreviousAnswers = showPreviousInspection,
     previousVisitDate,
 }) => {
     const flaggedRows = showPreviousInspection
@@ -30,7 +31,7 @@ const ReviewInspections = ({
                     key={group.id}
                     group={group}
                     historyState={historyState}
-                    showPreviousInspection={showPreviousInspection}
+                    showPreviousInspection={showPreviousAnswers}
                     previousVisitDate={previousVisitDate}
                     censusState={censusState}
                     confirmed={confirmed}
@@ -38,7 +39,7 @@ const ReviewInspections = ({
             ))}
             <Help className={classes.censusHelp}>
                 {i18n.t(
-                    'School census: “—” means this question is not linked to a census field. “Not recorded” means a field is linked, but no recorded value is available for this school.',
+                    'Last recorded annual counts in DHIS2. Each value shows its year. “—” means no matching resource field. “Not recorded” means no value was found for this school.',
                     { nsSeparator: false }
                 )}
             </Help>

@@ -3,13 +3,10 @@ import { CONDITION_OPTIONS, SECTIONS } from '../../api/fields.js'
 import { toNumber } from '../toNumber.js'
 
 // Calculations for the analytics page (requirement 5).
-// "values" is one inspection: { [dataElementId]: value }, the same shape the
-// inspection form uses and DHIS2 returns, so real events can be passed in later.
+// Use the same answer IDs for draft values and saved inspections.
 
 // Our own assumptions, not rules from the Ministry
 export const STANDARDS = {
-    learnersPerClassroom: 40, // at most
-    learnersPerToilet: 25, // at most
     goodCondition: 3, // condition 3 = "Good"
     goodScore: 75, // every item "Good" gives 75 of 100
 }
@@ -26,8 +23,6 @@ const getItemLabel = (field) =>
 const FIELDS = SECTIONS.flatMap((section) => section.fields)
 // Everything on the form that has a condition (toilets, water, electricity ...)
 const CONDITION_FIELDS = FIELDS.filter((field) => field.conditionId)
-
-const round = (number) => Math.round(number * 10) / 10
 
 // Score per item: 0 = missing, 1-4 = the condition stored in DHIS2,
 // null = not recorded
@@ -60,35 +55,15 @@ export const getOverallScore = (values) => {
     return Math.round((sum / (scores.length * 4)) * 100)
 }
 
-// Learners per classroom, toilet ... null when a number is missing or 0
-const perLearner = (learners, amount) =>
-    learners && amount ? round(learners / amount) : null
-
 // Indicators shown over time and against the cluster. Add one here to show
 // it in both charts, no changes to the page are needed.
 export const getIndicators = () => [
     {
         id: 'score',
-        label: i18n.t('Overall condition score (0-100)'),
+        label: i18n.t('Overall condition (out of 100)'),
         standard: STANDARDS.goodScore,
         higherIsBetter: true,
         getValue: ({ values }) => getOverallScore(values),
-    },
-    {
-        id: 'learnersPerClassroom',
-        label: i18n.t('Learners per classroom'),
-        standard: STANDARDS.learnersPerClassroom,
-        higherIsBetter: false,
-        getValue: ({ values, learners }) =>
-            perLearner(learners, toNumber(values[CLASSROOMS])),
-    },
-    {
-        id: 'learnersPerToilet',
-        label: i18n.t('Learners per toilet'),
-        standard: STANDARDS.learnersPerToilet,
-        higherIsBetter: false,
-        getValue: ({ values, learners }) =>
-            perLearner(learners, toNumber(values[TOILETS])),
     },
 ]
 
@@ -99,23 +74,22 @@ export const meetsStandard = (indicator, value) =>
 
 export const getStandardText = (indicator) =>
     indicator.higherIsBetter
-        ? i18n.t('Standard: at least {{standard}}', {
+        ? i18n.t('Comparison threshold: at least {{standard}}', {
               nsSeparator: false,
               standard: indicator.standard,
           })
-        : i18n.t('Standard: at most {{standard}}', {
+        : i18n.t('Comparison threshold: at most {{standard}}', {
               nsSeparator: false,
               standard: indicator.standard,
           })
 
 // Numbers for the tiles at the top of the summary
-export const getSummary = ({ values, learners }) => {
+export const getSummary = ({ values }) => {
     const items = getConditionItems(values)
     const rated = items.filter((item) => item.score !== null)
     const yesNoFields = CONDITION_FIELDS.filter(
         (field) => field.type === 'yesno'
     )
-    const [, classroomRatio, toiletRatio] = getIndicators()
 
     return {
         items,
@@ -129,32 +103,16 @@ export const getSummary = ({ values, learners }) => {
         facilitiesTotal: yesNoFields.length,
         classrooms: toNumber(values[CLASSROOMS]),
         cleanClassrooms: toNumber(values[CLEAN_CLASSROOMS]),
-        learnersPerClassroom: classroomRatio.getValue({ values, learners }),
-        learnersPerToilet: toiletRatio.getValue({ values, learners }),
     }
 }
 
 // Key findings for the head teacher: one point per thing, so the list is easy
 // to scan. { ok, title, detail }, ok = false means the point needs attention.
 // Points that need attention come first.
-export const getKeyFindings = ({ values, learners }) => {
+export const getKeyFindings = ({ values }) => {
     const findings = []
     const labels = getConditionLabels()
     const items = getConditionItems(values)
-
-    // Ratios with a standard, e.g. learners per toilet
-    getIndicators()
-        .filter((indicator) => !indicator.higherIsBetter)
-        .forEach((indicator) => {
-            const value = indicator.getValue({ values, learners })
-            if (value !== null) {
-                findings.push({
-                    ok: meetsStandard(indicator, value),
-                    title: indicator.label,
-                    detail: `${value} \u00b7 ${getStandardText(indicator).toLowerCase()}`,
-                })
-            }
-        })
 
     // Every facility below Good gets its own point
     items

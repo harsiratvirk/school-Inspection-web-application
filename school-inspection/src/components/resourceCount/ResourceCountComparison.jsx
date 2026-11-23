@@ -16,12 +16,12 @@ import classes from './ResourceCount.module.css'
 import {
     COUNT_STATUS,
     compareResourceCounts,
-} from '@/utils/compareResourceCounts'
+} from '@/utils/resourceCount/compareResourceCounts'
 import {
     getResourceGroups,
     LARGE_DECREASE_PERCENT,
     LARGE_INCREASE_PERCENT,
-} from '@/utils/resourceCountConfig'
+} from '@/utils/resourceCount/resourceCountConfig'
 
 // Text and an icon are used, so status does not depend on colour alone
 const StatusLabel = ({ status }) => {
@@ -39,7 +39,7 @@ const StatusLabel = ({ status }) => {
                 </Tag>
             )
         case COUNT_STATUS.NO_PREVIOUS:
-            return <Tag neutral>{i18n.t('Nothing to compare')}</Tag>
+            return <Tag neutral>{i18n.t('No earlier count')}</Tag>
         default:
             return <span className={classes.ok}>{i18n.t('OK')}</span>
     }
@@ -47,9 +47,9 @@ const StatusLabel = ({ status }) => {
 
 StatusLabel.propTypes = { status: PropTypes.string.isRequired }
 
-const NumberWithYear = ({ value, year }) =>
+const NumberWithYear = ({ value, year, missingLabel = '\u2013' }) =>
     value === null || value === undefined ? (
-        '\u2013'
+        missingLabel
     ) : (
         <>
             {value} <span className={classes.year}>({year})</span>
@@ -58,6 +58,7 @@ const NumberWithYear = ({ value, year }) =>
 
 NumberWithYear.propTypes = {
     value: PropTypes.number,
+    missingLabel: PropTypes.string,
     year: PropTypes.number.isRequired,
 }
 
@@ -68,29 +69,39 @@ const CHANGE_CLASS = {
 
 // Scenario B: read-only comparison of this year's count with the previous year.
 // counts: { [resourceId]: [previousYearValue, currentYearValue] }
-// Changed: previousYear is the year of the last count, not always year - 1 (issue #35)
-const ResourceCountComparison = ({ counts, year, previousYear }) => {
+// Show the actual earlier recorded year. It may not be last year.
+const ResourceCountComparison = ({
+    counts,
+    year,
+    previousYear,
+    previousYears,
+    resourceIds,
+    latestLabel = i18n.t('Last recorded count'),
+    missingLabel,
+}) => {
     const groups = getResourceGroups().map((group) => ({
         ...group,
-        rows: group.resources.map((resource) => {
-            const [previous, latest] = counts[resource.id] ?? [null, null]
-            return {
-                ...resource,
-                previous,
-                latest,
-                ...compareResourceCounts(previous, latest),
-            }
-        }),
+        rows: group.resources
+            .filter(
+                (resource) => !resourceIds || resourceIds.includes(resource.id)
+            )
+            .map((resource) => {
+                const [previous, latest] = counts[resource.id] ?? [null, null]
+                return {
+                    ...resource,
+                    previous,
+                    latest,
+                    ...compareResourceCounts(previous, latest),
+                }
+            }),
     }))
 
-    const rows = groups.flatMap((group) => group.rows)
+    const visibleGroups = groups.filter((group) => group.rows.length > 0)
+    const rows = visibleGroups.flatMap((group) => group.rows)
     const flagged = rows.filter(
         (row) =>
             row.status === COUNT_STATUS.DECREASE ||
             row.status === COUNT_STATUS.INCREASE
-    ).length
-    const compared = rows.filter(
-        (row) => row.status !== COUNT_STATUS.NO_PREVIOUS
     ).length
 
     return (
@@ -100,11 +111,10 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                 valid={flagged === 0}
                 title={
                     flagged > 0
-                        ? i18n.t(
-                              '{{flagged}} of {{compared}} resources changed a lot',
-                              { flagged, compared }
-                          )
-                        : i18n.t('No large changes')
+                        ? i18n.t('{{flagged}} resources have large changes', {
+                              flagged,
+                          })
+                        : i18n.t('No large changes in the comparable counts')
                 }
             >
                 {i18n.t(
@@ -127,13 +137,13 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                                 width="18%"
                                 className={classes.numberHeader}
                             >
-                                {i18n.t('Previous')}
+                                {i18n.t('Earlier count')}
                             </DataTableColumnHeader>
                             <DataTableColumnHeader
                                 width="18%"
                                 className={classes.numberHeader}
                             >
-                                {i18n.t('Latest')}
+                                {latestLabel}
                             </DataTableColumnHeader>
                             <DataTableColumnHeader
                                 width="18%"
@@ -147,7 +157,7 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                         </DataTableRow>
                     </DataTableHead>
                     <DataTableBody>
-                        {groups.map((group) => (
+                        {visibleGroups.map((group) => (
                             <React.Fragment key={group.id}>
                                 <DataTableRow>
                                     <DataTableCell
@@ -168,25 +178,44 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                                         <DataTableRow key={row.id}>
                                             <DataTableCell
                                                 error={decrease}
-                                                warning={increase}
+                                                className={
+                                                    increase
+                                                        ? classes.increaseCell
+                                                        : undefined
+                                                }
                                             >
                                                 {row.label}
                                             </DataTableCell>
                                             <DataTableCell
                                                 align="right"
                                                 error={decrease}
-                                                warning={increase}
+                                                className={
+                                                    increase
+                                                        ? classes.increaseCell
+                                                        : undefined
+                                                }
                                             >
-                                                {/* Changed: show the year of the last count (issue #35) */}
+                                                {/* Keep the recorded year beside the value. */}
                                                 <NumberWithYear
                                                     value={row.previous}
-                                                    year={previousYear ?? year - 1}
+                                                    missingLabel={missingLabel}
+                                                    year={
+                                                        previousYears?.[
+                                                            row.id
+                                                        ] ??
+                                                        previousYear ??
+                                                        year - 1
+                                                    }
                                                 />
                                             </DataTableCell>
                                             <DataTableCell
                                                 align="right"
                                                 error={decrease}
-                                                warning={increase}
+                                                className={
+                                                    increase
+                                                        ? classes.increaseCell
+                                                        : undefined
+                                                }
                                             >
                                                 <NumberWithYear
                                                     value={row.latest}
@@ -196,7 +225,11 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                                             <DataTableCell
                                                 align="right"
                                                 error={decrease}
-                                                warning={increase}
+                                                className={
+                                                    increase
+                                                        ? classes.increaseCell
+                                                        : undefined
+                                                }
                                             >
                                                 <span
                                                     className={
@@ -208,7 +241,11 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
                                             </DataTableCell>
                                             <DataTableCell
                                                 error={decrease}
-                                                warning={increase}
+                                                className={
+                                                    increase
+                                                        ? classes.increaseCell
+                                                        : undefined
+                                                }
                                             >
                                                 <StatusLabel
                                                     status={row.status}
@@ -229,8 +266,12 @@ const ResourceCountComparison = ({ counts, year, previousYear }) => {
 ResourceCountComparison.propTypes = {
     counts: PropTypes.objectOf(PropTypes.arrayOf(PropTypes.number)).isRequired,
     year: PropTypes.number.isRequired,
-    // Added: year of the last count, null when there is none (issue #35)
+    // No earlier recorded year is represented by null.
     previousYear: PropTypes.number,
+    previousYears: PropTypes.objectOf(PropTypes.number),
+    resourceIds: PropTypes.arrayOf(PropTypes.string),
+    latestLabel: PropTypes.string,
+    missingLabel: PropTypes.string,
 }
 
 export default ResourceCountComparison

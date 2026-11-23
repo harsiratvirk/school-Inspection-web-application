@@ -1,3 +1,4 @@
+// Check that analytics includes the exact visit being reviewed.
 import { groupVisitsBySchool } from '../../../utils/analytics/inspectionHistory.js'
 import { prepareReviewAnalytics } from '../../../utils/analytics/reviewAnalytics.js'
 
@@ -39,7 +40,7 @@ test('uses the selected saved event and excludes newer, same-day and duplicate e
     ])
     expect(result.visits[1].values.count).toBe('7')
     expect(result.clusterSchools[0].values.count).toBe('4')
-    expect(result.school.learners).toBeNull()
+    expect(result.school).toEqual(school)
 })
 
 // An unsaved draft is also a visit; it must not be replaced by the latest saved record.

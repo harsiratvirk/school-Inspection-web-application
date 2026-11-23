@@ -1,3 +1,5 @@
+import { CONDITION_OPTIONS } from '../../api/fields.js'
+
 // Use the visit date, not the date when data was saved.
 export const getVisitDay = (value) => {
     const day = typeof value === 'string' ? value.slice(0, 10) : ''
@@ -118,4 +120,33 @@ export const needsCountCheck = (current, previous) => {
     }
     const difference = Math.abs(current - previous)
     return current === 0 || (difference >= 2 && difference / previous >= 0.5)
+}
+
+// Two condition levels is our review assumption, not a DHIS2 validation rule.
+export const needsAnswerCheck = (current, previous, type) => {
+    if (type === 'number') {
+        return needsCountCheck(current, previous)
+    }
+    if (type === 'yesno') {
+        const validAnswers = ['true', 'false']
+        return (
+            validAnswers.includes(current) &&
+            validAnswers.includes(previous) &&
+            current !== previous
+        )
+    }
+    if (type === 'condition') {
+        const currentLevel = CONDITION_OPTIONS.findIndex(
+            ({ code }) => code === current
+        )
+        const previousLevel = CONDITION_OPTIONS.findIndex(
+            ({ code }) => code === previous
+        )
+        return (
+            currentLevel >= 0 &&
+            previousLevel >= 0 &&
+            Math.abs(currentLevel - previousLevel) >= 2
+        )
+    }
+    return false
 }

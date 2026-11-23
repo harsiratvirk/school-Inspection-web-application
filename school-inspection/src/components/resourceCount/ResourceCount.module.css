@@ -1,3 +1,4 @@
+/* Resource entry fields, category tabs, checks and comparison tables. */
 .page {
     display: flex;
     flex-direction: column;
@@ -208,4 +209,70 @@ details[open] > .comparisonSummary::after {
     .page {
         padding: var(--spacers-dp16, 16px);
     }
+}
+
+.registration {
+    display: grid;
+    gap: var(--spacers-dp16, 16px);
+    min-width: 0;
+    padding: var(--spacers-dp24, 24px) 0;
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+}
+
+.registration p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.registration > button {
+    justify-self: start;
+}
+
+.increaseCell.increaseCell {
+    background: var(--colors-yellow050, #fffaeb);
+}
+
+.qualitySummary {
+    border-top: 1px solid var(--colors-grey300, #e8edf2);
+    padding-top: var(--spacers-dp16, 16px);
+}
+
+.qualityFindings {
+    display: grid;
+    gap: var(--spacers-dp12, 12px);
+    list-style: none;
+    padding: 0;
+    margin: var(--spacers-dp12, 12px) 0 0;
+}
+
+.qualityFindings li > p {
+    margin: var(--spacers-dp4, 4px) 0;
+    color: var(--colors-grey700, #4a5768);
+    font-size: 14px;
+}
+
+.qualityTarget {
+    border-left: 3px solid var(--colors-blue700, #147cd7);
+    padding-left: var(--spacers-dp12, 12px);
+}
+
+.development {
+    display: grid;
+    gap: var(--spacers-dp16, 16px);
+    min-width: 0;
+}
+
+.registration > h2 {
+    font-size: 20px;
+}
+
+.trendSelector {
+    max-width: 400px;
+}
+
+.chartHeading {
+    margin: 0;
+    color: var(--colors-grey900, #212934);
+    font-size: 20px;
+    font-weight: 500;
 }

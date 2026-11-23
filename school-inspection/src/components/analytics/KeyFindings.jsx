@@ -59,20 +59,22 @@ const KeyFindings = ({ findings }) => {
     return (
         <div className={classes.keyFindings}>
             <div className={classes.header}>
-                <h2 className={classes.title}>{i18n.t('Key findings')}</h2>
+                <h2 className={classes.title}>{i18n.t('Main findings')}</h2>
                 {/* The count gives the overall picture before reading the list */}
                 {attention.length > 0 ? (
                     <Tag negative>
-                        {i18n.t('{{count}} need attention', {
+                        {i18n.t('{{count}} areas need attention', {
                             count: attention.length,
                         })}
                     </Tag>
                 ) : (
-                    <Tag positive>{i18n.t('All OK')}</Tag>
+                    <Tag positive>
+                        {i18n.t('No concerns found in these results')}
+                    </Tag>
                 )}
             </div>
             <Group title={i18n.t('Needs attention')} findings={attention} />
-            <Group title={i18n.t('Looks good')} findings={good} />
+            <Group title={i18n.t('Positive findings')} findings={good} />
         </div>
     )
 }

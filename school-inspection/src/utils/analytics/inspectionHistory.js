@@ -31,13 +31,7 @@ export const groupVisitsBySchool = (events) => {
 
 // The latest visit for every other school, for the cluster comparison.
 // Schools without any inspection are left out.
-// learners: { [schoolId]: number }
-export const getClusterSchools = ({
-    schools,
-    schoolId,
-    visitsBySchool,
-    learners,
-}) =>
+export const getClusterSchools = ({ schools, schoolId, visitsBySchool }) =>
     schools
         .filter((school) => school.id !== schoolId)
         .map((school) => {
@@ -47,7 +41,6 @@ export const getClusterSchools = ({
                 ? {
                       id: school.id,
                       displayName: school.displayName,
-                      learners: learners[school.id] ?? null,
                       values: latest.values,
                   }
                 : null

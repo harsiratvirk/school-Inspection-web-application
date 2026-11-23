@@ -4,6 +4,24 @@ import { getVisitDay } from './inspectionComparison.js'
 
 const uid = (value) => /^[A-Za-z][A-Za-z0-9]{10}$/.test(value ?? '')
 
+// Keep explicit links only. Similar wording does not prove that two actions are the same.
+const getCarriedFrom = (item, review) => {
+    if (item.carriedFrom == null) {
+        return {}
+    }
+    const { eventId, improvementId } = item.carriedFrom
+    if (
+        !uid(eventId) ||
+        !Number.isInteger(improvementId) ||
+        improvementId < 1 ||
+        review?.sourceEventId !== eventId ||
+        !review.items.some((source) => source.id === improvementId)
+    ) {
+        throw new Error('Invalid carried improvement link')
+    }
+    return { carriedFrom: { eventId, improvementId } }
+}
+
 // Build a snapshot before submission, so later edits cannot change what was approved.
 export const createReportDetails = (
     { schoolId, inspectionType, plan, followUpReview, occurredAt },
@@ -50,6 +68,7 @@ export const createReportDetails = (
                 id: index + 1,
                 description: item.description.trim(),
                 dueDate: item.dueDate ?? '',
+                ...getCarriedFrom(item, followUpReview),
             }
         })
     let reviewedImprovements
@@ -116,6 +135,7 @@ export const validateInspectionReport = (report, { eventId, schoolId }) => {
             id: item.id,
             description: item.description,
             dueDate: item.dueDate,
+            ...getCarriedFrom(item, report.followUpReview),
         }
     })
     const followUpReview =

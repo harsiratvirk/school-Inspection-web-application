@@ -1,3 +1,4 @@
+// Check previous-visit selection, answer matching and review warning rules.
 // Check visit dates, answer matching and large-change rules.
 import { SECTIONS } from '../../../api/fields.js'
 import { buildReviewSections } from '../../../utils/inspectionReview/buildReviewSections.js'
@@ -5,6 +6,7 @@ import {
     getVisitDay,
     selectPreviousInspection,
     needsCountCheck,
+    needsAnswerCheck,
 } from '../../../utils/inspectionReview/inspectionComparison.js'
 
 const current = {
@@ -143,4 +145,57 @@ test('unsaved visits include the selected day, while saved visits exclude themse
         selectPreviousInspection({ ...current, event: null }, [later, source])
     ).toBe(later)
     expect(selectPreviousInspection(saved, [saved, later])).toBeNull()
+})
+
+test.each([
+    ['false', 'true', 'yesno', true],
+    ['true', 'false', 'yesno', true],
+    ['true', 'true', 'yesno', false],
+    [null, 'true', 'yesno', false],
+    ['false', null, 'yesno', false],
+    ['unknown', 'true', 'yesno', false],
+    ['1', '3', 'condition', true],
+    ['4', '2', 'condition', true],
+    ['2', '1', 'condition', false],
+    ['3', '4', 'condition', false],
+    ['3', '3', 'condition', false],
+    [null, '3', 'condition', false],
+    ['1', null, 'condition', false],
+    ['unknown', '3', 'condition', false],
+    ['0', '3', 'condition', false],
+    [2, 10, 'number', true],
+    [10, 8, 'number', false],
+])('checks %s against %s as %s: %s', (...args) => {
+    const [value, previous, type, expected] = args
+    expect(needsAnswerCheck(value, previous, type)).toBe(expected)
+})
+
+test('review sections flag availability and condition changes, but not missing history', () => {
+    const field = SECTIONS.flatMap((section) => section.fields).find(
+        (field) => field.type === 'yesno' && field.conditionId
+    )
+    const latest = {
+        dataValues: [
+            { dataElement: field.id, value: 'false' },
+            { dataElement: field.conditionId, value: '1' },
+        ],
+    }
+    const earlier = {
+        dataValues: [
+            { dataElement: field.id, value: 'true' },
+            { dataElement: field.conditionId, value: '3' },
+        ],
+    }
+    const rows = buildReviewSections(SECTIONS, latest, earlier).flatMap(
+        (section) => section.rows
+    )
+    expect(rows.find((row) => row.id === field.id).needsCheck).toBe(true)
+    expect(rows.find((row) => row.id === field.conditionId).needsCheck).toBe(
+        true
+    )
+    expect(
+        buildReviewSections(SECTIONS, latest, null)
+            .flatMap((section) => section.rows)
+            .some((row) => row.needsCheck)
+    ).toBe(false)
 })

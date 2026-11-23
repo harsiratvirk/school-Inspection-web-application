@@ -7,7 +7,7 @@ const SchoolFilters = ({ searchTerm, onSearchChange }) => (
     <div className="schools-page-search">
         <InputField
             name="school-search"
-            placeholder={i18n.t('Search inspection schools...')}
+            placeholder={i18n.t('Search by school name...')}
             prefixIcon={<IconSearch16 />}
             type="text"
             inputWidth="100%"

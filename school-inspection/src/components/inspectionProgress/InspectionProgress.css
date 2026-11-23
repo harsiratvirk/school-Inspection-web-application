@@ -1,3 +1,4 @@
+/* Completed, current and upcoming steps, with readable labels on small screens. */
 .inspection-progress-container {
     margin-bottom: var(--spacers-dp24, 24px);
 }

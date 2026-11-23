@@ -1,3 +1,4 @@
+/* School selection and the history list beside the selected inspection. */
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
@@ -181,5 +182,21 @@
     .school {
         align-items: flex-start;
         flex-direction: column;
+    }
+}
+
+/* Keep the return action beside the title, separate from dashboard navigation. */
+.pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp16, 16px);
+}
+
+@media (max-width: 600px) {
+    .pageHeader {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

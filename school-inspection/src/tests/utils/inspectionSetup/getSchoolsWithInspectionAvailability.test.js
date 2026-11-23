@@ -1,3 +1,4 @@
+// Check school access and program assignment independently of inspection history.
 // Tests for the getSchoolsWithInspectionAvailability function,
 // which determines which schools are available for inspection based on program assignments.
 // Uses Jest, in line with d2-app-scripts test.

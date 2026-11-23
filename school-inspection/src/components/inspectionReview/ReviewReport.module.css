@@ -1,3 +1,4 @@
+/* Report sections, improvement fields and head teacher approval. */
 .report {
     display: grid;
     gap: var(--spacers-dp16, 16px);
@@ -8,6 +9,12 @@
 .section p {
     margin: 0;
     line-height: 1.5;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.previousVisit.previousVisit {
+    font-size: 13px;
+    font-weight: 400;
     color: var(--colors-grey700, #4a5768);
 }
 

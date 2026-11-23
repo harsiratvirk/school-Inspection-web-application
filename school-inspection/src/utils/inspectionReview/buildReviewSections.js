@@ -1,6 +1,6 @@
 import {
     mapInspectionValues,
-    needsCountCheck,
+    needsAnswerCheck,
     normalizeAnswer,
 } from './inspectionComparison.js'
 
@@ -34,9 +34,11 @@ export const buildReviewSections = (sections, currentEvent, previousEvent) => {
                     type: field.type,
                     current: currentValue,
                     previous: previousValue,
-                    needsCheck:
-                        field.type === 'number' &&
-                        needsCountCheck(currentValue, previousValue),
+                    needsCheck: needsAnswerCheck(
+                        currentValue,
+                        previousValue,
+                        field.type
+                    ),
                 },
             ]
             if (
@@ -44,19 +46,25 @@ export const buildReviewSections = (sections, currentEvent, previousEvent) => {
                 (current[field.conditionId] != null ||
                     previous[field.conditionId] != null)
             ) {
+                const currentCondition = normalizeAnswer(
+                    current[field.conditionId],
+                    'condition'
+                )
+                const previousCondition = normalizeAnswer(
+                    previous[field.conditionId],
+                    'condition'
+                )
                 rows.push({
                     id: field.conditionId,
                     label: CONDITION_LABELS[field.conditionId] ?? 'Condition',
                     type: 'condition',
-                    current: normalizeAnswer(
-                        current[field.conditionId],
+                    current: currentCondition,
+                    previous: previousCondition,
+                    needsCheck: needsAnswerCheck(
+                        currentCondition,
+                        previousCondition,
                         'condition'
                     ),
-                    previous: normalizeAnswer(
-                        previous[field.conditionId],
-                        'condition'
-                    ),
-                    needsCheck: false,
                 })
             }
             return rows

@@ -3,7 +3,7 @@ import { Button, ButtonStrip, Field } from '@dhis2/ui'
 import React from 'react'
 import { CONDITION_OPTIONS } from '@/api/fields'
 
-// Condition scale: four fixed choices, so only valid codes can be saved (Norman:constraints)
+// Offer the four condition choices defined for the inspection program.
 const ConditionField = ({ id, value, error, onChange }) => (
     <Field
         label={i18n.t('What is the condition?')}

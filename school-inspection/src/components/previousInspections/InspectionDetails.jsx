@@ -10,7 +10,6 @@ import {
     DataTableRow,
     IconEdit24,
     IconFileDocument24,
-    IconList24,
     NoticeBox,
     Tag,
 } from '@dhis2/ui'
@@ -69,7 +68,7 @@ const InspectionDetails = ({ eventId, schoolId }) => {
             aria-labelledby="inspection-details-heading"
         >
             <h2 id="inspection-details-heading">
-                {i18n.t('Visit on {{date}}', {
+                {i18n.t('Inspection on {{date}}', {
                     date: day ? formatVisitDate(day) : i18n.t('Not recorded'),
                 })}
             </h2>
@@ -99,12 +98,6 @@ const InspectionDetails = ({ eventId, schoolId }) => {
             </section>
 
             <section className={classes.section}>
-                <h3>
-                    <span aria-hidden="true">
-                        <IconList24 />
-                    </span>
-                    {i18n.t('Agreed improvements')}
-                </h3>
                 <SavedInspectionReport result={reportResult} />
             </section>
 
@@ -115,8 +108,8 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                 onClick={() => setShowReport(!showReport)}
             >
                 {showReport
-                    ? i18n.t('Hide whole report')
-                    : i18n.t('Show whole report')}
+                    ? i18n.t('Hide full report')
+                    : i18n.t('View full report')}
             </Button>
             {showReport && (
                 <section
@@ -142,14 +135,10 @@ const InspectionDetails = ({ eventId, schoolId }) => {
                                 <DataTableBody>
                                     {group.rows.map((row) => (
                                         <DataTableRow key={row.id}>
-                                            <DataTableCell
-                                                tag="th"
-                                                scope="row"
-                                                staticStyle
-                                            >
+                                            <DataTableCell tag="th" scope="row">
                                                 {i18n.t(row.label)}
                                             </DataTableCell>
-                                            <DataTableCell staticStyle>
+                                            <DataTableCell>
                                                 {formatInspectionAnswer(
                                                     row.current,
                                                     row.type

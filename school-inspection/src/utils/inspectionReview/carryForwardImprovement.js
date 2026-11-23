@@ -29,7 +29,7 @@ export const carryForwardImprovement = (plan, review, itemId) => {
             Math.max(0, ...plan.improvements.map(({ id }) => id)) + 1,
         description: item.description,
         dueDate: '',
-        // Draft-only identity prevents duplicate copies even after editing the text.
+        // Save this link too, so history survives edits and later visits.
         carriedFrom: { eventId: review.sourceEventId, improvementId: item.id },
     }
     return {

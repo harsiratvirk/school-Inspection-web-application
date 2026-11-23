@@ -11,7 +11,11 @@ import {
 } from '@dhis2/ui'
 import React from 'react'
 import { getInspectionText } from '../../utils/inspectionSetup/getInspectionText.js'
-import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
+import { addSixMonths } from '../../utils/inspectionSetup/inspectionEligibility.js'
+import {
+    formatVisitDate,
+    getToday,
+} from '../../utils/inspectionSetup/visitDate.js'
 
 const SchoolCard = ({
     school,
@@ -22,28 +26,14 @@ const SchoolCard = ({
 }) => {
     const inspection = school.inspection ?? { state: 'loading' }
     const inspectionText = getInspectionText(inspection)
-    // Format the current local date as YYYY-MM-DD for inspection date comparisons.
-    const now = new Date()
-    const today = new Date(
-        Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
-    )
-        .toISOString()
-        .slice(0, 10)
-    // A routine inspection is due if no previous inspection exists, or the last
-    // cycle is finished (follow-up done six months ago, or follow-up period over).
-    const routineDue =
+    const today = getToday()
+    // Suggest routine when there is no history or the last visit is too old.
+    const routineAvailable =
         inspection.state === 'none' ||
         (inspection.state === 'recorded' &&
-            inspection.routinePossible === true &&
+            inspection.followUpPossible === false &&
             Boolean(inspection.date) &&
             inspection.date <= today)
-    // After a follow-up, the school has to wait six months before the next routine inspection.
-    const waiting =
-        inspection.state === 'recorded' &&
-        inspection.routinePossible === false &&
-        inspection.followUpPossible === false &&
-        Boolean(inspection.sixMonthDate)
-
     return (
         <Card className="schools-page-card">
             <div className="schools-page-card-content">
@@ -73,20 +63,21 @@ const SchoolCard = ({
                 {/* Display inspection status and actions for eligible schools. */}
                 <div className="schools-page-card-actions">
                     {/* Indicate when a follow-up inspection is available. */}
-                    {selectable && inspection.followUpPossible && (
-                        <Tag neutral>{i18n.t('Follow-up possible')}</Tag>
-                    )}
-                    {/* Indicate when a routine inspection is due. */}
-                    {selectable && routineDue && (
-                        <Tag>{i18n.t('Routine due')}</Tag>
-                    )}
-                    {/* Indicate when the next inspection cannot be done yet. */}
-                    {selectable && waiting && (
-                        <Tag neutral>
-                            {i18n.t('Next inspection from {{date}}', {
-                                date: formatVisitDate(inspection.sixMonthDate),
-                            })}
-                        </Tag>
+                    {selectable &&
+                        inspection.state === 'recorded' &&
+                        inspection.date &&
+                        inspection.followUpPossible && (
+                            <Tag neutral>
+                                {i18n.t('Follow-up available until {{date}}', {
+                                    date: formatVisitDate(
+                                        addSixMonths(inspection.date)
+                                    ),
+                                })}
+                            </Tag>
+                        )}
+                    {/* Indicate when a routine inspection is available. */}
+                    {selectable && routineAvailable && (
+                        <Tag>{i18n.t('Routine inspection')}</Tag>
                     )}
                     {/* Show the select school button if the school is ready for inspection */}
                     {selectable && (
