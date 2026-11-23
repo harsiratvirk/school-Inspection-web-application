@@ -81,6 +81,8 @@ shows the graphs, and `i18n.t()` makes interface text ready for translation.
   user retry the remaining save without creating another inspection event.
 
 ## Run locally
+Download or clone this repository. Make sure Node.js and npm are installed. 
+Open a terminal in the repository folder, then follow the steps below.
 
 Keep two terminals running. From the repository root, start the app in the first:
 
