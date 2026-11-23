@@ -10,22 +10,22 @@ requirements.
 - **Inspection:** Find a school you have access to, choose the visit date, and
   fill in a routine or follow-up form. Follow-up is suggested if the last completed
   inspection was within six months of the chosen visit date. Routine can still be
-  selected. If the last inspection is older, or there is no earlier inspection,
-  only Routine is available. A warning appears if the school was recently inspected,
-  but the user can still continue with a different visit.
+  selected. If the last inspection is older than six months, or there is no earlier inspection,
+  only Routine is available. A warning appears if the school was recently inspected to avoid double registration,
+  but does not lock the user out of submitting a new inspection.
 - **Review and report:** Check answers before sending them. Compare them with
   earlier inspections and matching annual resource data. Review marked changes,
   add comments and improvements, and record the head teacher's approval.
 - **Resource count:** Enter or update yearly resource counts. Compare new numbers
   with earlier counts in tables and graphs. Large changes are shown as percentages.
   Counts can be entered during an inspection or from the Resource count page.
-- **Inspection results:** See condition scores, facility ratings and key findings.
+- **Inspection graphs in review:** See condition scores, facility ratings and key findings.
   Graphs show changes over time and comparisons with other schools in the same
   district when data is available.
 - **Previous inspections and improvement tracking:** View earlier visits, answers,
   comments and reports. In a follow-up, mark improvements as done or keep unfinished
   improvements for the next visit. Links between reports let the app show how many
-  times an improvement has been kept for another visit. This is our proposed
+  times an improvement has been kept for another visit. This is what we consider our
   **Surprise feature**.
 
 ## How it works
@@ -58,17 +58,16 @@ shows the graphs, and `i18n.t()` makes interface text ready for translation.
 ## Assumptions and limitations
 
 - We chose the limits for large changes and the way condition scores are
-  calculated. These are not official Ministry standards. A large change can be
+  calculated. In other words, these are not official standards. A large change can still be
   correct, so warnings ask the user to check it.
 - Some schools have missing or old data. Tables show the year of each recorded
   value. Graphs need enough data to compare. A school's first inspection has no
   progress graph. Annual resource data is only shown for matching questions.
 - School lists depend on the user's access and the schools assigned to the
-  inspection program or resource dataset. These are two different assignments.
-  The IDs in the code are set up for the course DHIS2 server. Using another server
-  or adding more resources requires changes to this setup.
+  inspection program or resource dataset. The IDs in the code are set up for the course DHIS2 server. 
 - Labelled local examples show a first inspection and resource changes. They are
-  separate from real school data and cannot save anything to DHIS2.
+  separate from real school data and cannot save anything to DHIS2. Their only purpose is to demonstrate
+  large changes, or alterative user flows.
 - **The app does not support a full offline workflow or saved drafts.** Answers
   are kept while moving through the inspection, but are not saved as a draft on
   the server. Do not rely on them being available after closing the browser or
