@@ -20,6 +20,7 @@ const InspectionVisitWarning = ({
         (Date.parse(`${selectedDay}T00:00:00Z`) -
             Date.parse(`${previousDay}T00:00:00Z`)) /
         86400000
+    // Seven days is our assumed window for a helpful reminder, not a required waiting period.
     if (days < 0 || days > 7) {
         return null
     }
@@ -31,9 +32,13 @@ const InspectionVisitWarning = ({
             })}
         >
             <p>
-                {i18n.t(
-                    'Check the previous inspection to avoid recording the same visit twice. You can still continue if this is a different visit.'
-                )}
+                {days === 0
+                    ? i18n.t(
+                          'An inspection is already recorded for this date. Check it to avoid recording the same visit twice. You can still continue.'
+                      )
+                    : i18n.t(
+                          'This school was inspected recently. Check the previous inspection to avoid recording the same visit twice. You can continue for a separate visit.'
+                      )}
             </p>
             {inspection.previousEventId && onViewInspection && (
                 <Button

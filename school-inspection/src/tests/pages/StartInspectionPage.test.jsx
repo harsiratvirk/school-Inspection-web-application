@@ -211,7 +211,12 @@ test.each([
         const warning = container.querySelector(
             '[data-test="dhis2-uicore-noticebox"]'
         )
-        expect(warning.textContent).toContain('You can still continue')
+        expect(warning.textContent).toMatch(/You can (still )?continue/)
+        expect(warning.textContent).toContain(
+            day === '2026-11-17'
+                ? 'An inspection is already recorded for this date.'
+                : 'This school was inspected recently.'
+        )
         expect(
             warning.compareDocumentPosition(date()) &
                 Node.DOCUMENT_POSITION_FOLLOWING
