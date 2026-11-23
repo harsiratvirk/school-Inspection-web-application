@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-23T13:10:32.992Z\n"
-"PO-Revision-Date: 2026-11-23T13:10:32.992Z\n"
+"POT-Creation-Date: 2026-11-23T13:15:12.854Z\n"
+"PO-Revision-Date: 2026-11-23T13:15:12.855Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -690,6 +690,24 @@ msgstr ""
 msgid "No saved report information is available for this visit."
 msgstr "No saved report information is available for this visit."
 
+msgid "Progress on previous improvements"
+msgstr "Progress on previous improvements"
+
+msgid "Actions agreed during the previous inspection."
+msgstr "Actions agreed during the previous inspection."
+
+msgid "Completed"
+msgstr "Completed"
+
+msgid "Carried forward"
+msgstr "Carried forward"
+
+msgid "Agreed improvements for this visit"
+msgstr "Agreed improvements for this visit"
+
+msgid "Actions to be addressed after this inspection."
+msgstr "Actions to be addressed after this inspection."
+
 msgid "Due date: {{date}}"
 msgstr "Due date: {{date}}"
 
@@ -698,9 +716,6 @@ msgstr "No improvements were recorded for this visit."
 
 msgid "Approved by head teacher {{name}} on {{date}}"
 msgstr "Approved by head teacher {{name}} on {{date}}"
-
-msgid "Completed"
-msgstr "Completed"
 
 msgid "Change school"
 msgstr "Change school"

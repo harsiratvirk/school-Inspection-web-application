@@ -10,7 +10,6 @@ import {
     DataTableRow,
     IconEdit24,
     IconFileDocument24,
-    IconList24,
     NoticeBox,
     Tag,
 } from '@dhis2/ui'
@@ -99,12 +98,6 @@ const InspectionDetails = ({ eventId, schoolId }) => {
             </section>
 
             <section className={classes.section}>
-                <h3>
-                    <span aria-hidden="true">
-                        <IconList24 />
-                    </span>
-                    {i18n.t('Agreed improvements')}
-                </h3>
                 <SavedInspectionReport result={reportResult} />
             </section>
 

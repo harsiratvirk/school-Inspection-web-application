@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { IconCheckmarkCircle16, NoticeBox, Tag } from '@dhis2/ui'
+import { IconCheckmarkCircle16, IconList24, NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
@@ -32,50 +32,113 @@ const SavedInspectionReport = ({ result }) => {
     const { report } = result
     return (
         <>
-            {report.improvements.length ? (
-                <ul className={classes.improvements}>
-                    {report.improvements.map((item) => (
-                        <li key={item.id}>
-                            <div className={classes.improvementSummary}>
-                                <span>{item.description}</span>
-                                <Tag>{i18n.t('Not confirmed')}</Tag>
-                            </div>
-                            {item.dueDate && (
-                                <small>
-                                    {i18n.t('Due date: {{date}}', {
-                                        nsSeparator: false,
-                                        date: formatVisitDate(
-                                            getVisitDay(item.dueDate)
-                                        ),
-                                    })}
-                                </small>
-                            )}
-                            <ImprovementHistory report={report} item={item} />
-                        </li>
-                    ))}
-                </ul>
-            ) : (
-                <p>{i18n.t('No improvements were recorded for this visit.')}</p>
+            {report.followUpReview?.items?.length > 0 && (
+                <section
+                    aria-label={i18n.t('Progress on previous improvements')}
+                >
+                    <h3>
+                        <span aria-hidden="true">
+                            <IconList24 />
+                        </span>
+                        {i18n.t('Progress on previous improvements')}
+                    </h3>
+                    <p className={classes.reportCaption}>
+                        {i18n.t(
+                            'Actions agreed during the previous inspection.'
+                        )}
+                    </p>
+                    <FollowUpImprovements
+                        compact
+                        review={report.followUpReview}
+                        completedLabel={i18n.t('Completed')}
+                        className={classes.savedFollowUp}
+                        getUnconfirmedLabel={(item) => {
+                            // Only a saved source link proves that this action was kept.
+                            const carried = report.improvements.some(
+                                ({ carriedFrom }) =>
+                                    carriedFrom?.eventId ===
+                                        report.followUpReview.sourceEventId &&
+                                    carriedFrom.improvementId === item.id
+                            )
+                            return carried
+                                ? i18n.t('Carried forward')
+                                : i18n.t('Not confirmed')
+                        }}
+                        renderAction={(item) => (
+                            <ImprovementHistory
+                                report={report}
+                                item={item}
+                                reviewed
+                            />
+                        )}
+                    />
+                </section>
             )}
-            <p className={classes.approval}>
-                <span aria-hidden="true">
-                    <IconCheckmarkCircle16 />
-                </span>
-                {i18n.t('Approved by head teacher {{name}} on {{date}}', {
-                    name: report.approval.headTeacherName,
-                    date: formatVisitDate(
-                        getVisitDay(report.approval.approvedAt)
-                    ),
-                })}
-            </p>
-            <FollowUpImprovements
-                review={report.followUpReview}
-                completedLabel={i18n.t('Completed')}
-                className={classes.savedFollowUp}
-                renderAction={(item) => (
-                    <ImprovementHistory report={report} item={item} reviewed />
+            <section
+                className={
+                    report.followUpReview?.items?.length
+                        ? classes.reportSection
+                        : undefined
+                }
+                aria-label={i18n.t('Agreed improvements for this visit')}
+            >
+                <h3>
+                    <span aria-hidden="true">
+                        <IconList24 />
+                    </span>
+                    {i18n.t('Agreed improvements for this visit')}
+                </h3>
+                <p className={classes.reportCaption}>
+                    {i18n.t('Actions to be addressed after this inspection.')}
+                </p>
+                {report.improvements.length ? (
+                    <ul className={classes.improvements}>
+                        {report.improvements.map((item) => (
+                            <li key={item.id}>
+                                <div className={classes.improvementSummary}>
+                                    <span>{item.description}</span>
+                                    <Tag>
+                                        {item.carriedFrom
+                                            ? i18n.t('Carried forward')
+                                            : i18n.t('Not confirmed')}
+                                    </Tag>
+                                </div>
+                                {item.dueDate && (
+                                    <small>
+                                        {i18n.t('Due date: {{date}}', {
+                                            nsSeparator: false,
+                                            date: formatVisitDate(
+                                                getVisitDay(item.dueDate)
+                                            ),
+                                        })}
+                                    </small>
+                                )}
+                                <ImprovementHistory
+                                    report={report}
+                                    item={item}
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p>
+                        {i18n.t(
+                            'No improvements were recorded for this visit.'
+                        )}
+                    </p>
                 )}
-            />
+                <p className={classes.approval}>
+                    <span aria-hidden="true">
+                        <IconCheckmarkCircle16 />
+                    </span>
+                    {i18n.t('Approved by head teacher {{name}} on {{date}}', {
+                        name: report.approval.headTeacherName,
+                        date: formatVisitDate(
+                            getVisitDay(report.approval.approvedAt)
+                        ),
+                    })}
+                </p>
+            </section>
         </>
     )
 }

@@ -12,6 +12,7 @@ const FollowUpImprovements = ({
     className = '',
     renderAction,
     completedLabel = i18n.t('Confirmed done'),
+    getUnconfirmedLabel,
     disabled = false,
 }) => {
     if (!review?.items?.length) {
@@ -52,7 +53,8 @@ const FollowUpImprovements = ({
                                 <Tag positive={item.confirmedDone}>
                                     {item.confirmedDone
                                         ? completedLabel
-                                        : i18n.t('Not confirmed')}
+                                        : (getUnconfirmedLabel?.(item) ??
+                                          i18n.t('Not confirmed'))}
                                 </Tag>
                             </div>
                         )}

@@ -128,7 +128,7 @@ test('incomplete history does not claim a total', async () => {
     expect(container.querySelector('button, dl')).toBeNull()
 })
 
-test('saved actions show Completed or Not confirmed next to their text', async () => {
+test('shows earlier progress before new actions and marks only explicitly carried actions', async () => {
     const reports = reportsFor(2)
     const report = reports[1]
     report.followUpReview.items.push({
@@ -136,6 +136,17 @@ test('saved actions show Completed or Not confirmed next to their text', async (
         description: 'Check windows',
         confirmedDone: true,
     })
+    report.followUpReview.items.push({
+        id: 3,
+        description: 'Paint walls',
+        confirmedDone: false,
+    })
+    reports[0].improvements.push(
+        { id: 2, description: 'Check windows', dueDate: '' },
+        { id: 3, description: 'Paint walls', dueDate: '' }
+    )
+    // Matching wording alone must not turn an earlier action into Carried forward.
+    report.improvements.push({ id: 2, description: 'Paint walls', dueDate: '' })
     const query = jest.fn(() => reports[0])
     await act(async () =>
         root.render(
@@ -146,7 +157,24 @@ test('saved actions show Completed or Not confirmed next to their text', async (
             </CustomDataProvider>
         )
     )
-    expect(container.textContent).toContain('Repair doorsNot confirmed')
-    expect(container.textContent).toContain('Check windowsCompleted')
+    expect(
+        [...container.querySelectorAll('h3')].map(
+            (heading) => heading.textContent
+        )
+    ).toEqual([
+        'Progress on previous improvements',
+        'Agreed improvements for this visit',
+    ])
+    const previous = container.querySelector(
+        '[aria-label="Progress on previous improvements"]'
+    )
+    expect(previous.textContent).toContain('Repair doorsCarried forward')
+    expect(previous.textContent).toContain('Check windowsCompleted')
+    expect(previous.textContent).toContain('Paint wallsNot confirmed')
+    const current = container.querySelector(
+        '[aria-label="Agreed improvements for this visit"]'
+    )
+    expect(current.textContent).toContain('Repair doorsCarried forward')
+    expect(current.textContent).toContain('Paint wallsNot confirmed')
     expect(container.querySelector('button, a, dl')).toBeNull()
 })
