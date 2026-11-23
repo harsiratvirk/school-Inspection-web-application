@@ -11,6 +11,11 @@ import {
 } from '@dhis2/ui'
 import React from 'react'
 import { getInspectionText } from '../../utils/inspectionSetup/getInspectionText.js'
+import { addSixMonths } from '../../utils/inspectionSetup/inspectionEligibility.js'
+import {
+    formatVisitDate,
+    getToday,
+} from '../../utils/inspectionSetup/visitDate.js'
 
 const SchoolCard = ({
     school,
@@ -21,15 +26,9 @@ const SchoolCard = ({
 }) => {
     const inspection = school.inspection ?? { state: 'loading' }
     const inspectionText = getInspectionText(inspection)
-    // Format the current local date as YYYY-MM-DD for inspection date comparisons.
-    const now = new Date()
-    const today = new Date(
-        Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
-    )
-        .toISOString()
-        .slice(0, 10)
+    const today = getToday()
     // Suggest routine when there is no history or the last visit is too old.
-    const routineDue =
+    const routineAvailable =
         inspection.state === 'none' ||
         (inspection.state === 'recorded' &&
             inspection.followUpPossible === false &&
@@ -64,12 +63,21 @@ const SchoolCard = ({
                 {/* Display inspection status and actions for eligible schools. */}
                 <div className="schools-page-card-actions">
                     {/* Indicate when a follow-up inspection is available. */}
-                    {selectable && inspection.followUpPossible && (
-                        <Tag neutral>{i18n.t('Follow-up possible')}</Tag>
-                    )}
-                    {/* Indicate when a routine inspection is due. */}
-                    {selectable && routineDue && (
-                        <Tag>{i18n.t('Routine due')}</Tag>
+                    {selectable &&
+                        inspection.state === 'recorded' &&
+                        inspection.date &&
+                        inspection.followUpPossible && (
+                            <Tag neutral>
+                                {i18n.t('Follow-up available until {{date}}', {
+                                    date: formatVisitDate(
+                                        addSixMonths(inspection.date)
+                                    ),
+                                })}
+                            </Tag>
+                        )}
+                    {/* Indicate when a routine inspection is available. */}
+                    {selectable && routineAvailable && (
+                        <Tag>{i18n.t('Routine inspection')}</Tag>
                     )}
                     {/* Show the select school button if the school is ready for inspection */}
                     {selectable && (
