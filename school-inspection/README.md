@@ -1,3 +1,6 @@
+For the app's functionality, implementation, libraries and known limitations, see
+the [repository README](../README.md).
+
 This project was bootstrapped with [DHIS2 Application Platform](https://github.com/dhis2/app-platform).
 
 ## Available Scripts
