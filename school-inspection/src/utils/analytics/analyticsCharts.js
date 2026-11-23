@@ -295,7 +295,9 @@ export const buildResourceCompareOptions = (rows, hasNewCounts = false) => ({
     },
     series: [
         {
-            name: i18n.t('Previous count'),
+            name: hasNewCounts
+                ? i18n.t('Last recorded count')
+                : i18n.t('Earlier count'),
             color: colors.grey500,
             data: rows.map((row) => ({
                 y: row.previous,

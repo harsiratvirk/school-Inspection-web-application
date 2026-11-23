@@ -40,7 +40,11 @@ const button = (text) =>
     [...container.querySelectorAll('button')].find(
         (node) => node.textContent === text
     )
-const render = async (inspectionType, hasPrevious = true) => {
+const render = async (
+    inspectionType,
+    hasPrevious = true,
+    reviewComparisons = comparisons
+) => {
     const Panel = () => {
         const [checked, setChecked] = useState(false)
         return (
@@ -49,7 +53,7 @@ const render = async (inspectionType, hasPrevious = true) => {
                 previous={hasPrevious ? previous : null}
                 historyState="ready"
                 comparisons={{
-                    ...comparisons,
+                    ...reviewComparisons,
                     showPreviousInspection: hasPrevious,
                 }}
                 resourceSkipped
@@ -93,4 +97,56 @@ test('a first routine has no empty history control or column', async () => {
     await render('routine', false)
     expect(button('Compare with previous inspection')).toBeUndefined()
     expect(container.textContent).not.toContain('Previous inspection')
+})
+
+test('availability and condition warnings use readable labels and the existing confirmation', async () => {
+    await render('follow-up', true, {
+        ...comparisons,
+        groups: [
+            {
+                id: 'facilities',
+                title: 'Facilities',
+                rows: [
+                    {
+                        id: 'water',
+                        label: 'Clean water',
+                        type: 'yesno',
+                        current: 'false',
+                        previous: 'true',
+                        needsCheck: true,
+                    },
+                    {
+                        id: 'condition',
+                        label: 'Toilet condition',
+                        type: 'condition',
+                        current: '1',
+                        previous: '3',
+                        needsCheck: true,
+                    },
+                ],
+            },
+        ],
+    })
+    expect(container.textContent).toContain(
+        'Clean water changed from Yes to No'
+    )
+    expect(container.textContent).toContain(
+        'Toilet condition changed from Good to Not good'
+    )
+    expect(container.textContent).toContain('2 changes to check')
+    expect(container.textContent).toContain(
+        'Please check that the following answers are correct:'
+    )
+    expect(container.querySelector('details ul').textContent).not.toContain(
+        'Please check'
+    )
+    const warningValues = [
+        ...container.querySelectorAll('details li strong'),
+    ].map((node) => node.textContent)
+    expect(warningValues).toEqual(['Yes', 'No', 'Good', 'Not good'])
+    await act(async () =>
+        container.querySelector('[name="reviewChecked"]').click()
+    )
+    expect(container.textContent).toContain('2 changes checked')
+    expect(container.textContent).toContain('Changes checked')
 })

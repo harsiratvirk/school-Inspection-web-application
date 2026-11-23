@@ -1,6 +1,7 @@
 import i18n from '@dhis2/d2-i18n'
 import { NoticeBox, Tag } from '@dhis2/ui'
 import React from 'react'
+import { formatInspectionAnswer } from '../../utils/inspectionReview/formatInspectionAnswer.js'
 import classes from './ReviewAnswers.module.css'
 
 // Use the correct text for one or several answers.
@@ -13,6 +14,31 @@ const getCountLabel = (count, confirmed) => {
     return confirmed
         ? i18n.t('{{count}} changes checked', { count })
         : i18n.t('{{count}} changes to check', { count })
+}
+
+// Keep the whole sentence translatable and render values safely as React text.
+const getWarningText = (row) => {
+    const values = {
+        '{previous}': formatInspectionAnswer(row.previous, row.type),
+        '{current}': formatInspectionAnswer(row.current, row.type),
+    }
+    const message = i18n.t(
+        '{{question}} changed from {{previous}} to {{current}} since the previous inspection.',
+        {
+            question: i18n.t(row.label),
+            previous: '{previous}',
+            current: '{current}',
+        }
+    )
+    return message
+        .split(/(\{previous\}|\{current\})/)
+        .map((part, index) =>
+            Object.hasOwn(values, part) ? (
+                <strong key={index}>{values[part]}</strong>
+            ) : (
+                part
+            )
+        )
 }
 
 // Show the large changes. They are confirmed together with the whole review.
@@ -31,18 +57,14 @@ const InspectionReviewWarnings = ({ rows, confirmed }) => {
                     </strong>
                     <Tag>{getCountLabel(rows.length, confirmed)}</Tag>
                 </summary>
+                <p>
+                    {i18n.t(
+                        'Please check that the following answers are correct:'
+                    )}
+                </p>
                 <ul>
                     {rows.map((row) => (
-                        <li key={row.id}>
-                            {i18n.t(
-                                '{{question}} changed from {{previous}} to {{current}} since the previous inspection. Please check that the number is correct.',
-                                {
-                                    question: i18n.t(row.label),
-                                    previous: row.previous,
-                                    current: row.current,
-                                }
-                            )}
-                        </li>
+                        <li key={row.id}>{getWarningText(row)}</li>
                     ))}
                 </ul>
             </details>

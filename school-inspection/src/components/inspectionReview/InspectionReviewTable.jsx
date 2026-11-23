@@ -140,7 +140,10 @@ const InspectionReviewTable = ({
                                     width={valueWidth}
                                 >
                                     {previousVisitDate
-                                        ? i18n.t('Previous inspection ({{date}})', { date: previousVisitDate })
+                                        ? i18n.t(
+                                              'Previous inspection ({{date}})',
+                                              { date: previousVisitDate }
+                                          )
                                         : i18n.t('Previous inspection')}
                                 </DataTableColumnHeader>
                             )}
@@ -148,7 +151,7 @@ const InspectionReviewTable = ({
                                 className={classes.columnHeader}
                                 width={valueWidth}
                             >
-                                {i18n.t('School census')}
+                                {i18n.t('Last recorded resource count (census)')}
                             </DataTableColumnHeader>
                         </DataTableRow>
                     </DataTableHead>

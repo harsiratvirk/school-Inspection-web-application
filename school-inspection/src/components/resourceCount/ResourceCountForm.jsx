@@ -26,14 +26,14 @@ const isValidCount = (value) =>
 // Added: text for the last counted number of one field (issue #35)
 const lastCountText = (value, year) =>
     value === null || value === undefined
-        ? i18n.t('Last count: none', { nsSeparator: false })
+        ? i18n.t('Last recorded count: none', { nsSeparator: false })
         : year
-          ? i18n.t('Last count: {{count}} ({{year}})', {
+          ? i18n.t('Last recorded count: {{count}} ({{year}})', {
                 nsSeparator: false,
                 count: value,
                 year,
             })
-          : i18n.t('Last count: {{count}}', {
+          : i18n.t('Last recorded count: {{count}}', {
                 nsSeparator: false,
                 count: value,
             })

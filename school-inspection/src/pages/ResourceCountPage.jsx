@@ -453,13 +453,13 @@ const ResourceCountPage = () => {
                                                 width="16%"
                                                 className={classes.numberHeader}
                                             >
-                                                {i18n.t('Previous')}
+                                                {i18n.t('Earlier count')}
                                             </DataTableColumnHeader>
                                             <DataTableColumnHeader
                                                 width="16%"
                                                 className={classes.numberHeader}
                                             >
-                                                {i18n.t('Latest')}
+                                                {i18n.t('Last recorded count')}
                                             </DataTableColumnHeader>
                                             <DataTableColumnHeader
                                                 width="16%"

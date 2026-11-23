@@ -128,7 +128,9 @@ const ResourceCountRegistration = ({
                 id="register-resource-count-heading"
                 className={classes.groupTitle}
             >
-                {i18n.t('Resource count for {{year}}', { year })}
+                {mode === 'edit'
+                    ? i18n.t('This count ({{year}})', { year })
+                    : i18n.t('Resource count for {{year}}', { year })}
             </h2>
             {(metadata.loading || loading) && !isDemo && (
                 <div role="status">
