@@ -5,86 +5,85 @@ routine and follow-up inspections, with **School resource count (requirement 2)*
 and **School inspection analytics (requirement 5)** as the two chosen additional
 requirements.
 
-## Functionality
+## What the app does
 
-- **Inspection:** Search for an accessible school assigned to the inspection
-  program, choose the visit date, and complete a routine or follow-up form.
-  Follow-up is suggested when the previous completed visit is within six calendar
-  months of the selected visit date. Routine remains available. Older history or
-  no previous inspection means Routine. Recent-visit warnings help prevent
-  duplicate registration without blocking a separate visit.
-- **Review and report:** Check answers before submission, compare with previous
-  inspection answers and linked annual resource data, and review highlighted
-  changes. Record comments, agreed improvements and head teacher approval.
-- **Resource count:** Enter or update annual counts by resource and category,
-  compare with earlier recorded values, and view comparison and trend charts.
-  Large increases and decreases are highlighted with percentages. The feature is
-  available separately and as a step in the inspection flow.
-- **Inspection analytics:** Review the current condition score, facility ratings
-  and key findings, progress over time, and comparisons with other inspected
-  schools in the same district when data is available.
-- **Previous inspections and improvement tracking:** Browse completed visits and
-  their answers, comments and saved reports. During a follow-up, confirm completed
-  improvements or carry unfinished improvements into the new plan. Explicit links
-  between reports show how often an improvement has been carried forward. This
-  small extension is our proposed **Surprise feature**.
+- **Inspection:** Find a school you have access to, choose the visit date, and
+  fill in a routine or follow-up form. Follow-up is suggested if the last completed
+  inspection was within six months of the chosen visit date. Routine can still be
+  selected. If the last inspection is older, or there is no earlier inspection,
+  only Routine is available. A warning appears if the school was recently inspected,
+  but the user can still continue with a different visit.
+- **Review and report:** Check answers before sending them. Compare them with
+  earlier inspections and matching annual resource data. Review marked changes,
+  add comments and improvements, and record the head teacher's approval.
+- **Resource count:** Enter or update yearly resource counts. Compare new numbers
+  with earlier counts in tables and graphs. Large changes are shown as percentages.
+  Counts can be entered during an inspection or from the Resource count page.
+- **Inspection results:** See condition scores, facility ratings and key findings.
+  Graphs show changes over time and comparisons with other schools in the same
+  district when data is available.
+- **Previous inspections and improvement tracking:** View earlier visits, answers,
+  comments and reports. In a follow-up, mark improvements as done or keep unfinished
+  improvements for the next visit. Links between reports let the app show how many
+  times an improvement has been kept for another visit. This is our proposed
+  **Surprise feature**.
 
-## Implementation
+## How it works
 
-The React app uses DHIS2 App Runtime for authenticated Web API requests. Inspection
-answers and comments are saved as completed Tracker events on the selected school,
-using the chosen visit date as `occurredAt`. Report details, inspection type,
-agreed improvements and approval are stored in DHIS2 Data Store, linked by event
-ID. Annual resource counts use the aggregate data API and the configured yearly
-dataset, separately from Tracker events.
+The app is built with React. It uses DHIS2 App Runtime to read and save data with
+the logged-in user's access rights. Inspection answers and comments are saved as
+completed Tracker events for the selected school. The visit date is saved as
+`occurredAt`. Report details, inspection type, improvements and approval are saved
+in DHIS2 Data Store, using the inspection's event ID to connect them. Yearly
+resource counts are saved separately through the aggregate data API.
 
-Pages connect feature components and hooks; API modules handle requests, while
-utility functions handle validation, sorting and comparisons. Resource categories
-come from DHIS2 metadata. The interface uses DHIS2 components, icons and design
-tokens. Highcharts renders the graphs, and user-facing strings use `i18n.t()`.
+The code is split into pages, components, hooks, API calls and helper functions.
+Helper functions check values, sort data and compare answers. Resource categories
+are read from DHIS2. The app uses DHIS2 components, icons and colours. Highcharts
+shows the graphs, and `i18n.t()` makes interface text ready for translation.
 
 ## Libraries and tools
 
-| Library / tool                                         | Purpose                                                              |
-| ------------------------------------------------------ | -------------------------------------------------------------------- |
-| React 18 and React DOM                                 | Components and rendering                                             |
-| `@dhis2/ui`                                            | UI components, icons and design tokens                               |
-| `@dhis2/app-runtime`                                   | Authenticated queries and mutations                                  |
-| `@dhis2/d2-i18n`                                       | Translatable interface text, provided through the DHIS2 dependencies |
-| React Router                                           | Navigation using `HashRouter`                                        |
-| Highcharts and `highcharts-react-official`             | Charts and React integration                                         |
-| DHIS2 App Platform / `@dhis2/cli-app-scripts` and Vite | Development server, builds and test tooling                          |
-| Jest, ESLint and Prettier                              | Logic tests, code checks and formatting                              |
+| Library / tool                                         | Purpose                                               |
+| ------------------------------------------------------ | ----------------------------------------------------- |
+| React 18 and React DOM                                 | Build and display the interface                       |
+| `@dhis2/ui`                                            | Buttons, fields, icons, colours and spacing           |
+| `@dhis2/app-runtime`                                   | Read and save data using the logged-in account        |
+| `@dhis2/d2-i18n`                                       | Text translation; included through the DHIS2 packages |
+| React Router                                           | Move between pages using `HashRouter`                 |
+| Highcharts and `highcharts-react-official`             | Display graphs in React                               |
+| DHIS2 App Platform / `@dhis2/cli-app-scripts` and Vite | Run, build and test the app                           |
+| Jest, ESLint and Prettier                              | Test the logic, check code and format files           |
 
 ## Assumptions and limitations
 
-- Comparison thresholds and the overall condition score are project assumptions,
-  not official Ministry standards. Unusual changes may be correct; warnings ask
-  the inspector to check them.
-- Historical data is incomplete. Comparisons show recorded years and missing
-  values, and graphs require sufficient comparable data. A first inspection has
-  no progress graph. Only explicitly linked inspection questions can be compared
-  with annual resource fields.
-- School scope follows the configured user organisation units and assignments.
-  Inspection and resource dataset assignments are separate. Program, dataset and
-  resource IDs are configured for the supplied instance; adding resources or
-  moving to another instance requires configuration changes.
-- Local, labelled examples demonstrate a first inspection and resource changes.
-  They are separate from real school records and cannot submit data to DHIS2.
-- **No complete offline workflow or persistent Drafts feature is implemented.**
-  In-progress navigation state is not a server-saved draft and should not be
-  relied on after closing the browser or logging out. Offline work was not one of
-  our two chosen additional requirements; neither were visit planning or resource
-  transfer requests.
-- Head teacher approval records a name, confirmation and date; it is not a
-  separate head teacher login or digital signature. Previous reports are read-only.
-- Tracker events, report details and resource counts are saved in separate
-  requests. Partial saving is possible; the interface reports the problem and
-  supports retrying the remaining save without creating another inspection event.
+- We chose the limits for large changes and the way condition scores are
+  calculated. These are not official Ministry standards. A large change can be
+  correct, so warnings ask the user to check it.
+- Some schools have missing or old data. Tables show the year of each recorded
+  value. Graphs need enough data to compare. A school's first inspection has no
+  progress graph. Annual resource data is only shown for matching questions.
+- School lists depend on the user's access and the schools assigned to the
+  inspection program or resource dataset. These are two different assignments.
+  The IDs in the code are set up for the course DHIS2 server. Using another server
+  or adding more resources requires changes to this setup.
+- Labelled local examples show a first inspection and resource changes. They are
+  separate from real school data and cannot save anything to DHIS2.
+- **The app does not support a full offline workflow or saved drafts.** Answers
+  are kept while moving through the inspection, but are not saved as a draft on
+  the server. Do not rely on them being available after closing the browser or
+  logging out. Offline work, visit planning and resource transfers were not our
+  chosen additional requirements.
+- Head teacher approval saves a name, a ticked confirmation and a date. It does
+  not use a separate head teacher login or digital signature. Earlier reports can
+  be viewed but cannot be edited.
+- Inspection answers, reports and resource counts are saved in separate requests.
+  One part may be saved while another fails. The app explains this and lets the
+  user retry the remaining save without creating another inspection event.
 
 ## Run locally
 
-The app is in `school-inspection/`. Use npm and the committed lockfile:
+Keep two terminals running. From the repository root, start the app in the first:
 
 ```sh
 cd school-inspection
@@ -92,10 +91,22 @@ npm ci
 npm start
 ```
 
-Open [localhost:3000](http://localhost:3000) and connect to the supplied DHIS2
-instance. The account needs access to the relevant schools, program, dataset and
-Data Store records.
+In a second terminal, start the portal that connects to the course DHIS2 server:
+
+```sh
+npx dhis-portal --target=https://research.im.dhis2.org/in5320g04
+```
+
+Open [localhost:3000](http://localhost:3000). On the sign-in screen, enter:
+
+- **Server:** `http://localhost:9999`
+- **Username:** `in5320`
+- **Password:** `Dhis2.org4`
+
+The app runs on port 3000. The portal on port 9999 connects it to DHIS2.
+Keep both terminals running while using the app. The account must have access to
+the schools, program, dataset and Data Store records used by the app.
 
 Use `npm test` for tests, `npm run lint` for code and formatting checks, and
-`npm run build` to produce the deployable app bundle. See the
+`npm run build` to build the app for installation in DHIS2. See the
 [app README](school-inspection/README.md) for more development details.

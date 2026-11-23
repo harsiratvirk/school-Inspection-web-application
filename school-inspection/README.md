@@ -1,11 +1,12 @@
-For the app's functionality, implementation, libraries and known limitations, see
+For what the app does, how it works, the libraries it uses and its limitations, see
 the [repository README](../README.md).
 
-This project was bootstrapped with [DHIS2 Application Platform](https://github.com/dhis2/app-platform).
+This project was created with [DHIS2 Application Platform](https://github.com/dhis2/app-platform).
 
-## Available Scripts
+## Commands
 
-In the project directory, first install the packages (again after every `git pull`):
+Run these commands from the `school-inspection` folder. Install packages after
+pulling changes or switching branches:
 
 ### `npm install`
 
@@ -15,33 +16,39 @@ Then you can run:
 
 ### `npm start`
 
-Runs the app in the development mode.<br />
+Starts the app for local development.
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+Also run this in a second terminal to connect to the course DHIS2 server:
+
+```sh
+npx dhis-portal --target=https://research.im.dhis2.org/in5320g04
+```
+
+Keep both terminals running. In the app's sign-in screen, use
+`http://localhost:9999` as the server, `in5320` as the username, and `Dhis2.org4`
+as the password. See the [local setup instructions](../README.md#run-locally).
+
+The page reloads when you edit the code.
 
 ### `npm test`
 
-Launches the test runner and runs all available tests found in `/src`.<br />
+Runs the tests in `src/tests/`.
 
 See the section about [running tests](https://platform.dhis2.nu/#/scripts/test) for more information.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-A deployable `.zip` file can be found in `build/bundle`!
+Builds the app in the `build` folder. The `.zip` file in `build/bundle` can be
+installed in DHIS2.
 
 See the section about [building](https://platform.dhis2.nu/#/scripts/build) for more information.
 
 ### `npm run deploy`
 
-Deploys the built app in the `build` folder to a running DHIS2 instance.<br />
-This command will prompt you to enter a server URL as well as the username and password of a DHIS2 user with the App Management authority.<br/>
-You must run `npm run build` before running `npm run deploy`.<br />
+Installs the built app on a DHIS2 server. You will be asked for the server address,
+username and password. The account needs permission to manage apps.
+Run `npm run build` first.
 
 See the section about [deploying](https://platform.dhis2.nu/#/scripts/deploy) for more information.
 
@@ -53,32 +60,27 @@ You can learn more about the runtime in the [DHIS2 Application Runtime Documenta
 
 To learn React, check out the [React documentation](https://reactjs.org/).
 
-## Code structure and module boundaries
+## Code structure
 
-The app follows the separation discussed by Tiwana (2013, Chapter 5, sections
-5.3, 5.4.1 and 5.7): modules have clear responsibilities, but extra boundaries
-are only useful when they make the code easier to understand or change.
+We use Tiwana's ideas about modularity (2013, Chapter 5, sections 5.3, 5.4.1 and
+5.7). Each part of the code has a clear job. We only split code into more parts
+when this makes it easier to understand or change.
 
-- `src/api/` defines DHIS2 queries and persistence operations. The existing
-  authenticated App Runtime remains the connection to DHIS2.
-- `src/utils/` adapts data and applies rules without React state.
-  `src/utils/resourceCount/` groups resource count preparation, comparisons,
-  history, chart helpers and saving. Comparisons share `compareResourceCounts`;
-  category metadata shares `getResourceCombosFromElements`.
-  Resource count tests are grouped in `src/tests/utils/resourceCount/`.
-- `src/hooks/` coordinates state and side effects. `useInspectionSubmission`
-  owns event/report/resource saving and retry state; its button handles rendering
-  and error focus.
-- `src/pages/` connects routes, data and feature components. Resource Count's
-  read-only overview and per-resource inputs live in `src/components/resourceCount/`.
-  Form values and subject selection stay in the form so validation and navigation
-  can still open the correct field without losing input.
-- Local inspection demonstrations remain isolated in `src/demo/inspectionSetup/`.
-  The active resource examples are also preserved. An unused earlier resource
-  preview fixture has been removed.
+- `src/api/` reads and saves DHIS2 data through App Runtime.
+- `src/utils/` contains helpers for preparing data, checking values and comparing
+  results. Resource count helpers are grouped in `src/utils/resourceCount/`.
+  They share comparison and category helpers instead of repeating the same code.
+  Their tests are in `src/tests/utils/resourceCount/`.
+- `src/hooks/` handles data loading, saving and state. For example,
+  `useInspectionSubmission` saves the inspection, report and resource counts, and
+  handles retries. The submit button displays the result and any errors.
+- `src/pages/` connects the pages to their data and components. Resource count
+  tables, graphs and input fields are in `src/components/resourceCount/`.
+  Values stay in the form when the user moves between resources.
+- `src/demo/inspectionSetup/` contains the local inspection demo. The resource
+  count page also has labelled local examples. These cannot save data to DHIS2.
 
-The inspection resource step and standalone registration intentionally retain
-separate baseline policies: the step uses a shared earlier year, while standalone
-registration finds the earlier year per resource. Combining these just to reduce
-file count would change behavior. Routes, API payloads, thresholds and save order
-are preserved; no general-purpose controller or global state layer is added.
+The two resource count views use earlier years differently. The inspection step
+uses one shared earlier year. The separate Resource count page finds the latest
+earlier year for each resource. We keep these rules separate because combining
+them would change the results.
