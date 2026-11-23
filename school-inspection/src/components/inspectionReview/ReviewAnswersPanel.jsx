@@ -27,9 +27,8 @@ const ReviewAnswersPanel = ({
     const historyKey = `${current.orgUnit}:${current.occurredAt}:${inspectionType}:${previous?.event}`
     // Reset the view for a different visit without changing review confirmation.
     const showHistory =
-        historyChoice?.key === historyKey
-            ? historyChoice.visible
-            : inspectionType === 'follow-up'
+        inspectionType === 'follow-up' ||
+        (historyChoice?.key === historyKey && historyChoice.visible)
     const {
         year,
         resourceValues,
@@ -47,7 +46,7 @@ const ReviewAnswersPanel = ({
                 <h2>{i18n.t('Review inspection answers')}</h2>
             </div>
             <InspectorComments notes={current.notes} />
-            {previous && (
+            {previous && inspectionType !== 'follow-up' && (
                 <div>
                     <Button
                         small

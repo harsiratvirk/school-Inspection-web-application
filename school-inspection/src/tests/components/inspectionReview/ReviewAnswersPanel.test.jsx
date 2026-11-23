@@ -82,10 +82,11 @@ test('routine starts with current answers but keeps quality warnings and optiona
     expect(container.textContent).toContain('Changes checked')
 })
 
-test('follow-up opens the comparison automatically', async () => {
+test('follow-up always shows the comparison without a hide control', async () => {
     await render('follow-up')
     expect(container.textContent).toContain('Previous inspection (2025-01-01)')
-    expect(button('Hide previous answers')).toBeDefined()
+    expect(button('Hide previous answers')).toBeUndefined()
+    expect(button('Compare with previous inspection')).toBeUndefined()
 })
 
 test('a first routine has no empty history control or column', async () => {
