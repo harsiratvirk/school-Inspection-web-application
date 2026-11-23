@@ -13,7 +13,12 @@ import useResourceCensus from '@/hooks/useResourceCensus'
 jest.mock('highcharts-react-official', () => ({
     __esModule: true,
     default: ({ options }) => (
-        <div role="img" aria-label={options.title.text}>
+        <div
+            role="img"
+            aria-label={
+                options.accessibility?.description ?? options.title.text
+            }
+        >
             {JSON.stringify(options.series)}
         </div>
     ),
@@ -256,22 +261,26 @@ test('missing historical counts are shown without inventing a previous value', a
     ).toBe('0')
 })
 
-test('the selected year is used for capture and saving', async () => {
-    await render()
-    const text = (value) =>
-        [...document.body.querySelectorAll('*')].find(
-            (node) => node.childElementCount === 0 && node.textContent === value
+test.each([2026, 2027])(
+    'standalone counts show and save the current year %s without a year selector',
+    async (year) => {
+        jest.setSystemTime(new Date(year, 10, 22, 12))
+        await render()
+        expect(container.querySelector('h2').textContent).toBe(
+            `Resource count for ${year}`
         )
-    await act(async () => text('2026').click())
-    await act(async () => text('2025').click())
-    await act(async () => button('Register resource count').click())
-    expect(input('learnerDesks-good').value).toBe('8')
-    await enter('books-english', '10')
-    await act(async () => button('Save counts').click())
-    expect(calls.find((call) => call.type === 'create').data.period).toBe(
-        '2025'
-    )
-})
+        expect(container.querySelector('[role="combobox"]')).toBeNull()
+        await act(async () => button('Register resource count').click())
+        // Earlier years are comparison data, never copied into the new count.
+        expect(input('learnerDesks-good').value).toBe(year === 2026 ? '1' : '')
+        expect(input('books-english').value).toBe('')
+        await enter('books-english', '10')
+        await act(async () => button('Save counts').click())
+        expect(calls.find((call) => call.type === 'create').data.period).toBe(
+            String(year)
+        )
+    }
+)
 
 test('refresh failure after saving is not reported as a failed import', async () => {
     refresh.mockRejectedValue(new Error('Connection lost'))
@@ -616,7 +625,9 @@ test('the moved chart uses the same recorded counts and years as the school over
     }
     await render({ censusByUid: records }, metadata, true)
     const chart = () =>
-        container.querySelector('[role="img"][aria-label="Resource counts"]')
+        container.querySelector(
+            '[role="img"][aria-label="Resource count comparison"]'
+        )
     const series = JSON.parse(chart().textContent)
     expect(series[0].data[0]).toMatchObject({ y: 0, recordedYear: '2023' })
     expect(series[1].name).toBe('Last recorded count')
@@ -652,7 +663,9 @@ test('the moved chart uses the same recorded counts and years as the school over
 test('missing counts show a neutral message instead of invented graph values', async () => {
     await render({}, metadata, true)
     expect(
-        container.querySelector('[role="img"][aria-label="Resource counts"]')
+        container.querySelector(
+            '[role="img"][aria-label="Resource count comparison"]'
+        )
     ).toBeNull()
     expect(container.textContent).toContain(
         'No recorded counts available to show in a chart.'
@@ -669,8 +682,9 @@ test('demo graphs keep the original local resource counts without saving', async
         true
     )
     const series = JSON.parse(
-        container.querySelector('[role="img"][aria-label="Resource counts"]')
-            .textContent
+        container.querySelector(
+            '[role="img"][aria-label="Resource count comparison"]'
+        ).textContent
     )
     expect(series[0].data[0]).toMatchObject({ y: 60, recordedYear: '2024' })
     expect(series[1].data[0]).toMatchObject({ y: 30, recordedYear: '2025' })

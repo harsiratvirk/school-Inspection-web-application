@@ -1,12 +1,6 @@
 import { useDataEngine, useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
-import {
-    Button,
-    CircularLoader,
-    NoticeBox,
-    SingleSelectField,
-    SingleSelectOption,
-} from '@dhis2/ui'
+import { Button, CircularLoader, NoticeBox } from '@dhis2/ui'
 import React, { useEffect, useRef, useState } from 'react'
 import { resourceCountRegistrationQuery } from '../../api/resourceCountRegistration.js'
 import {
@@ -33,8 +27,8 @@ const ResourceCountRegistration = ({
     const metadata = useDataQuery(resourceCountRegistrationQuery, {
         lazy: isDemo,
     })
-    const thisYear = new Date().getFullYear()
-    const [year, setYear] = useState(thisYear)
+    // Standalone counts belong to the current year; inspection counts use the visit year.
+    const year = new Date().getFullYear()
     const [mode, setMode] = useState('overview')
     const [values, setValues] = useState(null)
     const [saving, setSaving] = useState(false)
@@ -62,14 +56,6 @@ const ResourceCountRegistration = ({
     const hasRecorded = Object.values(records.current).some(
         (byCombo) => Object.keys(byCombo).length > 0
     )
-    const close = () => {
-        if (sending.current) {
-            return
-        }
-        setMode('overview')
-        setMessage(null)
-        onEditingChange(false)
-    }
     const save = async (next) => {
         if (sending.current || !ready || problem) {
             return
@@ -142,30 +128,8 @@ const ResourceCountRegistration = ({
                 id="register-resource-count-heading"
                 className={classes.groupTitle}
             >
-                {i18n.t('Register resource counts')}
+                {i18n.t('Resource count for {{year}}', { year })}
             </h2>
-            <SingleSelectField
-                className={classes.registrationYear}
-                label={i18n.t('Year')}
-                selected={String(year)}
-                disabled={mode !== 'overview' || saving}
-                onChange={({ selected }) => {
-                    setYear(Number(selected))
-                    setValues(null)
-                    setMessage(null)
-                }}
-            >
-                {Array.from(
-                    { length: thisYear - 2015 + 1 },
-                    (_, index) => thisYear - index
-                ).map((value) => (
-                    <SingleSelectOption
-                        key={value}
-                        value={String(value)}
-                        label={String(value)}
-                    />
-                ))}
-            </SingleSelectField>
             {(metadata.loading || loading) && !isDemo && (
                 <div role="status">
                     <CircularLoader small />
@@ -256,8 +220,6 @@ const ResourceCountRegistration = ({
                         saving={saving}
                         onValuesChange={setValues}
                         onSubmit={save}
-                        onBack={close}
-                        backLabel={i18n.t('Back to overview')}
                         submitLabel={i18n.t('Save counts')}
                         allowPartialCounts
                         unavailableResources={Object.entries(combos)

@@ -666,13 +666,15 @@ const ResourceCountForm = ({
             )}
 
             <div className={classes.actions}>
-                <Button
-                    icon={<IconArrowLeft16 />}
-                    onClick={() => onBack(values)}
-                    disabled={saving}
-                >
-                    {backLabel}
-                </Button>
+                {onBack && (
+                    <Button
+                        icon={<IconArrowLeft16 />}
+                        onClick={() => onBack(values)}
+                        disabled={saving}
+                    >
+                        {backLabel}
+                    </Button>
+                )}
                 {/* Invalid numbers cannot be sent.
                     Changed: also disabled while saving (issue #35) */}
                 <Button
@@ -718,7 +720,7 @@ ResourceCountForm.propTypes = {
     backLabel: PropTypes.string,
     submitLabel: PropTypes.string,
     allowPartialCounts: PropTypes.bool,
-    onBack: PropTypes.func.isRequired,
+    onBack: PropTypes.func,
     onValuesChange: PropTypes.func,
     onSubmit: PropTypes.func.isRequired,
     saving: PropTypes.bool,

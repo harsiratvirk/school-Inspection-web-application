@@ -154,6 +154,12 @@ test.each(['demo-large', 'demo-small'])(
             latest.censusByUid[CENSUS_RESOURCES.learnerDesks].latest.value
         ).toBe(schoolId === 'demo-large' ? 30 : 58)
         expect(latest.dataValues).toEqual([])
+        expect(latest.historyDataValues.length).toBeGreaterThan(0)
+        expect(
+            latest.historyDataValues.every(({ period }) =>
+                ['2024', '2025'].includes(period)
+            )
+        ).toBe(true)
         await act(async () => latest.refresh())
         expect(countRequests()).toEqual([])
     }

@@ -157,6 +157,7 @@ const ResourceCountPage = () => {
         censusLoading,
         censusError,
         dataValues,
+        historyDataValues,
         refresh,
         // True when an example school is selected (issue #13)
         isDemo,
@@ -265,7 +266,7 @@ const ResourceCountPage = () => {
                     </PageTitle>
                     <p className={classes.subtitle}>
                         {i18n.t(
-                            'See how the resources at a school have changed since the last time they were recorded.'
+                            'Register or update resource counts for a school, and compare with previous data.'
                         )}
                     </p>
                 </header>
@@ -281,66 +282,72 @@ const ResourceCountPage = () => {
                     </NoticeBox>
                 )}
 
-                {/* District filter, optional (issue #13) */}
-                <div className={classes.school}>
-                    <SingleSelectField
-                        label={i18n.t('District')}
-                        disabled={registering}
-                        placeholder={i18n.t('All districts')}
-                        helpText={i18n.t(
-                            'Choose a district to only show schools within it'
-                        )}
-                        clearable
-                        loading={schoolsLoading}
-                        selected={districts.length > 0 ? districtId : undefined}
-                        onChange={({ selected }) =>
-                            handleDistrictChange(selected)
-                        }
-                    >
-                        {districts.map(({ id, displayName }) => (
-                            <SingleSelectOption
-                                key={id}
-                                value={id}
-                                label={displayName}
-                            />
-                        ))}
-                    </SingleSelectField>
-                </div>
+                <div className={classes.filters}>
+                    {/* District filter, optional (issue #13) */}
+                    <div className={classes.school}>
+                        <SingleSelectField
+                            label={i18n.t('District')}
+                            disabled={registering}
+                            placeholder={i18n.t('All districts')}
+                            helpText={i18n.t(
+                                'Choose a district to only show schools within it'
+                            )}
+                            clearable
+                            loading={schoolsLoading}
+                            selected={
+                                districts.length > 0 ? districtId : undefined
+                            }
+                            onChange={({ selected }) =>
+                                handleDistrictChange(selected)
+                            }
+                        >
+                            {districts.map(({ id, displayName }) => (
+                                <SingleSelectOption
+                                    key={id}
+                                    value={id}
+                                    label={displayName}
+                                />
+                            ))}
+                        </SingleSelectField>
+                    </div>
 
-                {/* School select, with search as the list is long (issue #13) */}
-                <div className={classes.school}>
-                    <SingleSelectField
-                        label={i18n.t('School')}
-                        disabled={registering}
-                        filterable
-                        noMatchText={i18n.t('No schools found')}
-                        placeholder={i18n.t('Search for or choose a school')}
-                        helpText={
-                            districtId
-                                ? i18n.t(
-                                      'Showing schools in the selected district'
-                                  )
-                                : i18n.t(
-                                      'Only schools assigned to the resource count data set are shown.'
-                                  )
-                        }
-                        loading={schoolsLoading}
-                        // The select cannot show a school that is not in the list yet
-                        selected={
-                            visibleSchools.some(({ id }) => id === schoolId)
-                                ? schoolId
-                                : undefined
-                        }
-                        onChange={({ selected }) => setSchoolId(selected)}
-                    >
-                        {visibleSchools.map(({ id, displayName }) => (
-                            <SingleSelectOption
-                                key={id}
-                                value={id}
-                                label={displayName}
-                            />
-                        ))}
-                    </SingleSelectField>
+                    {/* School select, with search as the list is long (issue #13) */}
+                    <div className={classes.school}>
+                        <SingleSelectField
+                            label={i18n.t('School')}
+                            disabled={registering}
+                            filterable
+                            noMatchText={i18n.t('No schools found')}
+                            placeholder={i18n.t(
+                                'Search for or choose a school'
+                            )}
+                            helpText={
+                                districtId
+                                    ? i18n.t(
+                                          'Showing schools in the selected district'
+                                      )
+                                    : i18n.t(
+                                          'Only schools assigned to the resource count data set are shown.'
+                                      )
+                            }
+                            loading={schoolsLoading}
+                            // The select cannot show a school that is not in the list yet
+                            selected={
+                                visibleSchools.some(({ id }) => id === schoolId)
+                                    ? schoolId
+                                    : undefined
+                            }
+                            onChange={({ selected }) => setSchoolId(selected)}
+                        >
+                            {visibleSchools.map(({ id, displayName }) => (
+                                <SingleSelectOption
+                                    key={id}
+                                    value={id}
+                                    label={displayName}
+                                />
+                            ))}
+                        </SingleSelectField>
+                    </div>
                 </div>
 
                 {!schoolsLoading && !schoolsError && schools.length === 0 && (
@@ -385,7 +392,16 @@ const ResourceCountPage = () => {
                     !censusLoading &&
                     !censusError &&
                     !registering && (
-                        <>
+                        <section
+                            className={classes.comparison}
+                            aria-labelledby="resource-comparison-heading"
+                        >
+                            <h2
+                                id="resource-comparison-heading"
+                                className={classes.sectionHeading}
+                            >
+                                {i18n.t('Resource comparison')}
+                            </h2>
                             {/* Example schools are clearly marked, so made-up numbers are not taken as real (issue #13) */}
                             {isDemo && (
                                 <NoticeBox title={i18n.t('Example data')}>
@@ -525,8 +541,9 @@ const ResourceCountPage = () => {
                             <ResourceCountChart
                                 key={schoolId}
                                 resourceCounts={resourceCounts}
+                                dataValues={historyDataValues ?? dataValues}
                             />
-                        </>
+                        </section>
                     )}
             </Card>
         </div>

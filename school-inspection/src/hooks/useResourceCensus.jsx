@@ -103,6 +103,12 @@ const useResourceCensus = (schoolId) => {
             selectedSchoolAllowed && loadedSchoolId === schoolId
                 ? (census.data?.census?.dataValues ?? [])
                 : [],
+        // Read-only chart history also supports the existing isolated example schools.
+        historyDataValues: isDemo
+            ? getDemoDataValues(schoolId)
+            : selectedSchoolAllowed && loadedSchoolId === schoolId
+              ? (census.data?.census?.dataValues ?? [])
+              : [],
         refresh: () =>
             selectedSchoolAllowed
                 ? refetch({ orgUnit: schoolId })

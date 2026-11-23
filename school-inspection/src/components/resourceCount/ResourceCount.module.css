@@ -227,10 +227,6 @@ details[open] > .comparisonSummary::after {
     justify-self: start;
 }
 
-.registrationYear {
-    max-width: 400px;
-}
-
 .increaseCell.increaseCell {
     background: var(--colors-yellow050, #fffaeb);
 }
@@ -260,7 +256,22 @@ details[open] > .comparisonSummary::after {
 }
 
 .development {
-    border-top: 1px solid var(--colors-grey300, #e8edf2);
-    margin-top: var(--spacers-dp24, 24px);
-    padding-top: var(--spacers-dp24, 24px);
+    display: grid;
+    gap: var(--spacers-dp16, 16px);
+    min-width: 0;
+}
+
+.registration > h2 {
+    font-size: 20px;
+}
+
+.trendSelector {
+    max-width: 400px;
+}
+
+.chartHeading {
+    margin: 0;
+    color: var(--colors-grey900, #212934);
+    font-size: 20px;
+    font-weight: 500;
 }
