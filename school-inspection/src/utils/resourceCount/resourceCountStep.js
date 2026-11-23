@@ -1,109 +1,49 @@
-// Prepare annual counts for the inspection step. All resources share the same earlier year.
+// Use the same saved-count and earlier-year selection as the separate resource page.
 import { getResourceGroups } from './resourceCountConfig.js'
-import { getResourceCombosFromElements } from './resourceCountRegistration.js'
+import {
+    getRegistrationCounts,
+    getResourceCombosFromElements,
+} from './resourceCountRegistration.js'
 
-const getResources = () =>
-    getResourceGroups().flatMap(({ resources }) => resources)
-
-// Group saved values by resource ID, year and category ID.
-const indexDataValues = (dataValues) => {
-    const index = {}
-    dataValues.forEach(
-        ({ dataElement, period, categoryOptionCombo, value }) => {
-            if (!index[dataElement]) {
-                index[dataElement] = {}
-            }
-            if (!index[dataElement][period]) {
-                index[dataElement][period] = {}
-            }
-            index[dataElement][period][categoryOptionCombo] = Number(value)
-        }
+export const prepareStepResourceCounts = (data, year, schoolId) => {
+    const resources = getResourceGroups().flatMap(({ resources }) => resources)
+    const combosByResource = getResourceCombosFromElements(
+        data?.dataElements?.dataElements ?? []
     )
-    return index
-}
-
-// Add the categories for each resource. No record stays null, not zero.
-const totalsForYear = (index, year) =>
-    Object.fromEntries(
-        getResources().map((resource) => {
-            const byCombo = index[resource.censusUid]?.[String(year)]
+    // Match the school, resource and category. Never fill gaps with another year's categories.
+    const { current: savedValues, previous } = getRegistrationCounts(
+        data?.dataValues?.dataValues ?? [],
+        { schoolId, year, combos: combosByResource }
+    )
+    const currentTotals = Object.fromEntries(
+        resources.map(({ id }) => {
+            const values = Object.values(savedValues[id])
             return [
-                resource.id,
-                byCombo
-                    ? Object.values(byCombo).reduce((sum, v) => sum + v, 0)
+                id,
+                values.length > 0
+                    ? values.reduce((sum, value) => sum + Number(value), 0)
                     : null,
             ]
         })
     )
 
-// Keep category IDs so the entry form can show and save each value separately.
-const combosForYear = (index, year) =>
-    Object.fromEntries(
-        getResources().map((resource) => [
-            resource.id,
-            index[resource.censusUid]?.[String(year)] ?? {},
-        ])
-    )
-
-// Find the latest earlier year with resource data, even if some years are missing.
-const findPreviousYear = (dataValues, year) => {
-    const years = dataValues
-        .map((dv) => Number(dv.period))
-        .filter((period) => period < year)
-    return years.length > 0 ? Math.max(...years) : null
-}
-
-// This step uses one earlier year for all resources.
-// The standalone page finds an earlier year for each resource separately.
-export const prepareStepResourceCounts = (data, year) => {
-    // The dataset also contains other data. Keep only the configured resources.
-    const resourceUids = new Set(getResources().map((r) => r.censusUid))
-    const dataValues = (data?.dataValues?.dataValues ?? []).filter((dv) =>
-        resourceUids.has(dv.dataElement)
-    )
-    const index = indexDataValues(dataValues)
-    const currentTotals = totalsForYear(index, year)
-    const previousYear = findPreviousYear(dataValues, year)
-    const previousTotals = previousYear
-        ? totalsForYear(index, previousYear)
-        : {}
-    const previousCombos = previousYear
-        ? combosForYear(index, previousYear)
-        : {}
-    const combosByResource = getResourceCombosFromElements(
-        data?.dataElements?.dataElements ?? []
-    )
-
-    // Any recorded value, including zero, opens the existing-count view.
+    // A recorded zero is still a saved count. Missing values stay null.
     const alreadyFilled = Object.values(currentTotals).some(
         (value) => value !== null
     )
-
-    const savedValues = Object.fromEntries(
-        Object.entries(combosForYear(index, year)).map(([id, byCombo]) => [
-            id,
-            Object.fromEntries(
-                Object.entries(byCombo).map(([combo, value]) => [
-                    combo,
-                    String(value),
-                ])
-            ),
-        ])
-    )
-
-    // The comparison table expects the earlier count before the current count.
     const counts = Object.fromEntries(
-        getResources().map((resource) => [
-            resource.id,
-            [previousTotals[resource.id] ?? null, currentTotals[resource.id]],
+        resources.map(({ id }) => [
+            id,
+            [previous.totals[id] ?? null, currentTotals[id]],
         ])
     )
 
     return {
         currentTotals,
-        previousYear,
-        previousTotals,
-        previousCombos,
+        previousYear: previous.year,
+        previousYears: previous.years,
+        previousTotals: previous.totals,
+        previousCombos: previous.combos,
         combosByResource,
         alreadyFilled,
         savedValues,

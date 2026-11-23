@@ -80,7 +80,6 @@ when this makes it easier to understand or change.
 - `src/demo/inspectionSetup/` contains the local inspection demo. The resource
   count page also has labelled local examples. These cannot save data to DHIS2.
 
-The two resource count views use earlier years differently. The inspection step
-uses one shared earlier year. The separate Resource count page finds the latest
-earlier year for each resource. We keep these rules separate because combining
-them would change the results.
+Both resource count views compare each resource with its latest available count
+from a year before the selected year. The recorded year is shown beside the value.
+Missing categories are left empty; values from different years are not combined.

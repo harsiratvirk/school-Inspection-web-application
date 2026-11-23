@@ -68,13 +68,14 @@ const ResourceCountStepPage = () => {
 
     const {
         previousYear,
+        previousYears,
         previousTotals,
         previousCombos,
         combosByResource,
         alreadyFilled,
         savedValues,
         counts,
-    } = prepareStepResourceCounts(data, year)
+    } = prepareStepResourceCounts(data, year, schoolId)
     const editingThisVisit =
         alreadyFilled && draft?.resourceScenario === 'empty'
     const showForm = !alreadyFilled || editingThisVisit
@@ -295,6 +296,7 @@ const ResourceCountStepPage = () => {
                             counts={counts}
                             year={year}
                             previousYear={previousYear}
+                            previousYears={previousYears}
                         />
                     </details>
                     <div className={classes.actions}>
@@ -324,6 +326,7 @@ const ResourceCountStepPage = () => {
                     combosByResource={combosByResource}
                     previous={{
                         year: previousYear,
+                        years: previousYears,
                         totals: previousTotals,
                         combos: previousCombos,
                     }}
