@@ -5,6 +5,17 @@
     min-width: 0;
 }
 
+.previousSummary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.previousSummary:focus-visible {
+    outline: 2px solid var(--colors-blue600, #147cd7);
+    outline-offset: 4px;
+}
+
 .section p {
     margin: 0;
     line-height: 1.5;

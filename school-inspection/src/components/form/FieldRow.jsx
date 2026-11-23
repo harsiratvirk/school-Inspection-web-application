@@ -10,8 +10,7 @@ import YesNoField from './YesNoField'
 // A condition only makes sense when the thing exists (Yes, or more than 0)
 const exists = (value) => value === 'true' || toNumber(value) > 0
 
-// One question. previousValues is null on routine and filled on follow-up,
-// so the same form is used for both inspection types.
+// Previous answers are references in Follow-up. Routine compares them later in Review.
 const FieldRow = ({ field, values, errors, onChange, previousValues }) => {
     const value = values[field.id]
 

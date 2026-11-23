@@ -17,6 +17,7 @@ import {
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import AgreedImprovements from './AgreedImprovements.jsx'
+import PreviousImprovementsReference from './PreviousImprovementsReference.jsx'
 import classes from './ReviewReport.module.css'
 
 // Report details stay in the review draft; saving happens in the final submission button.
@@ -29,11 +30,21 @@ const ReviewReport = ({
     followUpState,
     onFollowUpChange,
     onViewPrevious,
+    inspectionType = 'follow-up',
+    previous,
+    schoolId,
 }) => {
     const [notification, setNotification] = useState(0)
     const hasName = Boolean(plan.headTeacherName.trim())
     return (
         <div className={classes.report}>
+            {inspectionType === 'routine' && previous && (
+                <PreviousImprovementsReference
+                    key={previous.event}
+                    previous={previous}
+                    schoolId={schoolId}
+                />
+            )}
             {(followUpState || followUpReview?.items?.length > 0) && (
                 <section
                     className={classes.section}

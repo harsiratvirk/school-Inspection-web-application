@@ -1472,3 +1472,18 @@ msgstr "Resource development"
 
 msgid "Recorded years are shown with the counts. See the table above for changes."
 msgstr "Recorded years are shown with the counts. See the table above for changes."
+
+msgid "Answer all questions. Missing answers are shown in red."
+msgstr "Answer all questions. Missing answers are shown in red."
+
+msgid "Previous inspection: {{date}}"
+msgstr "Previous inspection: {{date}}"
+
+msgid "Hide previous answers"
+msgstr "Hide previous answers"
+
+msgid "Compare with previous inspection"
+msgstr "Compare with previous inspection"
+
+msgid "Previous agreed improvements"
+msgstr "Previous agreed improvements"

@@ -116,6 +116,7 @@ const ReviewContent = ({
                         historyState={historyState}
                         resourceSkipped={navigationState?.resourceSkipped}
                         comparisons={comparisons}
+                        inspectionType={inspectionType}
                         checkedAnswers={checkedAnswers}
                         onCheckedChange={setCheckedAnswers}
                         onContinue={() => goToTab('results')}
@@ -130,6 +131,10 @@ const ReviewContent = ({
                                 school={school}
                             />
                             <ReviewReport
+                                key={`${current.orgUnit}:${current.occurredAt}:${inspectionType}`}
+                                inspectionType={inspectionType ?? 'routine'}
+                                previous={previous}
+                                schoolId={current.orgUnit}
                                 followUpState={
                                     followUp.enabled
                                         ? followUp.report.state

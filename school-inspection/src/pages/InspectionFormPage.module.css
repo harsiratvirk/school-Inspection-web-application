@@ -26,6 +26,12 @@
     max-width: 900px;
 }
 
+.historyReference {
+    margin: 0 0 var(--spacers-dp16, 16px);
+    color: var(--colors-grey700, #4a5768);
+    line-height: 1.5;
+}
+
 .actions {
     display: flex;
     justify-content: space-between;

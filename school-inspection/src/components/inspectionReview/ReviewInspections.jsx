@@ -12,6 +12,7 @@ const ReviewInspections = ({
     confirmed,
     censusState = 'ready',
     showPreviousInspection = true,
+    showPreviousAnswers = showPreviousInspection,
     previousVisitDate,
 }) => {
     const flaggedRows = showPreviousInspection
@@ -30,7 +31,7 @@ const ReviewInspections = ({
                     key={group.id}
                     group={group}
                     historyState={historyState}
-                    showPreviousInspection={showPreviousInspection}
+                    showPreviousInspection={showPreviousAnswers}
                     previousVisitDate={previousVisitDate}
                     censusState={censusState}
                     confirmed={confirmed}

@@ -105,6 +105,8 @@ const render = async (ui) => act(async () => root.render(ui))
 test('routine keeps observations, selected school and date without querying or submitting history', async () => {
     await render(<InspectionFormPage />)
     expect(query).not.toHaveBeenCalled()
+    expect(button('Show previous answers')).toBeUndefined()
+    expect(container.textContent).not.toContain('Last visit:')
     expect(container.querySelector('h1').textContent).toBe(
         'Routine inspection form'
     )

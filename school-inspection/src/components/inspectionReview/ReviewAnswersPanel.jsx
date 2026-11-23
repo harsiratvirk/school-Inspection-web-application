@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
-import { NoticeBox } from '@dhis2/ui'
-import React from 'react'
+import { Button, NoticeBox } from '@dhis2/ui'
+import React, { useState } from 'react'
 import classes from '../../pages/ReviewPage.module.css'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import InspectorComments from './InspectorComments.jsx'
@@ -21,7 +21,15 @@ const ReviewAnswersPanel = ({
     checkedAnswers,
     onCheckedChange,
     onContinue,
+    inspectionType = 'routine',
 }) => {
+    const [historyChoice, setHistoryChoice] = useState(null)
+    const historyKey = `${current.orgUnit}:${current.occurredAt}:${inspectionType}:${previous?.event}`
+    // Reset the view for a different visit without changing review confirmation.
+    const showHistory =
+        historyChoice?.key === historyKey
+            ? historyChoice.visible
+            : inspectionType === 'follow-up'
     const {
         year,
         resourceValues,
@@ -39,6 +47,26 @@ const ReviewAnswersPanel = ({
                 <h2>{i18n.t('Review inspection answers')}</h2>
             </div>
             <InspectorComments notes={current.notes} />
+            {previous && (
+                <div>
+                    <Button
+                        small
+                        secondary
+                        aria-expanded={showHistory}
+                        aria-controls="inspection-answer-tables"
+                        onClick={() =>
+                            setHistoryChoice({
+                                key: historyKey,
+                                visible: !showHistory,
+                            })
+                        }
+                    >
+                        {showHistory
+                            ? i18n.t('Hide previous answers')
+                            : i18n.t('Compare with previous inspection')}
+                    </Button>
+                </div>
+            )}
             {historyState === 'error' && (
                 <NoticeBox
                     warning
@@ -59,14 +87,17 @@ const ReviewAnswersPanel = ({
                     )}
                 </NoticeBox>
             )}
-            <ReviewInspections
-                groups={groups}
-                historyState={historyState}
-                showPreviousInspection={showPreviousInspection}
-                previousVisitDate={getVisitDay(previous?.occurredAt)}
-                confirmed={checkedAnswers}
-                censusState={censusState}
-            />
+            <div id="inspection-answer-tables">
+                <ReviewInspections
+                    groups={groups}
+                    historyState={historyState}
+                    showPreviousInspection={showPreviousInspection}
+                    showPreviousAnswers={showPreviousInspection && showHistory}
+                    previousVisitDate={getVisitDay(previous?.occurredAt)}
+                    confirmed={checkedAnswers}
+                    censusState={censusState}
+                />
+            </div>
             {/* Not shown when the user chose not to fill out a missing count. */}
             {!resourceSkipped && (
                 <ReviewResourceCountsView

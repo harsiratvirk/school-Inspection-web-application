@@ -14,6 +14,7 @@ import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import {
+    formatVisitDate,
     getToday,
     getVisitDateError,
 } from '../utils/inspectionSetup/visitDate.js'
@@ -39,7 +40,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
     const previousVisit = usePreviousInspection({
         school,
         visitDate,
-        isFollowUp,
+        isFollowUp: isFollowUp && !savedEventId,
         referenceEventId: draft?.referenceEventId,
     })
     const [observations, setObservations] = useState(draft?.observations ?? '')
@@ -170,11 +171,21 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                 </PageTitle>
                 <p className={classes.description}>
                     {i18n.t(
-                        'Answer all questions. If something is missing, it is shown in red.'
+                        'Answer all questions. Missing answers are shown in red.'
                     )}
                 </p>
             </header>
             <div className={classes.formContent}>
+                {isFollowUp && previousVisit.previous && (
+                    <p className={classes.historyReference}>
+                        {i18n.t('Previous inspection: {{date}}', {
+                            nsSeparator: false,
+                            date: formatVisitDate(
+                                previousVisit.previous.date.slice(0, 10)
+                            ),
+                        })}
+                    </p>
+                )}
                 {isFollowUp &&
                     (previousVisit.loading ||
                         previousVisit.error ||
@@ -183,24 +194,26 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                             <PreviousVisitNotice {...previousVisit} />
                         </div>
                     )}
-                {SECTIONS.map((section) => (
-                    <FormSection key={section.id} title={section.title}>
-                        {section.fields.map((field) => (
-                            <FieldRow
-                                key={field.id}
-                                field={field}
-                                values={values}
-                                errors={errors}
-                                onChange={onChange}
-                                previousValues={
-                                    isFollowUp
-                                        ? previousVisit.previous?.values
-                                        : null
-                                }
-                            />
-                        ))}
-                    </FormSection>
-                ))}
+                <div id="inspection-questions">
+                    {SECTIONS.map((section) => (
+                        <FormSection key={section.id} title={section.title}>
+                            {section.fields.map((field) => (
+                                <FieldRow
+                                    key={field.id}
+                                    field={field}
+                                    values={values}
+                                    errors={errors}
+                                    onChange={onChange}
+                                    previousValues={
+                                        isFollowUp
+                                            ? previousVisit.previous?.values
+                                            : null
+                                    }
+                                />
+                            ))}
+                        </FormSection>
+                    ))}
+                </div>
                 <ObservationsField
                     value={observations}
                     onChange={setObservations}
