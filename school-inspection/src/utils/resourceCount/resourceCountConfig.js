@@ -2,6 +2,9 @@ import i18n from '@dhis2/d2-i18n'
 // UIDs are kept in config.js with the other DHIS2 metadata IDs (issue #13)
 import { CENSUS_RESOURCES } from '../../api/config.js'
 
+// Both resource count pages read history from the same starting year.
+export const RESOURCE_HISTORY_START_YEAR = 2015
+
 // A change of this size or more is flagged for checking (issue #13)
 // A decrease is flagged earlier, as it affects learners directly (issue #13)
 // This is our own assumption, not a rule from the Ministry.

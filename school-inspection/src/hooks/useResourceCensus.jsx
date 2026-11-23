@@ -3,6 +3,7 @@ import { useDataQuery } from '@dhis2/app-runtime'
 import { useEffect, useMemo, useState } from 'react'
 import { resourceCountSchoolsQuery } from '../api/resourceCountRegistration.js'
 import { prepareCensus } from '../utils/resourceCount/prepareCensus.js'
+import { RESOURCE_HISTORY_START_YEAR } from '../utils/resourceCount/resourceCountConfig.js'
 import {
     getDemoDataValues,
     getDemoSchools,
@@ -15,7 +16,7 @@ const censusQuery = {
         params: ({ orgUnit }) => ({
             dataSet: CENSUS_DATA_SET,
             orgUnit,
-            startDate: '2015-01-01',
+            startDate: `${RESOURCE_HISTORY_START_YEAR}-01-01`,
             endDate: `${new Date().getFullYear()}-12-31`,
         }),
     },

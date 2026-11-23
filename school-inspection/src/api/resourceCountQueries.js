@@ -1,9 +1,9 @@
 // Load resource counts and category IDs for the inspection step.
-import { getResourceGroups } from '../utils/resourceCount/resourceCountConfig.js'
+import {
+    getResourceGroups,
+    RESOURCE_HISTORY_START_YEAR,
+} from '../utils/resourceCount/resourceCountConfig.js'
 import { CENSUS_DATA_SET } from './config.js'
-
-// Read the visit year and up to five earlier years. There may be gaps.
-const YEARS_BACK = 5
 
 // Use the configured resources for both counts and category details.
 const getResources = () =>
@@ -16,7 +16,7 @@ export const resourceCountStepQuery = {
         params: ({ orgUnit, year }) => ({
             dataSet: CENSUS_DATA_SET,
             orgUnit,
-            startDate: `${year - YEARS_BACK}-01-01`,
+            startDate: `${Math.min(year, RESOURCE_HISTORY_START_YEAR)}-01-01`,
             endDate: `${year}-12-31`,
         }),
     },
