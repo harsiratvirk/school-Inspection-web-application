@@ -17,7 +17,6 @@ import {
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
 import AgreedImprovements from './AgreedImprovements.jsx'
-import PreviousImprovementsReference from './PreviousImprovementsReference.jsx'
 import classes from './ReviewReport.module.css'
 
 // Report details stay in the review draft; saving happens in the final submission button.
@@ -31,137 +30,139 @@ const ReviewReport = ({
     onFollowUpChange,
     onViewPrevious,
     inspectionType = 'follow-up',
-    previous,
-    schoolId,
 }) => {
     const [notification, setNotification] = useState(0)
     const hasName = Boolean(plan.headTeacherName.trim())
+    const onCarryForward = (source, itemId) => {
+        if (disabled) {
+            return
+        }
+        const nextPlan = carryForwardImprovement(plan, source, itemId)
+        if (nextPlan !== plan) {
+            onChange(nextPlan)
+            setNotification((value) => value + 1)
+        }
+    }
     return (
         <div className={classes.report}>
-            {inspectionType === 'routine' && previous && (
-                <PreviousImprovementsReference
-                    key={previous.event}
-                    previous={previous}
-                    schoolId={schoolId}
-                />
-            )}
-            {(followUpState || followUpReview?.items?.length > 0) && (
-                <section
-                    className={classes.section}
-                    aria-labelledby="previous-improvements-heading"
-                >
-                    <h3
-                        id="previous-improvements-heading"
-                        className={classes.sectionTitle}
+            {/* Only Follow-up assesses and carries forward earlier improvements. */}
+            {inspectionType === 'follow-up' &&
+                (followUpState || followUpReview?.items?.length > 0) && (
+                    <section
+                        className={classes.section}
+                        aria-labelledby="previous-improvements-heading"
                     >
-                        <span className={classes.titleIcon} aria-hidden="true">
-                            <IconClock24 />
-                        </span>
-                        {i18n.t('Progress since last visit')}
-                    </h3>
-                    {followUpReview && (
-                        <p>
-                            {i18n.t('From the inspection on {{date}}.', {
-                                date: formatVisitDate(
-                                    followUpReview.sourceVisitDate
-                                ),
-                            })}
-                        </p>
-                    )}
-                    {followUpState === 'loading' && (
-                        <p role="status">{i18n.t('Loading report...')}</p>
-                    )}
-                    {followUpState === 'error' && (
-                        <p role="status">
-                            {i18n.t(
-                                'Previous recommendations could not be loaded. You can still continue.'
-                            )}
-                        </p>
-                    )}
-                    {(followUpState === 'missing' ||
-                        (followUpState === 'ready' && !followUpReview)) && (
-                        <p>
-                            {i18n.t(
-                                'No saved recommendations are available for this visit.'
-                            )}
-                        </p>
-                    )}
-                    <FollowUpImprovements
-                        compact
-                        className={classes.progressList}
-                        review={followUpReview}
-                        onChange={onFollowUpChange}
-                        disabled={disabled}
-                        renderAction={(item) => {
-                            if (item.confirmedDone) {
-                                return null
-                            }
-                            const added = Boolean(
-                                findCarriedImprovement(
+                        <h3
+                            id="previous-improvements-heading"
+                            className={classes.sectionTitle}
+                        >
+                            <span
+                                className={classes.titleIcon}
+                                aria-hidden="true"
+                            >
+                                <IconClock24 />
+                            </span>
+                            {i18n.t('Progress since last visit')}
+                        </h3>
+                        {followUpReview && (
+                            <p>
+                                {i18n.t('From the inspection on {{date}}.', {
+                                    date: formatVisitDate(
+                                        followUpReview.sourceVisitDate
+                                    ),
+                                })}
+                            </p>
+                        )}
+                        {followUpState === 'loading' && (
+                            <p role="status">{i18n.t('Loading report...')}</p>
+                        )}
+                        {followUpState === 'error' && (
+                            <p role="status">
+                                {i18n.t(
+                                    'Previous recommendations could not be loaded. You can still continue.'
+                                )}
+                            </p>
+                        )}
+                        {(followUpState === 'missing' ||
+                            (followUpState === 'ready' && !followUpReview)) && (
+                            <p>
+                                {i18n.t(
+                                    'No saved recommendations are available for this visit.'
+                                )}
+                            </p>
+                        )}
+                        <FollowUpImprovements
+                            compact
+                            className={classes.progressList}
+                            review={followUpReview}
+                            onChange={onFollowUpChange}
+                            disabled={disabled}
+                            renderAction={(item) => {
+                                if (item.confirmedDone) {
+                                    return null
+                                }
+                                const added = Boolean(
+                                    findCarriedImprovement(
+                                        plan.improvements,
+                                        followUpReview,
+                                        item
+                                    )
+                                )
+                                if (added) {
+                                    return null
+                                }
+                                return (
+                                    <Button
+                                        small
+                                        secondary
+                                        disabled={disabled}
+                                        aria-label={i18n.t(
+                                            'Keep for next visit: {{description}}',
+                                            {
+                                                nsSeparator: false,
+                                                description: item.description,
+                                            }
+                                        )}
+                                        onClick={() =>
+                                            onCarryForward(
+                                                followUpReview,
+                                                item.id
+                                            )
+                                        }
+                                    >
+                                        {i18n.t('Keep for next visit')}
+                                    </Button>
+                                )
+                            }}
+                        />
+                        {/* Hide the hint once every unfinished improvement is in the agreed list. */}
+                        {followUpReview?.items?.some(
+                            (item) =>
+                                !item.confirmedDone &&
+                                !findCarriedImprovement(
                                     plan.improvements,
                                     followUpReview,
                                     item
                                 )
-                            )
-                            if (added) {
-                                return null
-                            }
-                            return (
-                                <Button
-                                    small
-                                    secondary
-                                    disabled={disabled}
-                                    aria-label={i18n.t(
-                                        'Keep for next visit: {{description}}',
-                                        {
-                                            nsSeparator: false,
-                                            description: item.description,
-                                        }
-                                    )}
-                                    onClick={() => {
-                                        onChange(
-                                            carryForwardImprovement(
-                                                plan,
-                                                followUpReview,
-                                                item.id
-                                            )
-                                        )
-                                        setNotification((value) => value + 1)
-                                    }}
-                                >
-                                    {i18n.t('Keep for next visit')}
-                                </Button>
-                            )
-                        }}
-                    />
-                    {/* Hide the hint once every unfinished improvement is in the agreed list. */}
-                    {followUpReview?.items?.some(
-                        (item) =>
-                            !item.confirmedDone &&
-                            !findCarriedImprovement(
-                                plan.improvements,
-                                followUpReview,
-                                item
-                            )
-                    ) && (
-                        <p>
-                            {i18n.t(
-                                'Keep an unfinished improvement in the agreed improvements below to follow it up next time.'
-                            )}
-                        </p>
-                    )}
-                    {onViewPrevious && (
-                        <Button
-                            small
-                            icon={<IconFileDocument16 />}
-                            onClick={onViewPrevious}
-                            disabled={disabled}
-                        >
-                            {i18n.t('View previous inspection')}
-                        </Button>
-                    )}
-                </section>
-            )}
+                        ) && (
+                            <p>
+                                {i18n.t(
+                                    'Keep an unfinished improvement in the agreed improvements below to follow it up next time.'
+                                )}
+                            </p>
+                        )}
+                        {onViewPrevious && (
+                            <Button
+                                small
+                                icon={<IconFileDocument16 />}
+                                onClick={onViewPrevious}
+                                disabled={disabled}
+                            >
+                                {i18n.t('View previous inspection')}
+                            </Button>
+                        )}
+                    </section>
+                )}
             <AgreedImprovements
                 improvements={plan.improvements}
                 disabled={disabled}

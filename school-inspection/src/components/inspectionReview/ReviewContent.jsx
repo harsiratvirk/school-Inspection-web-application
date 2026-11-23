@@ -133,8 +133,6 @@ const ReviewContent = ({
                             <ReviewReport
                                 key={`${current.orgUnit}:${current.occurredAt}:${inspectionType}`}
                                 inspectionType={inspectionType ?? 'routine'}
-                                previous={previous}
-                                schoolId={current.orgUnit}
                                 followUpState={
                                     followUp.enabled
                                         ? followUp.report.state

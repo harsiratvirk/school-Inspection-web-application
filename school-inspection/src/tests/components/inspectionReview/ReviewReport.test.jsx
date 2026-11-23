@@ -22,7 +22,7 @@ const button = (text) =>
 const input = (name) => container.querySelector(`[name="${name}"]`)
 const change = async (name, value) =>
     act(async () => Simulate.change(input(name), { target: { value } }))
-const render = async (followUpReview = null) => {
+const render = async (followUpReview = null, inspectionType = 'follow-up') => {
     const Report = () => {
         const [plan, setPlan] = useState({
             improvements: [{ id: 1, description: '', dueDate: '' }],
@@ -34,11 +34,32 @@ const render = async (followUpReview = null) => {
                 plan={plan}
                 onChange={setPlan}
                 followUpReview={followUpReview}
+                inspectionType={inspectionType}
             />
         )
     }
     await act(async () => root.render(<Report />))
 }
+
+// Routine creates a new plan, even if earlier Follow-up data remains in memory.
+test('routine offers new improvements without earlier actions or carry-forward controls', async () => {
+    await render(
+        {
+            sourceEventId: 'previous',
+            sourceVisitDate: '2026-11-19',
+            items: [{ id: 1, description: 'Old action', confirmedDone: false }],
+        },
+        'routine'
+    )
+    expect(container.textContent).not.toContain('Progress since last visit')
+    expect(container.textContent).not.toContain('Old action')
+    expect(button('Keep for next visit')).toBeUndefined()
+    expect(container.querySelector('details')).toBeNull()
+    await change('improvement-1', 'Repair doors')
+    expect(input('improvement-1').value).toBe('Repair doors')
+    expect(button('Add improvement')).toBeDefined()
+    expect(input('headTeacherApproved')).not.toBeNull()
+})
 
 // Show progress only when the visit includes earlier actions, without adding editable checkboxes.
 test('shows previous progress read-only and hides it when there are no earlier actions', async () => {
