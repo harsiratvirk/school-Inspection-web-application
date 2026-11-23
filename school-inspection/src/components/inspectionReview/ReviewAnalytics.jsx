@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { CircularLoader, NoticeBox, Tag } from '@dhis2/ui'
+import { CircularLoader, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import useInspectionHistory from '../../hooks/useInspectionHistory.js'
 import classes from '../../pages/ReviewPage.module.css'
@@ -33,11 +33,6 @@ const ReviewAnalytics = ({ current, previous, school }) => {
                         'Review the findings and agree on school improvements with the head teacher.'
                     )}
                 </p>
-                {analytics.school.learners !== null && (
-                    <Tag neutral>
-                        {i18n.t('Learner numbers are example data')}
-                    </Tag>
-                )}
             </div>
             {history.loading && (
                 <div role="status">

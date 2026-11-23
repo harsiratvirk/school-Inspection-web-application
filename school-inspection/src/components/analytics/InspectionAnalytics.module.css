@@ -6,10 +6,6 @@
     line-height: 1.5;
 }
 
-.select {
-    max-width: 340px;
-}
-
 /* "Cluster: Banjul" above the cluster chart */
 .clusterInfo {
     display: flex;
@@ -24,7 +20,7 @@
 /* Number tiles at the top of the summary */
 .tiles {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacers-dp12, 12px);
 }
 

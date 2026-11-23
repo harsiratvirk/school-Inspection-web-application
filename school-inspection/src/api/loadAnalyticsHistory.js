@@ -30,10 +30,6 @@ const historyQuery = {
         }),
     },
 }
-const learnersQuery = {
-    learners: { resource: 'dataStore/school-inspection/exampleLearners' },
-}
-
 // Use the chosen school's district, and read every page before comparing schools.
 export const loadAnalyticsHistory = async (
     engine,
@@ -83,17 +79,6 @@ export const loadAnalyticsHistory = async (
         }
         page += 1
     }
-    // Learner figures from the source branch are examples stored separately in DHIS2.
-    // Missing example figures must not prevent the inspection charts from loading.
-    let learners = {}
-    try {
-        const result = await engine.query(learnersQuery, { signal })
-        learners = result.learners ?? {}
-    } catch (error) {
-        if (signal?.aborted) {
-            throw error
-        }
-    }
     const clusterName = metadata.school.parent?.displayName ?? null
-    return { events, schools, learners, clusterName }
+    return { events, schools, clusterName }
 }

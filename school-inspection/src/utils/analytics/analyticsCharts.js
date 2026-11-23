@@ -43,7 +43,7 @@ const MAX_VISITS_IN_CHART = 8
 
 // One visit per day (the last one that day) and only the latest visits.
 // Several inspections on the same day are usually test or duplicate entries.
-const getVisitsForChart = (visits) => {
+export const getVisitsForChart = (visits) => {
     const byDate = new Map()
     visits.forEach((visit) => byDate.set(visit.date, visit))
     return [...byDate.values()].slice(-MAX_VISITS_IN_CHART)
@@ -99,7 +99,7 @@ export const buildConditionOptions = (items) => {
 
 // Progress over time: one indicator for the latest visits to the school.
 // visits: [{ date, values }], oldest first. The last one is this visit.
-export const buildProgressOptions = (indicator, visits, learners) => {
+export const buildProgressOptions = (indicator, visits) => {
     const shown = getVisitsForChart(visits)
     return {
         chart: { type: 'line', height: 340 },
@@ -148,7 +148,7 @@ export const buildProgressOptions = (indicator, visits, learners) => {
                 name: indicator.label,
                 color: colors.blue600,
                 data: shown.map(({ values }, index) => {
-                    const y = indicator.getValue({ values, learners })
+                    const y = indicator.getValue({ values })
                     // This visit gets a bigger, darker point
                     return index === shown.length - 1
                         ? {

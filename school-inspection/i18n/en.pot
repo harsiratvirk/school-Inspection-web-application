@@ -1487,3 +1487,15 @@ msgstr "Compare with previous inspection"
 
 msgid "Previous agreed improvements"
 msgstr "Previous agreed improvements"
+
+msgid "This is the first inspection. Future visits can be compared with these results."
+msgstr "This is the first inspection. Future visits can be compared with these results."
+
+msgid "There are no earlier visit dates to compare with."
+msgstr "There are no earlier visit dates to compare with."
+
+msgid "The current inspection has no condition ratings to compare."
+msgstr "The current inspection has no condition ratings to compare."
+
+msgid "No other schools with comparable inspection results are available."
+msgstr "No other schools with comparable inspection results are available."

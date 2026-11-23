@@ -34,7 +34,7 @@ export const prepareReviewAnalytics = (current, school, history) => {
         ])
     )
     return {
-        school: { ...school, learners: history.learners[school.id] ?? null },
+        school: { ...school },
         visits: [
             ...(visitsBySchool[school.id] ?? []),
             { date: day, values: mapInspectionValues(current) },
@@ -43,7 +43,6 @@ export const prepareReviewAnalytics = (current, school, history) => {
             schools: history.schools,
             schoolId: school.id,
             visitsBySchool,
-            learners: history.learners,
         }),
     }
 }
