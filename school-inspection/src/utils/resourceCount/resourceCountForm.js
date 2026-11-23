@@ -7,14 +7,14 @@ export const isValidCount = (value) =>
 // Show the recorded value and its year. Missing values are not zero.
 export const lastCountText = (value, year) =>
     value === null || value === undefined
-        ? i18n.t('No earlier count recorded.', { nsSeparator: false })
+        ? i18n.t('Last count: none', { nsSeparator: false })
         : year
-          ? i18n.t('Last recorded count: {{count}} ({{year}})', {
+            ? i18n.t('Last count: {{count}} ({{year}})', {
                 nsSeparator: false,
                 count: value,
                 year,
             })
-          : i18n.t('Last recorded count: {{count}}', {
+            : i18n.t('Last count: {{count}}', {
                 nsSeparator: false,
                 count: value,
             })
@@ -52,10 +52,7 @@ export const mismatchText = (check) =>
     )
 export const missingText = (check) =>
     check.count !== null
-        ? i18n.t(
-              'You entered {{expected}} in the inspection form, so count them here too.',
-              { expected: check.count }
-          )
-        : i18n.t(
-              'You answered Yes in the inspection form, so count it here too.'
-          )
+        ? i18n.t('You entered {{expected}} in the inspection form, so count them here too.',
+            { expected: check.count }
+        )
+        : i18n.t('You answered Yes in the inspection form, so count it here too.')
