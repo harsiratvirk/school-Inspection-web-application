@@ -1,6 +1,6 @@
 # School Inspection for Edutopia
 
-A DHIS2 web application for school inspectors and head teachers. The app supports
+A DHIS2 web application for school inspections. The app supports
 routine and follow-up inspections, with **School resource count (requirement 2)**
 and **School inspection analytics (requirement 5)** as the two chosen additional
 requirements.
