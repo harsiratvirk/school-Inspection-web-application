@@ -3,6 +3,7 @@ import {
     Button,
     CircularLoader,
     IconAdd16,
+    IconArrowLeft16,
     IconCalendar24,
     IconChevronRight24,
     NoticeBox,
@@ -26,6 +27,7 @@ const SchoolInspectionHistory = ({
     school,
     history,
     onChangeSchool,
+    inspectionReturn,
     initialEventId = '',
 }) => {
     const navigate = useNavigate()
@@ -66,7 +68,21 @@ const SchoolInspectionHistory = ({
                     <Button small onClick={onChangeSchool}>
                         {i18n.t('Change school')}
                     </Button>
-                    {isInspectionSchool(school) && (
+                    {inspectionReturn?.path ? (
+                        <Button
+                            small
+                            primary
+                            icon={<IconArrowLeft16 />}
+                            onClick={() =>
+                                navigate(inspectionReturn.path, {
+                                    replace: true,
+                                    state: inspectionReturn.state,
+                                })
+                            }
+                        >
+                            {i18n.t('Return to visit setup')}
+                        </Button>
+                    ) : isInspectionSchool(school) ? (
                         <Button
                             small
                             primary
@@ -81,7 +97,7 @@ const SchoolInspectionHistory = ({
                         >
                             {i18n.t('New inspection')}
                         </Button>
-                    )}
+                    ) : null}
                 </div>
             </header>
             <div className={classes.leftColumn}>

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-23T16:58:27.042Z\n"
-"PO-Revision-Date: 2026-11-23T16:58:27.042Z\n"
+"POT-Creation-Date: 2026-11-24T06:38:31.147Z\n"
+"PO-Revision-Date: 2026-11-24T06:38:31.148Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -971,6 +971,9 @@ msgstr "Answer every question. Missing answers are marked in red."
 msgid "Check the answers before continuing."
 msgstr "Check the answers before continuing."
 
+msgid "Return to visit setup"
+msgstr "Return to visit setup"
+
 msgid "Back to visit details"
 msgstr "Back to visit details"
 
@@ -1432,11 +1435,3 @@ msgstr "Select a condition."
 
 msgid "Enter {{total}} or fewer."
 msgstr "Enter {{total}} or fewer."
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""

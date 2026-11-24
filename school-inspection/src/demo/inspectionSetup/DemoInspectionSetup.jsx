@@ -49,9 +49,7 @@ const DemoScenario = ({ scenario, onBack }) => {
     return (
         <div ref={topRef} className={classes.section}>
             <NoticeBox title={i18n.t('Demo inspection')}>
-                {i18n.t(
-                    'Demo only. Nothing is saved. Your answers disappear when you leave or reload.'
-                )}
+                {i18n.t('Demo only. Nothing is saved to DHIS2.')}
             </NoticeBox>
             {step === 'form' ? (
                 <DemoInspectionForm
