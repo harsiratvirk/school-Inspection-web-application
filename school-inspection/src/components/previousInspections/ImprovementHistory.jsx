@@ -1,12 +1,14 @@
 // Show how often an improvement was kept for another visit, using saved links only.
-import { useDataEngine } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import React, { useEffect, useState } from 'react'
-import { loadImprovementHistory } from '../../api/improvementHistory.js'
 import classes from './InspectionDetails.module.css'
 
-const ImprovementHistory = ({ report, item, reviewed = false }) => {
-    const engine = useDataEngine()
+const ImprovementHistory = ({
+    report,
+    item,
+    reviewed = false,
+    loadHistory,
+}) => {
     const [result, setResult] = useState({ state: 'loading' })
     const sourceEventId = reviewed
         ? report.followUpReview?.sourceEventId
@@ -20,11 +22,7 @@ const ImprovementHistory = ({ report, item, reviewed = false }) => {
         }
         const controller = new AbortController()
         setResult({ state: 'loading' })
-        loadImprovementHistory(
-            engine,
-            { report, item, reviewed },
-            controller.signal
-        )
+        loadHistory({ report, item, reviewed }, controller.signal)
             .then((history) => {
                 if (!controller.signal.aborted) {
                     setResult({ state: 'ready', ...history })
@@ -36,7 +34,7 @@ const ImprovementHistory = ({ report, item, reviewed = false }) => {
                 }
             })
         return () => controller.abort()
-    }, [engine, report, item, reviewed, linked])
+    }, [loadHistory, report, item, reviewed, linked])
 
     if (!linked) {
         return null
