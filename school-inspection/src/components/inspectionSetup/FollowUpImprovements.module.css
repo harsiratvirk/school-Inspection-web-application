@@ -1,4 +1,4 @@
-/* Improvement checkboxes and saved status labels in editable and read-only views. */
+/* Improvement actions and saved status labels in editable and read-only views. */
 .section {
     margin-top: var(--spacers-dp24, 24px);
 }
@@ -36,6 +36,18 @@
     gap: var(--spacers-dp8, 8px);
     min-width: 0;
     width: 100%;
+}
+
+.description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp8, 8px);
 }
 
 .help.help {

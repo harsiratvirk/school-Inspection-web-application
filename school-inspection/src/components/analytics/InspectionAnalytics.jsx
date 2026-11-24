@@ -58,7 +58,7 @@ const SummaryTab = ({ visit }) => {
                 />
                 <StatTile
                     value={`${summary.facilitiesAvailable}/${summary.facilitiesTotal}`}
-                    label={i18n.t('Facilities available')}
+                    label={i18n.t('School facilities available')}
                 />
                 <StatTile
                     value={`${show(summary.cleanClassrooms)}/${show(summary.classrooms)}`}

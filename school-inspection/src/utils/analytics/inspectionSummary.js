@@ -133,7 +133,7 @@ export const getKeyFindings = ({ values }) => {
     if (good.length > 0) {
         findings.push({
             ok: true,
-            title: i18n.t('Facilities in good condition'),
+            title: i18n.t('School facilities in good condition'),
             detail:
                 good.length === rated.length
                     ? i18n.t('All {{count}} rated Good or better', {

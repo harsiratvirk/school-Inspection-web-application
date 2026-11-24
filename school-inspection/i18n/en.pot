@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T10:44:21.833Z\n"
-"PO-Revision-Date: 2026-11-24T10:44:21.834Z\n"
+"POT-Creation-Date: 2026-11-24T11:14:22.601Z\n"
+"PO-Revision-Date: 2026-11-24T11:14:22.602Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -23,8 +23,8 @@ msgstr "Overall condition (out of 100)"
 msgid "Conditions rated Good or Very good"
 msgstr "Conditions rated Good or Very good"
 
-msgid "Facilities available"
-msgstr "Facilities available"
+msgid "School facilities available"
+msgstr "School facilities available"
 
 msgid "Clean and secure classrooms"
 msgstr "Clean and secure classrooms"
@@ -436,9 +436,6 @@ msgstr "Keep for next visit: {{description}}"
 msgid "Keep for next visit"
 msgstr "Keep for next visit"
 
-msgid "Select “Keep for next visit” to add an unfinished improvement below."
-msgstr "Select “Keep for next visit” to add an unfinished improvement below."
-
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
 
@@ -519,11 +516,20 @@ msgstr "Confirmed done"
 msgid "Follow-up of previous improvements"
 msgstr "Follow-up of previous improvements"
 
+msgid "Undo completion of {{description}}"
+msgstr "Undo completion of {{description}}"
+
+msgid "Confirm as done: {{description}}"
+msgstr "Confirm as done: {{description}}"
+
+msgid "Confirm as done"
+msgstr "Confirm as done"
+
 msgid "Not confirmed"
 msgstr "Not confirmed"
 
-msgid "Tick the improvements you have checked and confirmed are complete."
-msgstr "Tick the improvements you have checked and confirmed are complete."
+msgid "Confirm completed improvements or keep unfinished ones for the next visit."
+msgstr "Confirm completed improvements or keep unfinished ones for the next visit."
 
 msgid "Choose a school to start an inspection."
 msgstr "Choose a school to start an inspection."
@@ -1182,8 +1188,8 @@ msgstr "View this inspection"
 msgid "Back to dashboard"
 msgstr "Back to dashboard"
 
-msgid "Condition of facilities"
-msgstr "Condition of facilities"
+msgid "School facility conditions"
+msgstr "School facility conditions"
 
 msgid "Condition"
 msgstr "Condition"
@@ -1226,8 +1232,8 @@ msgstr "Comparison threshold: at least {{standard}}"
 msgid "Comparison threshold: at most {{standard}}"
 msgstr "Comparison threshold: at most {{standard}}"
 
-msgid "Facilities in good condition"
-msgstr "Facilities in good condition"
+msgid "School facilities in good condition"
+msgstr "School facilities in good condition"
 
 msgid "All {{count}} rated Good or better"
 msgid_plural "All {{count}} rated Good or better"

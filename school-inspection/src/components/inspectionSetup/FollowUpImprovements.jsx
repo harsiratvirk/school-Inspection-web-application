@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { Checkbox, Tag } from '@dhis2/ui'
+import { Button, Tag } from '@dhis2/ui'
 import React from 'react'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import classes from './FollowUpImprovements.module.css'
@@ -38,15 +38,52 @@ const FollowUpImprovements = ({
                 {review.items.map((item) => (
                     <li key={item.id} className={classes.item}>
                         {onChange ? (
-                            <Checkbox
-                                name={`improvement-${item.id}`}
-                                label={item.description}
-                                checked={item.confirmedDone}
-                                disabled={disabled}
-                                onChange={({ checked }) =>
-                                    onChange(item.id, checked)
-                                }
-                            />
+                            <>
+                                <span className={classes.description}>
+                                    {item.description}
+                                </span>
+                                <div className={classes.actions}>
+                                    {item.confirmedDone && (
+                                        <span role="status">
+                                            <Tag positive>{completedLabel}</Tag>
+                                        </span>
+                                    )}
+                                    <Button
+                                        small
+                                        secondary
+                                        disabled={disabled}
+                                        aria-label={
+                                            item.confirmedDone
+                                                ? i18n.t(
+                                                      'Undo completion of {{description}}',
+                                                      {
+                                                          description:
+                                                              item.description,
+                                                      }
+                                                  )
+                                                : i18n.t(
+                                                      'Confirm as done: {{description}}',
+                                                      {
+                                                          nsSeparator: false,
+                                                          description:
+                                                              item.description,
+                                                      }
+                                                  )
+                                        }
+                                        onClick={() =>
+                                            onChange(
+                                                item.id,
+                                                !item.confirmedDone
+                                            )
+                                        }
+                                    >
+                                        {item.confirmedDone
+                                            ? i18n.t('Undo')
+                                            : i18n.t('Confirm as done')}
+                                    </Button>
+                                    {renderAction?.(item)}
+                                </div>
+                            </>
                         ) : (
                             <div className={classes.summary}>
                                 <span>{item.description}</span>
@@ -58,14 +95,14 @@ const FollowUpImprovements = ({
                                 </Tag>
                             </div>
                         )}
-                        {renderAction?.(item)}
+                        {!onChange && renderAction?.(item)}
                     </li>
                 ))}
             </ul>
             {onChange && (
                 <p className={classes.help}>
                     {i18n.t(
-                        'Tick the improvements you have checked and confirmed are complete.'
+                        'Confirm completed improvements or keep unfinished ones for the next visit.'
                     )}
                 </p>
             )}
