@@ -48,7 +48,7 @@ const InspectionReviewWarnings = ({ rows, confirmed }) => {
     }
     return (
         <NoticeBox warning={!confirmed} valid={confirmed}>
-            <details className={classes.warningDetails}>
+            <details className={classes.warningDetails} open>
                 <summary className={classes.warningSummary}>
                     <strong>
                         {confirmed

@@ -3,7 +3,7 @@ import { IconEdit24 } from '@dhis2/ui'
 import React from 'react'
 import classes from './ReviewAnswers.module.css'
 
-// The inspector's notes from the form, shown as plain text above the answers.
+// Show the form's comments before the inspector confirms the review.
 const InspectorComments = ({ notes = [] }) => {
     const comments = notes.filter((note) => note.value?.trim())
     return (
