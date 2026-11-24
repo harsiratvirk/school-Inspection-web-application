@@ -66,9 +66,9 @@ shows the graphs, and `i18n.t()` makes interface text ready for translation.
   progress graph. Annual resource data is only shown for matching questions.
 - School lists depend on the user's access and the schools assigned to the
   inspection program or resource dataset. The IDs in the code are set up for the course DHIS2 server. 
-- Labelled local examples show a first inspection and resource changes. They are
+- Labelled local examples show large resource changes. They are
   separate from real school data and cannot save anything to DHIS2. Their only purpose is to demonstrate
-  large changes, or alterative user flows.
+  large changes.
 - **The app does not support a full offline workflow or saved drafts.** Answers
   are kept while moving through the inspection, but are not saved as a draft on
   the server. Do not rely on them being available after closing the browser or
@@ -135,8 +135,7 @@ All paths below are inside `school-inspection/`.
 - `src/utils/` contains helpers for checking, sorting and comparing data.
   Resource count helpers are grouped in `src/utils/resourceCount/`.
 - `src/tests/` contains tests for the app's logic.
-- `src/demo/inspectionSetup/` contains the local inspection demo. The resource
-  count page also has local examples. These cannot save data to DHIS2.
+- the source count page has local examples. These cannot save data to DHIS2.
 
 Both resource count views use the latest available earlier year for each resource.
 The year is shown with the count. Missing categories stay empty; counts from
