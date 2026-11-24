@@ -187,7 +187,9 @@ const ReviewContent = ({
                     onClick={goToResourceCount}
                     disabled={submissionLocked}
                 >
-                    {i18n.t('Back to resource count')}
+                    {draft?.skipResourceCount
+                        ? i18n.t('Back to inspection form')
+                        : i18n.t('Back to resource count')}
                 </Button>
             </footer>
         </div>

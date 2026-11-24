@@ -160,7 +160,7 @@ export const useReviewFlow = ({
     }
     const goToResourceCount = () =>
         navigate(
-            `/inspection/resource-count?schoolId=${encodeURIComponent(current.orgUnit)}${current.event ? `&eventId=${encodeURIComponent(current.event)}` : ''}`,
+            `/inspection/${draft?.skipResourceCount ? 'form' : 'resource-count'}?schoolId=${encodeURIComponent(current.orgUnit)}${current.event ? `&eventId=${encodeURIComponent(current.event)}` : ''}`,
             {
                 state: draft
                     ? reviewState

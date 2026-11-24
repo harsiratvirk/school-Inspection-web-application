@@ -19,6 +19,10 @@ requirements.
 - **Resource count:** Enter or update yearly resource counts. Compare new numbers
   with earlier counts in tables and graphs. Large changes are shown as percentages.
   Counts can be entered during an inspection or from the Resource count page.
+  The inspection skips the count step if any resource counts are already saved
+  for the visit year. The step is shown only when no counts are recorded for that
+  year; entering counts remains optional. Saved counts can still be updated on
+  the separate Resource count page.
 - **Inspection graphs in review:** See condition scores, facility ratings and key findings.
   Graphs show changes over time and comparisons with other schools in the same
   district when data is available.
@@ -64,7 +68,7 @@ shows the graphs, and `i18n.t()` makes interface text ready for translation.
   value. Graphs need enough data to compare. A school's first inspection has no
   progress graph. Annual resource data is only shown for matching questions.
 - School lists depend on the user's access and the schools assigned to the
-  inspection program or resource dataset. The IDs in the code are set up for the course DHIS2 server. 
+  inspection program or resource dataset. The IDs in the code are set up for the course DHIS2 server.
 - Labelled local examples on the Resource count page show resource changes.
   They are separate from real school data and cannot save anything to DHIS2.
 - **The app does not support a full offline workflow or saved drafts.** Answers
@@ -80,7 +84,8 @@ shows the graphs, and `i18n.t()` makes interface text ready for translation.
   user retry the remaining save without creating another inspection event.
 
 ## Run locally
-Download or clone this repository. Make sure Node.js and npm are installed. 
+
+Download or clone this repository. Make sure Node.js and npm are installed.
 Open a terminal in the repository folder, then follow the steps below.
 
 Keep two terminals running. From the repository root, start the app in the first:

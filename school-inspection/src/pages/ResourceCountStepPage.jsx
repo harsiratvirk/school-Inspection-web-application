@@ -10,7 +10,12 @@ import {
     NoticeBox,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import {
+    Navigate,
+    useLocation,
+    useNavigate,
+    useSearchParams,
+} from 'react-router'
 import { resourceCountStepQuery } from '../api/resourceCountQueries.js'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Resource counts belong to an annual dataset, separate from inspection events.
@@ -66,6 +71,7 @@ const ResourceCountStepPage = () => {
     // Numbers typed before count as an answer, so the question is not asked again.
     const [fillOut, setFillOut] = useState(typedValues ? true : null)
 
+    const prepared = prepareStepResourceCounts(data, year, schoolId)
     const {
         previousYear,
         previousYears,
@@ -75,9 +81,10 @@ const ResourceCountStepPage = () => {
         alreadyFilled,
         savedValues,
         counts,
-    } = prepareStepResourceCounts(data, year, schoolId)
+    } = prepared
     const editingThisVisit =
-        alreadyFilled && draft?.resourceScenario === 'empty'
+        Boolean(typedValues) ||
+        (alreadyFilled && draft?.resourceScenario === 'empty')
     const showForm = !alreadyFilled || editingThisVisit
     const asking = !alreadyFilled && fillOut === null
 
@@ -106,6 +113,7 @@ const ResourceCountStepPage = () => {
                                     : 'filled',
                         }),
                   ...(formValues ? { resourceFormValues: formValues } : {}),
+                  skipResourceCount: false,
               }
             : undefined,
     })
@@ -200,6 +208,21 @@ const ResourceCountStepPage = () => {
         )
     }
 
+    // Apply the same any-recorded-count rule when this route is opened directly.
+    if (data && alreadyFilled && draft) {
+        return (
+            <Navigate
+                replace
+                to={`/inspection/review?schoolId=${encodeURIComponent(schoolId)}`}
+                state={{
+                    ...getNavigationState(),
+                    resourceSkipped: true,
+                    inspectionDraft: { ...draft, skipResourceCount: true },
+                }}
+            />
+        )
+    }
+
     return (
         <div className={classes.page}>
             <CssVariables colors spacers theme />
@@ -234,7 +257,7 @@ const ResourceCountStepPage = () => {
                 ) : asking ? (
                     <NoticeBox
                         warning
-                        title={i18n.t('No resource count for {{year}}', {
+                        title={i18n.t('Resource count for {{year}}', {
                             year,
                         })}
                     >
@@ -256,7 +279,7 @@ const ResourceCountStepPage = () => {
                 ) : (
                     <NoticeBox
                         warning
-                        title={i18n.t('No resource count for {{year}}', {
+                        title={i18n.t('Resource count for {{year}}', {
                             year,
                         })}
                     >
@@ -319,8 +342,7 @@ const ResourceCountStepPage = () => {
                     </Button>
                 </div>
             ) : (
-                // Changed: the form gets combos and the last count from DHIS2,
-                // and saves before continuing to review (issue #35)
+                // Keep category values in the draft; final submission saves them.
                 <ResourceCountForm
                     year={year}
                     combosByResource={combosByResource}
@@ -335,10 +357,7 @@ const ResourceCountStepPage = () => {
                     unavailableResources={getUnavailableResources(
                         draft?.values
                     )}
-                    initialValues={
-                        typedValues ??
-                        (editingThisVisit ? savedValues : undefined)
-                    }
+                    initialValues={typedValues ?? savedValues}
                     onValuesChange={rememberTypedValues}
                     saving={false}
                     onBack={goBack}

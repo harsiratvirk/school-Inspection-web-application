@@ -1,10 +1,12 @@
 // Keep answers in the draft until the final submission. Both inspection types use this form.
+import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { SECTIONS } from '../api/fields.js'
 import { usePreviousInspection } from '../api/previousInspection.js'
+import { resourceCountStepQuery } from '../api/resourceCountQueries.js'
 import ErrorSummary from '../components/form/ErrorSummary'
 import FieldRow from '../components/form/FieldRow'
 import FormSection from '../components/form/FormSection'
@@ -19,6 +21,7 @@ import {
     getToday,
     getVisitDateError,
 } from '../utils/inspectionSetup/visitDate.js'
+import { prepareStepResourceCounts } from '../utils/resourceCount/resourceCountStep.js'
 import { validate } from '../utils/validate.js'
 import classes from './InspectionFormPage.module.css'
 
@@ -62,6 +65,17 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
         occurredAt: draft?.occurredAt ?? getToday(),
     }
 
+    const resourceYear = Number(visitDate.slice(0, 4))
+    const resourceQuery = useDataQuery(resourceCountStepQuery, {
+        variables: { orgUnit: school?.id, year: resourceYear },
+        lazy: !isInspectionSchool(school) || Boolean(savedEventId),
+    })
+    // Any saved resource count for the visit year skips annual capture.
+    const skipResourceCount =
+        !resourceQuery.error &&
+        prepareStepResourceCounts(resourceQuery.data, resourceYear, school?.id)
+            .alreadyFilled
+
     const problems = validate(values)
     // Show invalid values while typing. Check empty fields on Continue.
     const errors = Object.fromEntries(
@@ -97,6 +111,14 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
 
     // Pass unsaved answers to the next step. Do not submit here.
     const onContinue = () => {
+        if (
+            resourceQuery.loading ||
+            resourceQuery.fetching ||
+            resourceQuery.error ||
+            !resourceQuery.data
+        ) {
+            return
+        }
         if (isFollowUp && !previousVisit.followUpPossible) {
             return
         }
@@ -117,15 +139,18 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
             setErrorAttempt((attempt) => attempt + 1)
             return
         }
-        // Pass the same visit date and answers to Resource Count and later Review.
+        // Recorded annual counts need no extra stop between the form and Review.
         navigate(
-            `/inspection/resource-count?schoolId=${encodeURIComponent(school.id)}`,
+            `/inspection/${skipResourceCount ? 'review' : 'resource-count'}?schoolId=${encodeURIComponent(school.id)}`,
             {
                 state: {
                     ...state,
                     school,
                     inspectionType,
-                    inspectionDraft: updatedDraft,
+                    resourceSkipped: skipResourceCount
+                        ? true
+                        : state?.resourceSkipped,
+                    inspectionDraft: { ...updatedDraft, skipResourceCount },
                 },
             }
         )
@@ -166,7 +191,10 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <InspectionProgress currentStep={3} />
+                <InspectionProgress
+                    currentStep={3}
+                    skipResourceCount={skipResourceCount}
+                />
                 <PageTitle className={classes.title}>
                     {isFollowUp
                         ? i18n.t('Follow-up inspection form')
@@ -233,6 +261,31 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                     </NoticeBox>
                 )}
 
+                {resourceQuery.error && (
+                    <NoticeBox
+                        error
+                        title={i18n.t('Could not load resource counts')}
+                    >
+                        <p>
+                            {i18n.t(
+                                'Check your connection and try again before continuing.'
+                            )}
+                        </p>
+                        <Button onClick={() => resourceQuery.refetch()}>
+                            {i18n.t('Try again')}
+                        </Button>
+                    </NoticeBox>
+                )}
+
+                {skipResourceCount && !resourceQuery.fetching && (
+                    <p className={classes.description} role="status">
+                        {i18n.t(
+                            'Resource counts for {{year}} are already recorded. Continue to review.',
+                            { year: resourceYear }
+                        )}
+                    </p>
+                )}
+
                 <div className={classes.actions}>
                     <Button icon={<IconArrowLeft16 />} onClick={onBack}>
                         {i18n.t('Back to visit details')}
@@ -241,11 +294,19 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                         primary
                         disabled={
                             !isInspectionSchool(school) ||
+                            resourceQuery.loading ||
+                            resourceQuery.fetching ||
+                            Boolean(resourceQuery.error) ||
+                            !resourceQuery.data ||
                             (isFollowUp && !previousVisit.followUpPossible)
                         }
                         onClick={onContinue}
                     >
-                        {i18n.t('Continue to resource count')}
+                        {resourceQuery.loading || resourceQuery.fetching
+                            ? i18n.t('Checking resource counts...')
+                            : skipResourceCount
+                              ? i18n.t('Continue to review')
+                              : i18n.t('Continue to resource count')}
                     </Button>
                 </div>
             </div>

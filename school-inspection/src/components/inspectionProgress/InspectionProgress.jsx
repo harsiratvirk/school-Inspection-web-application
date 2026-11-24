@@ -4,7 +4,7 @@ import { IconCheckmark16 } from '@dhis2/ui'
 import React from 'react'
 import './InspectionProgress.css'
 
-const InspectionProgress = ({ currentStep = 1 }) => {
+const InspectionProgress = ({ currentStep = 1, skipResourceCount = false }) => {
     const steps = [
         i18n.t('School'),
         i18n.t('Visit details'),
@@ -12,13 +12,12 @@ const InspectionProgress = ({ currentStep = 1 }) => {
         i18n.t('Resources'),
         i18n.t('Review & Submit'),
     ]
+        .map((label, index) => ({ label, step: index + 1 }))
+        .filter(({ step }) => !skipResourceCount || step !== 4)
 
     // Ensure currentStep is within the valid range
     // One step past the last shows every step as completed.
-    const validCurrentStep = Math.max(
-        1,
-        Math.min(currentStep, steps.length + 1)
-    )
+    const validCurrentStep = Math.max(1, Math.min(currentStep, 6))
     return (
         <div
             className="inspection-progress-container"
@@ -26,12 +25,12 @@ const InspectionProgress = ({ currentStep = 1 }) => {
             aria-label={i18n.t('Inspection progress')}
         >
             <ol className="inspection-progress">
-                {steps.map((step, index) => {
+                {steps.map(({ label, step }, index) => {
                     const stepNumber = index + 1
-                    const isActive = stepNumber === validCurrentStep
+                    const isActive = step === validCurrentStep
                     // Earlier steps are treated as completed in this sequential flow.
                     // This indicates progress, and does not handle navigation in itself.
-                    const isCompleted = stepNumber < validCurrentStep
+                    const isCompleted = step < validCurrentStep
 
                     return (
                         <li
@@ -45,7 +44,7 @@ const InspectionProgress = ({ currentStep = 1 }) => {
                             >
                                 {isCompleted ? <IconCheckmark16 /> : stepNumber}
                             </span>
-                            <span>{step}</span>
+                            <span>{label}</span>
                             <span className="inspection-progress__status">
                                 {isActive && i18n.t('Current step')}
                                 {isCompleted && i18n.t('Completed step')}
