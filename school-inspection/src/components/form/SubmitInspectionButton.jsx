@@ -1,8 +1,9 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, NoticeBox } from '@dhis2/ui'
+import { Button, Help, NoticeBox } from '@dhis2/ui'
 import React, { useEffect, useRef } from 'react'
 import { useInspectionSubmission } from '../../hooks/useInspectionSubmission.js'
 import ErrorSummary from './ErrorSummary.jsx'
+import classes from './SubmitInspectionButton.module.css'
 
 // Render submission feedback and keep error focus in the presentation layer.
 const SubmitInspectionButton = (props) => {
@@ -18,6 +19,7 @@ const SubmitInspectionButton = (props) => {
         loading,
         onSend,
     } = useInspectionSubmission(props)
+    const isSending = loading || reportSaving
     const feedbackRef = useRef(null)
     useEffect(() => {
         if (submitError || (showErrors && problems.length > 0)) {
@@ -56,7 +58,7 @@ const SubmitInspectionButton = (props) => {
             )}
             <Button
                 primary
-                loading={loading || reportSaving}
+                loading={isSending}
                 disabled={
                     unavailable ||
                     loading ||
@@ -66,14 +68,23 @@ const SubmitInspectionButton = (props) => {
                 }
                 onClick={onSend}
             >
-                {reportSaving
-                    ? i18n.t('Saving...')
+                {isSending
+                    ? i18n.t('Sending inspection…')
                     : savedEventId && reportDetails && !reportSaved
                       ? i18n.t('Retry saving')
                       : savedEventId
                         ? i18n.t('Inspection submitted')
                         : i18n.t('Send inspection')}
             </Button>
+            <div role="status" aria-live="polite" className={classes.status}>
+                {isSending && (
+                    <Help>
+                        {i18n.t(
+                            'Please wait. Keep this page open while the inspection is being saved.'
+                        )}
+                    </Help>
+                )}
+            </div>
         </>
     )
 }

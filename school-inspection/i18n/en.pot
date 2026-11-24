@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T12:54:47.898Z\n"
-"PO-Revision-Date: 2026-11-24T12:54:47.899Z\n"
+"POT-Creation-Date: 2026-11-24T13:22:48.421Z\n"
+"PO-Revision-Date: 2026-11-24T13:22:48.422Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -170,8 +170,8 @@ msgstr ""
 "Your inspection is saved. Select “Retry saving” to save the remaining "
 "details without sending it again."
 
-msgid "Saving..."
-msgstr "Saving..."
+msgid "Sending inspection…"
+msgstr "Sending inspection…"
 
 msgid "Retry saving"
 msgstr "Retry saving"
@@ -181,6 +181,9 @@ msgstr "Inspection submitted"
 
 msgid "Send inspection"
 msgstr "Send inspection"
+
+msgid "Please wait. Keep this page open while the inspection is being saved."
+msgstr "Please wait. Keep this page open while the inspection is being saved."
 
 msgid "School"
 msgstr "School"

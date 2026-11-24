@@ -1,0 +1,7 @@
+.status {
+    max-width: 320px;
+}
+
+.status:empty {
+    display: none;
+}
