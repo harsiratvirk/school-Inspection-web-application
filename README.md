@@ -61,9 +61,10 @@ shows the graphs, and `i18n.t()` makes interface text ready for translation.
 
 ## Assumptions and limitations
 
-- We chose the limits for large changes and the way condition scores are
-  calculated. In other words, these are not official standards. A large change can still be
-  correct, so warnings ask the user to check it.
+- We decided how large changes are identified and how condition scores are calculated.
+  We also chose the 7-day limit for warning users about recent inspections.
+  These are our own design choices, not official standards. A large change does not always mean
+  something is wrong, so the app simply asks users to double-check the data.
 - Some schools have missing or old data. Tables show the year of each recorded
   value. Graphs need enough data to compare. A school's first inspection has no
   progress graph. Annual resource data is only shown for matching questions.

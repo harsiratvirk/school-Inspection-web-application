@@ -62,11 +62,16 @@ const ResourceCountStepPage = () => {
         lazy: !schoolId,
     })
     const [saveError, setSaveError] = useState(null)
-    const rememberTypedValues = (typed) =>
+    const rememberTypedValues = (typed) => {
         rememberTypedCounts(schoolId, draft?.occurredAt, typed)
-    const typedValues =
-        draft?.resourceFormValues ??
-        readTypedCounts(schoolId, draft?.occurredAt)
+        setTypedValues(typed)
+    }
+    // Keep the progress links in sync with counts still being edited.
+    const [typedValues, setTypedValues] = useState(
+        () =>
+            draft?.resourceFormValues ??
+            readTypedCounts(schoolId, draft?.occurredAt)
+    )
     // Missing counts are optional: null until the user answers the question.
     // Numbers typed before count as an answer, so the question is not asked again.
     const [fillOut, setFillOut] = useState(typedValues ? true : null)
@@ -228,7 +233,14 @@ const ResourceCountStepPage = () => {
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
-                <InspectionProgress currentStep={4} />
+                <InspectionProgress
+                    currentStep={4}
+                    navigationState={getNavigationState(
+                        undefined,
+                        false,
+                        typedValues
+                    )}
+                />
                 <PageTitle>{i18n.t('Resource count')}</PageTitle>
             </header>
 

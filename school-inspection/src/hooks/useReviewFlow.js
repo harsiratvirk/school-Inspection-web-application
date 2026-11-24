@@ -200,6 +200,7 @@ export const useReviewFlow = ({
         )
     }
     return {
+        reviewState,
         tabsRef,
         activeTab,
         analyticsOpened,

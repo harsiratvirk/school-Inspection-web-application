@@ -119,7 +119,10 @@ const StartInspectionPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <InspectionProgress currentStep={2} />
+                <InspectionProgress
+                    currentStep={2}
+                    navigationState={navigationState}
+                />
                 <PageTitle className={classes.title}>
                     {i18n.t('Visit details')}
                 </PageTitle>

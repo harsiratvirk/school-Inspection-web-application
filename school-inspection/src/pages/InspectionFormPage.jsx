@@ -194,6 +194,12 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                 <InspectionProgress
                     currentStep={3}
                     skipResourceCount={skipResourceCount}
+                    navigationState={{
+                        ...state,
+                        school,
+                        inspectionType,
+                        inspectionDraft: updatedDraft,
+                    }}
                 />
                 <PageTitle className={classes.title}>
                     {isFollowUp

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T11:14:22.601Z\n"
-"PO-Revision-Date: 2026-11-24T11:14:22.602Z\n"
+"POT-Creation-Date: 2026-11-24T11:25:35.195Z\n"
+"PO-Revision-Date: 2026-11-24T11:25:35.195Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -197,11 +197,14 @@ msgstr "Review & Submit"
 msgid "Inspection progress"
 msgstr "Inspection progress"
 
-msgid "Current step"
-msgstr "Current step"
+msgid "Go back to {{step}}"
+msgstr "Go back to {{step}}"
 
 msgid "Completed step"
 msgstr "Completed step"
+
+msgid "Current step"
+msgstr "Current step"
 
 msgid "Upcoming step"
 msgstr "Upcoming step"
@@ -393,6 +396,9 @@ msgstr "I have checked all answers."
 
 msgid "Continue to results"
 msgstr "Continue to results"
+
+msgid "Review inspection"
+msgstr "Review inspection"
 
 msgid "1. Check answers"
 msgstr "1. Check answers"
@@ -1148,9 +1154,6 @@ msgstr "Could not save"
 
 msgid "Earlier resource counts"
 msgstr "Earlier resource counts"
-
-msgid "Review inspection"
-msgstr "Review inspection"
 
 msgid "No inspection selected"
 msgstr "No inspection selected"
