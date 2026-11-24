@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T12:35:55.405Z\n"
-"PO-Revision-Date: 2026-11-24T12:35:55.405Z\n"
+"POT-Creation-Date: 2026-11-24T12:54:47.898Z\n"
+"PO-Revision-Date: 2026-11-24T12:54:47.899Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -1118,14 +1118,17 @@ msgstr "No school selected"
 msgid "Go back to the inspection form and select a school."
 msgstr "Go back to the inspection form and select a school."
 
-msgid "Editing resource count"
-msgstr "Editing resource count"
+msgid "Resource count is missing"
+msgstr "Resource count is missing"
 
-msgid "Enter counts for {{year}}. They are saved when you send the inspection."
-msgstr "Enter counts for {{year}}. They are saved when you send the inspection."
+msgid "Resource count for this school does not exist for {{year}}."
+msgstr "Resource count for this school does not exist for {{year}}."
 
-msgid "Back"
-msgstr "Back"
+msgid "Clicked yes by mistake? You can continue without filling it out."
+msgstr "Clicked yes by mistake? You can continue without filling it out."
+
+msgid "I don't want to fill it out"
+msgstr "I don't want to fill it out"
 
 msgid "Counts already recorded for {{year}}"
 msgstr "Counts already recorded for {{year}}"
@@ -1141,15 +1144,6 @@ msgstr "Enter counts"
 
 msgid "Skip and continue to review"
 msgstr "Skip and continue to review"
-
-msgid "No counts are recorded for {{year}}. Enter the resource counts below."
-msgstr "No counts are recorded for {{year}}. Enter the resource counts below."
-
-msgid "You can continue without entering counts."
-msgstr "You can continue without entering counts."
-
-msgid "Skip resource count"
-msgstr "Skip resource count"
 
 msgid "Could not save"
 msgstr "Could not save"
