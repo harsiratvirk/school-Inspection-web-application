@@ -1,11 +1,10 @@
-import { useDataMutation } from '@dhis2/app-runtime'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
 import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
 import { SECTIONS } from './fields.js'
 // Save an inspection with the Tracker API. IDs come from config.js.
 
 // Wait for the result so we can check whether the save succeeded.
-const SUBMIT_MUTATION = {
+export const SUBMIT_MUTATION = {
     resource: 'tracker',
     type: 'create',
     params: { async: false, reportMode: 'FULL', importStrategy: 'CREATE' },
@@ -48,6 +47,3 @@ export const toEvent = ({ orgUnit, values, occurredAt, observations = '' }) => {
             })),
     }
 }
-
-// Used by the final submit button in Report and approval.
-export const useSubmitInspection = () => useDataMutation(SUBMIT_MUTATION)

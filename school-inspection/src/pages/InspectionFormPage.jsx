@@ -5,7 +5,6 @@ import { Button, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { SECTIONS } from '../api/fields.js'
-import { usePreviousInspection } from '../api/previousInspection.js'
 import { resourceCountStepQuery } from '../api/resourceCountQueries.js'
 import ErrorSummary from '../components/form/ErrorSummary'
 import FieldRow from '../components/form/FieldRow'
@@ -14,7 +13,9 @@ import ObservationsField from '../components/form/ObservationsField.jsx'
 import PreviousVisitNotice from '../components/form/PreviousVisitNotice.jsx'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
+import { usePreviousInspection } from '../hooks/usePreviousInspection.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { getInspectionStepPath } from '../utils/inspectionSetup/inspectionNavigation.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import {
     formatVisitDate,
@@ -75,6 +76,13 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
         !resourceQuery.error &&
         prepareStepResourceCounts(resourceQuery.data, resourceYear, school?.id)
             .alreadyFilled
+    // Show Resources only after a successful check confirms no counts for this year.
+    const showResourceStep =
+        Boolean(resourceQuery.data) &&
+        !resourceQuery.loading &&
+        !resourceQuery.fetching &&
+        !resourceQuery.error &&
+        !skipResourceCount
 
     const problems = validate(values)
     // Show invalid values while typing. Check empty fields on Continue.
@@ -94,16 +102,13 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
     const onBack = () => {
         // Send the same school details back without loading them again.
         if (school) {
-            navigate(
-                `/inspection/start?schoolId=${encodeURIComponent(school.id)}`,
-                {
-                    state: {
-                        school,
-                        inspectionDraft: updatedDraft,
-                        inspectionType: updatedDraft.inspectionType,
-                    },
-                }
-            )
+            navigate(getInspectionStepPath(2, { schoolId: school.id }), {
+                state: {
+                    school,
+                    inspectionDraft: updatedDraft,
+                    inspectionType: updatedDraft.inspectionType,
+                },
+            })
         } else {
             navigate('/schools')
         }
@@ -141,7 +146,9 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
         }
         // Recorded annual counts need no extra stop between the form and Review.
         navigate(
-            `/inspection/${skipResourceCount ? 'review' : 'resource-count'}?schoolId=${encodeURIComponent(school.id)}`,
+            getInspectionStepPath(skipResourceCount ? 5 : 4, {
+                schoolId: school.id,
+            }),
             {
                 state: {
                     ...state,
@@ -177,7 +184,9 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                     <Button
                         onClick={() =>
                             navigate(
-                                `/inspection/review?eventId=${encodeURIComponent(savedEventId)}`
+                                getInspectionStepPath(5, {
+                                    eventId: savedEventId,
+                                })
                             )
                         }
                     >
@@ -193,7 +202,7 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
             <header className={classes.header}>
                 <InspectionProgress
                     currentStep={3}
-                    skipResourceCount={skipResourceCount}
+                    skipResourceCount={!showResourceStep}
                     navigationState={{
                         ...state,
                         school,

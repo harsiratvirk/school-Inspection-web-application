@@ -1,16 +1,16 @@
-import { useDataEngine } from '@dhis2/app-runtime'
+import { useDataEngine, useDataMutation } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { useEffect, useRef, useState } from 'react'
 import { getCreatedInspectionId } from '../api/getCreatedInspectionId.js'
 import { saveInspectionReport } from '../api/inspectionReports.js'
-import { toEvent, useSubmitInspection } from '../api/submitInspection.js'
+import { saveResourceCount } from '../api/saveResourceCount.js'
+import { toEvent, SUBMIT_MUTATION } from '../api/submitInspection.js'
 import {
     createReportDetails,
     validateInspectionReport,
 } from '../utils/inspectionReview/inspectionReport.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
-import { saveResourceCount } from '../utils/resourceCount/resourceCountSave.js'
 import { validate } from '../utils/validate.js'
 
 // Prefer the Tracker validation message over a generic HTTP error.
@@ -42,7 +42,8 @@ export const useInspectionSubmission = ({
     resourceCount,
 }) => {
     const engine = useDataEngine()
-    const [submit, { loading, error: mutationError }] = useSubmitInspection()
+    const [submit, { loading, error: mutationError }] =
+        useDataMutation(SUBMIT_MUTATION)
     const [showErrors, setShowErrors] = useState(false)
     const [submitError, setSubmitError] = useState(null)
     const [savedEventId, setSavedEventId] = useState(

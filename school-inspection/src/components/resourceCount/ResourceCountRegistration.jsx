@@ -3,13 +3,13 @@ import i18n from '@dhis2/d2-i18n'
 import { Button, CircularLoader, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useEffect, useRef, useState } from 'react'
 import { resourceCountRegistrationQuery } from '../../api/resourceCountRegistration.js'
+import { saveResourceCount } from '../../api/saveResourceCount.js'
 import {
     getRegistrationProblem,
     getResourceCombos,
     getRegistrationCounts,
     prepareRegistration,
 } from '../../utils/resourceCount/resourceCountRegistration.js'
-import { saveResourceCount } from '../../utils/resourceCount/resourceCountSave.js'
 import classes from './ResourceCount.module.css'
 import ResourceCountForm from './ResourceCountForm.jsx'
 

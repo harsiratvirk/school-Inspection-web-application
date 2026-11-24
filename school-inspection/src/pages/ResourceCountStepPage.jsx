@@ -20,6 +20,7 @@ import { resourceCountStepQuery } from '../api/resourceCountQueries.js'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Resource counts belong to an annual dataset, separate from inspection events.
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { getInspectionStepPath } from '../utils/inspectionSetup/inspectionNavigation.js'
 import { getToday } from '../utils/inspectionSetup/visitDate.js'
 import {
     readTypedCounts,
@@ -125,18 +126,16 @@ const ResourceCountStepPage = () => {
 
     const goBack = (formValues) =>
         navigate(
-            school
-                ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}${eventId ? `&eventId=${encodeURIComponent(eventId)}` : ''}`
-                : eventId
-                  ? `/inspection/form?eventId=${encodeURIComponent(eventId)}`
-                  : '/inspection/form',
+            getInspectionStepPath(3, {
+                schoolId: school?.id,
+                eventId,
+                inspectionType: draft?.inspectionType ?? state?.inspectionType,
+            }),
             { state: getNavigationState(undefined, false, formValues) }
         )
     const goToReview = (enteredTotals, skipped, formValues) =>
         navigate(
-            eventId
-                ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
-                : `/inspection/review?schoolId=${encodeURIComponent(schoolId)}`,
+            getInspectionStepPath(5, eventId ? { eventId } : { schoolId }),
             { state: getNavigationState(enteredTotals, skipped, formValues) }
         )
 
@@ -218,7 +217,7 @@ const ResourceCountStepPage = () => {
         return (
             <Navigate
                 replace
-                to={`/inspection/review?schoolId=${encodeURIComponent(schoolId)}`}
+                to={getInspectionStepPath(5, { schoolId })}
                 state={{
                     ...getNavigationState(),
                     resourceSkipped: true,

@@ -5,26 +5,8 @@ import i18n from '@dhis2/d2-i18n'
 import { IconCheckmark16 } from '@dhis2/ui'
 import React from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { getInspectionStepPath } from '../../utils/inspectionSetup/inspectionNavigation.js'
 import './InspectionProgress.css'
-
-// Where each step lives. Step 3 depends on the inspection type.
-const getStepPath = (stepNumber, schoolId, inspectionType) => {
-    const query = schoolId ? `?schoolId=${encodeURIComponent(schoolId)}` : ''
-    switch (stepNumber) {
-        case 1:
-            return '/schools'
-        case 2:
-            return `/inspection/start${query}`
-        case 3:
-            return inspectionType === 'follow-up'
-                ? `/inspection/follow-up${query}`
-                : `/inspection/form${query}`
-        case 4:
-            return `/inspection/resource-count${query}`
-        default:
-            return null
-    }
-}
 
 // navigationState: the page's current draft, so unsaved answers follow the user back.
 // Without it, the state the page was opened with is used.
@@ -45,7 +27,10 @@ const InspectionProgress = ({
         i18n.t('Review & Submit'),
     ]
         .map((label, index) => ({ label, step: index + 1 }))
-        .filter(({ step }) => !skipResourceCount || step !== 4)
+        // Annual capture is not known yet during school and visit selection.
+        .filter(
+            ({ step }) => step !== 4 || (currentStep > 2 && !skipResourceCount)
+        )
 
     // Ensure currentStep is within the valid range
     // One step past the last shows every step as completed.
@@ -61,7 +46,10 @@ const InspectionProgress = ({
         !disabled && validCurrentStep < 6 && !searchParams.get('eventId')
 
     const goToStep = (stepNumber) => {
-        const path = getStepPath(stepNumber, schoolId, inspectionType)
+        const path = getInspectionStepPath(stepNumber, {
+            schoolId,
+            inspectionType,
+        })
         if (path) {
             navigate(path, { state })
         }
