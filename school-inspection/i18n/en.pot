@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T10:17:39.657Z\n"
-"PO-Revision-Date: 2026-11-24T10:17:39.658Z\n"
+"POT-Creation-Date: 2026-11-24T10:22:57.013Z\n"
+"PO-Revision-Date: 2026-11-24T10:22:57.014Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -975,55 +975,6 @@ msgstr "Total {{subject}}: {{total}}"
 msgid "Total {{subject}}: {{total}} (last count: {{last}})"
 msgstr "Total {{subject}}: {{total}} (last count: {{last}})"
 
-msgid "Routine inspection form"
-msgstr "Routine inspection form"
-
-msgid "Answer every question. Missing answers are marked in red."
-msgstr "Answer every question. Missing answers are marked in red."
-
-msgid "Check the answers before continuing."
-msgstr "Check the answers before continuing."
-
-msgid "Back to visit details"
-msgstr "Back to visit details"
-
-msgid "Review inspection"
-msgstr "Review inspection"
-
-msgid "Back to school selection"
-msgstr "Back to school selection"
-
-msgid "Demo inspection"
-msgstr "Demo inspection"
-
-msgid "Demo only. Nothing is saved to DHIS2."
-msgstr "Demo only. Nothing is saved to DHIS2."
-
-msgid "Start routine inspection"
-msgstr "Start routine inspection"
-
-msgid "Try a first inspection"
-msgstr "Try a first inspection"
-
-msgid ""
-"Try a first inspection and review your answers for a fictional school. No "
-"data is loaded from or saved to DHIS2."
-msgstr ""
-"Try a first inspection and review your answers for a fictional school. No "
-"data is loaded from or saved to DHIS2."
-
-msgid "Try demo"
-msgstr "Try demo"
-
-msgid "Demo school — no recorded inspection"
-msgstr "Demo school — no recorded inspection"
-
-msgid "Demo district"
-msgstr "Demo district"
-
-msgid "Fictional school with no previous inspection."
-msgstr "Fictional school with no previous inspection."
-
 msgid ""
 "We could not confirm whether the inspection was saved. Check Previous "
 "inspections before trying again."
@@ -1068,11 +1019,20 @@ msgstr "Review saved inspection"
 msgid "Follow-up inspection form"
 msgstr "Follow-up inspection form"
 
+msgid "Routine inspection form"
+msgstr "Routine inspection form"
+
+msgid "Answer every question. Missing answers are marked in red."
+msgstr "Answer every question. Missing answers are marked in red."
+
 msgid "Previous inspection: {{date}}"
 msgstr "Previous inspection: {{date}}"
 
 msgid "Could not continue"
 msgstr "Could not continue"
+
+msgid "Back to visit details"
+msgstr "Back to visit details"
 
 msgid "Continue to resource count"
 msgstr "Continue to resource count"
@@ -1174,6 +1134,9 @@ msgstr "Could not save"
 msgid "Earlier resource counts"
 msgstr "Earlier resource counts"
 
+msgid "Review inspection"
+msgstr "Review inspection"
+
 msgid "No inspection selected"
 msgstr "No inspection selected"
 
@@ -1193,11 +1156,14 @@ msgstr "Check that the inspection exists and you have access, then refresh the p
 msgid "Start inspection"
 msgstr "Start inspection"
 
-msgid "Inspection schools"
-msgstr "Inspection schools"
+msgid "Back to school selection"
+msgstr "Back to school selection"
 
 msgid "Start follow-up inspection"
 msgstr "Start follow-up inspection"
+
+msgid "Start routine inspection"
+msgstr "Start routine inspection"
 
 msgid "Select a school before starting an inspection."
 msgstr "Select a school before starting an inspection."

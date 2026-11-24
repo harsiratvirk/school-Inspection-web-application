@@ -1,17 +1,14 @@
-// Keep real school selection separate from the local first-inspection example.
+// Select an available school before starting an inspection.
 import i18n from '@dhis2/d2-i18n'
-import { Card, Tab, TabBar } from '@dhis2/ui'
+import { Card } from '@dhis2/ui'
 import React, { useState } from 'react'
 import InspectionProgress from '../components/inspectionProgress/InspectionProgress.jsx'
 import InspectionSchoolList from '../components/inspectionSetup/InspectionSchoolList.jsx'
 import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
-import DemoInspectionSetup from '../demo/inspectionSetup/DemoInspectionSetup.jsx'
 import './SchoolsPage.css'
 
 const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
-    const [activeTab, setActiveTab] = useState('inspection')
-    // Preserve real-school filters while the local demonstration is open.
     const [searchTerm, setSearchTerm] = useState('')
     const [page, setPage] = useState(1)
     return (
@@ -29,36 +26,16 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
                     >
                         {i18n.t('Choose a school')}
                     </h2>
-                    <TabBar className="schools-page-tabs">
-                        <Tab
-                            selected={activeTab === 'inspection'}
-                            onClick={() => setActiveTab('inspection')}
-                        >
-                            {i18n.t('Inspection schools')}
-                        </Tab>
-                        <Tab
-                            selected={activeTab === 'demo'}
-                            onClick={() => setActiveTab('demo')}
-                        >
-                            {i18n.t('Try a first inspection')}
-                        </Tab>
-                    </TabBar>
-                    {activeTab === 'demo' ? (
-                        <DemoInspectionSetup
-                            onBackToSchools={() => setActiveTab('inspection')}
-                        />
-                    ) : (
-                        <InspectionSchoolList
-                            searchTerm={searchTerm}
-                            page={page}
-                            onSearchChange={(value) => {
-                                setSearchTerm(value)
-                                setPage(1)
-                            }}
-                            onPageChange={setPage}
-                            onStartInspection={onStartInspection}
-                        />
-                    )}
+                    <InspectionSchoolList
+                        searchTerm={searchTerm}
+                        page={page}
+                        onSearchChange={(value) => {
+                            setSearchTerm(value)
+                            setPage(1)
+                        }}
+                        onPageChange={setPage}
+                        onStartInspection={onStartInspection}
+                    />
                 </div>
             </Card>
         </main>
