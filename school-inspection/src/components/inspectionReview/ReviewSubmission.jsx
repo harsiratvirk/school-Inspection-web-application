@@ -80,7 +80,7 @@ const ReviewSubmission = ({
                     {i18n.t('Back to check answers')}
                 </Button>
                 <div className={classes.submitGroup}>
-                    {(pendingReport || !canSubmit) && (
+                    {!pendingReport && !canSubmit && (
                         <div
                             className={`${pageClasses.continueFeedback} ${classes.submitFeedback}`}
                             role="status"
@@ -93,13 +93,9 @@ const ReviewSubmission = ({
                                 <IconInfo16 />
                             </span>
                             <Help>
-                                {pendingReport
-                                    ? i18n.t(
-                                          'Inspection saved. Some details still need saving.'
-                                      )
-                                    : i18n.t(
-                                          'Enter the head teacher’s name and confirm approval before sending.'
-                                      )}
+                                {i18n.t(
+                                    'Enter the head teacher’s name and confirm approval before sending.'
+                                )}
                             </Help>
                         </div>
                     )}

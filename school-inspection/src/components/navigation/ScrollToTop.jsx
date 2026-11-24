@@ -1,9 +1,9 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 
-// A route change starts at the top, including when the app has a scrolling parent.
+// Scroll on page changes, not when saving submission state on the same page.
 const ScrollToTop = () => {
-    const { key, pathname, search } = useLocation()
+    const { pathname, search } = useLocation()
     const topRef = useRef(null)
     useLayoutEffect(() => {
         const top = topRef.current
@@ -16,7 +16,7 @@ const ScrollToTop = () => {
             inline: 'nearest',
             behavior: 'instant',
         })
-    }, [key, pathname, search])
+    }, [pathname, search])
 
     return <div ref={topRef} aria-hidden="true" />
 }
