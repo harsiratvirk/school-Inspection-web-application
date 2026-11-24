@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T06:38:31.147Z\n"
-"PO-Revision-Date: 2026-11-24T06:38:31.148Z\n"
+"POT-Creation-Date: 2026-11-24T10:03:50.632Z\n"
+"PO-Revision-Date: 2026-11-24T10:03:50.633Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -699,6 +699,9 @@ msgstr "Approved by head teacher {{name}} on {{date}}"
 msgid "Change school"
 msgstr "Change school"
 
+msgid "Return to visit setup"
+msgstr "Return to visit setup"
+
 msgid "Inspection history"
 msgstr "Inspection history"
 
@@ -733,12 +736,6 @@ msgstr "No recorded counts available to show in a chart."
 
 msgid "Resource counts over time"
 msgstr "Resource counts over time"
-
-msgid "Resource charts"
-msgstr "Resource charts"
-
-msgid "Compare counts"
-msgstr "Compare counts"
 
 msgid "Each count shows its recorded year."
 msgstr "Each count shows its recorded year."
@@ -837,6 +834,12 @@ msgid ""
 msgstr ""
 "Annual resource counts saved in DHIS2. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
+
+msgid "Table"
+msgstr "Table"
+
+msgid "Comparison chart"
+msgstr "Comparison chart"
 
 msgid "Check before saving"
 msgstr "Check before saving"
@@ -971,9 +974,6 @@ msgstr "Answer every question. Missing answers are marked in red."
 msgid "Check the answers before continuing."
 msgstr "Check the answers before continuing."
 
-msgid "Return to visit setup"
-msgstr "Return to visit setup"
-
 msgid "Back to visit details"
 msgstr "Back to visit details"
 
@@ -986,12 +986,8 @@ msgstr "Back to school selection"
 msgid "Demo inspection"
 msgstr "Demo inspection"
 
-msgid ""
-"Demo only. Nothing is saved. Your answers disappear when you leave or "
-"reload."
-msgstr ""
-"Demo only. Nothing is saved. Your answers disappear when you leave or "
-"reload."
+msgid "Demo only. Nothing is saved to DHIS2."
+msgstr "Demo only. Nothing is saved to DHIS2."
 
 msgid "Start routine inspection"
 msgstr "Start routine inspection"
@@ -1435,3 +1431,11 @@ msgstr "Select a condition."
 
 msgid "Enter {{total}} or fewer."
 msgstr "Enter {{total}} or fewer."
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "school-inspection"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""

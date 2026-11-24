@@ -2,8 +2,6 @@ import i18n from '@dhis2/d2-i18n'
 import {
     CircularLoader,
     NoticeBox,
-    Tab,
-    TabBar,
     SingleSelectField,
     SingleSelectOption,
 } from '@dhis2/ui'
@@ -19,14 +17,14 @@ import {
 import Chart from '../charts/Chart.jsx'
 import classes from './ResourceCount.module.css'
 
-// Reuses the original analytics graph with the same recorded counts as the table above.
+// The parent tabs choose the chart; both charts reuse the table's recorded counts.
 const ResourceCountChart = ({
     resourceCounts,
     dataValues = [],
     loading,
     error,
+    view,
 }) => {
-    const [tab, setTab] = useState('comparison')
     const [selected, setSelected] = useState(null)
     if (loading) {
         return <CircularLoader small />
@@ -75,24 +73,14 @@ const ResourceCountChart = ({
     return (
         <section
             className={classes.development}
-            aria-label={i18n.t('Resource counts over time')}
+            aria-label={
+                view === 'comparison'
+                    ? i18n.t('Resource count comparison')
+                    : i18n.t('Resource counts over time')
+            }
         >
             {historyNotice}
-            <h2 className={classes.chartHeading}>
-                {i18n.t('Resource charts')}
-            </h2>
-            <TabBar>
-                <Tab
-                    selected={tab === 'comparison'}
-                    onClick={() => setTab('comparison')}
-                >
-                    {i18n.t('Compare counts')}
-                </Tab>
-                <Tab selected={tab === 'trend'} onClick={() => setTab('trend')}>
-                    {i18n.t('Progress over time')}
-                </Tab>
-            </TabBar>
-            {tab === 'comparison' ? (
+            {view === 'comparison' ? (
                 <>
                     <Chart options={comparisonOptions} />
                     <p className={classes.formHint}>
@@ -141,6 +129,7 @@ const ResourceCountChart = ({
 }
 
 ResourceCountChart.propTypes = {
+    view: PropTypes.oneOf(['comparison', 'trend']).isRequired,
     dataValues: PropTypes.array,
     loading: PropTypes.bool,
     error: PropTypes.bool,
