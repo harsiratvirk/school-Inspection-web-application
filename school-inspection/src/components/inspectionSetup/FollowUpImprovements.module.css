@@ -56,3 +56,16 @@
     padding-top: var(--spacers-dp12, 12px);
     font-size: 14px;
 }
+
+/* Green marks completion; Undo and carry-forward keep their neutral appearance. */
+.confirmButton.confirmButton:not(:disabled) {
+    color: var(--colors-white, #ffffff);
+    background: var(--colors-green700, #2e7d32);
+    border-color: var(--colors-green700, #2e7d32);
+}
+
+.confirmButton.confirmButton:not(:disabled):hover,
+.confirmButton.confirmButton:not(:disabled):active {
+    background: var(--colors-green800, #1b5e20);
+    border-color: var(--colors-green800, #1b5e20);
+}

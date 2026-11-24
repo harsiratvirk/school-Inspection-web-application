@@ -11,6 +11,7 @@ const FollowUpImprovements = ({
     compact = false,
     className = '',
     renderAction,
+    canConfirmItem = () => true,
     completedLabel = i18n.t('Confirmed done'),
     getUnconfirmedLabel,
     disabled = false,
@@ -48,39 +49,47 @@ const FollowUpImprovements = ({
                                             <Tag positive>{completedLabel}</Tag>
                                         </span>
                                     )}
-                                    <Button
-                                        small
-                                        secondary
-                                        disabled={disabled}
-                                        aria-label={
-                                            item.confirmedDone
-                                                ? i18n.t(
-                                                      'Undo completion of {{description}}',
-                                                      {
-                                                          description:
-                                                              item.description,
-                                                      }
-                                                  )
-                                                : i18n.t(
-                                                      'Confirm as done: {{description}}',
-                                                      {
-                                                          nsSeparator: false,
-                                                          description:
-                                                              item.description,
-                                                      }
-                                                  )
-                                        }
-                                        onClick={() =>
-                                            onChange(
-                                                item.id,
+                                    {(item.confirmedDone ||
+                                        canConfirmItem(item)) && (
+                                        <Button
+                                            className={
                                                 !item.confirmedDone
-                                            )
-                                        }
-                                    >
-                                        {item.confirmedDone
-                                            ? i18n.t('Undo')
-                                            : i18n.t('Confirm as done')}
-                                    </Button>
+                                                    ? classes.confirmButton
+                                                    : undefined
+                                            }
+                                            small
+                                            secondary
+                                            disabled={disabled}
+                                            aria-label={
+                                                item.confirmedDone
+                                                    ? i18n.t(
+                                                          'Undo completion of {{description}}',
+                                                          {
+                                                              description:
+                                                                  item.description,
+                                                          }
+                                                      )
+                                                    : i18n.t(
+                                                          'Confirm as done: {{description}}',
+                                                          {
+                                                              nsSeparator: false,
+                                                              description:
+                                                                  item.description,
+                                                          }
+                                                      )
+                                            }
+                                            onClick={() =>
+                                                onChange(
+                                                    item.id,
+                                                    !item.confirmedDone
+                                                )
+                                            }
+                                        >
+                                            {item.confirmedDone
+                                                ? i18n.t('Undo')
+                                                : i18n.t('Confirm as done')}
+                                        </Button>
+                                    )}
                                     {renderAction?.(item)}
                                 </div>
                             </>

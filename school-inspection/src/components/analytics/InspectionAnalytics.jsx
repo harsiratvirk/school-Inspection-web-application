@@ -50,7 +50,7 @@ const SummaryTab = ({ visit }) => {
             <div className={classes.tiles}>
                 <StatTile
                     value={show(summary.score)}
-                    label={i18n.t('Overall condition (out of 100)')}
+                    label={i18n.t('Overall condition score (0-100)')}
                 />
                 <StatTile
                     value={`${summary.goodItems}/${summary.ratedItems}`}
