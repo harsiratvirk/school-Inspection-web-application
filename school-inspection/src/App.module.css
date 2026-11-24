@@ -25,6 +25,14 @@
     background-color: var(--colors-grey100, #f8f9fa);
 }
 
+/* Keep column headings readable and consistent across the app's tables. */
+.main table thead th {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--colors-grey900);
+    background-color: var(--colors-grey200);
+}
+
 .noticeContainer {
     max-width: 340px;
     margin: 16px 0;

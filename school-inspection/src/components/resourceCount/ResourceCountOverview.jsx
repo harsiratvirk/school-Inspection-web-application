@@ -180,7 +180,7 @@ const ResourceCountOverview = ({
                                 <DataTableRow>
                                     <DataTableCell
                                         colSpan="5"
-                                        backgroundColor="var(--colors-grey100)"
+                                        backgroundColor="var(--colors-grey300)"
                                     >
                                         <span className={classes.groupLabel}>
                                             {group.label}
@@ -190,7 +190,13 @@ const ResourceCountOverview = ({
                                 {group.rows.map((row) => (
                                     <DataTableRow key={row.id}>
                                         <DataTableCell>
-                                            {row.label}
+                                            <span
+                                                className={
+                                                    classes.resourceLabel
+                                                }
+                                            >
+                                                {row.label}
+                                            </span>
                                         </DataTableCell>
                                         <DataTableCell align="right">
                                             <NumberWithYear
