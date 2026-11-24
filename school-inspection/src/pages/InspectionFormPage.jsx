@@ -209,6 +209,17 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                         inspectionType,
                         inspectionDraft: updatedDraft,
                     }}
+                    // Later steps open only when the answers are valid (Norman: constraints)
+                    canGoForward={
+                        problems.length === 0 &&
+                        isInspectionSchool(school) &&
+                        !(isFollowUp && !previousVisit.followUpPossible)
+                    }
+                    // Otherwise show what must be fixed, as Continue does (Norman: feedback)
+                    onBlockedForward={() => {
+                        setShowErrors(true)
+                        setErrorAttempt((attempt) => attempt + 1)
+                    }}
                 />
                 <PageTitle className={classes.title}>
                     {isFollowUp

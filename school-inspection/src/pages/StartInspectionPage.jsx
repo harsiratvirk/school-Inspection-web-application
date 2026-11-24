@@ -83,6 +83,13 @@ const StartInspectionPage = () => {
                   }
                 : {}),
             values: draft?.values ?? {},
+            // A new date or type can change the later steps, so they must be passed again
+            furthestStep:
+                draft &&
+                (draft.occurredAt !== visitDate ||
+                    draft.inspectionType !== inspectionType)
+                    ? 2
+                    : draft?.furthestStep,
         },
     }
     const onStart = () => {
@@ -122,6 +129,7 @@ const StartInspectionPage = () => {
                 <InspectionProgress
                     currentStep={2}
                     navigationState={navigationState}
+                    canGoForward={!cannotContinue && isInspectionSchool(school)}
                 />
                 <PageTitle className={classes.title}>
                     {i18n.t('Visit details')}

@@ -1,6 +1,6 @@
 // Show progress through the inspection. A checkmark does not mean data is saved yet.
-// Completed steps are links, so the inspector can go back to an earlier step
-// without losing the answers (Norman: visibility and mapping).
+// Steps the inspector has reached are links, so she can move back and forward
+// between them without losing the answers (Norman: visibility and mapping).
 import i18n from '@dhis2/d2-i18n'
 import { IconCheckmark16 } from '@dhis2/ui'
 import React from 'react'
@@ -8,13 +8,17 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { getInspectionStepPath } from '../../utils/inspectionSetup/inspectionNavigation.js'
 import './InspectionProgress.css'
 
-// navigationState: the page's current draft, so unsaved answers follow the user back.
+// navigationState: the page's current draft, so unsaved answers follow the user.
 // Without it, the state the page was opened with is used.
+// canGoForward: false while the current page has answers that must be fixed first.
+// onBlockedForward: shows what must be fixed when a later step is clicked too early.
 const InspectionProgress = ({
     currentStep = 1,
     navigationState,
     skipResourceCount = false,
     disabled = false,
+    canGoForward = true,
+    onBlockedForward,
 }) => {
     const navigate = useNavigate()
     const location = useLocation()
@@ -38,21 +42,46 @@ const InspectionProgress = ({
     const validCurrentStep = Math.max(1, Math.min(currentStep, 6))
 
     const state = navigationState ?? location.state
+    const draft = state?.inspectionDraft
     const schoolId = state?.school?.id ?? searchParams.get('schoolId')
-    const inspectionType =
-        state?.inspectionType ?? state?.inspectionDraft?.inspectionType
-    // No going back after submit, or when a saved inspection is opened (Norman: constraints)
-    const canGoBack =
+    const inspectionType = state?.inspectionType ?? draft?.inspectionType
+    // No moving after submit, or when a saved inspection is opened (Norman: constraints)
+    const canMove =
         !disabled && validCurrentStep < 6 && !searchParams.get('eventId')
 
+    // Steps the user may open: every step already reached, plus the next one.
+    // The furthest step is reset on Visit details when the date or type changes.
+    const nextStep = steps.find(({ step }) => step > validCurrentStep)?.step
+    const furthestStep = Math.max(
+        draft?.furthestStep ?? 0,
+        schoolId && nextStep ? nextStep : validCurrentStep
+    )
+
+    // Remember the furthest step in the draft, so it is still known after
+    // moving back. Not saved to DHIS2.
     const goToStep = (stepNumber) => {
         const path = getInspectionStepPath(stepNumber, {
             schoolId,
             inspectionType,
         })
-        if (path) {
-            navigate(path, { state })
+        if (!path) {
+            return
         }
+        navigate(path, {
+            state: draft
+                ? {
+                      ...state,
+                      inspectionDraft: {
+                          ...draft,
+                          furthestStep: Math.max(
+                              draft.furthestStep ?? 0,
+                              validCurrentStep,
+                              stepNumber
+                          ),
+                      },
+                  }
+                : state,
+        })
     }
 
     return (
@@ -64,22 +93,40 @@ const InspectionProgress = ({
                 {steps.map(({ label, step }, index) => {
                     const stepNumber = index + 1
                     const isActive = step === validCurrentStep
-                    // Earlier steps are treated as completed in this sequential flow.
-                    const isCompleted = step < validCurrentStep
+                    const isBack = step < validCurrentStep
+                    // Later steps already reached count as done
+                    const isForward =
+                        step > validCurrentStep && step <= furthestStep
+                    const isCompleted =
+                        isBack ||
+                        (isForward && step <= (draft?.furthestStep ?? 0))
+                    // Back is always allowed. Forward only when this page is valid,
+                    // so no step is passed with wrong answers (Norman: constraints).
+                    const isLink =
+                        canMove &&
+                        (isBack ||
+                            (isForward && (canGoForward || onBlockedForward)))
+
+                    const onClick = () => {
+                        if (isForward && !canGoForward) {
+                            onBlockedForward()
+                            return
+                        }
+                        goToStep(step)
+                    }
 
                     return (
                         <li
-                            key={stepNumber}
+                            key={step}
                             className={`inspection-progress__step${isCompleted ? ' inspection-progress__step--completed' : ''}`}
                             aria-current={isActive ? 'step' : undefined}
                         >
-                            {isCompleted && canGoBack ? (
-                                // Completed steps are links back; upcoming steps are not
+                            {isLink ? (
                                 <button
                                     type="button"
                                     className="inspection-progress__link"
-                                    onClick={() => goToStep(step)}
-                                    title={i18n.t('Go back to {{step}}', {
+                                    onClick={onClick}
+                                    title={i18n.t('Go to {{step}}', {
                                         step: label,
                                     })}
                                 >
@@ -87,13 +134,19 @@ const InspectionProgress = ({
                                         className="inspection-progress__number"
                                         aria-hidden="true"
                                     >
-                                        <IconCheckmark16 />
+                                        {isCompleted ? (
+                                            <IconCheckmark16 />
+                                        ) : (
+                                            stepNumber
+                                        )}
                                     </span>
                                     <span className="inspection-progress__label">
                                         {label}
                                     </span>
                                     <span className="inspection-progress__status">
-                                        {i18n.t('Completed step')}
+                                        {isCompleted
+                                            ? i18n.t('Completed step')
+                                            : i18n.t('Next step')}
                                     </span>
                                 </button>
                             ) : (

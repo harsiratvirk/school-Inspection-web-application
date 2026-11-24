@@ -239,6 +239,15 @@ const ResourceCountStepPage = () => {
                         false,
                         typedValues
                     )}
+                    // Counts are checked and summed by the buttons at the bottom,
+                    // so a click on Review scrolls there instead of skipping the check
+                    canGoForward={false}
+                    onBlockedForward={() =>
+                        window.scrollTo({
+                            top: document.body.scrollHeight,
+                            behavior: 'smooth',
+                        })
+                    }
                 />
                 <PageTitle>{i18n.t('Resource count')}</PageTitle>
             </header>
