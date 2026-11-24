@@ -1,9 +1,8 @@
 // Choose a school, then open its completed visits. The URL can point to one visit.
 import { useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
-import { Button } from '@dhis2/ui'
 import React, { useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 import { schoolSelectionQuery } from '../api/schoolQueries.js'
 import BackToDashboard from '../components/navigation/BackToDashboard.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
@@ -15,7 +14,6 @@ import { getSchoolsWithInspectionAvailability } from '../utils/inspectionSetup/g
 import './SchoolsPage.css'
 
 const PreviousInspectionsPage = () => {
-    const navigate = useNavigate()
     const { state } = useLocation()
     const inspectionReturn = state?.inspectionReturn
     // Keep search and the school-list page when returning from a visit.
@@ -49,20 +47,6 @@ const PreviousInspectionsPage = () => {
             <BackToDashboard />
             <header className={classes.pageHeader}>
                 <PageTitle>{i18n.t('Previous inspections')}</PageTitle>
-                {/* Return to the same unsaved visit after checking its history. */}
-                {inspectionReturn?.path && (
-                    <Button
-                        small
-                        onClick={() =>
-                            navigate(inspectionReturn.path, {
-                                replace: true,
-                                state: inspectionReturn.state,
-                            })
-                        }
-                    >
-                        {i18n.t('Back to visit details')}
-                    </Button>
-                )}
             </header>
             {!loading && !error && selectedSchool ? (
                 <SchoolInspectionHistory
@@ -71,6 +55,7 @@ const PreviousInspectionsPage = () => {
                     history={history}
                     initialEventId={searchParams.get('eventId') ?? ''}
                     onChangeSchool={() => setSearchParams({})}
+                    inspectionReturn={inspectionReturn}
                 />
             ) : (
                 <InspectionSchoolPicker

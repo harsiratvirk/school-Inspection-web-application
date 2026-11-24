@@ -95,21 +95,22 @@ const ResourceCountResource = ({
                         }
                     >
                         {comparison.status === COUNT_STATUS.DECREASE
-                            ? i18n.t('Large decrease: {{change}}. Check the count.',
-                                {
-                                    nsSeparator: false,
-                                    change: comparison.changeText,
-                                }
-                            )
+                            ? i18n.t(
+                                  'Large decrease: {{change}}. Check the count.',
+                                  {
+                                      nsSeparator: false,
+                                      change: comparison.changeText,
+                                  }
+                              )
                             : comparison.status === COUNT_STATUS.INCREASE
-                                ? i18n.t(
+                              ? i18n.t(
                                     'Large increase: {{change}}. Check the count.',
                                     {
                                         nsSeparator: false,
                                         change: comparison.changeText,
                                     }
                                 )
-                                : comparison.changeText}
+                              : comparison.changeText}
                     </Help>
                 )}
             </div>
@@ -166,9 +167,9 @@ const ResourceCountResource = ({
                             {lastTotal === null
                                 ? i18n.t('(no earlier total)')
                                 : i18n.t('(last total: {{count}})', {
-                                    nsSeparator: false,
-                                    count: lastTotal,
-                                })}
+                                      nsSeparator: false,
+                                      count: lastTotal,
+                                  })}
                         </span>
                         {previous.year && (
                             <span className={classes.year}>
@@ -183,8 +184,8 @@ const ResourceCountResource = ({
                         {' · '}
                         {check.count !== null
                             ? i18n.t('{{number}} in the inspection form', {
-                                number: check.count,
-                            })
+                                  number: check.count,
+                              })
                             : i18n.t('yes in the inspection form')}
                     </span>
                 )}
@@ -193,16 +194,17 @@ const ResourceCountResource = ({
             {allowPartialCounts && knownValues.length > 0 && (
                 <p className={classes.formHint}>
                     {incomplete
-                        ? i18n.t('Counted so far: {{total}} (incomplete count)',
-                            {
-                                nsSeparator: false,
-                                total: currentTotal,
-                            }
-                        )
+                        ? i18n.t(
+                              'Counted so far: {{total}} (incomplete count)',
+                              {
+                                  nsSeparator: false,
+                                  total: currentTotal,
+                              }
+                          )
                         : i18n.t('Total counted: {{total}}', {
-                            nsSeparator: false,
-                            total: currentTotal,
-                            })}
+                              nsSeparator: false,
+                              total: currentTotal,
+                          })}
                 </p>
             )}
             {check?.mismatch && (
@@ -239,8 +241,8 @@ const ResourceCountResource = ({
                             >
                                 {subjectHasInvalid(row)
                                     ? i18n.t('{{subject}} (check)', {
-                                        subject: row,
-                                    })
+                                          subject: row,
+                                      })
                                     : row}
                             </Tab>
                         ))}
@@ -257,18 +259,19 @@ const ResourceCountResource = ({
                         <p className={classes.formHint}>
                             {subjectLastTotal === null
                                 ? i18n.t('Total {{subject}}: {{total}}', {
-                                    nsSeparator: false,
-                                    subject,
-                                    total: subjectTotal,
-                                })
-                                : i18n.t('Total {{subject}}: {{total}} (last count: {{last}})',
-                                    {
-                                        nsSeparator: false,
-                                        subject,
-                                        total: subjectTotal,
-                                        last: subjectLastTotal,
-                                    }
-                                    )}
+                                      nsSeparator: false,
+                                      subject,
+                                      total: subjectTotal,
+                                  })
+                                : i18n.t(
+                                      'Total {{subject}}: {{total}} (last count: {{last}})',
+                                      {
+                                          nsSeparator: false,
+                                          subject,
+                                          total: subjectTotal,
+                                          last: subjectLastTotal,
+                                      }
+                                  )}
                         </p>
                     )}
                 </div>

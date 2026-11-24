@@ -66,8 +66,8 @@ const ImprovementHistory = ({ report, item, reviewed = false }) => {
             {result.carriedCount === 1
                 ? i18n.t('Carried forward once')
                 : i18n.t('Carried forward {{count}} times', {
-                    count: result.carriedCount,
-                    })}
+                      count: result.carriedCount,
+                  })}
         </p>
     )
 }
