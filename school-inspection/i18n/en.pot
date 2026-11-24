@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T11:25:35.195Z\n"
-"PO-Revision-Date: 2026-11-24T11:25:35.195Z\n"
+"POT-Creation-Date: 2026-11-24T12:35:55.405Z\n"
+"PO-Revision-Date: 2026-11-24T12:35:55.405Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -17,8 +17,11 @@ msgstr "A different report has already been saved for this inspection"
 msgid "DHIS2 did not confirm that the report was saved"
 msgstr "DHIS2 did not confirm that the report was saved"
 
-msgid "Overall condition (out of 100)"
-msgstr "Overall condition (out of 100)"
+msgid "The resource count could not be saved: {{problem}}"
+msgstr "The resource count could not be saved: {{problem}}"
+
+msgid "Overall condition score (0-100)"
+msgstr "Overall condition score (0-100)"
 
 msgid "Conditions rated Good or Very good"
 msgstr "Conditions rated Good or Very good"
@@ -436,6 +439,9 @@ msgstr "Could not load previous improvements. You can still continue."
 msgid "No saved improvements were found for this inspection."
 msgstr "No saved improvements were found for this inspection."
 
+msgid "Kept for next visit"
+msgstr "Kept for next visit"
+
 msgid "Keep for next visit: {{description}}"
 msgstr "Keep for next visit: {{description}}"
 
@@ -692,9 +698,6 @@ msgstr "Improvements agreed at the previous inspection."
 
 msgid "Completed"
 msgstr "Completed"
-
-msgid "Kept for next visit"
-msgstr "Kept for next visit"
 
 msgid "Agreed improvements for this visit"
 msgstr "Agreed improvements for this visit"
@@ -1118,12 +1121,11 @@ msgstr "Go back to the inspection form and select a school."
 msgid "Editing resource count"
 msgstr "Editing resource count"
 
-msgid ""
-"You can change the resource count you entered during this visit. Sending "
-"the inspection updates the values for {{year}}."
-msgstr ""
-"You can change the resource count you entered during this visit. Sending "
-"the inspection updates the values for {{year}}."
+msgid "Enter counts for {{year}}. They are saved when you send the inspection."
+msgstr "Enter counts for {{year}}. They are saved when you send the inspection."
+
+msgid "Back"
+msgstr "Back"
 
 msgid "Counts already recorded for {{year}}"
 msgstr "Counts already recorded for {{year}}"
@@ -1228,6 +1230,9 @@ msgstr "Toilets"
 
 msgid "Missing"
 msgstr "Missing"
+
+msgid "Overall condition (out of 100)"
+msgstr "Overall condition (out of 100)"
 
 msgid "Comparison threshold: at least {{standard}}"
 msgstr "Comparison threshold: at least {{standard}}"
@@ -1407,9 +1412,6 @@ msgstr "Enter whole numbers, 0 or more, in the available resource fields."
 msgid "The import failed"
 msgstr "The import failed"
 
-msgid "The resource count could not be saved: {{problem}}"
-msgstr "The resource count could not be saved: {{problem}}"
-
 msgid "Year"
 msgstr "Year"
 
@@ -1421,11 +1423,3 @@ msgstr "Select a condition."
 
 msgid "Enter {{total}} or fewer."
 msgstr "Enter {{total}} or fewer."
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "school-inspection"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""

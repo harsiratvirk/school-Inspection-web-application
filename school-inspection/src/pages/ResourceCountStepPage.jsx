@@ -246,12 +246,25 @@ const ResourceCountStepPage = () => {
             {/* Removed: preview scenario switch, replaced by the real check above (issue #35) */}
 
             <div className={classes.content}>
-                {editingThisVisit ? (
-                    <NoticeBox title={i18n.t('Editing resource count')}>
-                        {i18n.t(
-                            'You can change the resource count you entered during this visit. Sending the inspection updates the values for {{year}}.',
-                            { year }
-                        )}
+                {editingThisVisit && !asking ? (
+                    <NoticeBox warning title={i18n.t('Editing resource count')}>
+                        <p className={classes.questionText}>
+                            {i18n.t(
+                                'Enter counts for {{year}}. They are saved when you send the inspection.',
+                                { year }
+                            )}
+                        </p>
+                        <Button
+                            small
+                            icon={<IconArrowLeft16 />}
+                            onClick={() => {
+                                // Return to the optional question without discarding entered counts.
+                                setSaveError(null)
+                                setFillOut(null)
+                            }}
+                        >
+                            {i18n.t('Back')}
+                        </Button>
                     </NoticeBox>
                 ) : alreadyFilled ? (
                     <NoticeBox
