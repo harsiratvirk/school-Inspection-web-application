@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T10:03:50.632Z\n"
-"PO-Revision-Date: 2026-11-24T10:03:50.633Z\n"
+"POT-Creation-Date: 2026-11-24T10:17:39.657Z\n"
+"PO-Revision-Date: 2026-11-24T10:17:39.658Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -828,18 +828,18 @@ msgstr ""
 "These numbers are made up to show how the page works. They are not stored "
 "in DHIS2."
 
+msgid "Table"
+msgstr "Table"
+
+msgid "Comparison chart"
+msgstr "Comparison chart"
+
 msgid ""
 "Annual resource counts saved in DHIS2. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
 msgstr ""
 "Annual resource counts saved in DHIS2. A decrease of {{decrease}}% or an "
 "increase of {{increase}}% or more is marked as large."
-
-msgid "Table"
-msgstr "Table"
-
-msgid "Comparison chart"
-msgstr "Comparison chart"
 
 msgid "Check before saving"
 msgstr "Check before saving"
@@ -879,6 +879,16 @@ msgid ""
 msgstr ""
 "The counts were saved, but the overview could not be refreshed. Reload the "
 "page to see them."
+
+msgid ""
+"Your entries are kept on this page but have not been saved. Open the form "
+"again to continue."
+msgstr ""
+"Your entries are kept on this page but have not been saved. Open the form "
+"again to continue."
+
+msgid "Back to overview"
+msgstr "Back to overview"
 
 msgid "This count ({{year}})"
 msgstr "This count ({{year}})"

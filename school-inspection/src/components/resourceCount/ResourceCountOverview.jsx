@@ -97,6 +97,8 @@ const ResourceCountOverview = ({
 
     return (
         <section
+            ref={comparisonRef}
+            tabIndex={-1}
             className={classes.comparison}
             aria-labelledby="resource-comparison-heading"
         >
@@ -166,8 +168,6 @@ const ResourceCountOverview = ({
             {/* Comparison table in a white card, like the dashboard cards (issue #13) */}
             {view === 'table' ? (
                 <div
-                    ref={comparisonRef}
-                    tabIndex={-1}
                     aria-label={i18n.t('Resource count comparison')}
                     className={classes.tableCard}
                 >

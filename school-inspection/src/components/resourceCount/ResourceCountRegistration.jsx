@@ -1,6 +1,6 @@
 import { useDataEngine, useDataQuery } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
-import { Button, CircularLoader, NoticeBox } from '@dhis2/ui'
+import { Button, CircularLoader, IconArrowLeft16, NoticeBox } from '@dhis2/ui'
 import React, { useEffect, useRef, useState } from 'react'
 import { resourceCountRegistrationQuery } from '../../api/resourceCountRegistration.js'
 import {
@@ -36,7 +36,7 @@ const ResourceCountRegistration = ({
     const [message, setMessage] = useState(null)
     const messageRef = useRef(null)
     useEffect(() => {
-        if (message) {
+        if (message && message.focus !== false) {
             messageRef.current?.scrollIntoView?.({ block: 'center' })
             messageRef.current?.focus({ preventScroll: true })
         }
@@ -124,6 +124,27 @@ const ResourceCountRegistration = ({
             className={classes.registration}
             aria-labelledby="register-resource-count-heading"
         >
+            {mode === 'edit' && (
+                <Button
+                    icon={<IconArrowLeft16 />}
+                    disabled={saving}
+                    onClick={() => {
+                        // Keep the local entries so returning does not discard them.
+                        setMode('overview')
+                        onEditingChange(false)
+                        setMessage({
+                            info: true,
+                            // The overview receives focus instead of this notice.
+                            focus: false,
+                            text: i18n.t(
+                                'Your entries are kept on this page but have not been saved. Open the form again to continue.'
+                            ),
+                        })
+                    }}
+                >
+                    {i18n.t('Back to overview')}
+                </Button>
+            )}
             <h2
                 id="register-resource-count-heading"
                 className={classes.groupTitle}
