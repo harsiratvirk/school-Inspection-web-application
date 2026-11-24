@@ -19,7 +19,12 @@ const SubmittedPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <InspectionProgress currentStep={6} />
+                <InspectionProgress
+                    currentStep={6}
+                    skipResourceCount={
+                        state?.inspectionDraft?.skipResourceCount
+                    }
+                />
             </header>
             <Card className={classes.card}>
                 <div className={classes.titleRow}>

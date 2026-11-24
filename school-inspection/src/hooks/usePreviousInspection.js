@@ -1,11 +1,14 @@
 import { useDataEngine } from '@dhis2/app-runtime'
 import { useEffect, useState } from 'react'
+import {
+    SCHOOL_INSPECTION_PROGRAM,
+    SCHOOL_INSPECTION_STAGE,
+} from '../api/config.js'
+import { loadInspectionSetupHistory } from '../api/loadInspectionReview.js'
 import { mapInspectionValues } from '../utils/inspectionReview/inspectionComparison.js'
 import { getInspectionSummary } from '../utils/inspectionSetup/inspectionHistory.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import { getVisitDateError } from '../utils/inspectionSetup/visitDate.js'
-import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
-import { loadInspectionSetupHistory } from './loadInspectionReview.js'
 
 // Include completed visits from the selected day, while excluding later visit dates.
 export const usePreviousInspection = ({

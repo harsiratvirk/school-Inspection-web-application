@@ -5,14 +5,14 @@ import { SCHOOL_INSPECTION_PROGRAM, SCHOOL_INSPECTION_STAGE } from './config.js'
 // Ask DHIS2 for maximum of 100 inspections per page.
 const PAGE_SIZE = 100
 
-// Which inspection events to fetch for a given district, including pagination.
-export const districtInspectionQuery = {
+// Use SELECTED for one school and DESCENDANTS for a district.
+export const inspectionHistoryQuery = {
     inspections: {
         resource: 'tracker/events',
-        params: ({ districtId, page }) => ({
+        params: ({ orgUnitId, page, orgUnitMode = 'DESCENDANTS' }) => ({
             program: SCHOOL_INSPECTION_PROGRAM,
-            orgUnit: districtId,
-            orgUnitMode: 'DESCENDANTS',
+            orgUnit: orgUnitId,
+            orgUnitMode,
             status: 'COMPLETED',
             fields: 'event,orgUnit,program,programStage,status,occurredAt,createdAt,deleted',
             order: 'occurredAt:desc',
@@ -22,11 +22,15 @@ export const districtInspectionQuery = {
     },
 }
 
-// Load inspection history for the given districts, returning a list of events.
-export const loadInspectionHistory = async (engine, districtIds, signal) => {
-    // Fetch inspection events for each district in parallel.
-    const districtEvents = await Promise.all(
-        districtIds.map(async (districtId) => {
+// Load districts or one selected school, including every page.
+export const loadInspectionHistory = async (
+    engine,
+    { orgUnitIds, orgUnitMode = 'DESCENDANTS' },
+    signal
+) => {
+    // Independent scopes can load in parallel.
+    const scopeEvents = await Promise.all(
+        orgUnitIds.map(async (orgUnitId) => {
             const events = []
             let page = 1
 
@@ -37,9 +41,9 @@ export const loadInspectionHistory = async (engine, districtIds, signal) => {
                     throw new Error('Inspection request cancelled')
                 }
 
-                // Ask DHIS2 for the next page of inspection events for this district.
-                const result = await engine.query(districtInspectionQuery, {
-                    variables: { districtId, page },
+                // Ask DHIS2 for the next page of inspection events for this scope.
+                const result = await engine.query(inspectionHistoryQuery, {
+                    variables: { orgUnitId, page, orgUnitMode },
                     signal,
                 })
 
@@ -75,5 +79,5 @@ export const loadInspectionHistory = async (engine, districtIds, signal) => {
     )
 
     // Flatten the list of events from all districts into a single array and return it.
-    return districtEvents.flat()
+    return scopeEvents.flat()
 }

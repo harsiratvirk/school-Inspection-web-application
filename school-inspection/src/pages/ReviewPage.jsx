@@ -18,10 +18,15 @@ const ReviewPage = () => {
     const review = useInspectionReview(eventId, draft)
     return (
         <main className={classes.page}>
-            <header className={classes.header}>
-                <InspectionProgress currentStep={5} />
-                <PageTitle>{i18n.t('Review inspection')}</PageTitle>
-            </header>
+            {review.state !== 'ready' && (
+                <header className={classes.header}>
+                    <InspectionProgress
+                        currentStep={5}
+                        skipResourceCount={draft?.skipResourceCount}
+                    />
+                    <PageTitle>{i18n.t('Review inspection')}</PageTitle>
+                </header>
+            )}
             {review.state === 'loading' && (
                 <div role="status">
                     <CircularLoader small />
@@ -31,7 +36,7 @@ const ReviewPage = () => {
             {review.state === 'missing-id' && (
                 <NoticeBox title={i18n.t('No inspection selected')}>
                     {i18n.t(
-                        'Complete the inspection form and continue through resource count to review your answers.'
+                        'Complete the inspection form to review your answers.'
                     )}
                 </NoticeBox>
             )}

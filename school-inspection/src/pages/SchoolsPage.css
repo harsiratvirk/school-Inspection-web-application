@@ -81,10 +81,6 @@
     margin-bottom: var(--spacers-dp16, 16px);
 }
 
-.schools-page-tabs {
-    margin-bottom: var(--spacers-dp16, 16px);
-}
-
 /* Field labels */
 .schools-page-search label {
     font-weight: 500;

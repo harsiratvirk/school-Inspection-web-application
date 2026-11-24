@@ -3,6 +3,7 @@ import {
     AlertBar,
     AlertStack,
     Button,
+    Tag,
     Checkbox,
     InputField,
     Help,
@@ -108,6 +109,14 @@ const ReviewReport = ({
                             review={followUpReview}
                             onChange={onFollowUpChange}
                             disabled={disabled}
+                            // Removing the carried item restores both actions automatically.
+                            canConfirmItem={(item) =>
+                                !findCarriedImprovement(
+                                    plan.improvements,
+                                    followUpReview,
+                                    item
+                                )
+                            }
                             renderAction={(item) => {
                                 if (item.confirmedDone) {
                                     return null
@@ -120,7 +129,13 @@ const ReviewReport = ({
                                     )
                                 )
                                 if (added) {
-                                    return null
+                                    return (
+                                        <span role="status">
+                                            <Tag>
+                                                {i18n.t('Kept for next visit')}
+                                            </Tag>
+                                        </span>
+                                    )
                                 }
                                 return (
                                     <Button
@@ -146,22 +161,6 @@ const ReviewReport = ({
                                 )
                             }}
                         />
-                        {/* Hide the hint once every unfinished improvement is in the agreed list. */}
-                        {followUpReview?.items?.some(
-                            (item) =>
-                                !item.confirmedDone &&
-                                !findCarriedImprovement(
-                                    plan.improvements,
-                                    followUpReview,
-                                    item
-                                )
-                        ) && (
-                            <p>
-                                {i18n.t(
-                                    'Select “Keep for next visit” to add an unfinished improvement below.'
-                                )}
-                            </p>
-                        )}
                     </section>
                 )}
             <AgreedImprovements

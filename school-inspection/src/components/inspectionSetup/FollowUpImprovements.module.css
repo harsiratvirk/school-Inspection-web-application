@@ -1,4 +1,4 @@
-/* Improvement checkboxes and saved status labels in editable and read-only views. */
+/* Improvement actions and saved status labels in editable and read-only views. */
 .section {
     margin-top: var(--spacers-dp24, 24px);
 }
@@ -38,9 +38,34 @@
     width: 100%;
 }
 
+.description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacers-dp8, 8px);
+}
+
 .help.help {
     margin: var(--spacers-dp8, 8px) 0 0;
     border-top: 1px solid var(--colors-grey300, #e8edf2);
     padding-top: var(--spacers-dp12, 12px);
     font-size: 14px;
+}
+
+/* Green marks completion; Undo and carry-forward keep their neutral appearance. */
+.confirmButton.confirmButton:not(:disabled) {
+    color: var(--colors-white, #ffffff);
+    background: var(--colors-green700, #2e7d32);
+    border-color: var(--colors-green700, #2e7d32);
+}
+
+.confirmButton.confirmButton:not(:disabled):hover,
+.confirmButton.confirmButton:not(:disabled):active {
+    background: var(--colors-green800, #1b5e20);
+    border-color: var(--colors-green800, #1b5e20);
 }

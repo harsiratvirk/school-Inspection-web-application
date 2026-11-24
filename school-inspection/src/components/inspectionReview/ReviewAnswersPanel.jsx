@@ -45,7 +45,6 @@ const ReviewAnswersPanel = ({
             >
                 <h2>{i18n.t('Review inspection answers')}</h2>
             </div>
-            <InspectorComments notes={current.notes} />
             {previous && inspectionType !== 'follow-up' && (
                 <div>
                     <Button
@@ -107,6 +106,7 @@ const ReviewAnswersPanel = ({
                     confirmed={checkedAnswers}
                 />
             )}
+            <InspectorComments notes={current.notes} />
             <ReviewConfirmation
                 checked={checkedAnswers}
                 onChange={onCheckedChange}

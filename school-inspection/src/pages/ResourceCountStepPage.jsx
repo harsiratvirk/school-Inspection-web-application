@@ -10,11 +10,17 @@ import {
     NoticeBox,
 } from '@dhis2/ui'
 import React, { useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import {
+    Navigate,
+    useLocation,
+    useNavigate,
+    useSearchParams,
+} from 'react-router'
 import { resourceCountStepQuery } from '../api/resourceCountQueries.js'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 // Resource counts belong to an annual dataset, separate from inspection events.
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
+import { getInspectionStepPath } from '../utils/inspectionSetup/inspectionNavigation.js'
 import { getToday } from '../utils/inspectionSetup/visitDate.js'
 import {
     readTypedCounts,
@@ -57,15 +63,21 @@ const ResourceCountStepPage = () => {
         lazy: !schoolId,
     })
     const [saveError, setSaveError] = useState(null)
-    const rememberTypedValues = (typed) =>
+    const rememberTypedValues = (typed) => {
         rememberTypedCounts(schoolId, draft?.occurredAt, typed)
-    const typedValues =
-        draft?.resourceFormValues ??
-        readTypedCounts(schoolId, draft?.occurredAt)
+        setTypedValues(typed)
+    }
+    // Keep the progress links in sync with counts still being edited.
+    const [typedValues, setTypedValues] = useState(
+        () =>
+            draft?.resourceFormValues ??
+            readTypedCounts(schoolId, draft?.occurredAt)
+    )
     // Missing counts are optional: null until the user answers the question.
     // Numbers typed before count as an answer, so the question is not asked again.
     const [fillOut, setFillOut] = useState(typedValues ? true : null)
 
+    const prepared = prepareStepResourceCounts(data, year, schoolId)
     const {
         previousYear,
         previousYears,
@@ -75,9 +87,10 @@ const ResourceCountStepPage = () => {
         alreadyFilled,
         savedValues,
         counts,
-    } = prepareStepResourceCounts(data, year, schoolId)
+    } = prepared
     const editingThisVisit =
-        alreadyFilled && draft?.resourceScenario === 'empty'
+        Boolean(typedValues) ||
+        (alreadyFilled && draft?.resourceScenario === 'empty')
     const showForm = !alreadyFilled || editingThisVisit
     const asking = !alreadyFilled && fillOut === null
 
@@ -106,24 +119,23 @@ const ResourceCountStepPage = () => {
                                     : 'filled',
                         }),
                   ...(formValues ? { resourceFormValues: formValues } : {}),
+                  skipResourceCount: false,
               }
             : undefined,
     })
 
     const goBack = (formValues) =>
         navigate(
-            school
-                ? `/inspection/form?schoolId=${encodeURIComponent(school.id)}${eventId ? `&eventId=${encodeURIComponent(eventId)}` : ''}`
-                : eventId
-                  ? `/inspection/form?eventId=${encodeURIComponent(eventId)}`
-                  : '/inspection/form',
+            getInspectionStepPath(3, {
+                schoolId: school?.id,
+                eventId,
+                inspectionType: draft?.inspectionType ?? state?.inspectionType,
+            }),
             { state: getNavigationState(undefined, false, formValues) }
         )
     const goToReview = (enteredTotals, skipped, formValues) =>
         navigate(
-            eventId
-                ? `/inspection/review?eventId=${encodeURIComponent(eventId)}`
-                : `/inspection/review?schoolId=${encodeURIComponent(schoolId)}`,
+            getInspectionStepPath(5, eventId ? { eventId } : { schoolId }),
             { state: getNavigationState(enteredTotals, skipped, formValues) }
         )
 
@@ -200,12 +212,34 @@ const ResourceCountStepPage = () => {
         )
     }
 
+    // Apply the same any-recorded-count rule when this route is opened directly.
+    if (data && alreadyFilled && draft) {
+        return (
+            <Navigate
+                replace
+                to={getInspectionStepPath(5, { schoolId })}
+                state={{
+                    ...getNavigationState(),
+                    resourceSkipped: true,
+                    inspectionDraft: { ...draft, skipResourceCount: true },
+                }}
+            />
+        )
+    }
+
     return (
         <div className={classes.page}>
             <CssVariables colors spacers theme />
 
             <header className={classes.header}>
-                <InspectionProgress currentStep={4} />
+                <InspectionProgress
+                    currentStep={4}
+                    navigationState={getNavigationState(
+                        undefined,
+                        false,
+                        typedValues
+                    )}
+                />
                 <PageTitle>{i18n.t('Resource count')}</PageTitle>
             </header>
 
@@ -234,7 +268,7 @@ const ResourceCountStepPage = () => {
                 ) : asking ? (
                     <NoticeBox
                         warning
-                        title={i18n.t('No resource count for {{year}}', {
+                        title={i18n.t('Resource count for {{year}}', {
                             year,
                         })}
                     >
@@ -256,7 +290,7 @@ const ResourceCountStepPage = () => {
                 ) : (
                     <NoticeBox
                         warning
-                        title={i18n.t('No resource count for {{year}}', {
+                        title={i18n.t('Resource count for {{year}}', {
                             year,
                         })}
                     >
@@ -319,8 +353,7 @@ const ResourceCountStepPage = () => {
                     </Button>
                 </div>
             ) : (
-                // Changed: the form gets combos and the last count from DHIS2,
-                // and saves before continuing to review (issue #35)
+                // Keep category values in the draft; final submission saves them.
                 <ResourceCountForm
                     year={year}
                     combosByResource={combosByResource}
@@ -335,10 +368,7 @@ const ResourceCountStepPage = () => {
                     unavailableResources={getUnavailableResources(
                         draft?.values
                     )}
-                    initialValues={
-                        typedValues ??
-                        (editingThisVisit ? savedValues : undefined)
-                    }
+                    initialValues={typedValues ?? savedValues}
                     onValuesChange={rememberTypedValues}
                     saving={false}
                     onBack={goBack}

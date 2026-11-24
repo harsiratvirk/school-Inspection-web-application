@@ -1,7 +1,9 @@
 // Show saved improvements and head teacher approval without editing the report.
+import { useDataEngine } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { IconCheckmarkCircle16, IconList24, NoticeBox, Tag } from '@dhis2/ui'
-import React from 'react'
+import React, { useMemo } from 'react'
+import { createImprovementHistoryLoader } from '../../api/improvementHistory.js'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
 import FollowUpImprovements from '../inspectionSetup/FollowUpImprovements.jsx'
@@ -9,6 +11,11 @@ import ImprovementHistory from './ImprovementHistory.jsx'
 import classes from './InspectionDetails.module.css'
 
 const SavedInspectionReport = ({ result }) => {
+    const engine = useDataEngine()
+    const loadHistory = useMemo(
+        () => createImprovementHistoryLoader(engine),
+        [engine, result.report]
+    )
     if (result.state === 'loading') {
         return <p role="status">{i18n.t('Loading report...')}</p>
     }
@@ -68,6 +75,7 @@ const SavedInspectionReport = ({ result }) => {
                         renderAction={(item) => (
                             <ImprovementHistory
                                 report={report}
+                                loadHistory={loadHistory}
                                 item={item}
                                 reviewed
                             />
@@ -116,6 +124,7 @@ const SavedInspectionReport = ({ result }) => {
                                 )}
                                 <ImprovementHistory
                                     report={report}
+                                    loadHistory={loadHistory}
                                     item={item}
                                 />
                             </li>

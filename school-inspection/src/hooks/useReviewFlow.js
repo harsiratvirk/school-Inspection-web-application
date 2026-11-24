@@ -5,6 +5,7 @@ import {
     getReviewFingerprint,
     isReviewConfirmed,
 } from '../utils/inspectionReview/reviewConfirmation.js'
+import { getInspectionStepPath } from '../utils/inspectionSetup/inspectionNavigation.js'
 import { clearTypedCounts } from '../utils/resourceCount/resourceCountDraft.js'
 import { useFollowUpImprovements } from './useFollowUpImprovements.js'
 
@@ -160,7 +161,11 @@ export const useReviewFlow = ({
     }
     const goToResourceCount = () =>
         navigate(
-            `/inspection/resource-count?schoolId=${encodeURIComponent(current.orgUnit)}${current.event ? `&eventId=${encodeURIComponent(current.event)}` : ''}`,
+            getInspectionStepPath(draft?.skipResourceCount ? 3 : 4, {
+                schoolId: current.orgUnit,
+                eventId: current.event,
+                inspectionType,
+            }),
             {
                 state: draft
                     ? reviewState
@@ -185,21 +190,19 @@ export const useReviewFlow = ({
     const onSubmitted = ({ eventId }) => {
         // The count is saved with the inspection, so the typed numbers are done.
         clearTypedCounts()
-        return navigate(
-            `/inspection/submitted?eventId=${encodeURIComponent(eventId)}`,
-            {
-                state: {
-                    ...reviewState,
-                    pendingReport: undefined,
-                    school,
-                    occurredAt: getVisitDay(current.occurredAt),
-                    eventId,
-                },
-                replace: true,
-            }
-        )
+        return navigate(getInspectionStepPath(6, { eventId }), {
+            state: {
+                ...reviewState,
+                pendingReport: undefined,
+                school,
+                occurredAt: getVisitDay(current.occurredAt),
+                eventId,
+            },
+            replace: true,
+        })
     }
     return {
+        reviewState,
         tabsRef,
         activeTab,
         analyticsOpened,

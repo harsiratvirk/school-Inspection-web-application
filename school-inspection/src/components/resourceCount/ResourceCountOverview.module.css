@@ -30,8 +30,14 @@
 
 /* Group heading in the table (issue #13) */
 .groupLabel {
-    color: var(--colors-grey800);
+    color: var(--colors-grey900);
     font-weight: 500;
+}
+
+/* Indent resources so their group is clear without relying on color. */
+.resourceLabel {
+    display: block;
+    margin-inline-start: var(--spacers-dp12, 12px);
 }
 
 /* Year next to the number (issue #13) */

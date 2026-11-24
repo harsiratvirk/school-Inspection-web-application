@@ -55,7 +55,7 @@ export const SECTIONS = [
     },
     {
         id: 'facilities',
-        title: 'Facilities',
+        title: 'Other facilities',
         fields: [
             {
                 id: 'StSl5ec9ROz',

@@ -15,7 +15,7 @@ import SchoolResults from './SchoolResults.jsx'
 
 const PAGE_SIZE = 10
 
-// This component owns real-school queries. It is not mounted during a demonstration.
+// Load the schools available for inspection, with search and pagination.
 const InspectionSchoolList = ({
     searchTerm,
     page,

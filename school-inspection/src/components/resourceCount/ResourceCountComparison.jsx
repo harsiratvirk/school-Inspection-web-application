@@ -162,7 +162,7 @@ const ResourceCountComparison = ({
                                 <DataTableRow>
                                     <DataTableCell
                                         colSpan="5"
-                                        backgroundColor="var(--colors-grey100)"
+                                        backgroundColor="var(--colors-grey300)"
                                     >
                                         <span className={classes.groupLabel}>
                                             {group.label}
@@ -184,7 +184,13 @@ const ResourceCountComparison = ({
                                                         : undefined
                                                 }
                                             >
-                                                {row.label}
+                                                <span
+                                                    className={
+                                                        classes.resourceLabel
+                                                    }
+                                                >
+                                                    {row.label}
+                                                </span>
                                             </DataTableCell>
                                             <DataTableCell
                                                 align="right"

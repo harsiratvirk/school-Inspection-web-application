@@ -1,16 +1,25 @@
-// Custom hook to fetch school inspections based on selected districts.
+// Load district history for school selection, or only one chosen school.
 
 import { useDataEngine } from '@dhis2/app-runtime'
 import { useEffect, useState } from 'react'
 import { loadInspectionHistory } from '../api/loadInspectionHistory.js'
 
-export const useSchoolInspections = (districts) => {
+export const useSchoolInspections = (
+    districts,
+    { schoolId, enabled = true } = {}
+) => {
     // Get the DHIS2 data engine for fetching inspection history.
     const engine = useDataEngine()
-    // Key to identify the current set of districts for which inspection history is being fetched.
-    const districtKey = [...new Set(districts.map(({ id }) => id))]
-        .sort()
-        .join(',')
+    // Include both the IDs and scope so old results cannot appear for a new selection.
+    const orgUnitMode = schoolId ? 'SELECTED' : 'DESCENDANTS'
+    let orgUnitIds = districts.map(({ id }) => id)
+    if (!enabled) {
+        orgUnitIds = []
+    } else if (schoolId) {
+        orgUnitIds = [schoolId]
+    }
+    const scopeKey = [...new Set(orgUnitIds)].sort().join(',')
+    const requestKey = `${orgUnitMode}:${scopeKey}`
     // Store the inspection history and its loading state.
     const [result, setResult] = useState({
         key: null,
@@ -20,32 +29,36 @@ export const useSchoolInspections = (districts) => {
 
     // Fetch inspection history when the district key changes.
     useEffect(() => {
-        if (!districtKey) {
+        if (!scopeKey) {
             return undefined
         }
         // Use an AbortController to cancel the fetch if the component unmounts or the district key changes.
         const controller = new AbortController()
-        loadInspectionHistory(engine, districtKey.split(','), controller.signal)
+        loadInspectionHistory(
+            engine,
+            { orgUnitIds: scopeKey.split(','), orgUnitMode },
+            controller.signal
+        )
             .then((events) => {
                 if (!controller.signal.aborted) {
-                    setResult({ key: districtKey, state: 'ready', events })
+                    setResult({ key: requestKey, state: 'ready', events })
                 }
             })
             // Handle errors by setting the state to 'error' if the fetch fails and the request was not aborted.
             .catch(() => {
                 if (!controller.signal.aborted) {
-                    setResult({ key: districtKey, state: 'error', events: [] })
+                    setResult({ key: requestKey, state: 'error', events: [] })
                 }
             })
         return () => controller.abort()
-        // Dependency array includes engine and districtKey to refetch history when either changes.
-    }, [engine, districtKey])
+        // Dependency array includes engine and scopeKey to refetch history when either changes.
+    }, [engine, scopeKey, orgUnitMode, requestKey])
 
-    if (!districtKey) {
+    if (!scopeKey) {
         return { state: 'ready', events: [] }
     }
     // Return the current result if the district key matches. Otherwise, return a loading state.
-    if (result.key !== districtKey) {
+    if (result.key !== requestKey) {
         return { state: 'loading', events: [] }
     }
     return result

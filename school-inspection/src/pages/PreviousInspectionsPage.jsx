@@ -34,10 +34,15 @@ const PreviousInspectionsPage = () => {
                 sensitivity: 'base',
             })
         )
-    const history = useSchoolInspections(districts)
     const selectedSchool = schools.find(
         ({ id }) => id === searchParams.get('schoolId')
     )
+
+    // Wait for a school choice instead of loading visits for every district.
+    const history = useSchoolInspections(districts, {
+        schoolId: selectedSchool?.id,
+        enabled: Boolean(selectedSchool),
+    })
 
     // Show one of two views:
     // 1. InspectionSchoolPicker: search for and choose a school.

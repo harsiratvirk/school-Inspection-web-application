@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
-import { SECTIONS } from '@/api/fields'
-import { toNumber } from '@/utils/toNumber'
+import { SECTIONS } from '../api/fields.js'
+import { toNumber } from './toNumber.js'
 
 // Check required answers, whole-number counts and conditions for facilities that exist.
 const CLASSROOMS = 'ya5SyA5hej4'

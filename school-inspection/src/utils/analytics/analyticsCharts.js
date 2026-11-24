@@ -58,7 +58,7 @@ export const buildConditionOptions = (items) => {
     const labels = getConditionLabels()
     return {
         chart: { type: 'bar', height: 120 + items.length * 44 },
-        title: { text: i18n.t('Condition of facilities') },
+        title: { text: i18n.t('School facility conditions') },
         xAxis: { categories: items.map((item) => item.label) },
         yAxis: {
             min: 0,

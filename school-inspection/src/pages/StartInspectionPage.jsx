@@ -11,6 +11,7 @@ import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.
 import { useVisitInspection } from '../hooks/useVisitInspection.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
+import { getInspectionStepPath } from '../utils/inspectionSetup/inspectionNavigation.js'
 import { isInspectionSchool } from '../utils/inspectionSetup/isInspectionSchool.js'
 import {
     getToday,
@@ -92,16 +93,15 @@ const StartInspectionPage = () => {
         ) {
             return
         }
-        const path =
-            inspectionType === 'follow-up'
-                ? '/inspection/follow-up'
-                : '/inspection/form'
-        navigate(`${path}?schoolId=${encodeURIComponent(school.id)}`, {
-            state: navigationState,
-        })
+        navigate(
+            getInspectionStepPath(3, { schoolId: school.id, inspectionType }),
+            {
+                state: navigationState,
+            }
+        )
     }
     const onViewInspection = () => {
-        const setupPath = `/inspection/start?schoolId=${encodeURIComponent(school.id)}`
+        const setupPath = getInspectionStepPath(2, { schoolId: school.id })
         // Browser Back must restore the current choices, not the original entry state.
         navigate(setupPath, { replace: true, state: navigationState })
         navigate(
@@ -119,7 +119,10 @@ const StartInspectionPage = () => {
     return (
         <main className={classes.page}>
             <header className={classes.header}>
-                <InspectionProgress currentStep={2} />
+                <InspectionProgress
+                    currentStep={2}
+                    navigationState={navigationState}
+                />
                 <PageTitle className={classes.title}>
                     {i18n.t('Visit details')}
                 </PageTitle>
