@@ -247,23 +247,27 @@ const ResourceCountStepPage = () => {
 
             <div className={classes.content}>
                 {editingThisVisit && !asking ? (
-                    <NoticeBox warning title={i18n.t('Editing resource count')}>
+                    <NoticeBox
+                        warning
+                        title={i18n.t('Resource count is missing')}
+                    >
                         <p className={classes.questionText}>
                             {i18n.t(
-                                'Enter counts for {{year}}. They are saved when you send the inspection.',
+                                'Resource count for this school does not exist for {{year}}.',
                                 { year }
+                            )}
+                        </p>
+                        <p className={classes.questionText}>
+                            {i18n.t(
+                                'Clicked yes by mistake? You can continue without filling it out.'
                             )}
                         </p>
                         <Button
                             small
-                            icon={<IconArrowLeft16 />}
-                            onClick={() => {
-                                // Return to the optional question without discarding entered counts.
-                                setSaveError(null)
-                                setFillOut(null)
-                            }}
+                            // Skipping excludes typed resource counts from the submission.
+                            onClick={() => goToReview(undefined, true)}
                         >
-                            {i18n.t('Back')}
+                            {i18n.t("I don't want to fill it out")}
                         </Button>
                     </NoticeBox>
                 ) : alreadyFilled ? (
@@ -303,23 +307,21 @@ const ResourceCountStepPage = () => {
                 ) : (
                     <NoticeBox
                         warning
-                        title={i18n.t('Resource count for {{year}}', {
-                            year,
-                        })}
+                        title={i18n.t('Resource count is missing')}
                     >
                         <p className={classes.questionText}>
                             {i18n.t(
-                                'No counts are recorded for {{year}}. Enter the resource counts below.',
-                                { school: schoolName, year }
+                                'Resource count for this school does not exist for {{year}}.',
+                                { year }
                             )}
                         </p>
                         <p className={classes.questionText}>
                             {i18n.t(
-                                'You can continue without entering counts.'
+                                'Clicked yes by mistake? You can continue without filling it out.'
                             )}
                         </p>
                         <Button onClick={() => goToReview(undefined, true)}>
-                            {i18n.t('Skip resource count')}
+                            {i18n.t("I don't want to fill it out")}
                         </Button>
                     </NoticeBox>
                 )}
