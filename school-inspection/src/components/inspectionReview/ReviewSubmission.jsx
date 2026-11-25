@@ -94,7 +94,7 @@ const ReviewSubmission = ({
                             </span>
                             <Help>
                                 {i18n.t(
-                                    'Enter the head teacher’s name and confirm approval before sending.'
+                                    'Head teacher approval is needed to send the inspection.'
                                 )}
                             </Help>
                         </div>

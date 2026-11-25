@@ -189,6 +189,11 @@ const ReviewReport = ({
                     </span>
                     {i18n.t('Head teacher approval')}
                 </h3>
+                {!hasName && (
+                    <Help>
+                        {i18n.t('Enter the head teacher’s name to approve.')}
+                    </Help>
+                )}
                 <InputField
                     className={classes.approvalName}
                     name="headTeacherName"
@@ -226,11 +231,6 @@ const ReviewReport = ({
                         })
                     }}
                 />
-                {!hasName && (
-                    <Help>
-                        {i18n.t('Enter the head teacher’s name to approve.')}
-                    </Help>
-                )}
                 {approvalReset && (
                     <div role="status" aria-live="polite">
                         <Help>

@@ -262,8 +262,8 @@ const ResourceCountStepPage = () => {
                     >
                         <p className={classes.questionText}>
                             {i18n.t(
-                                'Resource count for this school does not exist for {{year}}.',
-                                { year }
+                                'Resource count for {{school}} does not exist for {{year}}.',
+                                { school: schoolName, year }
                             )}
                         </p>
                         <p className={classes.questionText}>

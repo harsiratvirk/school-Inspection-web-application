@@ -3,6 +3,7 @@ import { Button, IconFileDocument16, NoticeBox } from '@dhis2/ui'
 import React from 'react'
 import { getVisitDay } from '../../utils/inspectionReview/inspectionComparison.js'
 import { formatVisitDate } from '../../utils/inspectionSetup/visitDate.js'
+import classes from './SchoolInspectionSetup.module.css'
 
 // A recent visit may be a duplicate, but it can also be a valid new inspection.
 const InspectionVisitWarning = ({
@@ -26,27 +27,26 @@ const InspectionVisitWarning = ({
     }
     return (
         <NoticeBox
+            className={classes.recentWarning}
             warning
             title={i18n.t('This school was already inspected on {{date}}.', {
                 date: formatVisitDate(previousDay),
             })}
         >
             <p>
-                {days === 0
-                    ? i18n.t(
-                          'Check whether this visit has already been recorded. You can continue if it is a different visit.'
-                      )
-                    : i18n.t(
-                          'Check whether this visit has already been recorded. You can continue if it is a different visit.'
-                      )}
+                {i18n.t(
+                    'Check whether this visit has already been recorded. You can continue if it is a different visit.'
+                )}
             </p>
             {inspection.previousEventId && onViewInspection && (
-                <Button
-                    icon={<IconFileDocument16 />}
-                    onClick={onViewInspection}
-                >
-                    {i18n.t('View previous inspection')}
-                </Button>
+                <div className={classes.recentWarningAction}>
+                    <Button
+                        icon={<IconFileDocument16 />}
+                        onClick={onViewInspection}
+                    >
+                        {i18n.t('View previous inspection')}
+                    </Button>
+                </div>
             )}
         </NoticeBox>
     )

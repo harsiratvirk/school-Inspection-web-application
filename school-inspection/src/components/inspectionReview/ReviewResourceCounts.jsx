@@ -64,9 +64,7 @@ export const ReviewResourceCountsView = ({
                     </h3>
                     <span className={classes.groupDescription}>
                         {hasNewCounts
-                            ? i18n.t(
-                                  'Counts entered during this visit. They are saved when you send the inspection.'
-                              )
+                            ? i18n.t('Counts entered during this visit.')
                             : i18n.t(
                                   'No new resource count was entered during this visit.'
                               )}

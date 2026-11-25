@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-24T13:22:48.421Z\n"
-"PO-Revision-Date: 2026-11-24T13:22:48.422Z\n"
+"POT-Creation-Date: 2026-11-25T21:06:32.979Z\n"
+"PO-Revision-Date: 2026-11-25T21:06:32.980Z\n"
 
 msgid "Could not determine report sharing"
 msgstr "Could not determine report sharing"
@@ -203,11 +203,14 @@ msgstr "Review & Submit"
 msgid "Inspection progress"
 msgstr "Inspection progress"
 
-msgid "Go back to {{step}}"
-msgstr "Go back to {{step}}"
+msgid "Go to {{step}}"
+msgstr "Go to {{step}}"
 
 msgid "Completed step"
 msgstr "Completed step"
+
+msgid "Next step"
+msgstr "Next step"
 
 msgid "Current step"
 msgstr "Current step"
@@ -454,14 +457,14 @@ msgstr "Keep for next visit"
 msgid "Head teacher approval"
 msgstr "Head teacher approval"
 
+msgid "Enter the head teacher’s name to approve."
+msgstr "Enter the head teacher’s name to approve."
+
 msgid "Head teacher’s full name"
 msgstr "Head teacher’s full name"
 
 msgid "I have reviewed and approve this report and the agreed improvements."
 msgstr "I have reviewed and approve this report and the agreed improvements."
-
-msgid "Enter the head teacher’s name to approve."
-msgstr "Enter the head teacher’s name to approve."
 
 msgid "The report changed. Please approve it again."
 msgstr "The report changed. Please approve it again."
@@ -475,12 +478,8 @@ msgstr "Library"
 msgid "Review resource counts"
 msgstr "Review resource counts"
 
-msgid ""
-"Counts entered during this visit. They are saved when you send the "
-"inspection."
-msgstr ""
-"Counts entered during this visit. They are saved when you send the "
-"inspection."
+msgid "Counts entered during this visit."
+msgstr "Counts entered during this visit."
 
 msgid "No new resource count was entered during this visit."
 msgstr "No new resource count was entered during this visit."
@@ -522,8 +521,8 @@ msgstr "This inspection has already been submitted."
 msgid "Back to check answers"
 msgstr "Back to check answers"
 
-msgid "Enter the head teacher’s name and confirm approval before sending."
-msgstr "Enter the head teacher’s name and confirm approval before sending."
+msgid "Head teacher approval is needed to send the inspection."
+msgstr "Head teacher approval is needed to send the inspection."
 
 msgid "Confirmed done"
 msgstr "Confirmed done"
@@ -1124,8 +1123,8 @@ msgstr "Go back to the inspection form and select a school."
 msgid "Resource count is missing"
 msgstr "Resource count is missing"
 
-msgid "Resource count for this school does not exist for {{year}}."
-msgstr "Resource count for this school does not exist for {{year}}."
+msgid "Resource count for {{school}} does not exist for {{year}}."
+msgstr "Resource count for {{school}} does not exist for {{year}}."
 
 msgid "Clicked yes by mistake? You can continue without filling it out."
 msgstr "Clicked yes by mistake? You can continue without filling it out."
@@ -1147,6 +1146,9 @@ msgstr "Enter counts"
 
 msgid "Skip and continue to review"
 msgstr "Skip and continue to review"
+
+msgid "Resource count for this school does not exist for {{year}}."
+msgstr "Resource count for this school does not exist for {{year}}."
 
 msgid "Could not save"
 msgstr "Could not save"
