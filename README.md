@@ -157,7 +157,7 @@ Run these from the `school-inspection` folder:
 
 | Command          | What it does                                                                                               |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| `npm install`    | Install packages, including any added after pulling changes or switching branches.                         |
+| `npm install`    | Install packages                                                                                           |
 | `npm test`       | Run the tests in `src/tests/`.                                                                             |
 | `npm run lint`   | Check the code and formatting.                                                                             |
 
@@ -171,7 +171,7 @@ Your account must have permission to install apps.
 
 ## Code structure
 
-We use Tiwana's ideas about modularity (2013, Chapter 5). Each part has a clear
+We made a conscious decision to follow Tiwana's principles of modularity (2013, Chapter 5). Each part has a clear
 job. We split code when this makes it easier to understand, maintain or change.
 All paths below are inside `school-inspection/`.
 
