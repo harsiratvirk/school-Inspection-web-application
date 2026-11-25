@@ -4,6 +4,7 @@ import {
     getRegistrationProblem,
     getResourceCombos,
     getRegistrationCounts,
+    hasUnsavedEntries,
     prepareRegistration,
 } from '../../../utils/resourceCount/resourceCountRegistration.js'
 
@@ -141,4 +142,13 @@ test('allows partial categories while rejecting invalid counts', () => {
     expect(() =>
         prepareRegistration({ books: { unknown: '2' } }, {}, combos)
     ).toThrow('whole numbers')
+})
+
+test('detects unsaved entries only when a field differs from the saved count', () => {
+    const saved = { desks: { good: '5' } }
+    expect(hasUnsavedEntries(saved, saved)).toBe(false)
+    expect(hasUnsavedEntries({ desks: { good: '' } }, saved)).toBe(false)
+    expect(hasUnsavedEntries({ desks: { good: '6' } }, saved)).toBe(true)
+    expect(hasUnsavedEntries({ desks: { poor: '1' } }, saved)).toBe(true)
+    expect(hasUnsavedEntries({ desks: { good: '5' } }, {})).toBe(true)
 })

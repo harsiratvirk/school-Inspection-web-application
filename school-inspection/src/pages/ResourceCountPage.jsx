@@ -134,9 +134,6 @@ const ResourceCountPage = () => {
                             label={i18n.t('District')}
                             disabled={registering}
                             placeholder={i18n.t('All districts')}
-                            helpText={i18n.t(
-                                'Choose a district to only show schools within it'
-                            )}
                             clearable
                             loading={schoolsLoading}
                             selected={
@@ -166,15 +163,9 @@ const ResourceCountPage = () => {
                             placeholder={i18n.t(
                                 'Search for or choose a school'
                             )}
-                            helpText={
-                                districtId
-                                    ? i18n.t(
-                                          'Showing schools in the selected district'
-                                      )
-                                    : i18n.t(
-                                          'Only schools available for resource counting are shown.'
-                                      )
-                            }
+                            helpText={i18n.t(
+                                'Only schools available for resource counting are shown.'
+                            )}
                             loading={schoolsLoading}
                             // The select cannot show a school that is not in the list yet
                             selected={

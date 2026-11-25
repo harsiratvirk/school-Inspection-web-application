@@ -86,6 +86,22 @@ export const getRegistrationCounts = (
     return { current, previous }
 }
 
+// True when a field holds a value that differs from the saved count. Empty fields
+// never delete saved counts, so they are not changes.
+export const hasUnsavedEntries = (values, current) =>
+    Object.entries(values ?? {}).some(([resourceId, byCombo]) =>
+        Object.entries(byCombo ?? {}).some(([comboId, value]) => {
+            const entered = String(value ?? '').trim()
+            const saved = current?.[resourceId]?.[comboId]
+            return (
+                entered !== '' &&
+                (saved === undefined ||
+                    !/^\d+$/.test(entered) ||
+                    Number(entered) !== Number(saved))
+            )
+        })
+    )
+
 // Save known categories only. Empty fields never delete stored counts.
 export const prepareRegistration = (values, current, combos) => {
     const changes = []

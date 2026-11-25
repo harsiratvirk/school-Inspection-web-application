@@ -8,6 +8,7 @@ import {
     getRegistrationProblem,
     getResourceCombos,
     getRegistrationCounts,
+    hasUnsavedEntries,
     prepareRegistration,
 } from '../../utils/resourceCount/resourceCountRegistration.js'
 import classes from './ResourceCount.module.css'
@@ -132,14 +133,19 @@ const ResourceCountRegistration = ({
                         // Keep the local entries so returning does not discard them.
                         setMode('overview')
                         onEditingChange(false)
-                        setMessage({
-                            info: true,
-                            // The overview receives focus instead of this notice.
-                            focus: false,
-                            text: i18n.t(
-                                'Your entries are kept on this page but have not been saved. Open the form again to continue.'
-                            ),
-                        })
+                        // Nothing to warn about when no field was changed.
+                        setMessage(
+                            hasUnsavedEntries(values, records.current)
+                                ? {
+                                      info: true,
+                                      // The overview receives focus instead of this notice.
+                                      focus: false,
+                                      text: i18n.t(
+                                          'Your entries are kept on this page but have not been saved. Open the form again to continue.'
+                                      ),
+                                  }
+                                : null
+                        )
                     }}
                 >
                     {i18n.t('Back to overview')}
