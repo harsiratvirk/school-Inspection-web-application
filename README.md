@@ -23,6 +23,7 @@ requirements.
   for the visit year. The step is shown only when no counts are recorded for that
   year, but this step in the inspection flow is optional. Saved counts can still be updated on
   the separate Resource count page.
+  - **Note for testing:** Bethel LBS currently has no resource counts registered for 2026, so the optional Resource count step appears during an inspection. We kindly ask testers not to save resource counts for this school before our oral presentation. Feel free to explore Bethel LBS to see how this workflow works, but please skip the Resource count step when continuing the inspection.
 - **Inspection graphs in review:** See condition scores, facility ratings and key findings.
   Graphs show changes over time and comparisons with other schools in the same
   district when data is available.
