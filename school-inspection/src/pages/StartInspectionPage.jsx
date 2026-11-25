@@ -8,6 +8,7 @@ import InspectionVisitWarning from '../components/inspectionSetup/InspectionVisi
 import SchoolInspectionSetup from '../components/inspectionSetup/SchoolInspectionSetup.jsx'
 import PageTitle from '../components/pageTitle/PageTitle.jsx'
 import { useInspectionTypeSelection } from '../hooks/useInspectionTypeSelection.js'
+import { useResourceStepRequired } from '../hooks/useResourceStepRequired.js'
 import { useVisitInspection } from '../hooks/useVisitInspection.js'
 import { getInspectionDraft } from '../utils/inspectionReview/inspectionDraft.js'
 import { getInspectionText } from '../utils/inspectionSetup/getInspectionText.js'
@@ -41,6 +42,7 @@ const StartInspectionPage = () => {
     const [visitDate, setVisitDate] = useState(draft?.occurredAt ?? today)
     const dateError = getVisitDateError(visitDate, today)
     const inspection = useVisitInspection(school, visitDate)
+    const resourceStepRequired = useResourceStepRequired(school, visitDate)
     const { inspectionType, recommended, onTypeChange } =
         useInspectionTypeSelection(
             inspection,
@@ -128,6 +130,7 @@ const StartInspectionPage = () => {
             <header className={classes.header}>
                 <InspectionProgress
                     currentStep={2}
+                    skipResourceCount={!resourceStepRequired}
                     navigationState={navigationState}
                     canGoForward={!cannotContinue && isInspectionSchool(school)}
                 />

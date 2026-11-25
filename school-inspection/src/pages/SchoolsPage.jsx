@@ -15,7 +15,7 @@ const SchoolsPage = ({ onStartInspection, onBackToDashboard }) => {
         <main className="schools-page">
             <header className="schools-page-header">
                 <BackToDashboard onBack={onBackToDashboard} />
-                <InspectionProgress currentStep={1} />
+                <InspectionProgress currentStep={1} skipResourceCount />
                 <PageTitle>{i18n.t('Start inspection')}</PageTitle>
             </header>
             <Card className="schools-page-selection-panel">

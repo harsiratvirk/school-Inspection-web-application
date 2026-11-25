@@ -31,10 +31,7 @@ const InspectionProgress = ({
         i18n.t('Review & Submit'),
     ]
         .map((label, index) => ({ label, step: index + 1 }))
-        // Annual capture is not known yet during school and visit selection.
-        .filter(
-            ({ step }) => step !== 4 || (currentStep > 2 && !skipResourceCount)
-        )
+        .filter(({ step }) => step !== 4 || !skipResourceCount)
 
     // Ensure currentStep is within the valid range
     // One step past the last shows every step as completed.
