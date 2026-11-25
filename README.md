@@ -163,9 +163,7 @@ Run these from the `school-inspection` folder:
 
 ## Code structure
 
-We made a conscious decision to follow Tiwana's principles of modularity (2013, Chapter 5). Each part has a clear
-job. We split code when this makes it easier to understand, maintain or change.
-All paths below are inside `school-inspection/`.
+Following Tiwana’s (2013, Chapter 5) ideas of modularity and app microarchitecture, we organized our code into smaller parts with clear responsibilities. This makes the application easier to understand, test, maintain and update. All paths below are inside `school-inspection/`.
 
 - `src/pages/` connects each page to its data and components.
 - `src/components/` contains the parts shown on screen, such as forms and tables.
