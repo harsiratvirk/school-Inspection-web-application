@@ -148,8 +148,7 @@ Open [localhost:3000](http://localhost:3000). On the sign-in screen, enter:
 - **Password:** `Dhis2.org4`
 
 The app runs on port 3000. The portal on port 9999 connects it to DHIS2.
-Keep both terminals running while using the app. The account must have access to
-the schools, program, dataset and Data Store records used by the app.
+Keep both terminals running while using the app. 
 
 ### Other commands
 
@@ -161,13 +160,6 @@ Run these from the `school-inspection` folder:
 | `npm test`       | Run the tests in `src/tests/`                                                                              |
 | `npm run lint`   | Check the code and formatting                                                                              |
 
-### Optional: Install in DHIS2
-
-You do not need these commands to run the app locally.
-
-Run `npm run build` to create the app package.
-Then run `npm run deploy` to install it on a DHIS2 server.
-Your account must have permission to install apps.
 
 ## Code structure
 
