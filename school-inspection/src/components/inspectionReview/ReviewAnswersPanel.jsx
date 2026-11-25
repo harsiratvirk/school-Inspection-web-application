@@ -36,7 +36,6 @@ const ReviewAnswersPanel = ({
         groups,
         showPreviousInspection,
         hasWarnings,
-        censusState,
     } = comparisons
     return (
         <div className={classes.content}>
@@ -93,7 +92,6 @@ const ReviewAnswersPanel = ({
                     showPreviousAnswers={showPreviousInspection && showHistory}
                     previousVisitDate={getVisitDay(previous?.occurredAt)}
                     confirmed={checkedAnswers}
-                    censusState={censusState}
                 />
             </div>
             {/* Not shown when the user chose not to fill out a missing count. */}

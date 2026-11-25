@@ -1,5 +1,3 @@
-import i18n from '@dhis2/d2-i18n'
-import { Help } from '@dhis2/ui'
 import React from 'react'
 import InspectionReviewTable from './InspectionReviewTable.jsx'
 import InspectionReviewWarnings from './InspectionReviewWarnings.jsx'
@@ -10,7 +8,6 @@ const ReviewInspections = ({
     groups,
     historyState,
     confirmed,
-    censusState = 'ready',
     showPreviousInspection = true,
     showPreviousAnswers = showPreviousInspection,
     previousVisitDate,
@@ -33,16 +30,9 @@ const ReviewInspections = ({
                     historyState={historyState}
                     showPreviousInspection={showPreviousAnswers}
                     previousVisitDate={previousVisitDate}
-                    censusState={censusState}
                     confirmed={confirmed}
                 />
             ))}
-            <Help className={classes.censusHelp}>
-                {i18n.t(
-                    'Last recorded annual counts in DHIS2. Each value shows its year. “—” means no matching resource field. “Not recorded” means no value was found for this school.',
-                    { nsSeparator: false }
-                )}
-            </Help>
         </div>
     )
 }

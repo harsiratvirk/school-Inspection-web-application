@@ -303,15 +303,6 @@ const InspectionFormPage = ({ inspectionType: routeType }) => {
                     </NoticeBox>
                 )}
 
-                {skipResourceCount && !resourceQuery.fetching && (
-                    <p className={classes.description} role="status">
-                        {i18n.t(
-                            'Resource counts for {{year}} are already recorded. Continue to review.',
-                            { year: resourceYear }
-                        )}
-                    </p>
-                )}
-
                 <div className={classes.actions}>
                     <Button icon={<IconArrowLeft16 />} onClick={onBack}>
                         {i18n.t('Back to visit details')}

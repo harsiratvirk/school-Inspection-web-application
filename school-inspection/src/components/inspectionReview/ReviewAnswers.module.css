@@ -5,12 +5,6 @@
     gap: var(--spacers-dp16, 16px);
 }
 
-.censusHelp {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
 .group {
     min-width: 0;
     border: 1px solid var(--colors-grey400, #d5dde5);

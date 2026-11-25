@@ -12,40 +12,10 @@ import { formatInspectionAnswer } from '../../utils/inspectionReview/formatInspe
 import classes from './ReviewAnswers.module.css'
 import ReviewChangeIndicator from './ReviewChangeIndicator.jsx'
 
-// A dash means no matching census field. Missing data and errors have other messages.
-const CensusCount = ({ record, state }) => {
-    if (record === undefined) {
-        return <span title={i18n.t('No matching census field')}>—</span>
-    }
-    if (state === 'loading') {
-        return i18n.t('Loading...')
-    }
-    if (state === 'error') {
-        return i18n.t('Unavailable')
-    }
-    if (!record) {
-        return i18n.t('Not recorded')
-    }
-    return (
-        <>
-            {record.invalid
-                ? i18n.t('Unavailable')
-                : formatInspectionAnswer(record.value, record.type)}
-            {record.label && (
-                <span className={classes.recordYear}>
-                    {i18n.t(record.label)}
-                </span>
-            )}
-            <span className={classes.recordYear}>{record.year}</span>
-        </>
-    )
-}
-
-// Show current answers, previous answers and school census data side by side.
+// Show current answers next to previous answers.
 const InspectionReviewRow = ({
     row,
     confirmed,
-    censusState,
     historyUnavailable,
     showPreviousInspection,
 }) => {
@@ -91,9 +61,6 @@ const InspectionReviewRow = ({
                         : formatInspectionAnswer(row.previous, row.type)}
                 </DataTableCell>
             )}
-            <DataTableCell staticStyle backgroundColor={background}>
-                <CensusCount record={row.census} state={censusState} />
-            </DataTableCell>
         </DataTableRow>
     )
 }
@@ -102,12 +69,11 @@ const InspectionReviewRow = ({
 const InspectionReviewTable = ({
     group,
     historyState,
-    censusState,
     confirmed,
     showPreviousInspection = true,
     previousVisitDate,
 }) => {
-    const valueWidth = showPreviousInspection ? '22%' : '33%'
+    const valueWidth = showPreviousInspection ? '33%' : '66%'
     const historyUnavailable = historyState !== 'ready'
     return (
         <section
@@ -147,12 +113,6 @@ const InspectionReviewTable = ({
                                         : i18n.t('Previous inspection')}
                                 </DataTableColumnHeader>
                             )}
-                            <DataTableColumnHeader
-                                className={classes.columnHeader}
-                                width={valueWidth}
-                            >
-                                {i18n.t('Last recorded resource count')}
-                            </DataTableColumnHeader>
                         </DataTableRow>
                     </DataTableHead>
                     <DataTableBody>
@@ -161,7 +121,6 @@ const InspectionReviewTable = ({
                                 key={row.id}
                                 row={row}
                                 confirmed={confirmed}
-                                censusState={censusState}
                                 historyUnavailable={historyUnavailable}
                                 showPreviousInspection={showPreviousInspection}
                             />
