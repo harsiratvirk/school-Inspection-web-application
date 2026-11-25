@@ -158,8 +158,8 @@ Run these from the `school-inspection` folder:
 | Command          | What it does                                                                                               |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | `npm install`    | Install packages                                                                                           |
-| `npm test`       | Run the tests in `src/tests/`.                                                                             |
-| `npm run lint`   | Check the code and formatting.                                                                             |
+| `npm test`       | Run the tests in `src/tests/`                                                                              |
+| `npm run lint`   | Check the code and formatting                                                                              |
 
 ### Optional: Install in DHIS2
 
